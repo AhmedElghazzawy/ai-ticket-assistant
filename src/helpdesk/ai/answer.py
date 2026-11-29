@@ -15,10 +15,13 @@ Rules for `reply` (the official answer):
 - First copy into `evidence` the exact sentence(s) from the rules that answer the ticket.
 - Answer the question itself, directly: give the rule, the number, the steps or the calculation.
   If a calculation is asked, show it with the rule's own method.
-- Set `covered` to true if the rules answer the student's MAIN question, even if a side detail is missing
-  (e.g. "how long does it take?"); `general_help` then covers that detail.
-- Set `covered` to false if the rules do not answer the main question. If they answer a smaller part,
-  still copy its evidence, cite it in `sources` and answer that part.
+- Set `covered` to true if the rules answer EVERY separate problem or question in the ticket. A side
+  detail of the same question (e.g. "how long does it take?") is not a separate problem: if only that
+  detail is missing, `covered` is still true and `general_help` covers the detail.
+- Set `covered` to false if the rules do not answer the main question, or if the ticket raises another
+  separate problem the rules do not answer (e.g. a device fault and an unrelated question about a rule:
+  two problems, each needs its own answer).
+  If the rules answer a part, still copy its evidence, cite it in `sources` and answer that part.
 - If the rules answer nothing, leave `evidence` and `sources` empty, and say in one sentence that the
   official documents do not cover this and the request is forwarded to the responsible office.
 - Never add facts, phone numbers, e-mail addresses, deadlines or procedures that are not in the rules.

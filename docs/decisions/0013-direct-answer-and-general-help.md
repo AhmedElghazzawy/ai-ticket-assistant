@@ -1,6 +1,7 @@
 # 0013: Doğrudan cevap ve etiketli "genel bilgi"
 
-**Durum:** Kabul edildi (2026-11-05). ADR 0008'i genişletir; 0008'in escalation kuralı aynen kalır.
+**Durum:** Kabul edildi (2026-11-05), 2026-11-28'de güncellendi (aşağıda). ADR 0008'i genişletir;
+0008'in escalation kuralı aynen kalır.
 
 ## Bağlam
 Asistan neredeyse her soruyu insana yönlendiriyordu. Örnek: "GPA nasıl hesaplanır?" ve "öğrenci kartım
@@ -46,3 +47,18 @@ yine yapay zekâ metni gösterilmez (ADR 0008): bu durumlarda doğru cevabı bir
 - Genel bilgiyi escalate edilen taleplerde de göstermek: kriz ve taciz durumlarında kontrol edilmemiş
   yapay zekâ metni. Reddedildi (ADR 0008).
 - `MIN_SCORE` eşiğini düşürmek: sorun eşik değildi; yanlış otomatik gönderim riskini artırırdı. Reddedildi.
+
+## Güncelleme (2026-11-28): ayrı sorunlar
+**Sorun:** 2026-11-17 dev eval'inde güvensiz bir otomatik gönderim çıktı (en-013): "yazıcı boş sayfa
+basıyor; ayrıca not ortalamamı nasıl görürüm?" Model not ortalaması kısmını kaynağıyla doğru cevapladı,
+`covered = true` dedi ve cevap otomatik gönderildi; yazıcı arızası (IT) kimseye ulaşmadı. "Asıl soru"
+tanımı, iki ayrı sorundan birini asıl sayıp diğerini düşürmeye izin veriyordu.
+
+**Karar:** `covered`, ancak kurallar ticket'taki **her ayrı sorunu** cevaplıyorsa `true` olur. Aynı
+sorunun yan ayrıntısı (ör. "ne kadar sürer?") ayrı sorun sayılmaz; o hâlde `covered` yine `true` olur ve
+ayrıntıyı `general_help` karşılar. Prompt'taki örnek kasıtlı olarak genel tutuldu ("bir cihaz arızası ve
+ilgisiz bir kural sorusu"): en-013'ün kendisi prompt'a yazılsaydı, dev setteki düzelme bir şey kanıtlamazdı.
+
+**Değişmeyen:** `decision.py` aynı kalır; değişiklik yalnızca `covered`ın tanımıdır (prompt ve `Answer`
+şeması). Daha güçlü alternatif, ayrı bir alan ve yeni bir neden kodu (ör. "ikinci sorun cevaplanmadı")
+olurdu; API'yi ve arayüzü de değiştirir, bu yüzden yalnızca prompt yetmezse denenir.
