@@ -48,12 +48,16 @@ function buildSteps(result: TicketOut, t: ReturnType<typeof usePreferences>["t"]
     },
     {
       state:
-        codes.has("not_covered") || codes.has("no_citation") || codes.has("ungrounded")
+        codes.has("not_covered") ||
+        codes.has("no_citation") ||
+        codes.has("ungrounded") ||
+        codes.has("unverified_fact")
           ? "human"
           : "ok",
       lines: [
         codes.has("not_covered") ? tr.notCovered : tr.covered,
         codes.has("no_citation") ? tr.notCited : codes.has("ungrounded") ? tr.notQuoted : tr.cited,
+        ...(codes.has("unverified_fact") ? [tr.unverifiedFact] : []),
       ],
     },
     {

@@ -2,7 +2,7 @@
 
 import pytest
 
-from helpdesk.ai.answer import strip_source_note
+from helpdesk.ai.answer import steps_on_own_lines, strip_source_note
 
 
 @pytest.mark.parametrize(
@@ -27,3 +27,28 @@ def test_english_source_note_is_removed() -> None:
 def test_other_brackets_are_kept() -> None:
     reply = "Log in to OBS (obs.bilecik.edu.tr) first."
     assert strip_source_note(reply) == reply
+
+
+def test_inline_numbered_steps_go_on_their_own_lines() -> None:
+    # The model often writes a list on one line although the prompt asks for one step per line.
+    reply = "Yapmanız gerekenler: 1. Dilekçe hazırlayın. 2. Birime başvurun."
+    assert (
+        steps_on_own_lines(reply)
+        == "Yapmanız gerekenler:\n1. Dilekçe hazırlayın.\n2. Birime başvurun."
+    )
+
+
+def test_steps_already_on_their_own_lines_are_kept() -> None:
+    reply = "Do this:\n1. Log in.\n2. Reset it."
+    assert steps_on_own_lines(reply) == reply
+
+
+@pytest.mark.parametrize(
+    "reply",
+    [
+        "Başvuru gerekmez. 2. sınıf öğrencileri de başvurabilir.",  # one number is not a list
+        "Yönetmelik Madde 19. fıkra uyarınca başvuru gerekmez.",  # not after a sentence end
+    ],
+)
+def test_numbers_inside_normal_sentences_are_kept(reply: str) -> None:
+    assert steps_on_own_lines(reply) == reply

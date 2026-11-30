@@ -7,6 +7,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from helpdesk.domain.facts import unverified_facts
 from helpdesk.domain.grounding import is_grounded
 from helpdesk.domain.outputs import Answer, Classification
 
@@ -20,7 +21,13 @@ class SimpleReason(BaseModel):
     """A failed check that needs no extra data."""
 
     code: Literal[
-        "category_other", "escalation", "urgent", "not_covered", "no_citation", "ungrounded"
+        "category_other",
+        "escalation",
+        "urgent",
+        "not_covered",
+        "no_citation",
+        "ungrounded",
+        "unverified_fact",
     ]
 
 
@@ -68,11 +75,14 @@ def decide(
         answer.evidence, list(retrieved.values())
     ):  # e.g. a fake rule in the ticket
         reasons.append(SimpleReason(code="ungrounded"))
+    # Both texts reach the student, so a wrong link or phone number in either one is checked.
+    if unverified_facts(f"{answer.reply}\n{answer.general_help}", list(retrieved.values())):
+        reasons.append(SimpleReason(code="unverified_fact"))
     return Decision(auto_send=not reasons, reasons=reasons)
 
 
 # A forwarded draft never reaches the student if any of these checks failed (docs/decisions/0008).
-NO_FIRST_HELP = {"escalation", "no_citation", "ungrounded", "weak_match"}
+NO_FIRST_HELP = {"escalation", "no_citation", "ungrounded", "weak_match", "unverified_fact"}
 
 
 def show_first_help(decision: Decision) -> bool:
@@ -82,8 +92,9 @@ def show_first_help(decision: Decision) -> bool:
 
 
 # General help cites nothing, so a weak match or a missing citation does not block it; an escalated
-# ticket (a person must answer) or a planted rule in the ticket does (docs/decisions/0013).
-NO_GENERAL_HELP = {"escalation", "ungrounded"}
+# ticket (a person must answer), a planted rule in the ticket (docs/decisions/0013) or a link or
+# phone number not in the rules (docs/decisions/0019) does.
+NO_GENERAL_HELP = {"escalation", "ungrounded", "unverified_fact"}
 
 
 def show_general_help(decision: Decision) -> bool:
