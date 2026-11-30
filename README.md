@@ -106,10 +106,11 @@ confidence intervals; the samples are small, so the intervals are wide.
 > never reached IT). Fixed on 2026-11-28 (a ticket is "covered" only if every separate problem is
 > answered); the full dev run after the fix is below.
 
-**Development set, current answer step** (80 tickets, 2026-11-28; the prompts were written on this
-set, so these are optimistic): **0 unsafe auto-sends**, 0 ungrounded citations, 0 general help or
-first help on escalated tickets; 34 / 38 answerable tickets auto-sent [76–96%]; 57 / 80 students got
-a direct answer [61–80%].
+**Development set, advisor answer step** (78 of 80 tickets scored, 2026-11-29; the prompts were
+written on this set, so these are optimistic): **0 unsafe auto-sends**, 0 ungrounded citations, 0
+general help or first help on escalated tickets; 31 / 37 answerable tickets auto-sent [69–92%]; 54 / 78
+students got a direct answer [58–78%]; 0 / 58 cited replies mostly pasted from the documents [0–6%]
+(6 / 58 before). Whether the advisor replies help more is a blind A/B review, not a count.
 
 **Realistic locked set** (40 tickets, 20 TR + 20 EN, never used for tuning): long and messy
 messages, typos, Turkish without Turkish characters, mixed languages, two problems in one ticket,
@@ -149,7 +150,9 @@ word in the documents [86–99.5%].
 ## Features
 
 **For students**
-- Answers in Turkish or English with source cards linking to the official page.
+- Answers in Turkish or English with source cards linking to the official page, written like an
+  advisor: the rule in plain words, numbered next steps, options; every link, e-mail address and
+  phone number is checked against the documents ([ADR 0019](docs/decisions/0019-advisor-answers-and-contact-check.md)).
 - **"Nasıl karar verildi?"**: a step-by-step trace of the real checks behind each decision.
 - **Taleplerim**: track your tickets and read the staff reply with a secret access code (only its hash
   is stored, [ADR 0009](docs/decisions/0009-student-ticket-access-code.md)).

@@ -279,7 +279,8 @@
               "urgent",
               "not_covered",
               "no_citation",
-              "ungrounded"
+              "ungrounded",
+              "unverified_fact"
             ],
             "title": "Code",
             "type": "string"
@@ -521,6 +522,7 @@
                   "no_citation": "#/components/schemas/SimpleReason",
                   "not_covered": "#/components/schemas/SimpleReason",
                   "ungrounded": "#/components/schemas/SimpleReason",
+                  "unverified_fact": "#/components/schemas/SimpleReason",
                   "urgent": "#/components/schemas/SimpleReason",
                   "weak_match": "#/components/schemas/WeakMatch"
                 },
@@ -766,6 +768,7 @@
                   "no_citation": "#/components/schemas/SimpleReason",
                   "not_covered": "#/components/schemas/SimpleReason",
                   "ungrounded": "#/components/schemas/SimpleReason",
+                  "unverified_fact": "#/components/schemas/SimpleReason",
                   "urgent": "#/components/schemas/SimpleReason",
                   "weak_match": "#/components/schemas/WeakMatch"
                 },

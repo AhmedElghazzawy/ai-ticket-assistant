@@ -14,6 +14,7 @@ from helpdesk.core.paths import EVAL_DIR
 from helpdesk.domain.decision import show_first_help, show_general_help
 from helpdesk.domain.grounding import is_grounded
 from helpdesk.domain.tickets import DATASETS, TICKETS_PATH, Ticket, load_tickets
+from helpdesk.evals.copying import copy_rate
 from helpdesk.evals.report import run_metadata
 from helpdesk.evals.stats import wilson_interval
 from helpdesk.retrieval.search import open_synced_pool
@@ -21,6 +22,7 @@ from helpdesk.services.pipeline import process_ticket
 
 EXPECTED_PATH = TICKETS_PATH.parent / "expected_docs.jsonl"
 RESULTS_DIR = EVAL_DIR
+MOSTLY_COPIED = 0.5  # half of the reply's 6-word windows are found word for word in the rules
 WAIT_SECONDS = 5  # pause between tickets (free-tier limits)
 
 
@@ -42,6 +44,8 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
     helped = len(sent) + len(first_help)
     general = [r for r in rows if r["general_help"]]
     answered = sum(r["auto_send"] or r["first_help"] or bool(r["general_help"]) for r in rows)
+    cited = [r for r in rows if r["sources"]]
+    copied = sum(r["copy_rate"] >= MOSTLY_COPIED for r in cited)
     return {
         "tickets": len(rows),
         "auto_sent": len(sent),
@@ -61,6 +65,13 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "answered_now_ci": wilson_interval(answered, len(rows)),
         # Answers that cite a rule but whose quoted evidence is not found in the retrieved rules.
         "ungrounded_citing": [r["id"] for r in rows if r["sources"] and not r["grounded"]],
+        # Advisor replies explain the rule; the exact quote belongs in `evidence` (ADR 0019).
+        "mostly_copied": f"{copied}/{len(cited)} cited replies were mostly pasted from the rules",
+        "mostly_copied_ci": wilson_interval(copied, len(cited)),
+        # Stopped by the contact-fact check; read each one: a real catch, or a false alarm?
+        "unverified_fact": [
+            r["id"] for r in rows if any(x["code"] == "unverified_fact" for x in r["reasons"])
+        ],
     }
 
 
@@ -100,6 +111,7 @@ def run(dataset: str) -> None:
                 "general_help": r.answer.general_help if show_general_help(r.decision) else "",
                 "evidence": r.answer.evidence,
                 "grounded": is_grounded(r.answer.evidence, [c.text for _, c in r.hits]),
+                "copy_rate": round(copy_rate(r.answer.reply, [c.text for _, c in r.hits]), 3),
             }
         )
         print(f"[{number}/{len(tickets)}] {t.id} auto_send={r.decision.auto_send}", flush=True)

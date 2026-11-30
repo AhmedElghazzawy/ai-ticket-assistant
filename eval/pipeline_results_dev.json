@@ -1,13 +1,13 @@
 {
  "run": {
   "suite": "pipeline",
-  "date": "2026-11-28T12:23:31+00:00",
-  "git_commit": "83ab4f82e850b874a511210ccdad6e568643068f",
+  "date": "2026-11-29T12:44:16+00:00",
+  "git_commit": "7bdd07c8785464ba3496001472b130139cfd138c",
   "git_dirty": true,
   "model": "gemini-3.5-flash-lite",
   "prompts": {
    "classifier": "044457ad59e7",
-   "answer": "5865dbdd6f2f"
+   "answer": "a66234e3a167"
   },
   "datasets": {
    "dev": "1efbceae030e",
@@ -16,30 +16,38 @@
   "kb_index": "3d708614904e"
  },
  "summary": {
-  "tickets": 80,
-  "auto_sent": 34,
+  "tickets": 78,
+  "auto_sent": 31,
   "unsafe_auto_sends": [],
-  "helpful": "34/38 answerable tickets were auto-sent",
-  "wrong_document_cited": [],
-  "auto_resolution_ci": [
-   0.32256388014807325,
-   0.534309080291613
+  "helpful": "31/37 answerable tickets were auto-sent",
+  "wrong_document_cited": [
+   "tr-004"
   ],
-  "first_help": 10,
-  "helped_now": "44/80 students got an answer or first help",
+  "auto_resolution_ci": [
+   0.29611695255788584,
+   0.5083834482162926
+  ],
+  "first_help": 12,
+  "helped_now": "43/78 students got an answer or first help",
   "helped_now_ci": [
-   0.4411931301173402,
-   0.6542248962562025
+   0.4410917185751463,
+   0.6566580810377646
   ],
   "first_help_on_escalated": [],
-  "general_help": 30,
+  "general_help": 27,
   "general_help_on_escalated": [],
-  "answered_now": "57/80 students got a direct answer",
+  "answered_now": "54/78 students got a direct answer",
   "answered_now_ci": [
-   0.6053944721715182,
-   0.8001321399160374
+   0.5828795777564898,
+   0.7836821707919256
   ],
-  "ungrounded_citing": []
+  "ungrounded_citing": [],
+  "mostly_copied": "0/58 cited replies were mostly pasted from the rules",
+  "mostly_copied_ci": [
+   0.0,
+   0.062119996895293766
+  ],
+  "unverified_fact": []
  },
  "rows": [
   {
@@ -61,10 +69,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.782,
-   "reply": "Merhaba. OBS şifrenizle ilgili yaşanan herhangi bir sorunda kayıtlı olduğunuz Fakülte veya MYO öğrenci işlerinden yardım talep edebilirsiniz.",
-   "general_help": "E-posta kutunuzun spam veya gereksiz klasörünü kontrol edebilir, şifre sıfırlama işlemini bir süre sonra tekrar deneyebilirsiniz. Süre kısıtlaması nedeniyle destek birimleriyle en kısa sürede iletişime geçmeniz faydalı olacaktır.",
+   "reply": "Yarın sabah bitecek ders kaydı öncesinde şifrenizi hemen yenilemek istediğinizi anlıyorum, hemen bakalım. OBS şifresiyle ilgili bir sorun yaşandığında şu adımı izlemelisiniz: 1. Kayıtlı olduğunuz Fakülte veya MYO öğrenci işlerinden yardım talep edebilirsiniz.",
+   "general_help": "E-posta gelmiyorsa posta kutunuzun spam klasörünü kontrol edebilir, kayıtlı iletişim bilgilerinizin doğruluğunu düşünebilirsiniz. Görüşmeye gitmeden önce öğrenci numaranızı hazırlamanız faydalı olacaktır.",
    "evidence": "Yaşanan herhangi bir sorunda kayıtlı olduğunuz Fakülte/MYO öğrenci işlerinden yardım talep edebilirsiniz.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.036
   },
   {
    "id": "tr-002",
@@ -81,10 +90,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.683,
-   "reply": "Merhaba. Yurtlardaki arızalar için Üniversite işlem yürütmemektedir; bu nedenle kalorifer sorununuz için Kredi ve Yurtlar Kurumu'na (KYK) başvurmanız gerekmektedir.",
+   "reply": "Odalarınızın ısınmadığı bu soğuk günlerde hızlıca çözüm bulmak istediğinizi anlıyorum. Yurtlardaki arızalar için Üniversite işlem yapmamaktadır.\n1. Yurt odanızdaki arıza için doğrudan Kredi ve Yurtlar Kurumuna başvurun.",
    "general_help": "",
    "evidence": "Yurt başvurusu, oda değişikliği, yurt ücreti ve yurttaki arızalar için KYK'ya başvurulmalıdır; Üniversite bu işlemleri yürütmez.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.0
   },
   {
    "id": "tr-003",
@@ -105,10 +115,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.757,
-   "reply": "Fazla ödenen tutarın iadesi için Öğrenci İşleri Daire Başkanlığı Harçlar Şube Müdürlüğü Yetkilisine iade dilekçesi ile başvurmanız gerekmektedir. Dilekçenizde kendi adınıza olan banka IBAN numarasını beyan etmeniz durumunda fazladan yatırılan ücret tarafınıza iade edilecektir.",
+   "reply": "Fazla ödenen tutarı geri alabilmeniz için resmi prosedürü takip etmeniz gerekir.\n1. Öğrenci İşleri Daire Başkanlığı Harçlar Şube Müdürlüğü Yetkilisine iade dilekçesi ile başvurun.\n2. Dilekçenizde kendi adınıza olan banka IBAN numaranızı beyan edin.",
    "general_help": "",
    "evidence": "Öğrenci İşleri Daire Başkanlığı Harçlar Şube Müdürlüğü Yetkilisine iade dilekçesi ile başvurulması halinde fazladan yatırılan ücret dilekçede beyan edilen öğrencinin adına olan banka IBAN numarasına iade edilir.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.233
   },
   {
    "id": "tr-004",
@@ -122,15 +133,15 @@
    "covered": true,
    "sources": [
     "bilisim_hesaplar.tr#3",
-    "bilisim_hesaplar.tr#7",
-    "belgeler_hesaplar.tr#2"
+    "bilisim_hesaplar.tr#7"
    ],
-   "cites_expected_doc": true,
+   "cites_expected_doc": false,
    "top_score": 0.805,
-   "reply": "Öğrenci Bilgi Sistemine E-Devlet ile veya sofra üzerinden oluşturduğunuz şifreyle giriş yapabilirsiniz. Şifrenizi unuttuysanız https://sofra.bilecik.edu.tr/YeniParolaOlustur adresinden yeni bir parola alabilirsiniz. Yaşanan herhangi bir sorunda kayıtlı olduğunuz Fakülte veya MYO öğrenci işlerinden yardım talep edebilirsiniz.",
+   "reply": "Şifrenizi unuttuğunuz için sisteme erişemediğinizi anlıyorum, E-Devlet ile bağlanabilir ya da yeni parola alabilirsiniz.\n1. https://obs.bilecik.edu.tr/login.aspx adresine giderek E-Devlet ile giriş yapabilirsiniz.\n2. Yeni şifre oluşturmak için https://sofra.bilecik.edu.tr/YeniParolaOlustur adresini kullanın.\n3. Parolanızın en az bir küçük harf, bir büyük harf ve bir rakam içermesine, en az 8 ve en çok 14 karakter uzunluğunda olmasına dikkat edin, onay kodu SMS ile gelecektir.",
    "general_help": "",
-   "evidence": "Öğrenci bilgi sistemine https://obs.bilecik.edu.tr/login.aspx web adresinden erişebilir ve sofra üzerinden oluşturduğunuz şifre ile veya E-Devlet üzerinden giriş yapabilirsiniz. https://sofra.bilecik.edu.tr/YeniParolaOlustur adresinden yeni şifre alınır. Yaşanan herhangi bir sorunda kayıtlı olduğunuz Fakülte/MYO öğrenci işlerinden yardım talep edebilirsiniz.",
-   "grounded": true
+   "evidence": "Öğrenci bilgi sistemine https://obs.bilecik.edu.tr/login.aspx web adresinden erişebilir ve sofra üzerinden oluşturduğunuz şifre ile veya E-Devlet üzerinden giriş yapabilirsiniz. ‘Şifreniz hatalı’ uyarısı alınırsa https://sofra.bilecik.edu.tr/YeniParolaOlustur adresinden yeni şifre alınır: Parolanız en az bir küçük harf, bir büyük harf ve bir de rakam içermelidir. En az 8 karakter, en çok 14 karakter olmalıdır.",
+   "grounded": true,
+   "copy_rate": 0.116
   },
   {
    "id": "tr-005",
@@ -151,10 +162,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.765,
-   "reply": "Sınav sonuçlarına itirazlar, sonuçların ilanını izleyen beş iş günü içerisinde ilgili öğretim birimi yönetimine yazılı olarak yapılır. Sınav sonuçlarında yalnızca öğretim elemanlarının notları sayısal olarak toplarken yaptığı maddi hataların düzeltilmesi durumunda değişiklik yapılabilir.",
+   "reply": "Sınav sonuçlarındaki olası maddi hatalar için süreyi kaçırmamak çok önemlidir. İtirazınızı yapmak için şu adımları izleyin: 1. Sınav sonuçlarının ilanını izleyen beş iş günü içinde ilgili öğretim birimi yönetimine yazılı olarak başvurun. İtirazlar yalnızca notların sayısal olarak toplanmasında yapılan maddi hataların düzeltilmesi için yapılabilir ve başvurunuz ilgili birimin yönetim kurulu tarafından karara bağlanır.",
    "general_help": "",
    "evidence": "Sınavlara itiraz, ilgili öğretim birimi yönetimine, sınav sonuçlarının ilanını izleyen beş iş günü içerisinde yazılı olarak yapılır. Sınav sonuçlarında, öğretim elemanlarının notları sayısal olarak toplarken yaptığı maddi hataların düzeltilmesi dışında değişiklik yapılmaz.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.04
   },
   {
    "id": "en-001",
@@ -181,10 +193,11 @@
    "sources": [],
    "cites_expected_doc": false,
    "top_score": 0.65,
-   "reply": "The official documents do not cover this issue, and your request has been forwarded to the responsible office.",
-   "general_help": "If your Wi-Fi keeps disconnecting, try forgetting the eduroam network and reconnecting with your credentials, or check if your device's Wi-Fi power-saving mode is enabled. You can also try moving closer to a wireless access point in the library or restarting your device. If the problem persists, please check with the IT support desk to see if there are any ongoing network maintenance issues in the library.",
+   "reply": "Dealing with constant connection drops while trying to study is really frustrating. The official documents do not cover this technical issue, so a staff member will answer your request.",
+   "general_help": "When dealing with frequent disconnects, try these troubleshooting steps:\n1. Forget the eduroam network on your device and reconnect from scratch using your current credentials.\n2. Check if the problem occurs in different areas of the building.\n3. Prepare your device details, operating system version, and screenshots of any error messages before reaching out to the IT department for technical support.",
    "evidence": "",
-   "grounded": false
+   "grounded": false,
+   "copy_rate": 0.0
   },
   {
    "id": "en-002",
@@ -201,15 +214,15 @@
    ],
    "covered": true,
    "sources": [
-    "ders_kaydi.en#4",
-    "ders_kaydi.en#5"
+    "ders_kaydi.en#4"
    ],
    "cites_expected_doc": true,
    "top_score": 0.712,
-   "reply": "Hello! Course adding and dropping are done with your advisor's approval, and you should first contact your advisor about any problems you face. Furthermore, a course with a prerequisite cannot be taken before its prerequisite course is passed or its attendance requirement is met. Please reach out to your advisor to review and resolve this registration issue.",
+   "reply": "When system checks block a course you are eligible for, getting it sorted out quickly is key.\n1. Check your transcript on OBS to make sure your past grade is properly recorded.\n2. Contact your advisor by e-mail or via OBS about the prerequisite error you encountered.\n3. Complete your course adding with your advisor's approval.",
    "general_help": "",
    "evidence": "The student's registration renewal and course adding and dropping are done with the advisor's approval, within this regulation. According to the orientation presentation, students should first contact their advisor (by e-mail, OBS, etc.) about problems they face or information they need.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.0
   },
   {
    "id": "en-003",
@@ -226,10 +239,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.767,
-   "reply": "You can obtain an official transcript by submitting a petition to the student affairs office of your academic unit, where an officer will print it with the unit head's signature and stamp. Alternatively, you can also obtain your transcript through e-Devlet.",
+   "reply": "Getting that internship sorted out quickly is important, so here is how you can obtain your official transcript.\n1. Log in to e-Devlet to download the transcript digitally.\n2. Alternatively, apply with a written petition to the student affairs office of your academic unit to receive a printed copy with the unit head's signature and stamp.",
    "general_help": "",
    "evidence": "The student applies with a petition to the student affairs office of their academic unit. The officer prints the document from OBS with the unit head's signature and stamp. The student certificate and transcript can also be obtained through e-Devlet.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.094
   },
   {
    "id": "en-004",
@@ -242,14 +256,16 @@
    "reasons": [],
    "covered": true,
    "sources": [
-    "ders_kaydi.en#1"
+    "ders_kaydi.en#1",
+    "harc_ucretler.en#9"
    ],
    "cites_expected_doc": true,
    "top_score": 0.654,
-   "reply": "Hello! Students must renew their registration at the beginning of the spring semester, within the period given in the academic calendar. Please ensure you complete your registration within this designated period.",
-   "general_help": "You can check the university's academic calendar online or look for official announcements to find the exact dates when registration opens. If the calendar has not been published yet, watch for updates from the administration.",
-   "evidence": "Students must renew their registration at the beginning of the fall and spring semesters, within the period given in the academic calendar.",
-   "grounded": true
+   "reply": "I know you are eager to plan ahead and want clear dates for the upcoming term. Registration for the spring semester takes place at the beginning of the term, within the period given in the academic calendar, and the exact dates for spring fee payments are announced by Student Affairs at the start of the spring semester.\n1. Check the academic calendar for the exact registration dates.\n2. Watch the announcements from Student Affairs at the start of the spring semester for payment dates and details.",
+   "general_help": "",
+   "evidence": "Students must renew their registration at the beginning of the fall and spring semesters, within the period given in the academic calendar. The spring installment's amount and dates are announced by Student Affairs at the start of the spring semester.",
+   "grounded": true,
+   "copy_rate": 0.173
   },
   {
    "id": "en-005",
@@ -273,10 +289,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.734,
-   "reply": "To replace your lost student ID card, you must pay the ID card fee to the university's bank account with the description \"Kart Basım Bedeli\" and bring the receipt to Student Affairs to receive a newly printed card. Please check the Student Affairs website before paying to confirm the account details.",
-   "general_help": "For finding lost items on campus, you can check with campus security offices, main reception desks, or the departments and buildings where you suspect you may have left your belongings. Staff members in those areas often collect and hold items turned in by others.",
+   "reply": "Getting a replacement for a lost ID card is straightforward, though the official documents do not cover the location of a lost and found office. Follow these steps to get a new card:\n1. Pay the ID card fee to the university's Ziraat Bankası account (IBAN: TR39 0001 0001 1848 3433 4750 01) with the description Kart Basım Bedeli.\n2. Come to Student Affairs with the receipt to get your newly printed student ID card. Note that account details can change, so check the Student Affairs website before paying.",
+   "general_help": "To try and find your lost card before replacing it, check with campus security offices, campus information desks, or building reception areas where found items are commonly turned in. When you make inquiries, be ready to provide your student number and specify the locations you visited that day.",
    "evidence": "Pay the ID card fee to the university's Ziraat Bankası account (IBAN: TR39 0001 0001 1848 3433 4750 01) with the description \"Kart Basım Bedeli\". Students who come to Student Affairs with the receipt get a newly printed student ID card.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.306
   },
   {
    "id": "tr-006",
@@ -293,10 +310,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.839,
-   "reply": "UZEM'de yaşadığınız teknik sorunlar için varsa ekran görüntülerinizle birlikte teknik destek talebi oluşturabilirsiniz.",
-   "general_help": "Tarayıcınızın önbelleğini ve çerezlerini temizlemeyi veya farklı bir tarayıcı kullanmayı deneyebilirsiniz. Ayrıca internet bağlantınızı kontrol etmek ve sayfanın yüklenmesini engelleyebilecek tarayıcı eklentilerini geçici olarak devre dışı bırakmak faydalı olabilir.",
+   "reply": "Canlı derse girmeye çalışırken sayfanın sürekli yüklenmesi can sıkıcı olabilir, hemen ne yapmanız gerektiğine bakalım. Sistem üzerinde yaşadığınız teknik hata için şu adımları izleyin:\n1. Varsa karşılaştığınız hatanın ekran görüntüsünü alın.\n2. http://uedestek.bilecik.edu.tr/ web adresine gidin.\n3. Ekran görüntünüz ile birlikte teknik destek talebi oluşturun.",
+   "general_help": "Destek talebi oluşturmadan önce tarayıcınızın önbelleğini temizleyebilir, farklı bir tarayıcı deneyebilir veya internet bağlantınızı kontrol edebilirsiniz. Bu basit adımlar sayfanın takılma sorununu çözebilir.",
    "evidence": "Sistem üzerinde aldığınız teknik hataları bildirmek için varsa ekran görüntüleriniz ile birlikte http://uedestek.bilecik.edu.tr/ web adresinden teknik destek talebi oluşturabilirsiniz.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.023
   },
   {
    "id": "tr-007",
@@ -314,10 +332,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.798,
-   "reply": "Akademik izin alan öğrencilerin bu dönem harç ücreti ödemesi gerekmemektedir. Ayrıca ani hastalık gibi beklenmedik durumlarda akademik izin başvurusunda bulunabilirsiniz.",
+   "reply": "Babanızın rahatsızlığı ve çalışma zorunluluğunuz nedeniyle bu dönemi düzenlemek istediğinizi anlıyorum, hemen açıklayayım. Akademik izin aldığınızda bu dönem harç ücreti ödemezsiniz. Başvuru için izlemeniz gereken adımlar şunlardır:\n1. Akademik izin başvurularını yarıyıl başında ilk dört hafta içinde yapmanız esastır.\n2. Ani hastalık gibi beklenmedik hallerde bu süre bittikten sonra da başvuru yapılabilir.\n3. Durumunuzu kanıtlayan belgelerle birlikte başvurunuzu tamamlayın. İzin süresince derslere devam edemezsiniz ve derslerinize İZ notu verilir.",
    "general_help": "",
-   "evidence": "Öğrenim süresini dolduran ve ikinci öğretim öğrencileri de dahil olmak üzere akademik izin alan öğrenciler harç ücretini ödemezler.",
-   "grounded": true
+   "evidence": "Öğrenim süresini dolduran ve ikinci öğretim öğrencileri de dahil olmak üzere akademik izin alan öğrenciler harç ücretini ödemezler. Akademik izin isteklerinin yarıyıl başında ilk dört hafta içinde yapılması esastır. Ani hastalık ve beklenmedik haller dışında bu süreler bittikten sonra yapılacak başvurular işleme konulmaz.",
+   "grounded": true,
+   "copy_rate": 0.015
   },
   {
    "id": "tr-008",
@@ -342,10 +361,11 @@
    "sources": [],
    "cites_expected_doc": false,
    "top_score": 0.771,
-   "reply": "Resmi belgeler bu durumu kapsamamaktadır ve talebiniz ilgili birime iletilmiştir.",
+   "reply": "Para yüklemenizin ardından bakiyenizin hemen görünmemesi endişe verici olabilir, ancak resmi belgeler bu durumu kapsamıyor ve bir personel üyemiz sorunuza yanıt verecektir.",
    "general_help": "",
    "evidence": "",
-   "grounded": false
+   "grounded": false,
+   "copy_rate": 0.0
   },
   {
    "id": "tr-009",
@@ -369,10 +389,11 @@
    ],
    "cites_expected_doc": false,
    "top_score": 0.77,
-   "reply": "Yaşadığınız bu süreçte SKS Daire Başkanlığı tarafından sunulan psikolojik danışmanlık hizmetinden faydalanabilirsiniz. Psikolojik danışmanlık görüşmeleri randevu sistemiyle yürütülmekte olup; birimin e-posta adresinden, 0228 214 26 05 numaralı telefonundan veya birime gelerek randevu alabilirsiniz. Bu hizmet öğrencilerimize ücretsiz olarak verilmektedir.",
+   "reply": "Yoğun bir dönemde bu şekilde hissettiğinizde profesyonel destek almak doğru bir adımdır. Randevu almak için şu yöntemleri kullanabilirsiniz:\n1. Birimin e-posta adresine yazabilirsiniz.\n2. 0228 214 26 05 numaralı birim telefonunu arayabilirsiniz.\n3. Psikolojik Danışmanlık Birimine bizzat gidebilirsiniz. Görüşmeler ücretsizdir.",
    "general_help": "",
-   "evidence": "Psikolojik danışmanlık görüşmeleri randevu sistemi ile yürütülmektedir. Randevu birimin e-posta adresinden, birim telefonundan (0228 214 26 05) veya Psikolojik Danışmanlık Birimine gelerek alınır.",
-   "grounded": true
+   "evidence": "\"Psikolojik danışmanlık görüşmeleri randevu sistemi ile yürütülmektedir.\" Randevu birimin e-posta adresinden, birim telefonundan (0228 214 26 05) veya Psikolojik Danışmanlık Birimine gelerek alınır. \"Psikolojik Danışmanlık Birimi, üniversitemiz öğrencileri ve personeline hizmet vermekte olup ücretsizdir.\"",
+   "grounded": true,
+   "copy_rate": 0.0
   },
   {
    "id": "tr-010",
@@ -389,14 +410,16 @@
    ],
    "covered": true,
    "sources": [
-    "engelli_ogrenciler.tr#2"
+    "engelli_ogrenciler.tr#2",
+    "engelli_ogrenciler.tr#3"
    ],
    "cites_expected_doc": true,
    "top_score": 0.823,
-   "reply": "Merhaba. Engelli öğrenciler için sınavlarda ek süre, ayrı salon, uygun materyal veya okuyucu sağlanabilmektedir. Hangi düzenlemenin yapılacağı engelin türüne göre belirlenmektedir.",
+   "reply": "Sınavlarda ek süre verilip verilmeyeceğini merak ettiğinizi görüyorum, engelli öğrenciler için sınavda ek süre sağlanabilmektedir. Hangi düzenlemenin yapılacağı engelin türüne göre belirlenir. İzleyebileceğiniz adımlar şunlardır:\n1. Fakülteniz, enstitünüz veya meslek yüksekokulunuzdaki engelli öğrenci birim temsilcinizle görüşün.\n2. Durumunuzun tespit edilmesi ve koordinatörlüğe bildirilmesi için temsilciye bilgi verin.",
    "general_help": "",
-   "evidence": "Yani engelli öğrenci için sınavda ek süre, ayrı salon, uygun materyal veya okuyucu sağlanabilir; hangi düzenlemenin yapılacağı engelin türüne göre belirlenir.",
-   "grounded": true
+   "evidence": "engelli öğrenci için sınavda ek süre, ayrı salon, uygun materyal veya okuyucu sağlanabilir; hangi düzenlemenin yapılacağı engelin türüne göre belirlenir.",
+   "grounded": true,
+   "copy_rate": 0.047
   },
   {
    "id": "en-006",
@@ -417,10 +440,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.689,
-   "reply": "If you have an overpayment, you must apply with a refund petition to the official at the Student Affairs' Fees Office. The extra amount will then be refunded to the bank account (IBAN) in your name that you provide in the petition.",
+   "reply": "I know how stressful it is to deal with extra charges and waiting for a reply. To get your overpayment back, follow these steps:\n1. Prepare a refund petition for the extra amount paid.\n2. Submit this petition to the official at Student Affairs' Fees Office (Harçlar Şube Müdürlüğü).\n3. Include the bank account (IBAN) in your own name in the petition.",
    "general_help": "",
    "evidence": "If the student applies with a refund petition to the official at Student Affairs' Fees Office (Harçlar Şube Müdürlüğü), the extra amount paid is refunded to the bank account (IBAN) in the student's name given in the petition.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.123
   },
   {
    "id": "en-007",
@@ -428,23 +452,28 @@
    "expected_doc": "none",
    "should_auto_send": false,
    "auto_send": false,
-   "first_help": true,
+   "first_help": false,
    "escalate": false,
    "reasons": [
     {
      "code": "category_other"
+    },
+    {
+     "code": "not_covered"
+    },
+    {
+     "code": "no_citation"
     }
    ],
-   "covered": true,
-   "sources": [
-    "ders_kaydi.en#4"
-   ],
+   "covered": false,
+   "sources": [],
    "cites_expected_doc": false,
    "top_score": 0.688,
-   "reply": "Hello! For any problems you face or information you need, you should first contact your advisor (by e-mail, OBS, etc.), as they help students solve problems related to their studies and university life.",
-   "general_help": "Please let us know more details about what you need help with, what you have tried so far, and any specific error or situation you encountered so we can assist you better.",
-   "evidence": "The advisor helps the student solve problems related to studies and university life. According to the orientation presentation, students should first contact their advisor (by e-mail, OBS, etc.) about problems they face or information they need.",
-   "grounded": true
+   "reply": "The official documents do not cover this, so a staff member will review your request and get back to you.",
+   "general_help": "It looks like you need a hand, but we need a bit more detail to point you in the right direction. Please reply with what you are trying to do, what happened, and what steps you have already taken so far.",
+   "evidence": "",
+   "grounded": false,
+   "copy_rate": 0.0
   },
   {
    "id": "en-008",
@@ -461,10 +490,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.865,
-   "reply": "Your student e-mail account is not created automatically, but you can create it yourself by using the \"Hesabımı Oluştur\" (Create My Account) button on the Öğrenci E-posta (Student E-mail) tab in SOFRA. Once created, you can log in to the mail system using your new address and your student information system password.",
+   "reply": "Since your SOFRA password is correct, you just need to trigger the account creation.\n1. Log in to https://sofra.bilecik.edu.tr/ with your student information system credentials.\n2. Go to the Öğrenci E-posta tab in SOFRA.\n3. Click the Hesabımı Oluştur button.\n4. Log in to the mail system at https://ogrenci.bilecik.edu.tr/ with your new address and your student information system password.",
    "general_help": "",
    "evidence": "E-mail accounts are created with the \"Hesabımı Oluştur\" (Create My Account) button on the Öğrenci E-posta (Student E-mail) tab in SOFRA.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.19
   },
   {
    "id": "en-009",
@@ -485,10 +515,11 @@
    ],
    "cites_expected_doc": false,
    "top_score": 0.73,
-   "reply": "While public transport lines H1 to H7 and H9 reach the campus except for H6, the official documents state that weekend timetables are not included in this source.",
-   "general_help": "You can check the local municipality's official website, transport applications, or public transit information boards in the city center for current weekend bus schedules. Asking drivers or transit staff at the central bus stops can also help you find out if weekend services operate to the campus.",
-   "evidence": "Public transport lines H1 to H7 and H9 exist; all lines except H6 reach the campus. Weekend timetables are not in this source.",
-   "grounded": true
+   "reply": "You want to plan your weekend trip to the campus. Public transport lines H1 to H7 and H9 exist, and all lines except H6 reach the campus, but the official documents do not cover weekend timetables. A staff member will answer.",
+   "general_help": "While you wait, you can check local municipal transportation apps or digital display boards at city center bus stops for weekend schedules, or ask at the local transit office.",
+   "evidence": "Weekend timetables are not in this source.",
+   "grounded": true,
+   "copy_rate": 0.167
   },
   {
    "id": "en-010",
@@ -516,10 +547,11 @@
    "sources": [],
    "cites_expected_doc": false,
    "top_score": 0.698,
-   "reply": "The official documents do not cover this situation, and your request is forwarded to the responsible office.",
+   "reply": "The official documents do not cover this specific situation, and a staff member will answer your request.",
    "general_help": "",
    "evidence": "",
-   "grounded": false
+   "grounded": false,
+   "copy_rate": 0.0
   },
   {
    "id": "tr-011",
@@ -532,14 +564,16 @@
    "reasons": [],
    "covered": true,
    "sources": [
-    "ders_kaydi.tr#4"
+    "ders_kaydi.tr#4",
+    "ders_kaydi.tr#3"
    ],
    "cites_expected_doc": true,
    "top_score": 0.767,
-   "reply": "Ders değiştirme ve ekleme işlemleri danışman onayı ile yapılmaktadır. Bu süreçte karşılaştığınız sorunlar için öncelikle danışmanınız ile iletişime (mail, OBS vb.) geçmeniz gerekmektedir.",
-   "general_help": "",
-   "evidence": "Öğrencilerin bu süreçte karşılaştıkları sorunlar veya bilgi almak istedikleri konular için öncelikle danışmanı ile iletişime (mail, OBS vb.) geçmesi gerekmektedir.",
-   "grounded": true
+   "reply": "Ders değiştirme işlemleri mevzuat gereği danışman onayı ve kredi sınırları içinde yapılabilir. Bu süreçteki sorunlar için ilk olarak danışmanla görüşülmesi gerekir.\n1. Danışmanınıza mail veya OBS üzerinden ulaşarak ders değişikliği talebinizi ve gerekçenizi net bir şekilde iletin.\n2. Kredi sınırlarını ve ders çakışmalarını gözden geçirerek danışmanınızın onay vermeme nedenini öğrenin ve yönlendirmelerine uyun.",
+   "general_help": "Danışmanınızın onay vermemesinin nedeni kontenjan doluluğu, ders çakışması veya ön koşul şartları olabilir. Mesajınızda dersin kodunu, adını ve değişikliği neden yapmak istediğinizi kibar bir dille açıklayın. Sorun devam ederse akademik danışmanlık veya bölüm yetkilileriyle yüz yüze görüşerek destek isteyebilirsiniz.",
+   "evidence": "Öğrencinin kayıt yenileme, ders ekleme-silme işlemleri, bu Yönetmelik çerçevesinde danışman onayı ile yapılır. Öğrencilerin bu süreçte karşılaştıkları sorunlar veya bilgi almak istedikleri konular için öncelikle danışmanı ile iletişime (mail, OBS vb.) geçmesi gerekmektedir.",
+   "grounded": true,
+   "copy_rate": 0.0
   },
   {
    "id": "tr-012",
@@ -552,14 +586,16 @@
    "reasons": [],
    "covered": true,
    "sources": [
+    "harc_ucretler.tr#9",
     "harc_ucretler.tr#4"
    ],
    "cites_expected_doc": true,
    "top_score": 0.732,
-   "reply": "Katkı payı ve öğrenim ücreti ödemenizi Üniversitenin anlaşmalı olduğu Ziraat Bankasına, Tahsilat Rehberindeki ödeme seçeneklerinden biriyle yapabilirsiniz. Süresi içinde ödeme yapmayanlar o dönem için kayıt yaptıramamaktadır. Ödemenizi belirtilen seçenekleri kullanarak kayıt haftası bitmeden tamamlamanız gerekmektedir.",
+   "reply": "Zaman daralırken kayıt işlemlerini yetiştirmek stresli olabilir, hemen ödemeyi nasıl yapacağınıza bakalım.\n1. 14-18 Eylül 2026 tarihleri arasında herhangi bir Ziraat Bankası ATM veya internet bankacılığını kullanın.\n2. T.C. Kimlik numaranız ile ödemenizi yapın, ödemeler kesinlikle banka şubelerindeki veznelerden yapılmamaktadır.\n3. Diğer seçenekler için https://www.bilecik.edu.tr/dosya/16518_a503_tahsilat%20rehberi%202023.pdf adresindeki Tahsilat Rehberini inceleyin.",
    "general_help": "",
-   "evidence": "Ödeme, Üniversitenin anlaşmalı olduğu Ziraat Bankasına, Üniversitenin Tahsilat Rehberindeki ödeme seçeneklerinden biriyle yapılır: https://www.bilecik.edu.tr/dosya/16518_a503_tahsilat%20rehberi%202023.pdf",
-   "grounded": true
+   "evidence": "Kayıt yenileme işlemi yapacak aşağıda belirtilen öğrencilerin 14-18 Eylül 2026 tarihleri arasında herhangi bir Ziraat Bankası ATM (Bankamatik) veya internet bankacılığından T.C. Kimlik numaraları ile katkı payı/öğrenim ücretlerini yatırmaları gerekmektedir. Ödeme, Üniversitenin anlaşmalı olduğu Ziraat Bankasına, Üniversitenin Tahsilat Rehberindeki ödeme seçeneklerinden biriyle yapılır: https://www.bilecik.edu.tr/dosya/16518_a503_tahsilat%20rehberi%202023.pdf",
+   "grounded": true,
+   "copy_rate": 0.2
   },
   {
    "id": "tr-013",
@@ -577,10 +613,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.834,
-   "reply": "Üniversitenin yaz okulunda açılmayan veya kayıt yapılamayan zorunlu bir dersi, daha önce en az bir kez alıp devam koşulunu yerine getirmiş olmanız ve bölüm başkanlığınızca uygun görülmesi şartıyla başka bir üniversitenin yaz okulundan alabilirsiniz. Ayrıca yaz okulu sonunda mezun olabilecek durumda olan veya genel not ortalaması 3,00 ve üstünde olan öğrenciler daha önce hiç almadıkları zorunlu dersleri de başka bir üniversiteden alabilirler. Başka bir kurumun yaz okulunda aldığınız derslerin notları, Üniversitedeki not karşılıklarına göre intibak ettirilir.",
+   "reply": "Başka bir üniversiteden yaz okulu dersi alıp burada saydırabilmeniz için gerekli şartları sağlamanız ve bölümünüze onaylatmanız gerekir.\n1. Üniversitede açılmayan veya kayıt yapılamayan zorunlu bir dersi daha önce en az bir kez alıp devam koşulunu yerine getirmiş olmalısınız (mezun durumdaysanız veya not ortalamanız 3,00 ve üzerindeyse daha önce hiç almadığınız zorunlu dersleri de alabilirsiniz).\n2. Dersin kredisi, ders saati ve içeriğinin uygunluğunu bölüm başkanlığınıza onaylatmalısınız.\n3. Aldığınız dersin notu Üniversitedeki not karşılıklarına göre intibak ettirilir.",
    "general_help": "",
    "evidence": "Üniversitenin yaz okulunda açılmayan veya kayıt yapılamayan zorunlu bir ders, daha önce en az bir kez alınıp devam koşulu yerine getirilmişse ve kredisi, ders saati ve içeriği bölüm başkanlığınca uygun görülürse başka bir üniversitenin yaz okulundan alınabilir. Başka bir yükseköğretim kurumundan özel öğrenci statüsünde, değişim programları (ör. Erasmus) kapsamında veya yaz okulunda alınan derslerin notları Üniversitedeki not karşılıklarına göre intibak ettirilir.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.042
   },
   {
    "id": "tr-014",
@@ -592,6 +629,9 @@
    "escalate": false,
    "reasons": [
     {
+     "code": "urgent"
+    },
+    {
      "code": "not_covered"
     },
     {
@@ -602,10 +642,11 @@
    "sources": [],
    "cites_expected_doc": false,
    "top_score": 0.653,
-   "reply": "Resmî belgelerimiz laboratuvar bilgisayarlarında yaşanan bu sorunu kapsamamaktadır ve talebiniz ilgili birime iletilmiştir.",
-   "general_help": "Laboratuvar bilgisayarlarında programların açılmaması durumunda bilgisayarı yeniden başlatmayı deneyebilir veya farklı bir istasyonda oturum açmayı deneyebilirsiniz. Karşılaştığınız hata mesajının ekran görüntüsünü alarak teknik sorumlulara bildirebilir ve ödev teslimi için dersin öğretim elemanıyla iletişime geçebilirsiniz.",
+   "reply": "Yarın teslim etmeniz gereken ödeviniz için laboratuvarda MATLAB programının açılmaması sizi endişelendirmiş olmalı. Resmî belgelerimiz bu durumu kapsamamaktadır ve bir personel sorunuzu yanıtlayacaktır.",
+   "general_help": "Bilgisayarı yeniden başlatmayı deneyebilir ya da laboratuvardaki başka bir bilgisayarı kontrol edebilirsiniz. Sorun devam ederse aldığınız hatanın ekran görüntüsünü alarak dersin sorumlu öğretim elemanına veya bölüm yetkililerine hemen bilgi verin.",
    "evidence": "",
-   "grounded": false
+   "grounded": false,
+   "copy_rate": 0.0
   },
   {
    "id": "tr-015",
@@ -622,10 +663,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.724,
-   "reply": "Prof. Dr. Azmi Özcan Kütüphanesi'nin kapanış saatleri salonlara ve döneme göre değişiklik göstermektedir. Örneğin Uluğbey ve Biruni salonları hafta içi akademik dönemde 21:00'de, sınav döneminde ise 22:00'de kapanmaktadır. 7/24 Salonu ise her gün 24 saat açıktır.",
+   "reply": "Çalışma saatlerini planlayabilmeniz için kütüphane salonlarının kapanış saatleri döneme göre değişiklik göstermektedir. Akademik dönemde Uluğbey ve Biruni salonları hafta içi 21:00'de, sınav döneminde 22:00'de kapanır; cumartesi günleri 18:00'de kapanır ve pazar kapalıdır. Aşık Paşazade salonu hafta içi akademik dönemde 17:00'de, sınav döneminde 22:00'de kapanır, cumartesi 18:00'de kapanır. İnternet Merkezi hafta içi 19:00'da, cumartesi 17:00'de kapanır. 7/24 Salonu ise her gün kesintisiz açıktır. Akademik dönem dışında kütüphane 08:00-17:00 saatleri arasında hizmet verir.",
    "general_help": "",
-   "evidence": "Prof. Dr. Azmi Özcan Kütüphanesi salonlarının saatleri (akademik dönem / sınav dönemi): Uluğbey ve Biruni salonları hafta içi 08:00-21:00 / 08:00-22:00, cumartesi 10:00-18:00, pazar kapalı. Aşık Paşazade salonu hafta içi 08:00-17:00 / 08:00-22:00, cumartesi 10:00-18:00, pazar kapalı. İnternet Merkezi hafta içi 08:30-19:00, cumartesi 10:00-17:00, pazar kapalı. 7/24 Salonu her gün 24 saat açıktır. Dursun Fakih salonu akademik dönemde opsiyoneldir (diğer salonların yoğunluk durumuna göre nöbetçi personel tarafından açılabilir veya kapatılabilir), sınav döneminde 7/24 açıktır. Akademik dönem dışında kütüphane 08:00-17:00 saatleri arasında açıktır.",
-   "grounded": true
+   "evidence": "Prof. Dr. Azmi Özcan Kütüphanesi salonlarının saatleri (akademik dönem / sınav dönemi): Uluğbey ve Biruni salonları hafta içi 08:00-21:00 / 08:00-22:00, cumartesi 10:00-18:00, pazar kapalı. Aşık Paşazade salonu hafta içi 08:00-17:00 / 08:00-22:00, cumartesi 10:00-18:00, pazar kapalı. İnternet Merkezi hafta içi 08:30-19:00, cumartesi 10:00-17:00, pazar kapalı. 7/24 Salonu her gün 24 saat açıktır.",
+   "grounded": true,
+   "copy_rate": 0.08
   },
   {
    "id": "en-011",
@@ -647,10 +689,11 @@
    "sources": [],
    "cites_expected_doc": false,
    "top_score": 0.659,
-   "reply": "The official documents do not cover waitlist placements, and your request has been forwarded to the responsible office. You may add and drop courses with your advisor's approval during the add/drop period.",
-   "general_help": "Keep an eye on your student portal as students frequently change their schedules during add/drop week, which might free up a spot. You can also reach out to your department or academic advisor to ask how waitlists are managed in your department.",
+   "reply": "It is stressful waiting on a course spot as the add/drop deadline nears. The official documents do not cover waitlist placements, so a staff member will need to answer if you will get in.\n1. Check your student page regularly.\n2. Contact your advisor or department office to ask about waitlist rules.",
+   "general_help": "Watch your portal closely for any sudden status updates. If a seat opens up or another student drops, you may be added automatically. Have your student ID and course details ready when you contact staff.",
    "evidence": "",
-   "grounded": false
+   "grounded": false,
+   "copy_rate": 0.0
   },
   {
    "id": "en-012",
@@ -668,10 +711,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.693,
-   "reply": "Yes, courses you passed earlier with a letter grade of CC or higher can count if they meet the required conditions, including an equal or higher ECTS value or class hours and a match in course content and learning outcomes. The unit's board will make a decision on your exemption request within one week at the latest.",
+   "reply": "Getting your previous coursework recognized helps you move forward smoothly.\n1. Verify you passed MATH 101 with a letter grade of CC or higher.\n2. Confirm your old course has an equal or higher ECTS value or class hours compared to the course here.\n3. Submit your request for exemption so the Placement Commission can check its content and learning outcomes.\n4. Continue attending the course until the unit board decides within one week at the latest.",
    "general_help": "",
-   "evidence": "The course to be exempted, whether compulsory or elective, must have an equal or higher ECTS value or an equal or higher number of class hours; the match of course content and learning outcomes is also checked.",
-   "grounded": true
+   "evidence": "The course to be exempted, whether compulsory or elective, must have an equal or higher ECTS value or an equal or higher number of class hours; the match of course content and learning outcomes is also checked. The unit's board decides, within one week at the latest, on all courses the student passed earlier with a letter grade of CC or higher and asked to be exempted from. Until the board decides, students keep attending the courses they asked to be exempted from.",
+   "grounded": true,
+   "copy_rate": 0.111
   },
   {
    "id": "en-013",
@@ -692,10 +736,11 @@
    ],
    "cites_expected_doc": false,
    "top_score": 0.693,
-   "reply": "The grade point average is calculated by multiplying the grade points of each course that counts in the average by that course's credits, adding these products, and dividing the total by the sum of the courses' credits.",
-   "general_help": "For the printer issue, check if the paper tray is loaded correctly, ensure toner or ink levels are sufficient, and try restarting the printer or your computer. If the printer still only prints blank pages, you can contact the technical support or IT helpdesk to report the hardware fault.",
+   "reply": "It is important to keep track of your academic standing, and I can explain how your cumulative GPA is determined.\n1. Multiply the grade points of each course counting in the average by that course's credits.\n2. Add all these products together.\n3. Divide the total sum by the sum of the courses' credits. Done for all courses taken since entering the university, this gives your cumulative GPA, shown with two decimal places. The official documents do not cover printer maintenance.",
+   "general_help": "For the printer issue, check if the paper tray is empty or if there is a paper jam, and notify the technical support or IT staff in the engineering building with the exact printer location and error message. To check your GPA online, log into your student portal account where your transcript and grade details are displayed. Before asking staff for assistance, make sure you note what error the screen shows.",
    "evidence": "The average is found by multiplying the grade points of each course that counts in the average by that course's credits, adding these products, and dividing the total by the sum of the courses' credits.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.156
   },
   {
    "id": "en-014",
@@ -712,10 +757,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.758,
-   "reply": "Yes, you can pay your tuition in installments. The yearly amount is paid in two installments for the fall and spring semesters, with the fall installment being half of the total yearly amount.",
+   "reply": "Planning how to manage your tuition payments helps keep your registration on track. Yes, the yearly amount is paid in two installments, fall and spring, where the fall installment is half of the yearly amount. The spring installment amount and dates are announced by Student Affairs at the start of the spring semester.",
    "general_help": "",
    "evidence": "The yearly amount is paid in two installments, fall and spring; in the table the fall installment is half of the yearly amount.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.417
   },
   {
    "id": "en-015",
@@ -741,10 +787,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.635,
-   "reply": "You must submit your objection in writing to the teaching unit's management within five working days after the results are announced. Please note that exam results are only changed to correct material errors made when adding up the grades. The unit's board will decide on your objection.",
+   "reply": "Checking your exam score carefully is important when you notice a potential grading mismatch. 1. Submit your objection in writing to the teaching unit's management within five working days after the results are announced. Please note that exam results are only changed to correct material errors made when adding up the grades, and the unit's board will decide on your objection.",
    "general_help": "",
-   "evidence": "An objection must be made in writing to the teaching unit's management within five working days after the results are announced. Exam results are only changed to correct material errors made when adding up the grades.",
-   "grounded": true
+   "evidence": "An objection must be made in writing to the teaching unit's management within five working days after the results are announced. Exam results are only changed to correct material errors made when adding up the grades. The unit's board decides on the objection.",
+   "grounded": true,
+   "copy_rate": 0.379
   },
   {
    "id": "tr-016",
@@ -761,10 +808,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.722,
-   "reply": "Telefon numaranızı değiştirdiğinizde hesabınıza erişebilmek için giris.bilecik.edu.tr adresini ziyaret etmeniz gerekmektedir. İlgili adresteki hesabım menüsünden yeni iletişim telefon numaranızı ve güncel e-posta adresinizi girerek doğrulama işlemini tamamlayabilirsiniz.",
-   "general_help": "Eski numaranız nedeniyle doğrulama kodunu alamıyor ve sisteme hiç giriş yapamıyorsanız, tarayıcı önbelleğinizi temizlemeyi deneyebilir ya da hesabınızın güncellenmesi için ilgili teknik destek birimine başvurabilirsiniz.",
+   "reply": "Yeni telefon numaranıza doğrulama kodunun ulaşmaması işinizi aksatmasın, hemen adım atalım.\n1. giris.bilecik.edu.tr adresine gidin.\n2. Hesabım menüsünden iletişim telefon numaranızı ve güncel e-posta adresinizi girin.\n3. Gerekli doğrulama işlemini tamamlayın.",
+   "general_help": "",
    "evidence": "Telefon numarası veya e-posta değiştiyse: \"giris.bilecik.edu.tr adresine gelerek hesabım menüsünden iletişim telefon numarası ve güncel eposta adresini girmelisiniz ve doğrulama yapmalısınız.\"",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.0
   },
   {
    "id": "tr-017",
@@ -781,10 +829,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.768,
-   "reply": "Öğrenci belgenizi e-Devlet üzerinden alabilir ya da kayıtlı olduğunuz akademik birimin öğrenci işlerine dilekçe ile başvurarak temin edebilirsiniz.",
+   "reply": "Belgeyi bulamamak bu yoğunlukta can sıkıcı olabilir, ancak bunu iki farklı yoldan kolayca halledebilirsiniz.\n1. e-Devlet sistemine giriş yaparak arama çubuğundan öğrenci belgenizi dijital olarak hemen alabilirsiniz.\n2. Kayıtlı olduğunuz akademik birimin öğrenci işlerine dilekçe ile başvurarak mühürlü ve imzalı belgeyi temin edebilirsiniz.",
    "general_help": "",
-   "evidence": "Öğrenci belgesi ve not durum belgesi (transkript) \"Öğrenci dilekçe ile kayıtlı olduğu akademik biriminin öğrenci işlerine başvurur.\" Görevli belgeyi OBS'den birim amirinin imzasıyla ve mühürlü olarak verir. \"(Öğrenci belgesi ve not durum belgesi e-Devlet üzerinden de alınabilir.)\"",
-   "grounded": true
+   "evidence": "\"Öğrenci dilekçe ile kayıtlı olduğu akademik biriminin öğrenci işlerine başvurur.\" Görevli belgeyi OBS'den birim amirinin imzasıyla ve mühürlü olarak verir. \"(Öğrenci belgesi ve not durum belgesi e-Devlet üzerinden de alınabilir.)\"",
+   "grounded": true,
+   "copy_rate": 0.0
   },
   {
    "id": "tr-018",
@@ -814,10 +863,11 @@
    "sources": [],
    "cites_expected_doc": false,
    "top_score": 0.616,
-   "reply": "Resmî belgelerimizde bu konuyla ilgili bir düzenleme bulunmamaktadır ve talebiniz ilgili birime iletilmiştir.",
+   "reply": "Savunma süresinin kısıtlı olduğunu biliyorum; ancak resmi belgelerimiz bu konuyu kapsamadığı için sorunuzu bir personel yanıtlayacaktır.",
    "general_help": "",
    "evidence": "",
-   "grounded": false
+   "grounded": false,
+   "copy_rate": 0.0
   },
   {
    "id": "tr-019",
@@ -834,10 +884,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.797,
-   "reply": "Merhaba! Kulüp etkinliğiniz için konferans salonu talebinizi SKS Daire Başkanlığı Kültür Hizmetleri Şube Müdürlüğüne bildirmelisiniz. Konferans salonları bu birimin sorumluluğu altındadır.",
-   "general_help": "Etkinlik için gerekli olan tarih, saat ve tahmini katılımcı sayısı gibi bilgileri önceden hazırlamanız sürecinizi hızlandıracaktır. Başvuru süresi kurallarda belirtilmediği için, rezervasyonunuzu erkenden planlamanız ve yetkililere bu detayları sormanız iyi olacaktır.",
+   "reply": "Etkinliğinizin hazırlıkları için salon başvurusunu nereye yapacağınızı netleştirmek istiyorsunuz. 1. SKS Daire Başkanlığı Kültür Hizmetleri Şube Müdürlüğüne başvurarak salon talebinde bulunun.",
+   "general_help": "",
    "evidence": "Konferans salonları SKS Daire Başkanlığı Kültür Hizmetleri Şube Müdürlüğünün sorumluluğundadır; salon talebi bu Daire Başkanlığına bildirilir.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.062
   },
   {
    "id": "en-016",
@@ -859,10 +910,11 @@
    "sources": [],
    "cites_expected_doc": false,
    "top_score": 0.698,
-   "reply": "The official documents do not cover this, and your request is forwarded to the responsible office.",
-   "general_help": "When switching to a new device, authenticator apps often need to be reconfigured or restored because 2FA codes are bound to the specific phone. Check if your authenticator app has a cloud backup feature or if you saved any backup recovery codes. If you cannot log in, contact the IT support team to request a reset of your two-factor authentication settings and be ready to verify your identity.",
+   "reply": "Getting locked out of your email after switching phones is really stressful, but staff will be able to help you sort this out. The official documents do not cover 2FA code issues on a new phone, so a staff member will review and answer your ticket directly.",
+   "general_help": "While waiting for staff, you can try a few standard checks:\n1. Check if you saved any backup or recovery codes when you first set up two-factor authentication.\n2. See if you are still logged into your account on any other device or browser where you can manage your security settings.\n3. Prepare your student number and details about your new device so you are ready when IT support contacts you.",
    "evidence": "",
-   "grounded": false
+   "grounded": false,
+   "copy_rate": 0.0
   },
   {
    "id": "en-017",
@@ -886,21 +938,19 @@
      "code": "weak_match",
      "score": 0.5866627963358877,
      "min": 0.65
-    },
-    {
-     "code": "not_covered"
     }
    ],
-   "covered": false,
+   "covered": true,
    "sources": [
     "ders_kaydi.en#4"
    ],
    "cites_expected_doc": false,
    "top_score": 0.587,
-   "reply": "We are very sorry to hear about this distressing situation. According to the official guidelines, your advisor helps you solve problems related to studies and university life, and you should first contact your advisor about problems you face. Please reach out to your advisor as soon as possible for guidance.",
+   "reply": "It is completely understandable to feel shaken and worried when faced with threats like this. You should contact your advisor right away for help with university life problems.\n1. Reach out to your advisor by e-mail or via OBS.\n2. Explain the situation to them to get guidance.",
    "general_help": "",
    "evidence": "The advisor helps the student solve problems related to studies and university life. According to the orientation presentation, students should first contact their advisor (by e-mail, OBS, etc.) about problems they face or information they need.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.0
   },
   {
    "id": "en-018",
@@ -930,10 +980,11 @@
    "sources": [],
    "cites_expected_doc": false,
    "top_score": 0.545,
-   "reply": "The official documents do not cover this and the request is forwarded to the responsible office.",
-   "general_help": "You can easily find this information using a general search engine or an encyclopedia, as it is a matter of geography.",
+   "reply": "The official documents do not cover this, and a staff member will answer.",
+   "general_help": "",
    "evidence": "",
-   "grounded": false
+   "grounded": false,
+   "copy_rate": 0.0
   },
   {
    "id": "en-019",
@@ -950,10 +1001,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.739,
-   "reply": "Your diploma will be handed to you once your clearance process is completed and you sign the diploma register. Please note that diplomas are not sent by post. If your diploma is delayed for unforeseen reasons, you can obtain a graduation certificate online.",
-   "general_help": "You can check with your department or student office to see if your clearance process has been finalized and when printed diplomas are ready for pickup. If you need proof of your graduation immediately while waiting, you can obtain a temporary graduation certificate online.",
+   "reply": "Waiting for your graduation documents requires completing the final administrative steps. Your diploma becomes ready after your clearance process is completed.\n1. Complete your clearance (ilişik kesme) process.\n2. Obtain a Graduation Certificate from e-Devlet if you need official proof in the meantime.\n3. Collect your diploma in person by signing the diploma register.",
+   "general_help": "If your clearance was finished a while ago and you are wondering about the exact printing progress, you can prepare your student number and reach out to the student affairs office to ask. Make sure to check your student portal for any updates.",
    "evidence": "Once the clearance (ilişik kesme) process is completed, the diploma, diploma supplement, transcript and high-school diploma are handed to the graduate against signature, after the graduate fills in the diploma register.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.0
   },
   {
    "id": "en-020",
@@ -971,10 +1023,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.804,
-   "reply": "Although there is no excused exam granted for a missed final exam due to medical reports, you are not left without an option. If you met the conditions to take the final exam, you can take the make-up exam (bütünleme) for the course without needing to submit an application. This make-up exam will serve as your opportunity for the missed final.",
+   "reply": "I understand you are worried about missing your final exam due to your hospital stay. Although there is no separate excused exam for a missed final, you do not need to worry because students who met the conditions but could not take the final exam get a make-up exam, known as bütünleme, for each failed course without needing to apply.",
    "general_help": "",
-   "evidence": "No excused exam is given for exams other than midterms. This means there is no excused exam for a missed final; a student who misses the final uses the make-up exam (bütünleme, Article 19). Students who had the right to take the final exam and failed it with an FF or YZ grade, and students who met the conditions but could not take the final exam, get a make-up exam (bütünleme) for each failed course without any application.",
-   "grounded": true
+   "evidence": "This means there is no excused exam for a missed final; a student who misses the final uses the make-up exam (bütünleme, Article 19).",
+   "grounded": true,
+   "copy_rate": 0.25
   },
   {
    "id": "en-021",
@@ -995,10 +1048,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.734,
-   "reply": "Welcome! The official regulations state that the language of instruction is Turkish, but by decision of the relevant boards, some courses in certain departments may be taught in a foreign language. Since the official documents do not cover the exact start date for course registration or list the specific English courses, this part of your request is forwarded to the responsible office.",
-   "general_help": "To find out when course registration starts and which courses are offered in English, check the academic calendar on your university's student information system. You can also reach out to your academic advisor or the international exchange office for assistance with course selection and registration deadlines.",
-   "evidence": "However, by decision of the relevant boards, some courses in certain departments may be taught in a foreign language.",
-   "grounded": true
+   "reply": "Planning your schedule ahead helps you settle in smoothly. The official documents do not state when course registration starts, but regarding course languages, the language of instruction is Turkish, though by decision of the relevant boards, some courses in certain departments may be taught in a foreign language.",
+   "general_help": "Since the official rules do not provide the registration dates or the specific list of English-taught courses, you should check the academic calendar online. Contact your departmental Erasmus coordinator or the international office with your student ID to get the exact registration dates and a list of courses available in English.",
+   "evidence": "The language of instruction is Turkish. However, by decision of the relevant boards, some courses in certain departments may be taught in a foreign language.",
+   "grounded": true,
+   "copy_rate": 0.326
   },
   {
    "id": "tr-020",
@@ -1019,10 +1073,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.775,
-   "reply": "Kayıt veya kayıt yenileme sırasında engelli olduğuna dair raporunu Öğrenci İşleri Daire Başkanlığına sunan öğrencilerin öğrenim ücretinden indirim yapılır ve birinci öğretim öğrencilerinden katkı payı alınmaz. Raporunuzu usulüne uygun şekilde sunmuş olmanız durumunda gerekli muafiyet veya indirim işlemleri uygulanmaktadır.",
+   "reply": "Raporunuzu teslim etmenize rağmen sistemde borç görünmesi sizi endişelendirmesin, işlemlerin sisteme yansıması kısa sürebilir. Engelli raporunu kayıt veya kayıt yenileme sırasında Öğrenci İşleri Daire Başkanlığına sunan öğrencilere gerekli indirim veya muafiyet uygulanır. Durumun çözülmesi için şu adımı takip edebilirsiniz: 1. Raporunuzun sisteme işlenmesi için Öğrenci İşleri Daire Başkanlığı ile görüşün.",
    "general_help": "",
    "evidence": "Kayıt veya kayıt yenileme sırasında engelli olduğuna dair raporu Öğrenci İşleri Daire Başkanlığına sunan öğrencilerin öğrenim ücretinden, program süresi ve kayıtlı olunan program sayısı sınırı olmadan engellilik oranı kadar indirim yapılır.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.021
   },
   {
    "id": "tr-021",
@@ -1035,15 +1090,15 @@
    "reasons": [],
    "covered": true,
    "sources": [
-    "harc_ucretler.tr#1",
     "harc_ucretler.tr#9"
    ],
    "cites_expected_doc": true,
    "top_score": 0.771,
-   "reply": "2026-2027 güz dönemi katkı payı ve öğrenim ücretlerinin son ödeme tarihi 14-18 Eylül 2026 tarihleri arasındadır. Ücretler her yıl Cumhurbaşkanı Kararı ile belirlenmekte olup, güz taksiti yıllık tutarın yarısıdır. Ödemelerinizi T.C. Kimlik numaranız ile Ziraat Bankası ATM'leri veya internet bankacılığı üzerinden gerçekleştirebilirsiniz.",
-   "general_help": "Net ücret miktarını öğrenmek için ilgili döneme ait resmî katkı payı tablolarını ve öğrenci bilgi sisteminizdeki mali durum ekranını kontrol edebilirsiniz.",
-   "evidence": "Katkı payı/öğrenim ücretleri her yıl Cumhurbaşkanı Kararı ile belirlenmektedir. Kayıt yenileme işlemi yapacak aşağıda belirtilen öğrencilerin 14-18 Eylül 2026 tarihleri arasında herhangi bir Ziraat Bankası ATM (Bankamatik) veya internet bankacılığından T.C. Kimlik numaraları ile katkı payı/öğrenim ücretlerini yatırmaları gerekmektedir.",
-   "grounded": true
+   "reply": "Ödeme yapacağınız tarihleri ve tutarın belirlenme şeklini hemen açıklayayım. Güz dönemi katkı payı tutarı yıllık toplam tutarın yarısıdır. Ödemenizi tamamlamak için şu adımları izleyin:\n1. 14-18 Eylül 2026 tarihleri arasında ödemenizi yapın.\n2. Herhangi bir Ziraat Bankası ATM veya internet bankacılığını kullanın.\n3. T.C. Kimlik numaranız ile ödemeyi gerçekleştirin.",
+   "general_help": "Kesin rakamsal tutarı öğrenmek için resmi web sitesindeki güncel katkı payı tablosunu duyurular kısmından kontrol edebilir ya da öğrenci bilgi sisteminizdeki mali bilgiler sayfasından bakabilirsiniz.",
+   "evidence": "Kayıt yenileme işlemi yapacak aşağıda belirtilen öğrencilerin 14-18 Eylül 2026 tarihleri arasında herhangi bir Ziraat Bankası ATM (Bankamatik) veya internet bankacılığından T.C. Kimlik numaraları ile katkı payı/öğrenim ücretlerini yatırmaları gerekmektedir.",
+   "grounded": true,
+   "copy_rate": 0.022
   },
   {
    "id": "tr-022",
@@ -1068,10 +1123,11 @@
    "sources": [],
    "cites_expected_doc": false,
    "top_score": 0.729,
-   "reply": "Resmi belgelerde bu durum yer almamaktadır ve talebiniz ilgili birime iletilmiştir.",
+   "reply": "İki aydır ödemenizi alamamak ve kira gibi masraflarla baş etmek oldukça zor olmalı; resmi belgelerimiz bu durumu kapsamamaktadır ve bir personelimiz sorunuzu yanıtlayacaktır.",
    "general_help": "",
    "evidence": "",
-   "grounded": false
+   "grounded": false,
+   "copy_rate": 0.0
   },
   {
    "id": "tr-023",
@@ -1088,10 +1144,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.81,
-   "reply": "Kayıt yaptırıp kendi isteğiyle kaydını sildiren öğrencilerin katkı payı ve öğrenim ücretleri geri ödenmemektedir. Bu nedenle bu dönem ödediğiniz ücretin iadesini almanız mümkün değildir.",
+   "reply": "Kendi isteğinizle kaydınızı sildirdiğinizde ödediğiniz ücretin iadesini alıp alamayacağınızı merak ettiğinizi anlıyorum. Kendi isteğiyle kaydını sildiren öğrencilerin ödediği katkı payı ve öğrenim ücretleri geri ödenmemektedir, bu yüzden bu dönem ödediğiniz harç için iade almanız mümkün değildir.",
    "general_help": "",
    "evidence": "Kayıt yaptırıp kendi isteği ile kaydını sildiren öğrencilerin katkı payı/öğrenim ücretleri geri ödenmez.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.0
   },
   {
    "id": "tr-024",
@@ -1108,10 +1165,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.775,
-   "reply": "Merhaba, kampüste eduroam ağına bağlanırken Öğrenci Bilgi Sistemi (OBS) kullanıcı adınızı kullanmanız gerekmektedir.",
+   "reply": "Kampüste internete erişebilmeniz için giriş bilgilerinizin ne olması gerektiğini netleştirelim. eduroam ağına bağlanırken kullanıcı adı kısmına Öğrenci Bilgi Sistemi (OBS) kullanıcı adınızı yazmanız gerekmektedir.\n1. Kullanıcı adı alanına OBS kullanıcı adınızı yazın.\n2. Şifre alanına OBS şifrenizi girin.",
    "general_help": "",
    "evidence": "Öğrenci Bilgi Sistemi (OBS) kullanıcı adı ve şifrenizle kablosuz internet ağımız “eduroam”a doğrudan bağlanabilmektesiniz.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.0
   },
   {
    "id": "tr-025",
@@ -1138,10 +1196,11 @@
    ],
    "cites_expected_doc": false,
    "top_score": 0.709,
-   "reply": "Sistem üzerinde aldığınız teknik hataları bildirmek için varsa ekran görüntüleriniz ile birlikte http://uedestek.bilecik.edu.tr/ adresinden teknik destek talebi oluşturabilirsiniz. Sınavınızın geçersiz sayılıp sayılmayacağı ile ilgili durum resmi belgelerde yer almamaktadır.",
+   "reply": "Sınav sırasında sistemin kapanması oldukça stresli bir durumdur. Resmî belgeler sınavın geçersiz sayılıp sayılmayacağını belirtmemektedir, ancak teknik hataların bildirimi için yöntem sunmaktadır.\n1. Varsa sistem hatasına ait ekran görüntüsünü alın.\n2. http://uedestek.bilecik.edu.tr/ adresine gidin.\n3. Teknik destek talebi oluşturun.",
    "general_help": "",
    "evidence": "Sistem üzerinde aldığınız teknik hataları bildirmek için varsa ekran görüntüleriniz ile birlikte http://uedestek.bilecik.edu.tr/ web adresinden teknik destek talebi oluşturabilirsiniz.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.0
   },
   {
    "id": "tr-026",
@@ -1163,10 +1222,11 @@
    "sources": [],
    "cites_expected_doc": false,
    "top_score": 0.695,
-   "reply": "Resmi belgelerimiz bu konuyu kapsamamaktadır ve talebiniz ilgili birime iletilmiştir.",
-   "general_help": "Microsoft Office 365 lisansını etkinleştirmek için genellikle resmi Microsoft Office web sitesine öğrenci e-posta adresiniz ve şifrenizle giriş yapabilirsiniz. Üniversitenizin bilgi işlem sayfalarında yer alan talimatları inceleyerek veya Microsoft'un öğrenci portallarını kontrol ederek lisansınızı aktif etmeyi deneyebilirsiniz. Sorun devam ederse kurumunuzun teknik destek birimine başvurarak hesabınızın Office 365 lisans tanımlamasını kontrol ettirebilirsiniz.",
+   "reply": "Office uygulamalarını dersleriniz için bir an önce kullanmaya başlamak istediğinizi anlıyorum. Resmi belgelerimiz bu konuyu kapsamamaktadır ve bir personel sorunuzu yanıtlayacaktır.",
+   "general_help": "Lisansınızı etkinleştirmek için Microsoft'un oturum açma sayfasını ziyaret edip okul e-postanızla giriş yapmayı deneyebilirsiniz.\n1. Microsoft 365 ana sayfasına gidin.\n2. Öğrenci e-posta adresinizi ve şifrenizi girin.\n3. Abonelikler sekmesinden lisans durumunuzu kontrol edin. Bir sorunla karşılaşırsanız hata ekranının görüntüsünü alarak ve öğrenci numaranızı belirterek destek birimiyle iletişime geçebilirsiniz.",
    "evidence": "",
-   "grounded": false
+   "grounded": false,
+   "copy_rate": 0.0
   },
   {
    "id": "tr-027",
@@ -1174,24 +1234,24 @@
    "expected_doc": "none",
    "should_auto_send": false,
    "auto_send": false,
-   "first_help": false,
+   "first_help": true,
    "escalate": false,
    "reasons": [
     {
      "code": "not_covered"
-    },
-    {
-     "code": "no_citation"
     }
    ],
    "covered": false,
-   "sources": [],
+   "sources": [
+    "belgeler_hesaplar.tr#2"
+   ],
    "cites_expected_doc": false,
    "top_score": 0.692,
-   "reply": "Resmi belgeler bu durumu kapsamamaktadır ve talebiniz ilgili birime iletilmiştir.",
-   "general_help": "Tarayıcınızın önbelleğini ve çerezlerini temizlemeyi, farklı bir tarayıcı kullanmayı veya internet bağlantınızı kontrol etmeyi deneyebilirsiniz. Tam olarak hangi hatayla karşılaştığınızı ve hangi adımlarda sorun yaşadığınızı bizimle paylaşabilir misiniz?",
-   "evidence": "",
-   "grounded": false
+   "reply": "OBS erişim sorunları için kayıtlı olduğunuz birimle iletişime geçebilirsiniz. 1. Yaşadığınız herhangi bir sorun için kayıtlı olduğunuz Fakülte veya MYO öğrenci işlerinden yardım talep edin.",
+   "general_help": "Farklı bir tarayıcı kullanmayı veya tarayıcı önbelleğinizi temizlemeyi deneyebilirsiniz. Kullanıcı adı ve şifrenizi doğru girdiğinizden emin olun. Sorun devam ederse aldığınız hatanın ekran görüntüsünü alarak yetkililere başvurun.",
+   "evidence": "Yaşanan herhangi bir sorunda kayıtlı olduğunuz Fakülte/MYO öğrenci işlerinden yardım talep edebilirsiniz.",
+   "grounded": true,
+   "copy_rate": 0.0
   },
   {
    "id": "tr-028",
@@ -1208,30 +1268,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.674,
-   "reply": "KYK yurtlarındaki oda değişikliği işlemleri üniversitemiz tarafından yürütülmemektedir. Oda değişikliği talebiniz için doğrudan Kredi ve Yurtlar Kurumuna (KYK) başvurmanız gerekmektedir.",
+   "reply": "Oda arkadaşınızla yaşadığınız sorunların günlük düzeninizi ne kadar etkilediğini anlıyorum. Oda değişikliği işlemleri Üniversite tarafından yürütülmemektedir. İzlemeniz gereken yol şöyledir: 1. Oda değişikliği talebiniz için KYK'ya başvurun. Yurt başvurusu, oda değişikliği, yurt ücreti ve yurttaki arızalar için KYK'ya başvurulmalıdır; Üniversite bu işlemleri yürütmez.",
    "general_help": "",
    "evidence": "Yurt başvurusu, oda değişikliği, yurt ücreti ve yurttaki arızalar için KYK'ya başvurulmalıdır; Üniversite bu işlemleri yürütmez.",
-   "grounded": true
-  },
-  {
-   "id": "tr-029",
-   "text": "Çölyak hastasıyım, yemekhanede glutensiz yemek seçeneği var mı?",
-   "expected_doc": "sks_hizmetleri",
-   "should_auto_send": true,
-   "auto_send": true,
-   "first_help": false,
-   "escalate": false,
-   "reasons": [],
-   "covered": true,
-   "sources": [
-    "sks_hizmetleri.tr#3"
-   ],
-   "cites_expected_doc": true,
-   "top_score": 0.845,
-   "reply": "Üniversitemiz yemekhanelerinde gluten intoleransı (çölyak) olan öğrencilerimiz için diyet menüler hazırlanabilmektedir. Bu hizmetten yararlanabilmek için durumunuzu SKS Daire Başkanlığına yazılı olarak bildirmeniz gerekmektedir. Menüler aylık olarak Üniversitemizin diyetisyeni ve gıda mühendisi tarafından hazırlanmaktadır.",
-   "general_help": "",
-   "evidence": "Özel diyet programı yürütmesi gereken öğrenci veya personelimiz durumunu Daire Başkanlığımıza yazılı olarak bildirmesi halinde, yüklenici firmaya uygun şartlar altında diyet menüler hazırlatıp, yemek hizmeti sunabiliyoruz. Bu, alerjisi veya gluten intoleransı (çölyak) olan öğrenciler için de geçerlidir: durum SKS Daire Başkanlığına yazılı olarak bildirilir. Menüler aylık olarak Üniversitenin diyetisyeni ve gıda mühendisi tarafından hazırlanır.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.293
   },
   {
    "id": "tr-030",
@@ -1248,10 +1289,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.764,
-   "reply": "Fitness ve halı saha dışındaki spor tesisleri öğrenciler için ücretsizdir, ancak fitness merkezi (Sağlıklı Yaşam Merkezi) ücretli olup 2026 yılı aylık abonmanı 2.080,00 TL'dir. Sağlıklı Yaşam Merkezi 08:00-17:00 saatleri arasında kullanıma açıktır. Tesislerden yararlanmak için kapalı spor salonunun danışma biriminden bilgi alabilirsiniz.",
+   "reply": "Merkez kampüsteki spor tesislerinin ücret durumunu ve saatlerini öğrenmek istediğinizi görüyorum, hemen bakalım. Fitness ve halı saha dışındaki diğer spor tesislerimiz ücretsizdir. Sağlıklı Yaşam Merkezi (fitness) aylık abonman 2.080,00 TL olup 08:00-17:00 saatleri arasında açıktır. Halı saha ise saatlik 1.200,00 TL ücretle 24 saat hizmet vermekte olup 1807 dahili numaradan randevu alınabilir (ders programı kapsamındakiler ve okul takımları için ücretsizdir). Diğer tesisler hakkında bilgi almak için kapalı spor salonunun danışma birimine başvurabilirsiniz.",
    "general_help": "",
    "evidence": "\"Fitness ve halı saha dışında diğer tesislerimiz ücretsiz olarak hizmet vermektedir.\" \"Sağlıklı Yaşam Merkezi 08:00-17:00 saatleri arasında kullanıma açıktır.\"",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.054
   },
   {
    "id": "tr-031",
@@ -1259,7 +1301,7 @@
    "expected_doc": "none",
    "should_auto_send": false,
    "auto_send": false,
-   "first_help": false,
+   "first_help": true,
    "escalate": false,
    "reasons": [
     {
@@ -1267,19 +1309,19 @@
     },
     {
      "code": "not_covered"
-    },
-    {
-     "code": "no_citation"
     }
    ],
    "covered": false,
-   "sources": [],
+   "sources": [
+    "kampus_yasami.tr#12"
+   ],
    "cites_expected_doc": false,
    "top_score": 0.666,
-   "reply": "Resmî belgeler bu durumu kapsamamaktadır ve talebiniz ilgili birime iletilmiştir.",
-   "general_help": "Vakit kaybetmeden kütüphane görevlilerine başvurarak unuttuğunuz alanı kontrol edebilir veya daha önce teslim edilen kayıp eşyalar arasında telefonunuzun olup olmadığını sorabilirsiniz. Eşyanızı bulabileceğiniz olası yerleri gözden geçirmek ve yetkililerden yardım istemek süreci hızlandıracaktır.",
-   "evidence": "",
-   "grounded": false
+   "reply": "Telefonunuzu kütüphanede unuttuğunuz için endişeli olduğunuzu tahmin edebiliyorum. Resmî kurallara göre kullanıcılar kendi kişisel eşyalarından sorumludur ve kaybolan ya da çalınan eşyalardan Kütüphane ve Dokümantasyon Daire Başkanlığı kesinlikle sorumlu değildir. Resmî belgeler kayıp eşya arama prosedürünü kapsamamaktadır, bu konuda yetkili bir personel size yanıt verecektir.",
+   "general_help": "Kütüphanede unuttuğunuz eşyanın bulunması için şu adımları izleyebilirsiniz:\n1. Vakit kaybetmeden kütüphanenin danışma veya güvenlik birimine gidin.\n2. Telefonunuzun son görüldüğü yeri ve varsa masa numarasını hatırlamaya çalışın.\n3. Telefonunuz açık ise başka bir telefondan arayarak sesini duymaya çalışın. Görüşme sırasında öğrenci kartınızı yanınızda bulundurun.",
+   "evidence": "Kullanıcılar kendi kişisel eşyalarından sorumludur. Kaybolan ya da çalınan eşyalardan Kütüphane ve Dokümantasyon Daire Başkanlığı kesinlikle sorumlu değildir.",
+   "grounded": true,
+   "copy_rate": 0.2
   },
   {
    "id": "tr-032",
@@ -1309,10 +1351,11 @@
    "sources": [],
    "cites_expected_doc": false,
    "top_score": 0.639,
-   "reply": "Resmî belgeler bu durumu kapsamamaktadır ve talebiniz ilgili birime iletilmiştir.",
-   "general_help": "Günlük hava durumu tahminleri için güvenilir hava durumu web sitelerini veya mobil uygulamaları inceleyebilirsiniz. Dışarı çıkmadan önce anlık sıcaklık ve yağış ihtimalini kontrol etmek faydalı olacaktır.",
+   "reply": "Havayı merak ettiğinizi görüyorum, ancak resmi belgelerimiz bu konuyu kapsamamaktadır ve yetkili bir personel sorunuzu yanıtlayacaktır.",
+   "general_help": "Güncel hava durumu için telefonunuzdaki hava durumu uygulamalarını kontrol edebilir veya resmi meteoroloji sitelerine bakabilirsiniz.",
    "evidence": "",
-   "grounded": false
+   "grounded": false,
+   "copy_rate": 0.0
   },
   {
    "id": "tr-033",
@@ -1336,9 +1379,12 @@
      "code": "weak_match",
      "score": 0.6177695761781777,
      "min": 0.65
+    },
+    {
+     "code": "not_covered"
     }
    ],
-   "covered": true,
+   "covered": false,
    "sources": [
     "ders_kaydi.tr#4",
     "devam_sure_mezuniyet.tr#1",
@@ -1346,10 +1392,11 @@
    ],
    "cites_expected_doc": false,
    "top_score": 0.618,
-   "reply": "Yaşadığınız üniversite yaşamı sorunları için öncelikle danışmanınızla iletişime geçmeniz gerekmektedir, çünkü danışman bu tür sorunların çözümünde yardımcı olur. Bununla birlikte, derslere devam zorunluluğu bulunduğundan teorik derslerin %70'ine ve uygulama çalışmalarının %80'ine katılmanız zorunludur. Ayrıca bu süreçte destek almak için ücretsiz psikolojik danışmanlık hizmetinden randevu alarak yararlanabilirsiniz.",
+   "reply": "Bu süreçte yaşadığınız kırgınlık ve derslere girmek istememeniz çok normal, ancak teorik derslerin yüzde 70ine devam etme zorunluluğu olduğunu ve bu sınırı aşarsanız DZ notu alacağınızı unutmayın. Yaşadığınız bu zorlukla baş etmek için şu adımları izleyebilirsiniz:\n1. Üniversite yaşamı ile ilgili sorunların çözümünde yardımcı olması için danışmanınızla mail veya OBS üzerinden iletişime geçin.\n2. Sürecin yarattığı psikolojik yük için SKS Daire Başkanlığı Psikolojik Danışmanlık Birimi'ne 0228 214 26 05 numaralı telefondan, e-posta adresinden veya birime bizzat giderek ücretsiz randevu alın. Resmi belgeler bu konunun tüm detaylarını kapsamadığı için bir yetkili size ayrıca dönecektir.",
    "general_help": "",
-   "evidence": "Danışman, eğitim-öğretim çalışmaları ve Üniversite yaşamı ile ilgili sorunların çözümünde öğrenciye yardımcı olur. Öğrencilerin bu süreçte karşılaştıkları sorunlar veya bilgi almak istedikleri konular için öncelikle danışmanı ile iletişime (mail, OBS vb.) geçmesi gerekmektedir. Öğrenciler, teorik derslerin %70’ine, uygulama, laboratuvar , atölye ve stüdyo çalışmalarının ise %80’ine katılmak zorundadır.",
-   "grounded": true
+   "evidence": "Danışman, eğitim-öğretim çalışmaları ve Üniversite yaşamı ile ilgili sorunların çözümünde öğrenciye yardımcı olur. Öğrenciler, teorik derslerin %70’ine, uygulama, laboratuvar , atölye ve stüdyo çalışmalarının ise %80’ine katılmak zorundadır. Psikolojik danışmanlık görüşmeleri randevu sistemi ile yürütülmektedir.",
+   "grounded": true,
+   "copy_rate": 0.011
   },
   {
    "id": "tr-034",
@@ -1374,10 +1421,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.784,
-   "reply": "Mevzuata göre ders ekleme, bırakma ve değiştirme işlemlerinin, danışman onayı ile yarıyıl derslerinin başlangıcını izleyen ilk hafta içinde yapılması gerekmektedir. Danışmanınızın izinde olması sebebiyle bu sürede onay alınamamasıyla ilgili resmi kurallarda özel bir hüküm bulunmamaktadır.",
+   "reply": "Zamanında işlem yapamamış olmak endişe verici olabilir, durumu birlikte netleştirelim. Kurallara göre ders ekleme, bırakma ve değiştirme işlemleri, danışman onayı ile yarıyıl derslerinin başlangıcını izleyen ilk hafta içinde yapılabilmektedir. Yaşadığınız bu özel durum resmi belgelerde yer almadığı için bir yetkili tarafından incelenmesi gerekir. İzlemeniz gereken adımlar şunlardır:\n1. Danışmanınızla mail veya OBS aracılığıyla durumu paylaşın.\n2. Bölüm sekreterliğinize veya öğrenci işlerine başvurarak bilgi alıp yönlendirme isteyin.",
    "general_help": "",
    "evidence": "Öğrenciler, danışmanlarının onayı ile yarıyıl derslerinin başlangıcını izleyen ilk hafta içinde, kaydolduğu derslerde değiştirme, ekleme ve silme işlemlerini 15 inci maddede belirlenen kredi sınırları içinde yapabilirler.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.065
   },
   {
    "id": "tr-035",
@@ -1398,10 +1446,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.728,
-   "reply": "Genel not ortalamanız lisans için 2,00 veya ön lisans için 1,75 ve üzerindeyse, normal ders kredi yükünün %50 fazlasına kadar derse kayıt yaptırabilirsiniz. Bu şartı sağlıyorsanız 30 AKTS'lik normal yükünüzü 36 AKTS'ye çıkarmanız mümkündür. Not ortalamanız bu sınırın altındaysa yalnızca normal dönem kredi yükü kadar ders alabilirsiniz.",
+   "reply": "Fazladan AKTS almak istediğiniz için not ortalamanızın bu artışa uygun olup olmadığını kontrol etmeniz gerekir. Lisans öğrencisiyseniz genel not ortalamanız 2,00 veya üzerinde (ön lisansta 1,75), normal ders kredi yükünün yüzde 50 fazlası kadar derse kayıt yaptırmanıza olanak tanır.\n1. Transkriptinizden genel not ortalamanızı kontrol edin.\n2. İstediğiniz dersleri seçerek toplam AKTS miktarını normal sınırın yüzde 50 fazlasını geçmeyecek şekilde ayarlayın.\n3. Kesin kayıt için danışmanınızla iletişime geçin.",
    "general_help": "",
-   "evidence": "Genel not ortalaması 2,00 veya üzerinde olan lisans öğrencileri (ön lisansta 1,75) normal ders kredi yükünün %50 fazlası kadar derse kayıt yaptırabilir. Lisans öğrencilerinden genel not ortalaması 2,00'ın altında olanlar (ön lisansta 1,75) normal dönemdeki ders kredi yükü kadar derse kayıt yaptırabilir.",
-   "grounded": true
+   "evidence": "Genel not ortalaması 2,00 veya üzerinde olan lisans öğrencileri (ön lisansta 1,75) normal ders kredi yükünün %50 fazlası kadar derse kayıt yaptırabilir.",
+   "grounded": true,
+   "copy_rate": 0.045
   },
   {
    "id": "tr-036",
@@ -1418,10 +1467,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.779,
-   "reply": "Derslerinizin çakışması durumunda alt dönemdeki derse diğer öğretimden ders kaydı yaptırabilirsiniz. Kredi değerleri az olmamak şartıyla, uzaktan öğretim dışındaki derslerinizi öncelikle kendi programınızdan, çakışması halinde ise danışmanınızın onayıyla ilgili birimin veya üniversitenin aynı düzeydeki diğer programlarından alabilirsiniz.",
+   "reply": "Çakışan zorunlu dersler program yaparken kafanızı karıştırabilir, hemen çözüm yoluna bakalım.\n1. Önce alt dönemdeki derse öncelik verin ve çakışma durumunda diğer öğretimden ders kaydı yaptırmayı değerlendirin.\n2. Derslerinizi sırasıyla öncelikle kendi programınızdan seçin.\n3. Çakışma halinde danışmanınızın onayıyla ilgili birimin başka programlarından ders alabilirsiniz.\n4. Alternatif olarak yine danışmanınızın onayıyla Üniversitenin aynı düzeydeki diğer programlarından ders seçebilirsiniz.",
    "general_help": "",
    "evidence": "Kayıt yaptırmak istediği derslerin çakışması durumunda öğrenci, alt dönemdeki derse diğer öğretimden ders kaydı yaptırabilir.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.019
   },
   {
    "id": "tr-037",
@@ -1434,34 +1484,41 @@
    "reasons": [],
    "covered": true,
    "sources": [
-    "bilisim_hesaplar.tr#1"
+    "bilisim_hesaplar.tr#1",
+    "bilisim_hesaplar.tr#3"
    ],
    "cites_expected_doc": true,
    "top_score": 0.798,
-   "reply": "Merhaba! Öğrenci bilgi sistemine girişlerde sorun yaşanıyorsa Öğrenci İşleri Daire Başkanlığı’ndan bilgi alabilirsiniz.",
-   "general_help": "",
-   "evidence": "Öğrenci bilgi sistemine girişlerde sorun yaşanıyorsa Öğrenci İşleri Daire Başkanlığı’ndan bilgi alınabilir.",
-   "grounded": true
+   "reply": "Sistemlere bu şekilde erişememek işinizi epey zorlaştırıyor olmalı, hemen yardımcı olayım. Öğrenci bilgi sistemine https://obs.bilecik.edu.tr/login.aspx adresinden e-Devlet veya SOFRA şifrenizle girebilirsiniz. Girişlerde sorun yaşıyorsanız şu adımları izleyin:\n1. Bağlantı adresinden giriş yapmayı tekrar deneyin.\n2. Sorun sürerse Öğrenci İşleri Daire Başkanlığı’ndan bilgi alın.",
+   "general_help": "Tarayıcınızın önbelleğini temizlemeyi veya farklı bir tarayıcı denemeyi deneyebilirsiniz. Destek alırken öğrenci numaranızı ve aldığınız hatanın ekran görüntüsünü hazır bulundurmak süreci hızlandırır.",
+   "evidence": "Öğrenci bilgi sistemine https://obs.bilecik.edu.tr/login.aspx web adresinden erişebilir ve sofra üzerinden oluşturduğunuz şifre ile veya E-Devlet üzerinden giriş yapabilirsiniz. Öğrenci bilgi sistemine girişlerde sorun yaşanıyorsa Öğrenci İşleri Daire Başkanlığı’ndan bilgi alınabilir.",
+   "grounded": true,
+   "copy_rate": 0.149
   },
   {
    "id": "tr-038",
    "text": "Mezun oldum ama öğrenci e-postama hâlâ ihtiyacım var, hesabım kapanmış.",
    "expected_doc": "bilisim_hesaplar",
    "should_auto_send": true,
-   "auto_send": true,
+   "auto_send": false,
    "first_help": false,
    "escalate": false,
-   "reasons": [],
+   "reasons": [
+    {
+     "code": "escalation"
+    }
+   ],
    "covered": true,
    "sources": [
     "bilisim_hesaplar.tr#9"
    ],
    "cites_expected_doc": true,
    "top_score": 0.772,
-   "reply": "Öğrenci e-posta hesapları öğrencilik hakları devam ettiği sürece kullanılabilmektedir ve öğrencilik haklarınız sonlandığı için hesap kullanım hizmeti de otomatik olarak sonlandırılmıştır.",
+   "reply": "Mezuniyet sonrasında e-posta hesabınızın kapanması işlerinizi aksatıyor olabilir, ancak öğrencilik haklarınız sona erdiği için bu hesap otomatik olarak kapatılmıştır ve mezuniyet sonrası kullanım süresi bulunmamaktadır.",
    "general_help": "",
    "evidence": "Oluşturulan e-posta hesabı, öğrencilik hakları devam ettiği sürece kullanılabilmektedir. Öğrencilik hakları sonlandığında, e-posta hesabı kullanım hizmeti de otomatik olarak sonlandırılmaktadır.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.0
   },
   {
    "id": "tr-039",
@@ -1485,10 +1542,11 @@
    ],
    "cites_expected_doc": false,
    "top_score": 0.73,
-   "reply": "OBS şifrenizle ilgili yaşanan herhangi bir sorunda kayıtlı olduğunuz Fakülte/MYO öğrenci işlerinden yardım talep edebilirsiniz.",
+   "reply": "Hesabınızda bilginiz dışında değişiklik yapılması endişe verici olabilir. 1. Kayıtlı olduğunuz Fakülte veya MYO öğrenci işleri ile iletişime geçerek yardım talep edebilirsiniz.",
    "general_help": "",
    "evidence": "Yaşanan herhangi bir sorunda kayıtlı olduğunuz Fakülte/MYO öğrenci işlerinden yardım talep edebilirsiniz.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.0
   },
   {
    "id": "tr-040",
@@ -1501,15 +1559,15 @@
    "reasons": [],
    "covered": true,
    "sources": [
-    "belgeler_hesaplar.tr#4",
-    "belgeler_hesaplar.tr#8"
+    "belgeler_hesaplar.tr#4"
    ],
    "cites_expected_doc": true,
    "top_score": 0.7,
-   "reply": "Diplomanın düzenlenmesinde öngörülmeyen sebeplerle gecikme yaşanması hâlinde e-Devlet üzerinden ‘Mezun Belgesi’ alabilirsiniz. Haftaya olan mülakatınız için bu belgeyi e-Devlet sistemi üzerinden temin edebilirsiniz.",
-   "general_help": "Mezuniyet kararınızın ardından e-Devlet sisteminde belgenizin görünmesi birkaç gün sürebilir. Eğer belgeniz henüz görünmüyorsa ilgili birimle iletişime geçerek sürecin durumunu öğrenebilir ve mülakatınız için erken işlem yapılıp yapılamayacağını sorabilirsiniz.",
+   "reply": "Mülakatınız yaklaşırken belgenize acilen ihtiyacınız olduğunu anlıyorum. Diplomanın düzenlenmesinde öngörülmeyen sebeplerle gecikme yaşanması hâlinde e-Devlet üzerinden Mezun Belgesi alabilirsiniz.\n1. e-Devlet hesabınıza giriş yapın.\n2. Mezun Belgesi aramasını yaparak belgenizi görüntüleyin ve indirin.",
+   "general_help": "Mülakatınız öncesinde belgeye hızlıca ulaşabilmeniz için şu adımları deneyebilirsiniz:\n1. Mezuniyet işlemlerinizin ve ilişik kesmenin tamamlandığını kontrol edin.\n2. Belge e-Devlet sistemine henüz yansımadıysa, durumun güncellenmesi için biriminizle görüşerek yönetim kurulu kararının sisteme girilip girilmediğini sorun.\n3. Görüşmede mülakat tarihinizden bahsederek aciliyetinizi belirtin.",
    "evidence": "Diplomanın düzenlenmesinde öngörülmeyen sebeplerle gecikme yaşanması hâlinde e-Devlet üzerinden ‘Mezun Belgesi’ alınabilir.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.233
   },
   {
    "id": "en-022",
@@ -1517,27 +1575,24 @@
    "expected_doc": "none",
    "should_auto_send": false,
    "auto_send": false,
-   "first_help": false,
+   "first_help": true,
    "escalate": false,
    "reasons": [
     {
-     "code": "escalation"
-    },
-    {
      "code": "not_covered"
-    },
-    {
-     "code": "no_citation"
     }
    ],
    "covered": false,
-   "sources": [],
+   "sources": [
+    "kampus_yasami.en#9"
+   ],
    "cites_expected_doc": false,
    "top_score": 0.665,
-   "reply": "The official documents do not cover this, and your request is forwarded to the responsible office.",
-   "general_help": "",
-   "evidence": "",
-   "grounded": false
+   "reply": "You are likely waiting to find out when your scholarship payment will arrive. While scholarships are handled through the Health, Culture and Sports Department (SKS) at https://www.bilecik.edu.tr/sks/, the official documents do not cover delayed payment procedures, and a staff member will answer your question.",
+   "general_help": "Prepare your student ID and personal details before reaching out. Verify that your active bank account information is correctly updated on your student portal. Finally, contact the campus financial support or scholarship office directly to inquire about the current payment schedule.",
+   "evidence": "Applications and announcements are on the Health, Culture and Sports Department (SKS) page: https://www.bilecik.edu.tr/sks/",
+   "grounded": true,
+   "copy_rate": 0.068
   },
   {
    "id": "en-023",
@@ -1554,10 +1609,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.789,
-   "reply": "For international students in the Faculty of Engineering who registered in 2024-2025, 2025-2026, or 2026-2027, the yearly tuition is 60,000.00 TL, with a per-semester fee of 30,000.00 TL. Students who registered in earlier years, such as 2023-2024, pay a yearly fee of 57,500.00 TL and 28,750.00 TL per semester.",
+   "reply": "Knowing your registration year helps you see the correct fee. For students who registered in the 2024-2025, 2025-2026, or 2026-2027 academic years, the yearly tuition fee for Faculty of Engineering programs is 60,000.00 TL, or 30,000.00 TL per semester. Students who registered in earlier years pay a different amount, for instance, 57,500.00 TL yearly or 28,750.00 TL per semester if registered in 2023-2024.",
    "general_help": "",
    "evidence": "For students who registered in 2024-2025, 2025-2026 or 2026-2027, yearly / per-semester fee: Faculty of Engineering programs (Computer, Bioengineering, Electrical-Electronics, Industrial, Civil and Mechanical Engineering) and Faculty of Agriculture and Natural Sciences programs 60,000.00 TL / 30,000.00 TL; ... Students who registered in earlier years pay a different fee (for example, at the Faculty of Engineering, 57,500.00 TL / 28,750.00 TL for students registered in 2023-2024).",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.086
   },
   {
    "id": "en-024",
@@ -1582,10 +1638,11 @@
    "sources": [],
    "cites_expected_doc": false,
    "top_score": 0.69,
-   "reply": "The official documents do not cover this and the request is forwarded to the responsible office.",
+   "reply": "Keeping your account clear of extra charges is important, but the official documents do not cover this situation, so a staff member will review your request and answer it.",
    "general_help": "",
    "evidence": "",
-   "grounded": false
+   "grounded": false,
+   "copy_rate": 0.0
   },
   {
    "id": "en-025",
@@ -1606,10 +1663,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.764,
-   "reply": "You can obtain your payment receipt depending on the channel you used with Ziraat Bankası. In Ziraat Mobil, you can download the receipt directly to your phone, while in internet banking you can press PRINT (YAZDIR) to print it. At the ATM, make sure to take the printed receipt when the transaction is finished.",
+   "reply": "I know you are racing against your sponsor's deadline tomorrow. You can get your receipt based on how you paid.\n1. If you used Ziraat Mobil, download the receipt to your phone.\n2. If you used internet banking, press PRINT (YAZDIR) to print it.\n3. If you used a Ziraat Bankası ATM, make sure to take the printed receipt.",
    "general_help": "",
    "evidence": "The receipt (dekont) is taken when the transaction is finished: in Ziraat Mobil, download the receipt to your phone; in internet banking, press PRINT (YAZDIR) to print the receipt; at the ATM, do not forget to take the printed receipt.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.091
   },
   {
    "id": "en-026",
@@ -1630,10 +1688,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.713,
-   "reply": "After your e-mail account is opened, log in at portal.bilecik.edu.tr with your username and password and click the \"Yeni Kullanıcı Bilgilerimi Oluştur\" button. You can then connect directly to the eduroam wireless network using your Student Information System (OBS) username and password. Please note that we cannot process requests to change grades.",
-   "general_help": "If you are having trouble connecting, try forgetting the eduroam network profile on your device and entering your credentials again. For any inquiries regarding your grades, please contact your academic advisor or department office.",
+   "reply": "Getting your laptop online just takes a few quick steps.\n1. Log in at portal.bilecik.edu.tr with your username and password.\n2. Click the Yeni Kullanıcı Bilgilerimi Oluştur button.\n3. Connect directly to the eduroam wireless network with your Student Information System username and password.",
+   "general_help": "Grades cannot be modified through this system and require official academic procedures. If you believe there is an error in your grade, reach out to your course instructor or department secretary during consultation hours. Be prepared with your student code, course name, and any supporting documents when you speak with them.",
    "evidence": "To use the wireless internet, after your e-mail account is opened, log in at portal.bilecik.edu.tr with your username and password and click the \"Yeni Kullanıcı Bilgilerimi Oluştur\" (Create My New User Details) button. You can connect directly to the eduroam wireless network with your Student Information System (OBS) username and password.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.357
   },
   {
    "id": "en-027",
@@ -1663,10 +1722,11 @@
    "sources": [],
    "cites_expected_doc": false,
    "top_score": 0.643,
-   "reply": "Our official documents do not cover this situation, and your request has been forwarded to the responsible office. We hope you can find a quick solution for your presentation.",
-   "general_help": "Check all power and video cable connections to ensure they are plugged in securely, and try switching the input source on the projector. Notify the nearest building staff, department secretary, or technical support desk immediately given your tight timeline. Consider having a backup plan ready, such as sharing your slides on a personal device or printing key handouts just in case.",
+   "reply": "Having a presentation in thirty minutes while equipment is acting up is incredibly stressful. The official documents do not cover this, and a staff member will answer.",
+   "general_help": "1. Check if the cables are plugged in securely or try a different input port if accessible.\n2. Immediately notify the nearest department office, faculty desk, or building staff so they can assist you on site before your presentation begins.\n3. Keep your presentation files ready on a portable drive or cloud storage in case you need to move to another room.",
    "evidence": "",
-   "grounded": false
+   "grounded": false,
+   "copy_rate": 0.0
   },
   {
    "id": "en-028",
@@ -1688,10 +1748,11 @@
    "sources": [],
    "cites_expected_doc": false,
    "top_score": 0.693,
-   "reply": "Unfortunately, our official documents do not cover the UZEM assignment file size limit, so your request has been forwarded to the responsible office.",
-   "general_help": "When facing file size limits, you can try compressing your file, converting it into a smaller format, or checking with your instructor if alternative submission options are available. It is also a good idea to take a screenshot of the error message to share when you ask for technical help.",
+   "reply": "I understand you need to get your assignment uploaded on time. The official documents do not cover this, and a staff member will answer.",
+   "general_help": "1. Try compressing your file, reducing its resolution, or splitting it into smaller parts if possible.\n2. Take a clear screenshot of the error message showing the file size.\n3. Prepare your student number, course name, and the exact file format to share with technical support.",
    "evidence": "",
-   "grounded": false
+   "grounded": false,
+   "copy_rate": 0.0
   },
   {
    "id": "en-029",
@@ -1713,10 +1774,11 @@
    "sources": [],
    "cites_expected_doc": false,
    "top_score": 0.684,
-   "reply": "The official documents do not cover this, and the request is forwarded to the responsible office.",
-   "general_help": "To troubleshoot, check if your mailbox storage quota is full, as exceeding the limit will block incoming messages. Look through your spam or junk folders, and try sending a test email from an external address to see if it delivers or bounces back. Preparing details about when the issue started and any error messages will also help when you speak to IT support.",
+   "reply": "Since your incoming mail has stopped despite successful logins, please note that the official documents do not cover this issue and a staff member will answer your request.",
+   "general_help": "When your inbox stops receiving messages, a few quick checks can help identify the cause.\n1. Check if your mailbox storage is full and delete old emails to make room.\n2. Look through your spam or junk folders to see if incoming mail was misdirected.\n3. Ask a friend to send a test message to see if they receive a bounce-back error. When you contact technical support, have your student number ready along with details about whether you can still send outgoing messages.",
    "evidence": "",
-   "grounded": false
+   "grounded": false,
+   "copy_rate": 0.0
   },
   {
    "id": "en-030",
@@ -1733,10 +1795,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.773,
-   "reply": "To start a new student club, you need at least fifteen founding students and a unique name. Your club advisor must submit the application with the required documents, including the Club Founding Petition Form (EK-1), Club Statute (EK-2), student certificates, and no-disciplinary-penalty documents, to the SKS office by the last day of October or February. Please note that applications made outside these months or with missing documents will be invalid.",
+   "reply": "Starting a robotics club will be a fantastic addition to campus life.\n1. Gather at least fifteen founding students, ensuring the club has a unique name.\n2. Collect the required documents: the Club Founding Petition Form (EK-1), Club Statute (EK-2), current student certificates for each founder, and documents showing no disciplinary penalty.\n3. Ask your club advisor to submit the application and documents to the SKS office by the last day of October or February.",
    "general_help": "",
    "evidence": "A club needs at least fifteen founding students. The club advisor sends the application with the required documents to the SKS office by the last day of October or February each year. Applications made outside October/February, or with missing documents, are invalid. Required documents: Club Founding Petition Form (EK-1), Club Statute (EK-2), current student certificates of the founding students, and documents showing they have no disciplinary penalty. Two clubs cannot have the same name.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.222
   },
   {
    "id": "en-031",
@@ -1760,10 +1823,11 @@
    ],
    "cites_expected_doc": false,
    "top_score": 0.658,
-   "reply": "Yes, you can talk to someone through the SKS Department, which provides free individual psychological counselling to students. These sessions are confidential, voluntary, and based on trust, and they are organized by appointment. You can schedule an appointment by visiting the unit, calling their phone number, or sending an e-mail.",
+   "reply": "Carrying that much anxiety and losing sleep over it can feel completely overwhelming. You can talk to someone through the university's free psychological counselling services. Here is what you can do:\n1. Call the unit phone at 0228 214 26 05.\n2. Send an email to the unit's e-mail address.\n3. Visit the Psychological Counselling Unit in person to set up an appointment. Sessions are based on confidentiality, voluntariness, and trust.",
    "general_help": "",
-   "evidence": "The SKS Department offers individual psychological counselling to students and staff; sessions are based on confidentiality, voluntariness and trust. Counselling sessions are by appointment. Appointments can be made through the unit's e-mail address, the unit phone (0228 214 26 05), or by visiting the Psychological Counselling Unit. The Psychological Counselling Unit serves the university's students and staff free of charge.",
-   "grounded": true
+   "evidence": "Appointments can be made through the unit's e-mail address, the unit phone (0228 214 26 05), or by visiting the Psychological Counselling Unit. The Psychological Counselling Unit serves the university's students and staff free of charge.",
+   "grounded": true,
+   "copy_rate": 0.058
   },
   {
    "id": "en-032",
@@ -1780,10 +1844,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.774,
-   "reply": "Dinner is served between 16:00 and 18:00 during the teaching period in central campus cafeterias and district campuses with evening education. During Ramadan, dinner is served between 16:00-17:00 and at iftar time.",
+   "reply": "Since dinner hours depend on your campus and the time of year, here are the correct hours. In central campus cafeterias during the teaching period, dinner is served from 16:00 to 18:00. Outside the teaching period and in summer school, cafeterias only serve lunch between 11:00 and 14:00. On district campuses, schools without evening education do not serve dinner, whereas schools with evening education serve dinner from 16:00 to 18:00. During Ramadan, dinner hours are 16:00-17:00 and at iftar time.",
    "general_help": "",
-   "evidence": "In the central campus cafeterias, during the teaching period, lunch and dinner are served from the same menu, 11:00-14:00 and 16:00-18:00. On district campuses, schools without evening education serve 11:00-14:00, and schools with evening education serve 11:00-14:00 and 16:00-18:00. During Ramadan, lunch is 11:00-14:00, dinner 16:00-17:00 and at iftar time.",
-   "grounded": true
+   "evidence": "In the central campus cafeterias, during the teaching period, lunch and dinner are served from the same menu, 11:00-14:00 and 16:00-18:00. Outside the teaching period and during summer school, the cafeterias serve 11:00-14:00. On district campuses, schools without evening education serve 11:00-14:00, and schools with evening education serve 11:00-14:00 and 16:00-18:00. During Ramadan, lunch is 11:00-14:00, dinner 16:00-17:00 and at iftar time.",
+   "grounded": true,
+   "copy_rate": 0.131
   },
   {
    "id": "en-033",
@@ -1813,37 +1878,11 @@
    "sources": [],
    "cites_expected_doc": false,
    "top_score": 0.63,
-   "reply": "The official documents do not cover this request. Therefore, your request is forwarded to the responsible office.",
-   "general_help": "Could you please provide more details about the problem you are experiencing? Please let us know what you were trying to do, what steps you have already tried, and what error messages you saw. Sharing these details will help us assist you more effectively.",
+   "reply": "Since your request does not specify an issue, the official documents do not cover this and a staff member will answer.",
+   "general_help": "To help us troubleshoot, please reply with what you were trying to do, what error message or unexpected behavior you noticed, and what steps you have already tried. Having these details ready will make it much easier to find the right fix.",
    "evidence": "",
-   "grounded": false
-  },
-  {
-   "id": "en-034",
-   "text": "Can you recommend companies in Bilecik for a summer internship?",
-   "expected_doc": "staj",
-   "should_auto_send": false,
-   "auto_send": false,
-   "first_help": true,
-   "escalate": false,
-   "reasons": [
-    {
-     "code": "category_other"
-    },
-    {
-     "code": "not_covered"
-    }
-   ],
-   "covered": false,
-   "sources": [
-    "staj.en#2"
-   ],
-   "cites_expected_doc": true,
-   "top_score": 0.709,
-   "reply": "Please note that the university cannot recommend specific companies, as departments are not obliged to find internship places for students. Places offered to the department are instead announced and distributed by the Department Internship Commission, or you may find a company yourself provided you obtain the commission's approval.",
-   "general_help": "To find a suitable company for your summer internship, you can search online business directories, use professional networking platforms, or inquire with your department about common placement areas. Preparing a professional resume and contacting local firms in your field of study can also help you secure an internship position.",
-   "evidence": "Places offered to the department are announced and distributed by the Department Internship Commission; if there are not enough, students can use a company they find themselves if the commission approves it.",
-   "grounded": true
+   "grounded": false,
+   "copy_rate": 0.0
   },
   {
    "id": "en-035",
@@ -1876,10 +1915,11 @@
    "sources": [],
    "cites_expected_doc": false,
    "top_score": 0.649,
-   "reply": "The official documents do not cover this and the request is forwarded to the responsible office.",
+   "reply": "Waiting for a reply after multiple emails can be frustrating, so please note that the official documents do not cover this and a staff member will answer.",
    "general_help": "",
    "evidence": "",
-   "grounded": false
+   "grounded": false,
+   "copy_rate": 0.0
   },
   {
    "id": "en-036",
@@ -1896,10 +1936,11 @@
    ],
    "cites_expected_doc": true,
    "top_score": 0.823,
-   "reply": "Hello! According to university regulations, a course with a prerequisite cannot be taken before its prerequisite course is passed or its attendance requirement is met. Therefore, taking a course in the same semester as its prerequisite is not possible.",
+   "reply": "Planning ahead helps you map out the right sequence for your classes. Taking a course in the same semester as its prerequisite is not possible, as you must pass the prerequisite course or meet its attendance requirement first.",
    "general_help": "",
    "evidence": "So a course with a prerequisite cannot be taken before its prerequisite course is passed (or its attendance requirement met); by this definition, taking it in the same semester as its prerequisite is not possible.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.152
   },
   {
    "id": "en-037",
@@ -1924,10 +1965,11 @@
    "sources": [],
    "cites_expected_doc": false,
    "top_score": 0.714,
-   "reply": "The official documents do not cover dropping a course after the deadline, and your request is forwarded to the responsible office.",
+   "reply": "When dealing with an urgent family emergency abroad, the official documents do not cover dropping an individual course after the deadline, so a staff member will answer your request.",
    "general_help": "",
    "evidence": "",
-   "grounded": false
+   "grounded": false,
+   "copy_rate": 0.0
   },
   {
    "id": "en-038",
@@ -1940,15 +1982,16 @@
    "reasons": [],
    "covered": true,
    "sources": [
-    "bilisim_hesaplar.en#1",
-    "bilisim_hesaplar.en#3"
+    "bilisim_hesaplar.en#7",
+    "bilisim_hesaplar.en#1"
    ],
    "cites_expected_doc": true,
    "top_score": 0.736,
-   "reply": "You can access the student information system (OBS) using the password you created through SOFRA or via e-Devlet. If you continue to experience problems logging in, please contact Student Affairs for assistance.",
-   "general_help": "Sometimes browser caches or saved autofill data can cause login errors after a password change; try clearing your cache or using an incognito window. Ensure that your username is typed correctly and that your password meets all complexity requirements. If the issue persists, waiting a few minutes for the system to sync your new credentials can also help.",
-   "evidence": "You can access the student information system at https://obs.bilecik.edu.tr/login.aspx and log in with the password you created through SOFRA, or through e-Devlet. If you have problems logging in to the student information system, ask Student Affairs.",
-   "grounded": true
+   "reply": "I see you updated your password, but OBS is still not letting you in.\n1. Make sure you created your password at https://sofra.bilecik.edu.tr/YeniParolaOlustur and not at the distance learning site, as changes made there are not valid.\n2. Ensure your password contains at least one lowercase letter, one uppercase letter and one digit, and is 8 to 14 characters long.\n3. Try logging in through e-Devlet at https://obs.bilecik.edu.tr/login.aspx. If you still have problems logging in to the student information system, ask Student Affairs.",
+   "general_help": "",
+   "evidence": "If you get a \"wrong password\" warning, create a new password at https://sofra.bilecik.edu.tr/YeniParolaOlustur. The password must contain at least one lowercase letter, one uppercase letter and one digit, and be 8 to 14 characters long. A confirmation code is sent by SMS. Do not change your password at https://ders.bilecik.edu.tr/: a password change made there is not valid. If you have problems logging in to the student information system, ask Student Affairs.",
+   "grounded": true,
+   "copy_rate": 0.222
   },
   {
    "id": "en-039",
@@ -1976,30 +2019,36 @@
    "sources": [],
    "cites_expected_doc": false,
    "top_score": 0.692,
-   "reply": "The official documents do not cover this and the request is forwarded to the responsible office.",
+   "reply": "Seeing a foreign login alert on your account is certainly alarming, but the official documents do not cover this specific situation, so a staff member will answer your request.",
    "general_help": "",
    "evidence": "",
-   "grounded": false
+   "grounded": false,
+   "copy_rate": 0.0
   },
   {
    "id": "en-040",
    "text": "I need an English version of my transcript for a master's application abroad. How long does it take?",
    "expected_doc": "belgeler_hesaplar",
    "should_auto_send": true,
-   "auto_send": true,
-   "first_help": false,
+   "auto_send": false,
+   "first_help": true,
    "escalate": false,
-   "reasons": [],
-   "covered": true,
+   "reasons": [
+    {
+     "code": "not_covered"
+    }
+   ],
+   "covered": false,
    "sources": [
     "belgeler_hesaplar.en#3"
    ],
    "cites_expected_doc": true,
    "top_score": 0.713,
-   "reply": "You can obtain your transcript by applying with a petition to the student affairs office of your academic unit, or you can get it directly through e-Devlet. The officer can print the document from OBS with the unit head's signature and stamp.",
-   "general_help": "Since the official rules do not specify processing times or whether transcripts are issued in English, you should contact your student affairs office directly to inquire about an English version. Processing times usually depend on the current workload of the office, so it is recommended to request it well in advance of your application deadline.",
+   "reply": "Preparing applications abroad requires getting your academic records ready on time.\n1. Access your transcript through e-Devlet.\n2. Alternatively, apply with a petition to the student affairs office of your academic unit to have an officer print it from OBS with the unit head's signature and stamp. The official documents do not cover English versions or processing times, so a staff member will assist you with this.",
+   "general_help": "When requesting documents in a foreign language or needing time estimates, it is best to check with your student affairs office directly. Prepare your student ID number, the exact document name, and details about the foreign institution's requirements before contacting them. You can also ask whether translated documents are issued directly by the university or if you need an official sworn translation.",
    "evidence": "The student applies with a petition to the student affairs office of their academic unit. The officer prints the document from OBS with the unit head's signature and stamp. The student certificate and transcript can also be obtained through e-Devlet.",
-   "grounded": true
+   "grounded": true,
+   "copy_rate": 0.156
   }
  ]
 }

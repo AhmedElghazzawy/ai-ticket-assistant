@@ -32,7 +32,8 @@ class Answer(BaseModel):
         "detail of the same question does not count as a separate problem."
     )
     reply: str = Field(
-        description="A short, polite reply to the student, using only facts from the rules."
+        description="The answer explained in plain words, with numbered steps when the student must "
+        "act, using only facts from the rules."
     )
     sources: list[str] = Field(
         description="The ids of the rules used (e.g. 'sinavlar.tr#4'); empty if not covered."
