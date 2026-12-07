@@ -7,6 +7,7 @@ Run: make eval SUITE=pipeline              (dev tickets)
 
 import json
 import time
+from pathlib import Path
 from typing import Any
 
 from helpdesk.ai.gemini import GeminiProvider
@@ -81,14 +82,20 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def run(dataset: str) -> None:
+def result_path(dataset: str, model: str | None) -> Path:
+    """The main model keeps its usual file; a compared model gets its own, so nothing is overwritten."""
+    other = f"_{model}" if model else ""
+    return RESULTS_DIR / f"pipeline_results_{dataset}{other}.json"
+
+
+def run(dataset: str, model: str | None = None) -> None:
     tickets = load_tickets(DATASETS[dataset])
     expected = {
         r["id"]: r["doc"]
         for r in map(json.loads, EXPECTED_PATH.read_text(encoding="utf-8").splitlines())
     }
     pool = open_synced_pool()
-    llm = GeminiProvider()
+    llm = GeminiProvider(model=model)
     rows = []
     for number, t in enumerate(tickets, start=1):
         time.sleep(WAIT_SECONDS)
@@ -127,7 +134,7 @@ def run(dataset: str) -> None:
     print(json.dumps(summary, ensure_ascii=False, indent=1))
     datasets = {dataset: DATASETS[dataset], "expected_docs": EXPECTED_PATH}
     saved = {"run": run_metadata("pipeline", llm.model, datasets), "summary": summary, "rows": rows}
-    path = RESULTS_DIR / f"pipeline_results_{dataset}.json"
+    path = result_path(dataset, model)
     path.write_text(
         json.dumps(saved, ensure_ascii=False, indent=1),
         encoding="utf-8",

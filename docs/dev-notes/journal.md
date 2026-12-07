@@ -1984,3 +1984,8 @@ Branch `feat/more-documents` (stacked on `feat/stronger-model`, PR #25). ADR 002
 - **So the contact comes from code (ADR 0022, tests first):** `OFFICE_CONTACTS` in `domain/offices.py` (phone, e-mail, source page; a test forbids the fax numbers), `TicketOut.office_contact`, regenerated client, and the forwarded card shows clickable `tel:` / `mailto:` links under the office name. Browser test added (28 Playwright runs pass).
 - **Left out on purpose:** the IT "Uzaktan Yardım" page (AnyDesk etc.): not stated to be for students, and telling students to install remote-access tools is a known scam pattern.
 - **Not measured yet:** a full dev pipeline eval (with Hydrogen, after the quota reset) measures this branch and PR #25 together.
+
+## The pipeline eval can measure another model (2026-12-07)
+Branch `feat/pipeline-eval-model` (stacked on `feat/more-documents`, PR #26).
+- **Why:** the live chain starts with gemini-4-hydrogen (ADR 0021), but the pipeline eval could only measure `GEMINI_MODEL` from the secrets file, which I do not read or change. `make eval SUITE=pipeline MODEL=gemini-4-hydrogen` now measures one other model end to end and saves to `eval/pipeline_results_dev_gemini-4-hydrogen.json`, so the main model's file is never overwritten (tests first, same pattern as the classifier's `result_path`).
+- **Also tried, not added:** the Student Affairs discipline FAQ (the answer is not in the page) and the national student discipline regulation (not found on mevzuat.gov.tr): discipline cases stay with a person.
