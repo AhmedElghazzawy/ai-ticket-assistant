@@ -51,12 +51,12 @@ def test_the_live_model_chain_works_without_any_hosting_setting(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     # The hosting dashboard kept old model values more than once: the live chain is in code
-    # (docs/decisions/0018), three different models measured on 2026-11-14. Evals use GEMINI_MODEL.
+    # (docs/decisions/0018, 0021). Evals use GEMINI_MODEL.
     settings = load_gemini(monkeypatch, GEMINI_API_KEY="k", GEMINI_MODEL="m")
     assert settings.gemini_live_models == [
-        "gemini-3.5-flash-lite",
-        "gemini-4-hydrogen",
-        "gemini-3.1-flash-lite",
+        "gemini-4-hydrogen",  # strongest free model, my choice (docs/decisions/0021)
+        "gemini-3.8-flash",
+        "gemini-3.5-flash-lite",  # the free model with room: the live site never runs dry
     ]
     custom = load_gemini(
         monkeypatch, GEMINI_API_KEY="k", GEMINI_MODEL="m", GEMINI_LIVE_MODELS='["x", "y"]'
