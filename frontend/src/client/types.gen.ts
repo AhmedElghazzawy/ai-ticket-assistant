@@ -138,6 +138,26 @@ export type LookupIn = {
 };
 
 /**
+ * OfficeContact
+ *
+ * An office's official phone and e-mail, copied from its own contact page (`source`).
+ */
+export type OfficeContact = {
+    /**
+     * Email
+     */
+    email: string;
+    /**
+     * Phone
+     */
+    phone: string;
+    /**
+     * Source
+     */
+    source: string;
+};
+
+/**
  * OfficeIn
  */
 export type OfficeIn = {
@@ -427,6 +447,7 @@ export type TicketOut = {
      * Office
      */
     office: 'it' | 'student_affairs' | 'fees' | 'sks' | 'duty';
+    office_contact: OfficeContact;
     /**
      * Priority
      */

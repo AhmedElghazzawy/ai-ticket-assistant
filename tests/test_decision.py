@@ -9,7 +9,7 @@ from helpdesk.domain.decision import (
     show_first_help,
     show_general_help,
 )
-from helpdesk.domain.offices import OFFICE_NAMES, OFFICE_OF
+from helpdesk.domain.offices import OFFICE_CONTACTS, OFFICE_NAMES, OFFICE_OF
 from helpdesk.domain.outputs import Answer, Classification
 from helpdesk.domain.tickets import Category
 
@@ -80,6 +80,19 @@ def test_every_category_is_routed_to_an_office() -> None:
 def test_every_office_has_a_name_in_both_languages() -> None:
     for language in ("tr", "en"):
         assert set(OFFICE_NAMES[language]) == set(OFFICE_OF.values())
+
+
+# The fax numbers listed next to the phones on the offices' own contact pages (2026-12-07).
+FAX_NUMBERS = {"0228 214 10 42", "0228 214 10 72", "0228 214 10 92"}
+
+
+def test_every_office_has_an_official_contact_that_is_not_a_fax() -> None:
+    # A forwarded student sees whom to call while waiting; a wrong number is worse than none.
+    assert set(OFFICE_CONTACTS) == set(OFFICE_OF.values())
+    for contact in OFFICE_CONTACTS.values():
+        assert contact.phone.startswith("0228 214 ") and contact.phone not in FAX_NUMBERS
+        assert contact.email.endswith("@bilecik.edu.tr")
+        assert contact.source.startswith("https://bilecik.edu.tr/")
 
 
 def test_urgent_ticket_is_never_auto_sent() -> None:

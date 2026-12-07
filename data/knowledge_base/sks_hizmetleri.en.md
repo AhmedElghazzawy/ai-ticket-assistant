@@ -30,6 +30,11 @@ Under the university's Meal Scholarship Directive, students in need can eat one 
 - Link: https://bilecik.edu.tr/sks/Icerik/Sıkça_Sorulan_Sorular_469bb
 Part-time work means a student works in university units for a set wage during one academic year; places are limited. Working time cannot exceed 5 hours a day, 15 hours a week and 60 hours a month. Main conditions: active registration at the university, no disciplinary penalty, no income at minimum-wage level, not on a registration freeze, not a foreign national, and studying within the normal study period. Part-time students are recruited at the start of each academic year, in a set application period (October). The student applies in person, with the required documents, to the unit they want to work in during the application dates. Working part-time at the university does not cut any of your other scholarships. Under the Part-Time Student Work Directive, applications from students who have exceeded their normal study period are not considered.
 
+## Part-time work scholarship: 2026-2027 applications and hourly pay
+- Source: BŞEÜ SKS Department, announcement "Part-Time Work Scholarship Applications Are Starting" (1 December 2026)
+- Link: https://www.bilecik.edu.tr/sks/Icerik/KISMİ_ZAMANLI_ÇALIŞMA_BURSU_BAŞVURULARI_BAŞLIYOR_bf2cc
+Applications for the 2026-2027 academic year are made in person between 1 and 7 December 2026, to the unit the student wants to work in, with the application form and the required documents. Applications made after the deadline or with missing documents are invalid. Each student may apply to only one unit. By decision of the University Board, the hourly pay for part-time students is 90.00 TL; unit managers set the working schedule around the student's course timetable, not more than 15 hours a week and 60 hours a month. Part-time students at the university work at most 8 working days a month. The announcement does not give a payment date for the wage.
+
 ## Sports facilities and prices
 - Source: BŞEÜ SKS Department, Sports Services: Frequently Asked Questions, Facilities and 2026 Price List
 - Link: https://bilecik.edu.tr/sks/Icerik/Sıkça_Sorulan_Sorular_cb57c

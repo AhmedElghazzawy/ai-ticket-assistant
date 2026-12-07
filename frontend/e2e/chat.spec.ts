@@ -15,6 +15,11 @@ const BASE: TicketOut = {
   category: "academic_records",
   priority: "low",
   office: "student_affairs",
+  office_contact: {
+    phone: "0228 214 10 71",
+    email: "ogrenciisleri@bilecik.edu.tr",
+    source: "https://bilecik.edu.tr/ogrenciisleri/Icerik/iletişim_518b1",
+  },
   auto_send: false,
   first_help: false,
   reply: null,
@@ -63,6 +68,18 @@ test("a forwarded ticket with first help shows the cited part first", async ({ p
   await expect(page.getByText("Resmî belgelere göre")).toBeVisible();
   await expect(page.getByText("Program OBS'de ilan edilir.")).toBeVisible();
   await expect(page.getByText("Talebiniz ayrıca ilgili birime iletildi")).toBeVisible();
+});
+
+test("a forwarded ticket shows the office's official phone and e-mail", async ({ page }) => {
+  await askWithAnswer(page, {});
+  await expect(page.getByRole("link", { name: "0228 214 10 71" })).toHaveAttribute(
+    "href",
+    "tel:+902282141071",
+  );
+  await expect(page.getByRole("link", { name: "ogrenciisleri@bilecik.edu.tr" })).toHaveAttribute(
+    "href",
+    "mailto:ogrenciisleri@bilecik.edu.tr",
+  );
 });
 
 test("general help is shown labeled as not official", async ({ page }) => {
