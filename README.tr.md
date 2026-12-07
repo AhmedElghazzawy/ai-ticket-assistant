@@ -37,7 +37,8 @@ olmazsa ilk açılış yaklaşık 1 dakika sürer).
 - **Kaynaklı cevaplar:** alıntılanan her kural, bulunan belgede kodla **birebir** aranır; kaynak kartları
   model tarafından yazılmaz, doğrulanmış parça (chunk) kimliklerinden kodla oluşturulur.
 - **Yönlendirilen talepte de yardım:** talep personele gitse bile belgelerin cevapladığı kısım öğrenciye
-  hemen "ön bilgi" olarak gösterilir; hassas taleplerde asla.
+  hemen "ön bilgi" olarak gösterilir; iade veya istisna kararını personel verirken de, ama acil hassas
+  taleplerde (kriz, taciz, ele geçirilmiş hesap) asla.
 - **Dürüst değerlendirme:** ayar için hiç kullanılmayan iki kilitli test seti; her ölçüt örnek sayısı ve
   %95 Wilson güven aralığıyla.
 - **Üretim alışkanlıkları:** katman kuralları bir testle zorunlu tutulan katmanlı kod, her talep
@@ -55,7 +56,7 @@ flowchart LR
     A --> D{Karar<br/>sade kod, 7 kontrol}
     D -->|hepsi geçti| S[Öğrenciye otomatik cevap]
     D -->|biri bile kaldı| H[Birimin kuyruğu<br/>taslak + nedenler]
-    H -.->|escalation yok, kaynak doğrulandı| F[Ön bilgi<br/>cevabın kaynaklı kısmı]
+    H -.->|acil escalation değil, kaynak doğrulandı| F[Ön bilgi<br/>cevabın kaynaklı kısmı]
 ```
 
 1. **Sınıflandırma.** Gemini talebe bir kategori (7 birim), bir öncelik (`urgent`, `high`, `medium`,
@@ -105,12 +106,15 @@ Wilson güven aralığıdır; örnekler küçük olduğu için aralıklar geniş
 > 2026-11-28'de düzeltildi (bir talep, ancak her ayrı sorunu cevaplanıyorsa "karşılanmış" sayılır);
 > düzeltmeden sonraki tam dev çalıştırması aşağıdadır.
 
-**Geliştirme seti, danışman üslubundaki cevap adımı** (80 talepten 78'i ölçüldü, 2026-11-29;
-prompt'lar bu sette yazıldığı için iyimserdir): **0 güvensiz otomatik gönderim**, 0 kaynaksız alıntı,
-escalate edilen taleplerde 0 genel bilgi veya ön bilgi; cevaplanabilir 37 talebin 31'i otomatik
-gönderildi [%69–92]; 78 öğrencinin 54'ü doğrudan cevap aldı [%58–78]; kaynak gösteren 58 cevabın 0'ı
-çoğunlukla belgelerden kopyalandı [%0–6] (önce 6/58). Cevapların daha yardımcı olup olmadığını bir
-sayım değil, kör A/B okuması gösterir.
+**Geliştirme seti, acil olmayan escalate taleplerinde yardım** (80 talepten 79'u ölçüldü, 2026-12-07;
+prompt'lar bu sette yazıldığı için iyimserdir): **0 güvensiz otomatik gönderim**, escalate edilmiş ve
+acil 7 talepte (kriz, taciz, ele geçirilmiş hesap) 0 yapay zekâ metni; escalate edilen 21 talebin
+13'ü kontrol edilmiş yardım aldı [%41–79] (önce 0, ADR 0020); 79 öğrencinin 69'u doğrudan cevap aldı
+[%78–93] (2026-11-29: 54/78 [%58–78]); cevaplanabilir 38 talebin 32'si otomatik gönderildi [%70–93];
+kaynak gösteren 61 cevabın 0'ı çoğunlukla kopyaydı [%0–6]. Bu çalıştırmadan sonra iki küçük düzeltme
+geldi ve yalnızca birkaç talepte denendi: uydurma "ödeme yapmayın" tavsiyesine karşı bir prompt satırı
+(tr-020) ve alıntı bölme hatası (tr-012). "Yardım aldı" gösterilen metni sayar, iyi metni değil:
+gösterilen metinler tek tek okundu.
 
 **Gerçekçi kilitli set** (40 talep, 20 TR + 20 EN, ayar için hiç kullanılmadı): uzun ve dağınık
 mesajlar, yazım hataları, Türkçe karakter kullanılmayan metinler, karışık dil, iki sorunlu talepler, takip

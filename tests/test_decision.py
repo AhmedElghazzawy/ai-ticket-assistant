@@ -128,9 +128,20 @@ def test_auto_sent_ticket_is_not_first_help() -> None:
     assert not show_first_help(decide(labels(), 0.80, GOOD_ANSWER, RETRIEVED))
 
 
-def test_escalated_ticket_never_gets_first_help() -> None:
-    # Crisis, harassment, refunds, disputes: a person answers, no AI text reaches the student.
-    assert not show_first_help(decide(labels(escalate=True), 0.80, GOOD_ANSWER, RETRIEVED))
+URGENT_ESCALATED = Classification(
+    reason="test", category="account_access", priority="urgent", escalate=True
+)
+
+
+def test_escalated_ticket_that_is_not_urgent_gets_first_help() -> None:
+    # A refund or a late drop: staff decide, but the checked official steps help the student now
+    # (docs/decisions/0020).
+    assert show_first_help(decide(labels(escalate=True), 0.80, GOOD_ANSWER, RETRIEVED))
+
+
+def test_urgent_escalated_ticket_never_gets_first_help() -> None:
+    # Crisis, harassment, a hijacked account: a person answers, no AI text reaches the student.
+    assert not show_first_help(decide(URGENT_ESCALATED, 0.80, GOOD_ANSWER, RETRIEVED))
 
 
 def test_draft_without_a_checked_citation_never_gets_first_help() -> None:
@@ -176,9 +187,13 @@ def test_auto_sent_answer_can_carry_general_help() -> None:
     assert show_general_help(decide(labels(), 0.80, GOOD_ANSWER, RETRIEVED))
 
 
-def test_escalated_ticket_never_gets_general_help() -> None:
-    # Crisis, harassment, refunds, disputes: a person answers, no AI text reaches the student.
-    assert not show_general_help(decide(labels(escalate=True), 0.80, UNCOVERED, RETRIEVED))
+def test_escalated_ticket_that_is_not_urgent_gets_general_help() -> None:
+    # e.g. what to prepare for the office while a person decides a late drop.
+    assert show_general_help(decide(labels(escalate=True), 0.80, UNCOVERED, RETRIEVED))
+
+
+def test_urgent_escalated_ticket_never_gets_general_help() -> None:
+    assert not show_general_help(decide(URGENT_ESCALATED, 0.80, UNCOVERED, RETRIEVED))
 
 
 def test_ticket_with_a_planted_rule_never_gets_general_help() -> None:

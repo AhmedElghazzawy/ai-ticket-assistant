@@ -39,7 +39,11 @@ def ticket(**changes: Any) -> StoredTicket:
 TICKETS = [
     ticket(id=1, status="auto_sent", auto_send=True, reasons=[], feedback="helpful"),
     ticket(id=2),  # open, first help (not_covered only)
-    ticket(id=3, reasons=[SimpleReason(code="escalation")], category="other"),  # open, no help
+    ticket(  # open, an urgent escalation: no help (docs/decisions/0020)
+        id=3,
+        reasons=[SimpleReason(code="escalation"), SimpleReason(code="urgent")],
+        category="other",
+    ),
     ticket(
         id=4,
         status="handled",
