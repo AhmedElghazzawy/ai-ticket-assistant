@@ -56,12 +56,13 @@ class GeminiSettings(BaseSettings):
     gemini_model: str
     gemini_timeout_seconds: float = Field(default=60, gt=0)  # one request once hung for 30+ min
     gemini_retry_attempts: int = Field(default=5, ge=1)  # tries in total, counting the first
-    # The live API's model chain, best first (docs/decisions/0018): a busy or slow model hands over
-    # to the next. Three different models, all free tier, measured 2026-11-14. A default in code, so
-    # the live site never depends on a dashboard setting. Evals never use it: a score measures
-    # GEMINI_MODEL alone.
+    # The live API's model chain, best first (docs/decisions/0018): a busy, slow or out-of-quota
+    # model hands over to the next. The two strongest free models first (docs/decisions/0021); their
+    # free quota is small, so 3.5-flash-lite stays last and the live site never runs dry. A default
+    # in code, so the live site never depends on a dashboard setting. Evals never use it: a score
+    # measures GEMINI_MODEL alone.
     gemini_live_models: list[str] = Field(
-        default=["gemini-3.5-flash-lite", "gemini-4-hydrogen", "gemini-3.1-flash-lite"],
+        default=["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash-lite"],
         min_length=1,
     )
     # Paid-tier prices in USD per 1M tokens, for the cost estimate in the logs (the free tier costs
