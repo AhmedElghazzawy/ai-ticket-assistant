@@ -39,3 +39,13 @@ Live class schedules are shown in OBS. The live class system opens in your web b
 - Source: BŞEÜ IT Department, E-mail Settings (Student)
 - Link: https://bilecik.edu.tr/bilgiislem/Icerik/E_posta_Ayarları_(Öğrenci)_7db25
 The e-mail account can be used as long as the student's student rights continue. When student rights end, the e-mail service ends automatically. Limits: each student mailbox has a quota of 25 megabytes. An e-mail can have at most 3 recipients, an account can send at most 10 e-mails a day, and one e-mail can be at most 15 MB in total; infected and executable files (exe, com, pif, bat, etc.) cannot be sent. Students are responsible for backing up the personal data in their mailbox. For a mail app (Outlook, Thunderbird, etc.) the server is ogrenci.bilecik.edu.tr: IMAP port 143, POP3 port 110, security type TLS or STARTTLS; the user name is the e-mail address and the password is the ÖBS/SOFRA password.
+
+## Security certificate for eduroam on Windows devices
+- Source: BŞEÜ IT Department, Student Support Services (Öğrenci Destek Hizmetleri)
+- Link: https://bilecik.edu.tr/bilgiislem/Icerik/Öğrenci_Destek_Hizmetleri_94c6d
+To connect to the eduroam network, devices with the Windows operating system must download and install the "Bilecik Şeyh Edebali University Security Certificate". The steps for downloading the certificate are described at http://sertifika.bilecik.edu.tr/. Detailed information about connecting to the wireless network is on the eduroam.bilecik.edu.tr web page. Responsible office: IT Department (Bilgi İşlem Daire Başkanlığı).
+
+## Contacting the IT Department
+- Source: BŞEÜ IT Department, Contact (İletişim)
+- Link: https://bilecik.edu.tr/bilgiislem/Icerik/İletişim_997cf
+Contact details given on the IT Department's page: Phone (call centre): 0228 214 10 41. E-mail: bilgiislem@bilecik.edu.tr. Fax: 0228 214 10 42. Address: Bilecik Şeyh Edebali University Rectorate, IT Department, Pelitözü Mah. Fatih Sultan Mehmet Bulvarı No:27 11100 Merkez/BİLECİK. The page does not give a separate fault-report form or office hours for students.

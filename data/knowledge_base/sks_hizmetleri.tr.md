@@ -30,6 +30,11 @@
 - Bağlantı: https://bilecik.edu.tr/sks/Icerik/Sıkça_Sorulan_Sorular_469bb
 Kısmi zamanlı çalışma, öğrencinin bir eğitim-öğretim yılı boyunca Üniversite birimlerinde belirli bir maaş karşılığı çalışmasıdır ve kontenjanla sınırlıdır. "Çalışma süresi günlük en fazla 5 saat, haftada maksimum 15 saat ve bir ayda toplam 60 saati geçemez." Başlıca şartlar: Üniversitede aktif kayıtlı olmak, disiplin cezası almamış olmak, asgari ücret düzeyinde gelire sahip olmamak, kayıt donduran ve yabancı uyruklu öğrenci olmamak ve normal öğrenim süresi içinde olmak. "Kısmi Zamanlı Öğrenci alımları, her eğitim-öğretim döneminin başında, önceden belirlenen başvuru takvimi dahilinde (Ekim ayı) yapılmaktadır." Öğrenci, başvuru tarihlerinde çalışmak istediği birime gerekli belgelerle bizzat başvurur. "Üniversitemizde kısmi zamanlı öğrenci olarak çalıştığınızda herhangi bir bursunuz kesilmez." "Üniversitemiz Kısmi Zamanlı Öğrenci Çalıştırma Yönergesi gereği, dönem uzatan öğrencilerin başvuruları değerlendirmeye alınmamaktadır."
 
+## Kısmi zamanlı çalışma bursu: 2026-2027 başvuruları ve saatlik ücret
+- Kaynak: BŞEÜ SKS Daire Başkanlığı, duyuru "Kısmi Zamanlı Çalışma Bursu Başvuruları Başlıyor" (01 Aralık 2026)
+- Bağlantı: https://www.bilecik.edu.tr/sks/Icerik/KISMİ_ZAMANLI_ÇALIŞMA_BURSU_BAŞVURULARI_BAŞLIYOR_bf2cc
+2026-2027 eğitim-öğretim yılı başvuruları 1-7 Aralık 2026 tarihleri arasında, çalışmak istenilen birime, başvuru formu ve gerekli evraklarla birlikte şahsen yapılır. "Süresi içinde yapılmayan ve eksik evrakla yapılan başvurular geçersiz sayılacaktır." "Her öğrenci yalnız 1 (Bir) birime başvuru yapabilecektir." "Üniversitemiz Yönetim Kurulu Kararı gereğince kısmi zamanlı öğrenciler için saatlik çalışma ücreti 90,00 TL olarak belirlenmiş olup öğrencilerin çalışma takvimi, ders programı dikkate alınarak haftalık 15 saat ve aylık 60 saati geçmemek üzere birim yöneticileri tarafından belirlenecektir." "(Üniversitemiz bünyesinde kısmi zamanlı olarak çalışan öğrenciler bir ayda maksimum 8 iş günü çalıştırılmaktadır.)" Duyuru ücretin ödeme tarihini belirtmez.
+
 ## Spor tesisleri ve ücretleri
 - Kaynak: BŞEÜ SKS Daire Başkanlığı, Spor Hizmetleri: Sıkça Sorulan Sorular, Tesisler ve 2026 Fiyat Listesi
 - Bağlantı: https://bilecik.edu.tr/sks/Icerik/Sıkça_Sorulan_Sorular_cb57c

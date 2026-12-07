@@ -205,6 +205,30 @@
         "title": "LookupIn",
         "type": "object"
       },
+      "OfficeContact": {
+        "description": "An office's official phone and e-mail, copied from its own contact page (`source`).",
+        "properties": {
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "phone": {
+            "title": "Phone",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "phone",
+          "email",
+          "source"
+        ],
+        "title": "OfficeContact",
+        "type": "object"
+      },
       "OfficeIn": {
         "properties": {
           "office": {
@@ -749,6 +773,9 @@
             "title": "Office",
             "type": "string"
           },
+          "office_contact": {
+            "$ref": "#/components/schemas/OfficeContact"
+          },
           "priority": {
             "enum": [
               "low",
@@ -818,6 +845,7 @@
           "category",
           "priority",
           "office",
+          "office_contact",
           "auto_send",
           "first_help",
           "reply",

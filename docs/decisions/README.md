@@ -25,5 +25,6 @@ Projedeki önemli seçimler, her biri kısa bir dosyada: bağlam, karar, sonuçl
 | [0019](0019-advisor-answers-and-contact-check.md) | Danışman üslubunda cevaplar ve iletişim bilgisi kontrolü (bağlantı, e-posta, telefon belgelerde olmalı) | Kabul edildi |
 | [0020](0020-help-on-non-urgent-escalated-tickets.md) | Acil olmayan escalate taleplerinde de kontrol edilmiş ön bilgi ve genel bilgi; acil olanlarda yapay zekâ metni yok | Kabul edildi |
 | [0021](0021-strongest-free-models-first.md) | Canlı zincirde en güçlü ücretsiz modeller önce: Hydrogen → 3.8 Flash → 3.5 Flash-Lite | Kabul edildi |
+| [0022](0022-office-contacts-from-code.md) | Yönlendirilen talepte birimin resmî telefonu ve e-postası koddan gösterilir (faks numaraları hariç) | Kabul edildi |
 
 Yeni bir önemli karar alındığında bir sonraki numarayla yeni dosya eklenir. Bir karar değişirse eski dosya silinmez: durumu "Yerini aldı: 00XX" olur.
