@@ -81,22 +81,34 @@ def decide(
     return Decision(auto_send=not reasons, reasons=reasons)
 
 
+# Escalated AND urgent (a crisis, harassment, a hijacked account): only a person answers, no AI text
+# reaches the student. A non-urgent escalated ticket (a refund, a late drop) still gets the checked
+# help: staff decide, the help says what the rules say and what to prepare (docs/decisions/0020).
+SENSITIVE = {"escalation", "urgent"}
+
+
+def _codes(decision: Decision) -> set[str]:
+    return {r.code for r in decision.reasons}
+
+
 # A forwarded draft never reaches the student if any of these checks failed (docs/decisions/0008).
-NO_FIRST_HELP = {"escalation", "no_citation", "ungrounded", "weak_match", "unverified_fact"}
+NO_FIRST_HELP = {"no_citation", "ungrounded", "weak_match", "unverified_fact"}
 
 
 def show_first_help(decision: Decision) -> bool:
-    """Forwarded, but the draft may help the student now: not escalated, a strong document match,
+    """Forwarded, but the draft may help the student now: not sensitive, a strong document match,
     and every cited rule was really retrieved. A person still answers the ticket."""
-    return not decision.auto_send and not {r.code for r in decision.reasons} & NO_FIRST_HELP
+    codes = _codes(decision)
+    return not decision.auto_send and not codes & NO_FIRST_HELP and not codes >= SENSITIVE
 
 
-# General help cites nothing, so a weak match or a missing citation does not block it; an escalated
-# ticket (a person must answer), a planted rule in the ticket (docs/decisions/0013) or a link or
-# phone number not in the rules (docs/decisions/0019) does.
-NO_GENERAL_HELP = {"escalation", "ungrounded", "unverified_fact"}
+# General help cites nothing, so a weak match or a missing citation does not block it; a sensitive
+# ticket, a planted rule in the ticket (docs/decisions/0013) or a link or phone number not in the
+# rules (docs/decisions/0019) does.
+NO_GENERAL_HELP = {"ungrounded", "unverified_fact"}
 
 
 def show_general_help(decision: Decision) -> bool:
     """The model's labeled general advice, for what the rules do not answer, may reach the student."""
-    return not {r.code for r in decision.reasons} & NO_GENERAL_HELP
+    codes = _codes(decision)
+    return not codes & NO_GENERAL_HELP and not codes >= SENSITIVE

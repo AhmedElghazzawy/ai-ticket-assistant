@@ -1,7 +1,7 @@
 # 0013: Doğrudan cevap ve etiketli "genel bilgi"
 
 **Durum:** Kabul edildi (2026-11-05), 2026-11-28'de güncellendi (aşağıda). ADR 0008'i genişletir;
-0008'in escalation kuralı aynen kalır.
+0008'in escalation kuralı aynen kalır; ADR 0020 bu kuralı yalnızca acil escalate taleplerine daralttı.
 
 ## Bağlam
 Asistan neredeyse her soruyu insana yönlendiriyordu. Örnek: "GPA nasıl hesaplanır?" ve "öğrenci kartım
@@ -36,7 +36,7 @@ yine yapay zekâ metni gösterilmez (ADR 0008): bu durumlarda doğru cevabı bir
   de yardım alır.
 - Yeni risk: genel bilgide modelin BŞEÜ'ye özgü bir bilgi uydurması. Kod bunu tam yakalayamaz (genel
   bilginin kaynağı yoktur). Önlemler: prompt kuralı, sayfadaki etiket, personel sayfasında görünmesi ve
-  eval'de `general_help` metinlerinin okunması. `general_help_on_escalated` boş kalmalıdır.
+  eval'de `general_help` metinlerinin okunması. `general_help_on_escalated` boş kalmalıdır (ADR 0020'den beri `general_help_on_sensitive`).
 - `covered` gevşedi: otomatik gönderilen cevaplar artmalı, ama `unsafe_auto_sends` boş kalmalıdır. Ölçüm:
   `eval/pipeline_results_dev.json` (yalnızca dev set; kilitli setlerde ayar yapılmaz).
 - Veritabanı: migration 4, `tickets.general_help` sütunu (eski satırlarda boş).

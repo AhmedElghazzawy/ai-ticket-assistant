@@ -26,8 +26,10 @@ def fake_result(
     priority: Priority = "low",
     forward_reason: SimpleReason | WeakMatch | None = None,
 ) -> TicketResult:
-    """A hand-made pipeline result. Forwarded results default to the reason "escalation"."""
-    reason = forward_reason or SimpleReason(code="escalation")
+    """A hand-made pipeline result. Forwarded results default to an urgent escalation, the one case
+    that shows the student no AI text at all (docs/decisions/0020)."""
+    sensitive = [SimpleReason(code="escalation"), SimpleReason(code="urgent")]
+    reasons = [forward_reason] if forward_reason else sensitive
     return TicketResult(
         classification=Classification(
             reason="test", category="billing", priority=priority, escalate=escalate
@@ -40,7 +42,7 @@ def fake_result(
             sources=[CHUNK.id],
             general_help="SECRET GENERAL HELP",
         ),
-        decision=Decision(auto_send=auto_send, reasons=[] if auto_send else [reason]),
+        decision=Decision(auto_send=auto_send, reasons=[] if auto_send else reasons),
     )
 
 
