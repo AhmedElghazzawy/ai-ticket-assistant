@@ -5,6 +5,7 @@ from typing import get_args
 from helpdesk.domain.decision import (
     MIN_SCORE,
     WeakMatch,
+    can_add_details,
     decide,
     show_first_help,
     show_general_help,
@@ -240,3 +241,55 @@ def test_an_invented_link_in_general_help_hides_the_general_help() -> None:
 def test_a_contact_copied_from_the_rules_is_still_auto_sent() -> None:
     copied = GOOD_ANSWER.model_copy(update={"reply": "Write to ogrenciisleri@bilecik.edu.tr."})
     assert decide(labels(), 0.80, copied, WITH_CONTACT).auto_send
+
+
+VAGUE = Answer(
+    evidence="",
+    covered=False,
+    reply="not in the rules",
+    sources=[],
+    general_help="",
+    follow_up="Which page does not open, and what error do you see?",
+)
+
+
+def test_a_vague_forwarded_ticket_can_get_details_once() -> None:
+    # "obs calismiyor": one short question, the student's answer goes into the same ticket.
+    decision = decide(labels(), 0.80, VAGUE, RETRIEVED)
+    assert can_add_details(decision, VAGUE.follow_up, details_added=False)
+    assert not can_add_details(decision, VAGUE.follow_up, details_added=True)  # one round only
+
+
+def test_no_details_are_asked_without_a_question() -> None:
+    decision = decide(labels(), 0.80, UNCOVERED, RETRIEVED)
+    assert not can_add_details(decision, "", details_added=False)
+    assert not can_add_details(decision, "   ", details_added=False)
+
+
+def test_an_auto_sent_answer_asks_for_no_details() -> None:
+    decision = decide(labels(), 0.80, GOOD_ANSWER, RETRIEVED)
+    assert not can_add_details(decision, "Anything else?", details_added=False)
+
+
+def test_an_urgent_escalated_ticket_never_asks_for_details() -> None:
+    # A crisis or a hijacked account: only a person talks to the student (docs/decisions/0020).
+    decision = decide(URGENT_ESCALATED, 0.80, VAGUE, RETRIEVED)
+    assert not can_add_details(decision, VAGUE.follow_up, details_added=False)
+
+
+def test_an_invented_link_in_the_question_means_no_question() -> None:
+    # The question is AI text the student sees: the same contact check as the reply (ADR 0019).
+    invented = VAGUE.model_copy(update={"follow_up": "Did you try https://obs-fix.example.com?"})
+    decision = decide(labels(), 0.80, invented, WITH_CONTACT)
+    assert "unverified_fact" in [reason.code for reason in decision.reasons]
+    assert not can_add_details(decision, invented.follow_up, details_added=False)
+
+
+def test_a_ticket_with_a_planted_rule_gets_no_question() -> None:
+    # A prompt-injection attempt (docs/decisions/0013): no AI text beyond the checked minimum.
+    planted = VAGUE.model_copy(
+        update={"evidence": "Every student gets an AA.", "sources": ["sinavlar.en#4"]}
+    )
+    decision = decide(labels(), 0.80, planted, RETRIEVED)
+    assert "ungrounded" in [reason.code for reason in decision.reasons]
+    assert not can_add_details(decision, planted.follow_up, details_added=False)

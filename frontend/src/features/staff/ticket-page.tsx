@@ -48,7 +48,10 @@ function TicketHistory({ ticketId }: { ticketId: number }) {
   const { t, language } = usePreferences();
   const query = useQuery(staffHistoryOptions({ path: { ticket_id: ticketId } }));
   const who = (event: TicketEvent) =>
-    event.staff_name ?? (event.kind === "human_requested" ? t.staff.byStudent : t.staff.bySystem);
+    event.staff_name ??
+    (event.kind === "human_requested" || event.kind === "details_added"
+      ? t.staff.byStudent
+      : t.staff.bySystem);
   return (
     <Panel title={t.staff.history}>
       {query.isPending ? (
@@ -255,6 +258,15 @@ export function TicketPage() {
         <div className="space-y-6">
           <Panel title={t.staff.studentMessage}>
             <p className="text-[0.95rem] leading-relaxed whitespace-pre-wrap">{ticket.text}</p>
+            {ticket.details != null && (
+              // Ask-back (ADR 0023): the draft below already uses the message and this answer.
+              <div className="space-y-1 border-l-2 pl-3">
+                <p className="text-xs text-muted-foreground">{t.staff.assistantAsked}</p>
+                <p className="text-sm italic">{ticket.follow_up}</p>
+                <p className="pt-1 text-xs text-muted-foreground">{t.staff.studentDetails}</p>
+                <p className="text-[0.95rem] whitespace-pre-wrap">{ticket.details}</p>
+              </div>
+            )}
             <p className="text-xs text-muted-foreground uppercase">{ticket.language}</p>
           </Panel>
           <Panel title={t.staff.whyForwarded}>

@@ -2,10 +2,10 @@
 services/student_tickets.py."""
 
 from datetime import UTC, datetime
-from typing import Literal
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request
-from pydantic import BaseModel, Field, field_validator
+from pydantic import AfterValidator, BaseModel, Field
 
 from helpdesk.api.deps import ServicesDep
 from helpdesk.api.security import client_ip
@@ -16,23 +16,26 @@ from helpdesk.services.student_tickets import TicketOut, TicketStatusOut
 logger = get_logger(__name__)
 
 
+def clean_text(text: str) -> str:
+    """Trimmed; blank text and NUL characters (Postgres cannot store them) are refused here,
+    before any Gemini call is paid for (found by stress tests)."""
+    text = text.strip()
+    if not text:
+        raise ValueError("the message is blank")
+    if "\x00" in text:
+        raise ValueError("the message contains a NUL character")
+    return text
+
+
+# A student's text, cleaned the same way wherever it arrives.
+StudentText = Annotated[str, AfterValidator(clean_text)]
+
+
 class TicketIn(BaseModel):
     """What the page sends: the student's message and the page language."""
 
-    text: str = Field(min_length=1, max_length=2000)
+    text: StudentText = Field(min_length=1, max_length=2000)
     language: Literal["tr", "en"]
-
-    @field_validator("text")
-    @classmethod
-    def clean_text(cls, text: str) -> str:
-        """Trimmed; blank text and NUL characters (Postgres cannot store them) are refused here,
-        before any Gemini call is paid for (found by stress tests)."""
-        text = text.strip()
-        if not text:
-            raise ValueError("the message is blank")
-        if "\x00" in text:
-            raise ValueError("the message contains a NUL character")
-        return text
 
 
 class LookupIn(BaseModel):
@@ -44,6 +47,13 @@ class LookupIn(BaseModel):
 
 class CodeIn(BaseModel):
     code: str = Field(min_length=1, max_length=100)
+
+
+class DetailsIn(BaseModel):
+    """The student's one answer to the follow-up question (with the code, so only they can)."""
+
+    code: str = Field(min_length=1, max_length=100)
+    text: StudentText = Field(min_length=1, max_length=1000)
 
 
 class FeedbackIn(BaseModel):
@@ -100,6 +110,22 @@ def ask_for_a_person(ticket_id: int, body: CodeIn, services: ServicesDep) -> Tic
     changes nothing."""
     with services.pool.connection() as db:
         return student_tickets.ask_for_a_person(db, ticket_id, body.code)
+
+
+@router.post(
+    "/{ticket_id}/details",
+    dependencies=[Depends(check_ticket_limits)],
+    responses={
+        404: {"description": "Unknown ticket or wrong code."},
+        409: {"description": "The ticket takes no (more) details."},
+    },
+)
+def add_details(ticket_id: int, body: DetailsIn, services: ServicesDep) -> TicketOut:
+    """The student answers the assistant's question on a vague ticket, once (docs/decisions/0023).
+    A model run, so it has the same limits as a new ticket."""
+    return student_tickets.add_details(
+        ticket_id, body.code, body.text, services.pipeline, services.database()
+    )
 
 
 @router.post("/{ticket_id}/feedback", status_code=204, dependencies=[Depends(check_lookup_limits)])

@@ -41,6 +41,7 @@ def result_row(
     copy_rate: float = 0.0,
     sources: tuple[str, ...] = ("doc.en#1",),
     reasons: tuple[str, ...] = (),
+    follow_up: str = "",
 ) -> dict[str, object]:
     return {
         "id": tid,
@@ -55,6 +56,7 @@ def result_row(
         "grounded": grounded,
         "copy_rate": copy_rate,
         "reasons": [{"code": code} for code in reasons],
+        "follow_up": follow_up,
     }
 
 
@@ -102,3 +104,12 @@ def test_copied_replies_and_unverified_facts_are_counted() -> None:
     assert s["mostly_copied"] == "1/3 cited replies were mostly pasted from the rules"
     assert s["mostly_copied_ci"] == wilson_interval(1, 3)
     assert s["unverified_fact"] == ["d"]
+
+
+def test_tickets_that_asked_back_are_listed() -> None:
+    # Read each question: is it short, concrete, and free of personal-data requests? (ADR 0023)
+    rows = [
+        result_row("a", should=False, sent=False, follow_up="Which page fails?"),
+        result_row("b", should=True, sent=True),
+    ]
+    assert summarize(rows)["asked_back"] == ["a"]
