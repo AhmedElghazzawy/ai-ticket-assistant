@@ -136,10 +136,9 @@ def add_details(
         logger.error("pipeline_failed", error_type=type(error).__name__)  # never the text
         raise AssistantUnavailable("The assistant is not available right now.") from error
     with database() as db:
+        # False also when two answers arrive at the same moment: the first one won.
         if not store.add_details(db, ticket_id, code, details, result):
-            raise Conflict(
-                "This ticket cannot take more details."
-            )  # e.g. answered at the same time
+            raise Conflict("This ticket cannot take more details.")
         saved = store.get_ticket(db, ticket_id)
     if saved is None:  # cannot happen right after the update; checked so the type is exact
         raise NotFound(NOT_FOUND)

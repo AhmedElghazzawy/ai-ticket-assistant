@@ -28,6 +28,9 @@ verebileceği bir yer yoktu.
 ## Sonuçlar
 - Belirsiz bir talep artık gerçek bir cevaba dönüşebilir: dev denemesinde "obs calismiyor" soruyu
   aldı, gerçekçi bir cevaptan sonra kaynaklı cevapla otomatik gönderildi.
+- Günlük kota (`daily_ticket_cap`) talepleri sayar, ek bilgi çalıştırmalarını saymaz: bir talep en
+  fazla iki model çalıştırması demektir, en kötü durumda günlük çağrı sayısı ikiye katlanabilir.
+  Ziyaretçi başına hız sınırı ek bilgi isteğine de uygulanır. Bilinçli bir sadelik tercihi.
 - Bir tur sınırı sonsuz döngüyü ve kötüye kullanımı engeller; ikinci tur gerekirse personel devralır.
 - Ölçüm: pipeline eval'i gösterilen soruları `asked_back` listesinde verir; sorular tek tek okunur.
 
