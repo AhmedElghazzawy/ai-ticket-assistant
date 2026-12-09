@@ -133,6 +133,15 @@ INSERT INTO ticket_events (ticket_id, at, kind)
 INSERT INTO ticket_events (ticket_id, at, kind)
     SELECT id, handled_at, 'replied' FROM tickets WHERE handled_at IS NOT NULL;
 """,
+    7: """
+-- Ask-back on vague tickets (docs/decisions/0023): the model's question to the student, and the
+-- student's one answer to it. Older rows have no question and NULL details.
+ALTER TABLE tickets ADD COLUMN follow_up TEXT NOT NULL DEFAULT '';
+ALTER TABLE tickets ADD COLUMN details TEXT;
+ALTER TABLE ticket_events DROP CONSTRAINT ticket_events_kind_check;
+ALTER TABLE ticket_events ADD CONSTRAINT ticket_events_kind_check
+    CHECK (kind IN ('created', 'human_requested', 'replied', 'reassigned', 'details_added'));
+""",
 }
 SCHEMA_VERSION = max(MIGRATIONS)
 

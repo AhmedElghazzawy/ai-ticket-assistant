@@ -23,14 +23,8 @@ from helpdesk.storage.db import Connection, token_hash
 DEMO_PATH = DATA_DIR / "demo_tickets.json"
 
 
-def save_ticket(
-    connection: Connection,
-    text: str,
-    language: Language,
-    result: TicketResult,
-    access_hash: str | None = None,
-) -> int:
-    """Store one processed ticket and return its number. Auto-sent tickets are stored too (for statistics)."""
+def _result_columns(result: TicketResult) -> dict[str, Any]:
+    """The columns a pipeline run fills, for a new ticket and for a ticket the student detailed."""
     c, decision, answer = result.classification, result.decision, result.answer
     cited = {chunk.id: chunk for _, chunk in result.hits}
     sources = [
@@ -44,38 +38,70 @@ def save_ticket(
         for i in answer.sources
         if i in cited  # a cited id that was never retrieved is not shown (the decision flags it)
     ]
+    return {
+        "category": c.category,
+        "priority": c.priority,
+        "escalate": c.escalate,
+        "ai_reason": c.reason,
+        "office": OFFICE_OF[c.category],
+        "auto_send": decision.auto_send,
+        "reasons": Jsonb([reason.model_dump() for reason in decision.reasons]),
+        "top_score": result.hits[0][0] if result.hits else 0.0,
+        "draft": answer.reply,
+        "covered": answer.covered,
+        "sources": Jsonb([source.model_dump() for source in sources]),
+        "general_help": answer.general_help,
+        "follow_up": answer.follow_up,
+        "status": "auto_sent" if decision.auto_send else "open",
+    }
+
+
+def save_ticket(
+    connection: Connection,
+    text: str,
+    language: Language,
+    result: TicketResult,
+    access_hash: str | None = None,
+) -> int:
+    """Store one processed ticket and return its number. Auto-sent tickets are stored too (for statistics)."""
+    values = {"language": language, "text": text, **_result_columns(result)}
+    values["access_hash"] = access_hash
+    names = ", ".join(values)
+    placeholders = ", ".join(f"%({name})s" for name in values)
     row = connection.execute(
-        "WITH ticket AS (INSERT INTO tickets (language, text, category, priority, escalate,"
-        " ai_reason, office, auto_send, reasons, top_score, draft, covered, sources, general_help,"
-        " status, access_hash)"
-        " VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)"
+        f"WITH ticket AS (INSERT INTO tickets ({names}) VALUES ({placeholders})"  # noqa: S608 - fixed names
         " RETURNING id, created_at, office)"
         # The first history event, in the same statement: a ticket never exists without it.
         " INSERT INTO ticket_events (ticket_id, at, kind, detail)"
         " SELECT id, created_at, 'created', jsonb_build_object('to', office) FROM ticket"
         " RETURNING ticket_id AS id",
-        (
-            language,
-            text,
-            c.category,
-            c.priority,
-            c.escalate,
-            c.reason,
-            OFFICE_OF[c.category],
-            decision.auto_send,
-            Jsonb([reason.model_dump() for reason in decision.reasons]),
-            result.hits[0][0] if result.hits else 0.0,
-            answer.reply,
-            answer.covered,
-            Jsonb([source.model_dump() for source in sources]),
-            answer.general_help,
-            "auto_sent" if decision.auto_send else "open",
-            access_hash,
-        ),
+        values,
     ).fetchone()
     if row is None:  # RETURNING always gives the new row; checked so the type is a plain int
         raise RuntimeError("Postgres did not return the new ticket number.")
     return int(row["id"])
+
+
+def add_details(
+    connection: Connection, ticket_id: int, code: str, details: str, result: TicketResult
+) -> bool:
+    """The student answered the follow-up question: the new run replaces the answer in the same
+    ticket, the original text is kept. Only once, only with the code, only while no person has
+    replied. One statement, so two answers at the same moment cannot both win (ADR 0023)."""
+    # The question stays the one the student answered: staff read it next to the answer.
+    values = {k: v for k, v in _result_columns(result).items() if k != "follow_up"}
+    assignments = ", ".join(f"{name} = %({name})s" for name in values)
+    row = connection.execute(
+        f"WITH old AS (SELECT id, office FROM tickets WHERE id = %(id)s),"  # noqa: S608 - fixed names
+        f" detailed AS (UPDATE tickets SET {assignments}, details = %(details)s"
+        " WHERE id = %(id)s AND access_hash = %(hash)s AND NOT demo AND status = 'open'"
+        " AND details IS NULL AND follow_up <> '' RETURNING id, office)"
+        " INSERT INTO ticket_events (ticket_id, kind, detail)"
+        " SELECT id, 'details_added', jsonb_build_object('from', old.office, 'to', detailed.office)"
+        " FROM detailed JOIN old USING (id) RETURNING ticket_id",
+        {**values, "details": details, "id": ticket_id, "hash": token_hash(code)},
+    ).fetchone()
+    return row is not None
 
 
 PRIORITY_ORDER = (

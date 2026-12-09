@@ -65,9 +65,11 @@ class StoredTicket(BaseModel):
     feedback: Feedback | None = None  # the student's thumbs up / down, if they gave one
     # When the student sent the automatic answer on to a person; None if they never asked.
     human_requested_at: datetime | None = None
+    follow_up: str = ""  # the model's question for a vague ticket ("" in older rows, ADR 0023)
+    details: str | None = None  # the student's one answer to it; None: not answered
 
 
-EventKind = Literal["created", "human_requested", "replied", "reassigned"]
+EventKind = Literal["created", "human_requested", "replied", "reassigned", "details_added"]
 
 
 class TicketEvent(BaseModel):

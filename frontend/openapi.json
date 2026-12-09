@@ -35,6 +35,29 @@
         "title": "DayCount",
         "type": "object"
       },
+      "DetailsIn": {
+        "description": "The student's one answer to the follow-up question (with the code, so only they can).",
+        "properties": {
+          "code": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "text"
+        ],
+        "title": "DetailsIn",
+        "type": "object"
+      },
       "FeedbackIn": {
         "properties": {
           "code": {
@@ -442,6 +465,17 @@
             "title": "Demo",
             "type": "boolean"
           },
+          "details": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Details"
+          },
           "draft": {
             "title": "Draft",
             "type": "string"
@@ -475,6 +509,11 @@
               }
             ],
             "title": "Final Reply"
+          },
+          "follow_up": {
+            "default": "",
+            "title": "Follow Up",
+            "type": "string"
           },
           "general_help": {
             "title": "General Help",
@@ -645,7 +684,8 @@
               "created",
               "human_requested",
               "replied",
-              "reassigned"
+              "reassigned",
+              "details_added"
             ],
             "title": "Kind",
             "type": "string"
@@ -746,6 +786,17 @@
           "first_help": {
             "title": "First Help",
             "type": "boolean"
+          },
+          "follow_up": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Follow Up"
           },
           "general_help": {
             "anyOf": [
@@ -851,6 +902,7 @@
           "reply",
           "sources",
           "general_help",
+          "follow_up",
           "emergency",
           "access_code",
           "reasons",
@@ -1499,6 +1551,62 @@
           }
         },
         "summary": "Lookup Ticket"
+      }
+    },
+    "/api/tickets/{ticket_id}/details": {
+      "post": {
+        "description": "The student answers the assistant's question on a vague ticket, once (docs/decisions/0023).\nA model run, so it has the same limits as a new ticket.",
+        "operationId": "add_details",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ticket_id",
+            "required": true,
+            "schema": {
+              "title": "Ticket Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DetailsIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Unknown ticket or wrong code."
+          },
+          "409": {
+            "description": "The ticket takes no (more) details."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Add Details"
       }
     },
     "/api/tickets/{ticket_id}/feedback": {

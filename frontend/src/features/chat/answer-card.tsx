@@ -18,6 +18,7 @@ import type { StoredSource, TicketOut } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { AskSpecialist } from "./ask-specialist";
 import { DecisionTrace } from "./decision-trace";
+import { FollowUp } from "./follow-up";
 
 /** Thumbs up / down, saved with the ticket's secret code (the last choice counts). */
 function FeedbackButtons({ result }: { result: TicketOut }) {
@@ -181,7 +182,13 @@ function OfficeContactLinks({ contact }: { contact: TicketOut["office_contact"] 
   );
 }
 
-function ForwardedCard({ result }: { result: TicketOut }) {
+function ForwardedCard({
+  result,
+  onAnswered,
+}: {
+  result: TicketOut;
+  onAnswered: (next: TicketOut) => void;
+}) {
   const { t } = usePreferences();
   const official = result.first_help ? result.reply : null; // passed decision.show_first_help
   const answered = Boolean(official || result.general_help);
@@ -197,6 +204,14 @@ function ForwardedCard({ result }: { result: TicketOut }) {
         </div>
       )}
       {result.general_help && <GeneralHelp text={result.general_help} />}
+      {result.follow_up && (
+        <FollowUp
+          ticketId={result.ticket_id}
+          code={result.access_code}
+          question={result.follow_up}
+          onAnswered={onAnswered}
+        />
+      )}
       {answered ? (
         <div className="flex justify-end">
           <FeedbackButtons result={result} />
@@ -236,12 +251,18 @@ function ForwardedCard({ result }: { result: TicketOut }) {
   );
 }
 
-export function AnswerCard({ result }: { result: TicketOut }) {
+export function AnswerCard({ result: first }: { result: TicketOut }) {
+  // Replaced once if the student answers the follow-up question (same ticket, ADR 0023).
+  const [result, setResult] = useState(first);
   return (
     <div className="space-y-3">
       {result.emergency && <EmergencyBanner />}
       <div className="rounded-2xl border bg-card p-4 shadow-sm sm:p-5">
-        {result.auto_send ? <AnsweredCard result={result} /> : <ForwardedCard result={result} />}
+        {result.auto_send ? (
+          <AnsweredCard result={result} />
+        ) : (
+          <ForwardedCard result={result} onAnswered={setResult} />
+        )}
       </div>
     </div>
   );

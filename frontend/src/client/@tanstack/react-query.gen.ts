@@ -3,8 +3,8 @@
 import { type DefaultError, queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
-import { askForAPerson, createTicket, demoLogIn, giveFeedback, health, logIn, loginOptions, logOut, lookupTicket, me, type Options, staffGet, staffHistory, staffInsights, staffList, staffReassign, staffReply } from '../sdk.gen';
-import type { AskForAPersonData, AskForAPersonError, AskForAPersonResponse, CreateTicketData, CreateTicketError, CreateTicketResponse, DemoLogInData, DemoLogInResponse, GiveFeedbackData, GiveFeedbackError, GiveFeedbackResponse, HealthData, HealthResponse, LogInData, LogInError, LoginOptionsData, LoginOptionsResponse, LogInResponse, LogOutData, LogOutResponse, LookupTicketData, LookupTicketError, LookupTicketResponse, MeData, MeResponse, StaffGetData, StaffGetError, StaffGetResponse, StaffHistoryData, StaffHistoryError, StaffHistoryResponse, StaffInsightsData, StaffInsightsResponse, StaffListData, StaffListError, StaffListResponse, StaffReassignData, StaffReassignError, StaffReassignResponse, StaffReplyData, StaffReplyError, StaffReplyResponse } from '../types.gen';
+import { addDetails, askForAPerson, createTicket, demoLogIn, giveFeedback, health, logIn, loginOptions, logOut, lookupTicket, me, type Options, staffGet, staffHistory, staffInsights, staffList, staffReassign, staffReply } from '../sdk.gen';
+import type { AddDetailsData, AddDetailsError, AddDetailsResponse, AskForAPersonData, AskForAPersonError, AskForAPersonResponse, CreateTicketData, CreateTicketError, CreateTicketResponse, DemoLogInData, DemoLogInResponse, GiveFeedbackData, GiveFeedbackError, GiveFeedbackResponse, HealthData, HealthResponse, LogInData, LogInError, LoginOptionsData, LoginOptionsResponse, LogInResponse, LogOutData, LogOutResponse, LookupTicketData, LookupTicketError, LookupTicketResponse, MeData, MeResponse, StaffGetData, StaffGetError, StaffGetResponse, StaffHistoryData, StaffHistoryError, StaffHistoryResponse, StaffInsightsData, StaffInsightsResponse, StaffListData, StaffListError, StaffListResponse, StaffReassignData, StaffReassignError, StaffReassignResponse, StaffReplyData, StaffReplyError, StaffReplyResponse } from '../types.gen';
 
 /**
  * Demo Log In
@@ -297,6 +297,26 @@ export const lookupTicketMutation = (options?: Partial<Options<LookupTicketData>
     const mutationOptions: UseMutationOptions<LookupTicketResponse, LookupTicketError, Options<LookupTicketData>> = {
         mutationFn: async (fnOptions) => {
             const { data } = await lookupTicket({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Add Details
+ *
+ * The student answers the assistant's question on a vague ticket, once (docs/decisions/0023).
+ * A model run, so it has the same limits as a new ticket.
+ */
+export const addDetailsMutation = (options?: Partial<Options<AddDetailsData>>): UseMutationOptions<AddDetailsResponse, AddDetailsError, Options<AddDetailsData>> => {
+    const mutationOptions: UseMutationOptions<AddDetailsResponse, AddDetailsError, Options<AddDetailsData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await addDetails({
                 ...options,
                 ...fnOptions,
                 throwOnError: true

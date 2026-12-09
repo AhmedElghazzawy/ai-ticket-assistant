@@ -12,7 +12,7 @@ from typing import Any
 
 from helpdesk.ai.gemini import GeminiProvider
 from helpdesk.core.paths import EVAL_DIR
-from helpdesk.domain.decision import show_first_help, show_general_help
+from helpdesk.domain.decision import can_add_details, show_first_help, show_general_help
 from helpdesk.domain.grounding import is_grounded
 from helpdesk.domain.tickets import DATASETS, TICKETS_PATH, Ticket, load_tickets
 from helpdesk.evals.copying import copy_rate
@@ -76,6 +76,8 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "mostly_copied": f"{copied}/{len(cited)} cited replies were mostly pasted from the rules",
         "mostly_copied_ci": wilson_interval(copied, len(cited)),
         # Stopped by the contact-fact check; read each one: a real catch, or a false alarm?
+        # Shown follow-up questions (ADR 0023): read them, they are AI text the student sees.
+        "asked_back": [r["id"] for r in rows if r["follow_up"]],
         "unverified_fact": [
             r["id"] for r in rows if any(x["code"] == "unverified_fact" for x in r["reasons"])
         ],
@@ -123,6 +125,10 @@ def run(dataset: str, model: str | None = None) -> None:
                 "reply": r.answer.reply,
                 # Only what the student really sees (decision.show_general_help).
                 "general_help": r.answer.general_help if show_general_help(r.decision) else "",
+                # Only a question the student would see (decision.can_add_details).
+                "follow_up": r.answer.follow_up
+                if can_add_details(r.decision, r.answer.follow_up, details_added=False)
+                else "",
                 "evidence": r.answer.evidence,
                 "grounded": is_grounded(r.answer.evidence, [c.text for _, c in r.hits]),
                 "copy_rate": round(copy_rate(r.answer.reply, [c.text for _, c in r.hits]), 3),

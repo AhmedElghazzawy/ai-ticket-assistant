@@ -29,6 +29,22 @@ export type DayCount = {
 };
 
 /**
+ * DetailsIn
+ *
+ * The student's one answer to the follow-up question (with the code, so only they can).
+ */
+export type DetailsIn = {
+    /**
+     * Code
+     */
+    code: string;
+    /**
+     * Text
+     */
+    text: string;
+};
+
+/**
  * FeedbackIn
  */
 export type FeedbackIn = {
@@ -300,6 +316,10 @@ export type StoredTicket = {
      */
     demo: boolean;
     /**
+     * Details
+     */
+    details?: string | null;
+    /**
      * Draft
      */
     draft: string;
@@ -315,6 +335,10 @@ export type StoredTicket = {
      * Final Reply
      */
     final_reply: string | null;
+    /**
+     * Follow Up
+     */
+    follow_up?: string;
     /**
      * General Help
      */
@@ -382,7 +406,7 @@ export type TicketEvent = {
     /**
      * Kind
      */
-    kind: 'created' | 'human_requested' | 'replied' | 'reassigned';
+    kind: 'created' | 'human_requested' | 'replied' | 'reassigned' | 'details_added';
     /**
      * Staff Name
      */
@@ -435,6 +459,10 @@ export type TicketOut = {
      * First Help
      */
     first_help: boolean;
+    /**
+     * Follow Up
+     */
+    follow_up: string | null;
     /**
      * General Help
      */
@@ -886,6 +914,44 @@ export type LookupTicketResponses = {
 };
 
 export type LookupTicketResponse = LookupTicketResponses[keyof LookupTicketResponses];
+
+export type AddDetailsData = {
+    body: DetailsIn;
+    path: {
+        /**
+         * Ticket Id
+         */
+        ticket_id: number;
+    };
+    query?: never;
+    url: '/api/tickets/{ticket_id}/details';
+};
+
+export type AddDetailsErrors = {
+    /**
+     * Unknown ticket or wrong code.
+     */
+    404: unknown;
+    /**
+     * The ticket takes no (more) details.
+     */
+    409: unknown;
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type AddDetailsError = AddDetailsErrors[keyof AddDetailsErrors];
+
+export type AddDetailsResponses = {
+    /**
+     * Successful Response
+     */
+    200: TicketOut;
+};
+
+export type AddDetailsResponse = AddDetailsResponses[keyof AddDetailsResponses];
 
 export type GiveFeedbackData = {
     body: FeedbackIn;

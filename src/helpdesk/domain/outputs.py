@@ -42,3 +42,9 @@ class Answer(BaseModel):
         description="General advice for the parts the rules do not answer, with no BŞEÜ-specific "
         "facts; an empty string if the rules answer everything. The page labels it as not official."
     )
+    follow_up: str = Field(
+        default="",
+        description="Only if the ticket is too vague to know the problem (no system, no error, no "
+        "question): one or two short questions asking exactly what is missing; otherwise an empty "
+        "string. The student can answer once, in the same ticket.",
+    )
