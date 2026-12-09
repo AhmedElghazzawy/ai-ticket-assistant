@@ -6,6 +6,8 @@ text: the answer step fences it, the decision checks quotes word for word and ne
 A slow or failing site never fails the ticket: it only means no pages."""
 
 import re
+import time
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from urllib.parse import quote
@@ -33,6 +35,7 @@ MAX_PAGE_CHARS = 3000  # a page's text in the prompt; long pages are mostly list
 MAX_BYTES = 2_000_000  # a bigger response is not a normal page: skipped
 # The whole site step must fit inside the answer's time budget (ADR 0018): about 2 x 4 s at most.
 TIMEOUT = httpx.Timeout(4.0)
+SECOND_TERM_BEFORE = 4.0  # seconds: after a slower first search, the second word is not tried
 SOURCE = "bilecik.edu.tr (web page, not checked by helpdesk staff)"
 
 TERM_CHARS = re.compile(r"[^\w\s-]")
@@ -141,7 +144,10 @@ def page_text(html: str) -> str:
 class SiteSearch:
     """(search words, office) -> up to MAX_PAGES pages as chunks with ids "web#1", "web#2"."""
 
-    def __init__(self, client: httpx.Client | None = None) -> None:
+    def __init__(
+        self, client: httpx.Client | None = None, clock: Callable[[], float] = time.monotonic
+    ) -> None:
+        self.clock = clock
         self.client = client or httpx.Client(
             base_url=BASE_URL,
             timeout=TIMEOUT,
@@ -152,10 +158,11 @@ class SiteSearch:
     def __call__(self, terms: list[str], office: OfficeId) -> list[Chunk]:
         subsite = SUBSITE_OF[office]
         links: list[tuple[str, str]] = []
+        start = self.clock()
         for term in [clean for t in terms if (clean := clean_term(t))][:MAX_TERMS]:
-            links = self._search(subsite, term)
-            if links:
+            if links or self.clock() - start > SECOND_TERM_BEFORE:
                 break
+            links = self._search(subsite, term)
         if not links:
             return []
         top = links[:MAX_PAGES]

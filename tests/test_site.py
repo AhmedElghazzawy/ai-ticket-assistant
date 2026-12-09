@@ -144,3 +144,18 @@ def test_every_office_has_a_site_to_search() -> None:
     from helpdesk.domain.offices import OfficeId
 
     assert set(site.SUBSITE_OF) == set(get_args(OfficeId))
+
+
+def test_a_slow_first_search_skips_the_second_word() -> None:
+    # The student is waiting: one slow search is enough time spent on the site (docs/decisions/0024).
+    now = [0.0]
+    calls: list[str] = []
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        calls.append(request.url.path)
+        now[0] += site.SECOND_TERM_BEFORE + 0.5  # this search took too long
+        return httpx.Response(200, text="<p>Sonuç yok</p>")
+
+    client = httpx.Client(transport=httpx.MockTransport(handle), base_url=site.BASE_URL)
+    assert SiteSearch(client, clock=lambda: now[0])(["hic", "yatay"], "fees") == []
+    assert calls == ["/ogrenciisleri/icerikara/hic"]
