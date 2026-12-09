@@ -28,6 +28,15 @@ Every individual change, with its reason and measured result, is in the engineer
   question's embedding has an 8 s limit (ADR 0018, replaces 0014 and 0015).
 
 ### Added
+- **Ask back on vague tickets**: for "help" or "obs calismiyor" the assistant asks one or two
+  questions; the student answers once and the answer runs in the same ticket; never on escalated and
+  urgent tickets (ADR 0023).
+- **Office contact on forwarded tickets**: the official phone and e-mail of the office, from code, not
+  from the model (ADR 0022).
+- **Checked help on non-urgent escalations**: escalated tickets that are not urgent get first and
+  general help when the checks pass; escalated and urgent tickets get none (ADR 0020).
+- **Stronger live model chain**: gemini-4-hydrogen first, gemini-3.8-flash next (ADR 0021, not yet
+  measured on the free tier); `--model` for the pipeline eval.
 - **"Send to a specialist"**: a student can send an automatic answer on to the right office with one
   click; staff see it marked, Insights count it (ADR 0016).
 - **Ticket history**: an append-only audit trail of who created, moved, requested or answered each
