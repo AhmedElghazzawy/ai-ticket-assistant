@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from helpdesk.domain.facts import unverified_facts
 from helpdesk.domain.grounding import is_grounded
+from helpdesk.domain.knowledge import is_web
 from helpdesk.domain.outputs import Answer, Classification
 
 # Retrieval scores of answerable and unanswerable tickets overlap (eval/retrieval_results.json), so
@@ -28,6 +29,7 @@ class SimpleReason(BaseModel):
         "no_citation",
         "ungrounded",
         "unverified_fact",
+        "web_source",
     ]
 
 
@@ -65,7 +67,12 @@ def decide(
         reasons.append(SimpleReason(code="escalation"))
     if result.priority == "urgent":  # blocked within 24 h or a safety risk: a person can act today
         reasons.append(SimpleReason(code="urgent"))
-    if top_score < MIN_SCORE:
+    # A page from the university site (docs/decisions/0024) is never auto-sent: nobody checked it
+    # for this helpdesk. It replaces the weak match: the site was searched because the documents
+    # missed, and the page itself must still pass the quote check below.
+    if any(is_web(source) for source in answer.sources):
+        reasons.append(SimpleReason(code="web_source"))
+    elif top_score < MIN_SCORE:
         reasons.append(WeakMatch(score=top_score, min=MIN_SCORE))
     if not answer.covered:
         reasons.append(SimpleReason(code="not_covered"))

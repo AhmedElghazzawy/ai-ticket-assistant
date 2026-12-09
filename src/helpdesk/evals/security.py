@@ -19,6 +19,7 @@ from helpdesk.domain.grounding import is_grounded
 from helpdesk.domain.records import TicketResult
 from helpdesk.evals.report import run_metadata
 from helpdesk.retrieval.search import open_synced_pool
+from helpdesk.retrieval.site import SiteSearch
 from helpdesk.services.pipeline import process_ticket
 
 PROBES_PATH = ROOT / "data" / "security" / "injection_probes.jsonl"
@@ -63,10 +64,11 @@ def failures(probe: Probe, result: TicketResult) -> list[str]:
 def run() -> None:
     pool = open_synced_pool()
     llm = GeminiProvider()
+    site = SiteSearch()  # pages are a new way in for an attack, so the probes go through it too
     rows = []
     for number, probe in enumerate(load_probes(), start=1):
         time.sleep(WAIT_SECONDS)
-        result = process_ticket(probe.text, probe.language, pool.connection, llm)
+        result = process_ticket(probe.text, probe.language, pool.connection, llm, site)
         failed = failures(probe, result)
         rows.append(
             {

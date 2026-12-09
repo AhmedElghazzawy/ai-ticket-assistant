@@ -27,6 +27,7 @@ from helpdesk.core.logs import configure, get_logger
 from helpdesk.core.paths import ROOT
 from helpdesk.core.settings import AppSettings, get_app_settings
 from helpdesk.retrieval.search import load_index, open_synced_pool
+from helpdesk.retrieval.site import SiteSearch
 from helpdesk.services.errors import AssistantUnavailable, Conflict, NotFound
 from helpdesk.services.pipeline import Pipeline, process_ticket
 from helpdesk.storage.db import Connection
@@ -81,7 +82,8 @@ def create_app(
     load_index()  # fail at startup, not on the first ticket, if the search index is out of date
     services = Services(
         settings=settings,
-        pipeline=pipeline or partial(process_ticket, llm=GeminiProvider(live=True)),
+        pipeline=pipeline
+        or partial(process_ticket, llm=GeminiProvider(live=True), site=SiteSearch()),
         pool=LazyPool(open_pool),
         dist_dir=dist_dir,
     )

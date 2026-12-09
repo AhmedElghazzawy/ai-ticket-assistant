@@ -113,3 +113,13 @@ def test_tickets_that_asked_back_are_listed() -> None:
         result_row("b", should=True, sent=True),
     ]
     assert summarize(rows)["asked_back"] == ["a"]
+
+
+def test_help_from_web_pages_is_listed() -> None:
+    # Read each one with its page: right page, right facts, no old date as this year's (ADR 0024).
+    rows = [
+        result_row("a", should=False, sent=False, first_help=True, sources=("web#1",)),
+        result_row("b", should=False, sent=False, first_help=False, sources=("web#1",)),
+        result_row("c", should=True, sent=True),
+    ]
+    assert summarize(rows)["web_help"] == ["a"]  # only what the student was shown

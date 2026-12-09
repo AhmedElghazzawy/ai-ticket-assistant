@@ -1,0 +1,146 @@
+"""Tests for reading the university site (docs/decisions/0024): a fake site, never the real one."""
+
+import httpx
+import pytest
+
+from helpdesk.retrieval import site
+from helpdesk.retrieval.site import SiteSearch, page_text, result_links
+
+RESULTS = """<div class="arama-sonuc-tablo">
+<a href="#">« Previous</a>
+<a href="/ogrenciisleri/Icerik/Yatay_Gecis_Kayit_Silme">Yatay geçiş ile kayıt silme</a>
+<a href="/ogrenciisleri/Icerik/Yatay_Gecis_Kayit_Silme">07 Şubat 2024</a>
+<a href="/ogrenciisleri/Icerik/Yatay_Gecis_Basvuru">Yatay geçiş başvurusu</a>
+<a href="https://evil.example.com/ogrenciisleri/Icerik/x">Fake page</a>
+<a href="/sks/Icerik/Burs">Another office's page</a>
+<a href="/ogrenciisleri/Icerik/Ucuncu">Third page</a>
+</div>"""
+
+PAGE = """<html><head><title>Öğrenci İşleri</title><script>var x = "menu";</script></head><body>
+<nav>Hakkımızda Misyon Vizyon</nav>
+<div class="col icerik-govde"><p>Yatay geçiş yaptığınız Üniversite <b>resmi yazıyı</b>
+iletir.</p><script>alert("no")</script><br><p>Kayıt silme işlemleriniz başlatılacaktır.</p></div>
+<footer>Adres ve telefon</footer></body></html>"""
+
+
+def test_results_keep_only_this_offices_pages_once_each() -> None:
+    assert result_links(RESULTS, "ogrenciisleri") == [
+        (
+            "https://bilecik.edu.tr/ogrenciisleri/Icerik/Yatay_Gecis_Kayit_Silme",
+            "Yatay geçiş ile kayıt silme",
+        ),
+        (
+            "https://bilecik.edu.tr/ogrenciisleri/Icerik/Yatay_Gecis_Basvuru",
+            "Yatay geçiş başvurusu",
+        ),
+        ("https://bilecik.edu.tr/ogrenciisleri/Icerik/Ucuncu", "Third page"),
+    ]
+
+
+def test_page_text_is_only_the_content_box() -> None:
+    text = page_text(PAGE)
+    assert "Kayıt silme işlemleriniz başlatılacaktır." in text
+    assert "resmi yazıyı iletir." in " ".join(text.split())  # inline tags do not split a sentence
+    assert "Misyon" not in text and "telefon" not in text  # menus and footer are not the answer
+    assert "alert" not in text and "menu" not in text  # scripts never
+
+
+def test_a_page_without_a_content_box_gives_no_text() -> None:
+    assert page_text("<html><body><p>Only a menu</p></body></html>") == ""
+
+
+def fake_site(handler: httpx.MockTransport) -> SiteSearch:
+    return SiteSearch(httpx.Client(transport=handler, base_url=site.BASE_URL))
+
+
+def serving(results: str = RESULTS, page: str = PAGE) -> tuple[httpx.MockTransport, list[str]]:
+    seen: list[str] = []
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        seen.append(f"{request.method} {request.url.path}")
+        if "/icerikara/" in request.url.path:
+            return httpx.Response(200, text=results)
+        return httpx.Response(200, text=page)
+
+    return httpx.MockTransport(handle), seen
+
+
+def test_found_pages_become_chunks_with_web_ids() -> None:
+    transport, seen = serving()
+    chunks = fake_site(transport)(["yatay geçiş"], "student_affairs")
+    assert [c.id for c in chunks] == ["web#1", "web#2"]  # the top pages only
+    assert chunks[0].url == "https://bilecik.edu.tr/ogrenciisleri/Icerik/Yatay_Gecis_Kayit_Silme"
+    assert chunks[0].text.startswith("Yatay geçiş ile kayıt silme\n")  # the heading the page shows
+    assert "Kayıt silme işlemleriniz başlatılacaktır." in chunks[0].text
+    assert seen[0] == "POST /ogrenciisleri/icerikara/yatay geçiş"
+
+
+def test_the_next_search_word_is_tried_when_the_first_finds_nothing() -> None:
+    calls: list[str] = []
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        calls.append(request.url.path)
+        if request.url.path.endswith("/icerikara/hic"):
+            return httpx.Response(200, text="<p>Sonuç yok</p>")
+        return httpx.Response(200, text=RESULTS if "icerikara" in request.url.path else PAGE)
+
+    chunks = fake_site(httpx.MockTransport(handle))(["hic", "yatay"], "fees")
+    assert calls[:2] == ["/ogrenciisleri/icerikara/hic", "/ogrenciisleri/icerikara/yatay"]
+    assert len(chunks) == 2
+
+
+def test_no_search_words_means_no_request() -> None:
+    transport, seen = serving()
+    assert fake_site(transport)([], "it") == []
+    assert seen == []
+
+
+@pytest.mark.parametrize(
+    "failure",
+    [httpx.ConnectTimeout("slow"), httpx.ConnectError("down"), httpx.Response(500)],
+)
+def test_a_site_failure_means_no_pages_never_a_failed_ticket(
+    failure: Exception | httpx.Response,
+) -> None:
+    def handle(request: httpx.Request) -> httpx.Response:
+        if isinstance(failure, httpx.Response):
+            return failure
+        raise failure
+
+    assert fake_site(httpx.MockTransport(handle))(["yatay geçiş"], "student_affairs") == []
+
+
+def test_a_page_that_fails_is_skipped_and_the_other_is_kept() -> None:
+    def handle(request: httpx.Request) -> httpx.Response:
+        if "icerikara" in request.url.path:
+            return httpx.Response(200, text=RESULTS)
+        if request.url.path.endswith("Kayit_Silme"):
+            return httpx.Response(404)
+        return httpx.Response(200, text=PAGE)
+
+    chunks = fake_site(httpx.MockTransport(handle))(["yatay"], "student_affairs")
+    assert [c.url.rsplit("/", 1)[1] for c in chunks] == ["Yatay_Gecis_Basvuru"]
+    assert [c.id for c in chunks] == ["web#1"]
+
+
+def test_long_pages_are_cut() -> None:
+    long_page = PAGE.replace("Kayıt silme", "Uzun metin. " * 2000 + "Kayıt silme")
+    transport, _ = serving(page=long_page)
+    chunks = fake_site(transport)(["yatay"], "student_affairs")
+    assert len(chunks[0].text) <= site.MAX_PAGE_CHARS + 200
+
+
+def test_search_words_are_cleaned_before_the_request() -> None:
+    # They come from the model: no slashes or dots that change the address, and a sane length.
+    transport, seen = serving()
+    fake_site(transport)(["../../admin", "  "], "sks")
+    assert seen[0] == "POST /sks/icerikara/admin"
+    assert all("/../" not in path for path in seen)
+
+
+def test_every_office_has_a_site_to_search() -> None:
+    from typing import get_args
+
+    from helpdesk.domain.offices import OfficeId
+
+    assert set(site.SUBSITE_OF) == set(get_args(OfficeId))

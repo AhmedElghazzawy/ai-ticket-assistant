@@ -29,9 +29,9 @@ Playwright runs, 23 ADRs. Open stacked PRs, merge in this order: #19 → #20 →
    (`make eval SUITE=classifier MODEL=gemini-4-hydrogen`, then the pipeline with the same model).
    Missed escalations and the `urgent` label first. If Hydrogen misses an escalation or auto-sends
    unsafely, revert the chain order (ADR 0021).
-2. **Live search of bilecik.edu.tr (Option B), in progress:** when the documents miss, read a short list
-   of official university pages and cite only text checked word for word; ADR 0024 (prompt-injection
-   risk from web pages) and its own eval.
+2. **Live search of bilecik.edu.tr (Option B), built (PR #29, ADR 0024), not yet measured:** dev
+   pipeline and security evals after the quota reset, then the classifier eval (its prompt gained
+   `search_terms`). Read every `web_help` ticket with its page: right page, no old date as this year's.
 3. **More official documents (Option A):** still without an official source: Office 365, MATLAB and
    licensed software, two-factor login, phishing reports, scholarship and part-time pay dates, weekend
    shuttle, lost and found ([knowledge_gaps.md](knowledge_gaps.md)). Only text read from bilecik.edu.tr.

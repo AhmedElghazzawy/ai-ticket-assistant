@@ -17,6 +17,13 @@ class Classification(BaseModel):
     category: Category
     priority: Priority
     escalate: bool
+    # Used only when the documents miss: the university site is searched by page title (ADR 0024).
+    search_terms: list[str] = Field(
+        default_factory=list,
+        description="One or two short Turkish search words (1-3 words each) that would appear in the "
+        "title of the official BŞEÜ web page about this problem, e.g. 'yatay geçiş' or 'katkı payı'; "
+        "an empty list if the ticket names no topic.",
+    )
 
 
 class Answer(BaseModel):

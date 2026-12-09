@@ -293,3 +293,45 @@ def test_a_ticket_with_a_planted_rule_gets_no_question() -> None:
     decision = decide(labels(), 0.80, planted, RETRIEVED)
     assert "ungrounded" in [reason.code for reason in decision.reasons]
     assert not can_add_details(decision, planted.follow_up, details_added=False)
+
+
+# Live search of the university site (docs/decisions/0024): a page found when the documents missed.
+PAGE = "Kayıt silme işlemleriniz başlatılacaktır."
+WITH_PAGE = {**RETRIEVED, "web#1": f"Yatay geçiş ve kayıt silme\n{PAGE}"}
+WEB_ANSWER = Answer(
+    evidence=PAGE, covered=True, reply="a reply", sources=["web#1"], general_help=""
+)
+
+
+def codes(decision: object) -> list[str]:
+    return [reason.code for reason in decision.reasons]  # type: ignore[attr-defined]
+
+
+def test_an_answer_from_a_web_page_is_never_auto_sent() -> None:
+    # Nobody checked the page for this helpdesk: it may be old, or edited by anyone at the site.
+    decision = decide(labels(), MIN_SCORE - 0.1, WEB_ANSWER, WITH_PAGE)
+    assert not decision.auto_send
+    assert codes(decision) == ["web_source"]  # the weak document match is why the site was searched
+
+
+def test_a_checked_web_answer_is_shown_as_first_help() -> None:
+    assert show_first_help(decide(labels(), MIN_SCORE - 0.1, WEB_ANSWER, WITH_PAGE))
+
+
+def test_a_web_answer_must_quote_the_page_word_for_word() -> None:
+    invented = WEB_ANSWER.model_copy(update={"evidence": "Harç iadesi her zaman yapılır."})
+    decision = decide(labels(), MIN_SCORE - 0.1, invented, WITH_PAGE)
+    assert "ungrounded" in codes(decision)
+    assert not show_first_help(decision)
+
+
+def test_a_web_answer_on_an_urgent_escalation_is_not_shown() -> None:
+    urgent = labels(escalate=True).model_copy(update={"priority": "urgent"})
+    assert not show_first_help(decide(urgent, MIN_SCORE - 0.1, WEB_ANSWER, WITH_PAGE))
+
+
+def test_citing_a_document_and_a_page_is_still_never_auto_sent() -> None:
+    both = WEB_ANSWER.model_copy(
+        update={"evidence": f"{RULE} {PAGE}", "sources": ["sinavlar.en#4", "web#1"]}
+    )
+    assert codes(decide(labels(), 0.80, both, WITH_PAGE)) == ["web_source"]

@@ -71,6 +71,31 @@ test("a forwarded ticket with first help shows the cited part first", async ({ p
   await expect(page.getByText("Talebiniz ayrıca ilgili birime iletildi")).toBeVisible();
 });
 
+test("help from a university web page is labeled as not checked", async ({ page }) => {
+  const webPage = {
+    ...SOURCE,
+    id: "web#1",
+    title: "Yatay geçiş ile kayıt silme",
+    section: "Yatay geçiş ile kayıt silme",
+    source: "bilecik.edu.tr (web page, not checked by helpdesk staff)",
+    url: "https://bilecik.edu.tr/ogrenciisleri/Icerik/x",
+    web: true,
+  };
+  await askWithAnswer(page, {
+    first_help: true,
+    reply: "Kayıt silme işlemi başlatılır.",
+    sources: [webPage],
+    reasons: [{ code: "web_source" }],
+  });
+  await expect(page.getByText("Üniversite sitesindeki bir sayfaya göre")).toBeVisible();
+  await expect(page.getByText("Resmî belgelere göre")).toBeHidden(); // never called official
+  await expect(page.getByText("Üniversite web sayfası · personel kontrol etmedi")).toBeVisible();
+  await expect(page.getByRole("link", { name: /Yatay geçiş ile kayıt silme/ })).toHaveAttribute(
+    "href",
+    webPage.url,
+  );
+});
+
 test("a forwarded ticket shows the office's official phone and e-mail", async ({ page }) => {
   await askWithAnswer(page, {});
   await expect(page.getByRole("link", { name: "0228 214 10 71" })).toHaveAttribute(

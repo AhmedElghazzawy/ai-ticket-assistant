@@ -226,7 +226,7 @@ export type SimpleReason = {
     /**
      * Code
      */
-    code: 'category_other' | 'escalation' | 'urgent' | 'not_covered' | 'no_citation' | 'ungrounded' | 'unverified_fact';
+    code: 'category_other' | 'escalation' | 'urgent' | 'not_covered' | 'no_citation' | 'ungrounded' | 'unverified_fact' | 'web_source';
 };
 
 /**
@@ -283,6 +283,10 @@ export type StoredSource = {
      * Url
      */
     url: string;
+    /**
+     * Web
+     */
+    web?: boolean;
 };
 
 /**
