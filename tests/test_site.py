@@ -2,6 +2,7 @@
 
 import httpx
 import pytest
+from structlog.testing import capture_logs
 
 from helpdesk.retrieval import site
 from helpdesk.retrieval.site import SiteSearch, page_text, result_links
@@ -87,6 +88,23 @@ def test_the_next_search_word_is_tried_when_the_first_finds_nothing() -> None:
     chunks = fake_site(httpx.MockTransport(handle))(["hic", "yatay"], "fees")
     assert calls[:2] == ["/ogrenciisleri/icerikara/hic", "/ogrenciisleri/icerikara/yatay"]
     assert len(chunks) == 2
+
+
+def test_a_search_that_finds_nothing_is_logged_too() -> None:
+    # Without this, "no page" in an eval could mean no search words or nothing found (2026-12-11).
+    transport, _ = serving(results="<p>Sonuç yok</p>")
+    with capture_logs() as logs:
+        assert fake_site(transport)(["vpn"], "it") == []
+    assert logs == [
+        {
+            "event": "site_searched",
+            "site": "bilgiislem",
+            "found": 0,
+            "read": 0,
+            "log_level": "info",
+            "module": "helpdesk.retrieval.site",
+        }
+    ]  # never the search words
 
 
 def test_no_search_words_means_no_request() -> None:

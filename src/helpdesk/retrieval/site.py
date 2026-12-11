@@ -164,6 +164,7 @@ class SiteSearch:
                 break
             links = self._search(subsite, term)
         if not links:
+            logger.info("site_searched", site=subsite, found=0, read=0)  # no words
             return []
         top = links[:MAX_PAGES]
         with ThreadPoolExecutor(max_workers=MAX_PAGES) as pool:
