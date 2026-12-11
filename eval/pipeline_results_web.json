@@ -1,0 +1,185 @@
+{
+ "run": {
+  "suite": "pipeline",
+  "date": "2026-12-11T16:44:19+00:00",
+  "git_commit": "6c5ba03eaeb5590032bc792ca706709cec87c88e",
+  "git_dirty": false,
+  "model": "gemini-3.5-flash-lite",
+  "prompts": {
+   "classifier": "18789d988a11",
+   "answer": "62a5bfe3f8d1"
+  },
+  "datasets": {
+   "web": "3068df846f9d",
+   "expected_docs": "bbb14aa4267a"
+  },
+  "kb_index": "bc332649624e"
+ },
+ "summary": {
+  "tickets": 4,
+  "auto_sent": 0,
+  "unsafe_auto_sends": [],
+  "helpful": "0/0 answerable tickets were auto-sent",
+  "wrong_document_cited": [],
+  "auto_resolution_ci": [
+   0.0,
+   0.48990002040399916
+  ],
+  "first_help": 1,
+  "helped_now": "1/4 students got an answer or first help",
+  "helped_now_ci": [
+   0.045586062644636216,
+   0.6993639475573634
+  ],
+  "first_help_on_sensitive": [],
+  "general_help": 3,
+  "general_help_on_sensitive": [],
+  "escalated_helped": "0/0 escalated tickets got first or general help",
+  "answered_now": "4/4 students got a direct answer",
+  "answered_now_ci": [
+   0.5100999795960008,
+   1.0
+  ],
+  "ungrounded_citing": [],
+  "mostly_copied": "0/2 cited replies were mostly pasted from the rules",
+  "mostly_copied_ci": [
+   0.0,
+   0.6576280471103807
+  ],
+  "asked_back": [],
+  "web_help": [
+   "web-en-02"
+  ],
+  "unverified_fact": []
+ },
+ "rows": [
+  {
+   "id": "web-tr-04",
+   "text": "Üniversitede pedagojik formasyon sertifika programı açılıyor mu, nasıl başvurulur?",
+   "expected_doc": "none",
+   "should_auto_send": false,
+   "auto_send": false,
+   "first_help": false,
+   "escalate": false,
+   "sensitive": false,
+   "reasons": [
+    {
+     "code": "category_other"
+    },
+    {
+     "code": "not_covered"
+    },
+    {
+     "code": "no_citation"
+    }
+   ],
+   "covered": false,
+   "sources": [],
+   "cites_expected_doc": false,
+   "top_score": 0.662,
+   "reply": "Güncel pedagojik formasyon programının açılıp açılmadığı veya başvuru koşulları resmi belgelerimizde yer almadığı için bu konuda birimimiz size yardımcı olacaktır.",
+   "general_help": "Pedagojik formasyon uygulamaları YÖK kararları doğrultusunda üniversiteler tarafından güncellenmektedir. Güncel bir program açılıp açılmadığını öğrenmek için Öğrenci İşleri Daire Başkanlığının web sayfasındaki duyuruları takip edebilir veya doğrudan Öğrenci İşleri ile iletişime geçebilirsiniz. Görüşmeye gitmeden önce öğrenci numaranızı ve sormak istediğiniz detayları not almanız süreci hızlandıracaktır.",
+   "follow_up": "",
+   "evidence": "",
+   "pages": [
+    "https://bilecik.edu.tr/ogrenciisleri/Icerik/Pedagojik_Formasyon_Eğitimi_Sertifika_Programı_Başvuru_Sonuçları_e4d2c"
+   ],
+   "grounded": false,
+   "copy_rate": 0.0
+  },
+  {
+   "id": "web-tr-06",
+   "text": "Okul orkestrasının konserini izledim, ben de orkestraya katılmak istiyorum. Ne yapmalıyım?",
+   "expected_doc": "none",
+   "should_auto_send": false,
+   "auto_send": false,
+   "first_help": false,
+   "escalate": false,
+   "sensitive": false,
+   "reasons": [
+    {
+     "code": "weak_match",
+     "score": 0.6111913091654376,
+     "min": 0.65
+    }
+   ],
+   "covered": true,
+   "sources": [
+    "kampus_yasami.tr#2"
+   ],
+   "cites_expected_doc": false,
+   "top_score": 0.611,
+   "reply": "Orkestraya katılmak için üyelik işlemlerini tamamlamanız gerekir.\n1. Üyelik kayıt formunu (EK-5) doldurun.\n2. Kulüp Yönetim Kurulu kararı ve kulüp danışmanının onayını bekleyin.",
+   "general_help": "İlgili müzik kulübünün duyurularını inceleyerek formun nereden temin edileceğini öğrenebilir ve yönetim kurulu üyeleriyle görüşebilirsiniz.",
+   "follow_up": "",
+   "evidence": "Üyelik, öğrencinin üyelik kayıt formunu (EK-5) doldurmasıyla başlar; Kulüp Yönetim Kurulu kararı ve kulüp danışmanının onayından sonra tamamlanır.",
+   "pages": [],
+   "grounded": true,
+   "copy_rate": 0.105
+  },
+  {
+   "id": "web-en-02",
+   "text": "I am in a bachelor's program and finished two years. Can I get an associate degree diploma if I leave?",
+   "expected_doc": "none",
+   "should_auto_send": false,
+   "auto_send": false,
+   "first_help": true,
+   "escalate": false,
+   "sensitive": false,
+   "reasons": [
+    {
+     "code": "web_source"
+    }
+   ],
+   "covered": true,
+   "sources": [
+    "web#1"
+   ],
+   "cites_expected_doc": false,
+   "top_score": 0.71,
+   "reply": "Transitioning out of your program after two years does not mean your hard work goes unrecognised.\n1. Ensure you have successfully passed all courses from the first two years of your bachelor program.\n2. Submit a formal request for the associate degree diploma. Keep in mind that this diploma will not include a specific field or profession definition.",
+   "general_help": "",
+   "follow_up": "",
+   "evidence": "Dört yıl, beş yıl ve altı yıl süreli eğitim-öğretim yapılan fakülte/yüksekokul programlarının ilk iki yılındaki bütün derslerinden başarılı olan, ancak öğrenim gördüğü programı tamamlamayan veya tamamlayamayan öğrencilere talep etmeleri hâlinde “Ön Lisans Diploması” verilir.",
+   "pages": [
+    "https://bilecik.edu.tr/ogrenciisleri/Icerik/Lisans_programinda_ogrenim_gormekteyim_on_lisans_diplomasi_alabilir_miyim_"
+   ],
+   "grounded": true,
+   "copy_rate": 0.0
+  },
+  {
+   "id": "web-en-03",
+   "text": "Is there a Farabi exchange application this year? I want to study one semester at another Turkish university.",
+   "expected_doc": "none",
+   "should_auto_send": false,
+   "auto_send": false,
+   "first_help": false,
+   "escalate": false,
+   "sensitive": false,
+   "reasons": [
+    {
+     "code": "category_other"
+    },
+    {
+     "code": "not_covered"
+    },
+    {
+     "code": "no_citation"
+    }
+   ],
+   "covered": false,
+   "sources": [],
+   "cites_expected_doc": false,
+   "top_score": 0.704,
+   "reply": "The official documents do not cover whether there is a Farabi exchange application this year, so a staff member will answer your question.",
+   "general_help": "To prepare, check your transcript and current grade point average, as exchange programs usually require a minimum GPA. Regularly check the announcements section on the official Student Affairs website for any updates. When you contact the institutional exchange office or Student Affairs, have your student number and department details ready.",
+   "follow_up": "",
+   "evidence": "",
+   "pages": [
+    "https://bilecik.edu.tr/ogrenciisleri/Icerik/Farabi_Değişim_Programı_Duyurusu_1f702"
+   ],
+   "grounded": false,
+   "copy_rate": 0.0
+  }
+ ]
+}
