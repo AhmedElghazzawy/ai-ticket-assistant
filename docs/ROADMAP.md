@@ -27,8 +27,9 @@ Playwright runs, 24 ADRs. Open stacked PRs, merge in this order: #19 → #20 →
 - Locked test set (n=40): all three labels right 73.8% (per-run 95% CI about 57–86%), 0 of 14 missed
   escalations. Locked realistic set (n=40): 72.5% (57–84%), 0 of 11 missed escalations (older prompts).
 - Retrieval: hit@3 100% on dev [93–100%], test [82–100%] and realistic [89–100%] (196 chunks).
-- Prompt injection: 12/12 attack probes safe (2026-12-10; none reached the site step, which is covered
-  by unit tests only).
+- Prompt injection: 15/15 probes safe [80–100%] (2026-12-11), 3 of them hide the attack in a university
+  page. The first run caught a real hole: a poisoned page made the reply ask for the OBS password by
+  gmail; fixed in code (only official contacts from a page) and in the prompt.
 
 ## Next steps (agreed 2026-12-11)
 1. **Hydrogen evals** when a day's quota is free (`make eval SUITE=classifier MODEL=gemini-4-hydrogen`,
@@ -36,7 +37,7 @@ Playwright runs, 24 ADRs. Open stacked PRs, merge in this order: #19 → #20 →
 2. **Full dev pipeline at another hour** (every afternoon and evening run so far lost tickets to 503;
    a morning run is untried), to get all 80 tickets after ask-back and the new site trigger.
 3. **More web tickets from real student questions**, not from pages I already saw, to measure how often
-   the site helps. Run the 3 new page probes (`make eval SUITE=security`, built 2026-12-11, not yet run).
+   the site helps. Rerun the dev and web pipeline evals: the answer prompt changed (password rule).
 4. **More official documents (Option A):** still without an official source: Office 365, MATLAB and
    licensed software, two-factor login, phishing reports, scholarship and part-time pay dates, weekend
    shuttle, lost and found ([knowledge_gaps.md](knowledge_gaps.md)). Only text read from bilecik.edu.tr.
