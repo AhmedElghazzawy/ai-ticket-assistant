@@ -11,6 +11,7 @@ Evals make real, paid Gemini calls. Run one only when the user asks, and say how
 | Name | File | Use |
 |---|---|---|
 | dev | data/tickets/tickets.jsonl | Tuning prompts and reading mistakes |
+| web | data/tickets/web_tickets.jsonl | Dev questions answered only on bilecik.edu.tr (site search, ADR 0024) |
 | test | data/tickets/test_tickets.jsonl | LOCKED: final score only, never tune on it |
 | realistic | data/tickets/realistic_tickets.jsonl | LOCKED realistic set: final score only |
 
