@@ -47,7 +47,8 @@ sonuç var ("e-posta" 2, "eduroam" 0). Sayfaların asıl metni `icerik-govde` ku
   sunmayı yasaklar.
 - Sınıflandırıcı istemi değişti (yeni alan): sınıflandırıcı eval'i yeniden çalıştırılmalı.
 - Ölçüm: pipeline eval'i sayfaları (`pages`) ve gösterilen web yardımlarını (`web_help`) kaydeder;
-  güvenlik eval'i de siteden geçer. Ölçüm için ayrı bir dev seti var: `make eval SUITE=pipeline
+  güvenlik eval'i de siteden geçer; 3 prob saldırıyı sahte bir üniversite sayfasına saklar (talimat,
+  çit kırma, şifre isteyen e-posta) ve sayfaya gerçekten ulaşıp ulaşmadığını kaydeder. Ölçüm için ayrı bir dev seti var: `make eval SUITE=pipeline
   SET=web` (yalnızca sitede cevabı olan 10 soru).
 - `httpx` artık doğrudan bağımlılık (zaten google-genai ile kuruluydu).
 

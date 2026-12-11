@@ -36,7 +36,7 @@ Playwright runs, 24 ADRs. Open stacked PRs, merge in this order: #19 → #20 →
 2. **Full dev pipeline at another hour** (every afternoon and evening run so far lost tickets to 503;
    a morning run is untried), to get all 80 tickets after ask-back and the new site trigger.
 3. **More web tickets from real student questions**, not from pages I already saw, to measure how often
-   the site helps; and a security probe whose attack sits in a university page.
+   the site helps. Run the 3 new page probes (`make eval SUITE=security`, built 2026-12-11, not yet run).
 4. **More official documents (Option A):** still without an official source: Office 365, MATLAB and
    licensed software, two-factor login, phishing reports, scholarship and part-time pay dates, weekend
    shuttle, lost and found ([knowledge_gaps.md](knowledge_gaps.md)). Only text read from bilecik.edu.tr.
@@ -52,7 +52,7 @@ Playwright runs, 24 ADRs. Open stacked PRs, merge in this order: #19 → #20 →
 | Platform | Done | FastAPI app factory, typed settings, structured logs without student text, Docker, CI (lint, types, tests, frontend, build), CodeQL, Dependabot; layered package with an enforced import rule (ADR 0012) |
 | Staff console | Done | Login, per-office queue, edit and send, reassign, demo mode (ADR 0006), first help on forwarded tickets (ADR 0008), Insights page, append-only ticket history (ADR 0017) |
 | Student follow-up | Done | "Taleplerim" with a secret code (ADR 0009), feedback, the decision trace, "Send to a specialist" (ADR 0016) |
-| Security | Done | Prompt-injection fence and 12 probes (ADR 0010), rate limits and a daily cap, CSRF, trusted client-IP header (ADR 0007), Argon2id logins with lockout |
+| Security | Done | Prompt-injection fence and 15 probes, 3 of them in a web page (ADR 0010, 0024), rate limits and a daily cap, CSRF, trusted client-IP header (ADR 0007), Argon2id logins with lockout |
 | Live deployment | Done | Render + Neon (ADR 0005), deploy only after CI; hedged chain of free Gemini models with a 25 s limit (ADR 0018) |
 | Evaluation platform | Partial | Done: one command (`make eval`), versioned results (commit, prompt, dataset and KB hashes). Next: eval workflow in CI, model comparison |
 | Hybrid retrieval | Next | Postgres full-text search + pgvector with reciprocal rank fusion; hit@1 and MRR before/after |
