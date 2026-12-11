@@ -2,12 +2,12 @@
 
 import contextvars
 from collections.abc import Callable
-from concurrent.futures import Future, ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor
 
 from helpdesk.ai.answer import draft_answer
 from helpdesk.ai.classifier import classify
 from helpdesk.ai.provider import LLMProvider
-from helpdesk.domain.decision import MIN_SCORE, decide
+from helpdesk.domain.decision import decide
 from helpdesk.domain.knowledge import Chunk
 from helpdesk.domain.offices import OFFICE_OF, OfficeId
 from helpdesk.domain.outputs import Classification
@@ -33,26 +33,27 @@ def process_ticket(
 ) -> TicketResult:
     """Run every step. The draft is always made: if a human takes over, they get it as a starting point.
     The answer does not need the labels, so the classifier runs at the same time as search + answer:
-    the student waits for the slower of the two model calls, not for both. Only when the documents
-    miss does the answer wait for the labels, to search the university site (docs/decisions/0024)."""
+    the student waits for the slower of the two model calls, not for both. Only when the answer says
+    the documents do not cover the question is the office's site searched and the answer written
+    again with its pages (docs/decisions/0024): one more model call, for those tickets only."""
     with ThreadPoolExecutor(max_workers=1) as worker:
         # A copy of this request's context, so the classifier's logs keep the request_id.
         labels = worker.submit(contextvars.copy_context().run, classify, ticket, llm)
         hits = search(ticket, database, language=language)
-        if site is not None and hits[0][0] < MIN_SCORE:
-            hits = hits + with_site_pages(labels, site)
         answer = draft_answer(ticket, [chunk for _, chunk in hits], language, llm)
         classification = labels.result()  # re-raises the classifier's error, if it failed
+    if site is not None and not answer.covered and (pages := site_pages(classification, site)):
+        hits = hits + pages
+        answer = draft_answer(ticket, [chunk for _, chunk in hits], language, llm)
     decision = decide(
         classification, hits[0][0], answer, {chunk.id: chunk.text for _, chunk in hits}
     )
     return TicketResult(classification=classification, hits=hits, answer=answer, decision=decision)
 
 
-def with_site_pages(labels: "Future[Classification]", site: SiteLookup) -> Hits:
+def site_pages(classification: Classification, site: SiteLookup) -> Hits:
     """Pages from the office's site, scored 0: the documents' best score still decides "weak match".
     Never for an escalated and urgent ticket: only a person answers those (docs/decisions/0020)."""
-    classification = labels.result()
     if classification.escalate and classification.priority == "urgent":
         return []
     if not classification.search_terms:

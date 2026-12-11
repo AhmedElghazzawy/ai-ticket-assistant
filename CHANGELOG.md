@@ -28,8 +28,8 @@ Every individual change, with its reason and measured result, is in the engineer
   question's embedding has an 8 s limit (ADR 0018, replaces 0014 and 0015).
 
 ### Added
-- **Live search of the university site**: when no document matches well, the office's own pages on
-  bilecik.edu.tr are searched and read (at most 2); an answer quoting a page word for word is shown as
+- **Live search of the university site**: when the answer says no document covers the question, the office's own pages on
+  bilecik.edu.tr are searched and read (at most 2) and the answer is written again with them; an answer quoting a page word for word is shown as
   first help labeled "not checked by staff", never auto-sent; page text is fenced as untrusted data
   (ADR 0024).
 - **Ask back on vague tickets**: for "help" or "obs calismiyor" the assistant asks one or two

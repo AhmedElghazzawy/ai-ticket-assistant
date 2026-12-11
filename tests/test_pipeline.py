@@ -85,11 +85,19 @@ def test_the_classifier_logs_keep_the_request_id() -> None:
     assert seen == ["req-1", "req-1"]  # the classifier and the answer call
 
 
-# Live search of the university site when the documents miss (docs/decisions/0024).
+# Live search of the university site when the documents do not cover the question (ADR 0024).
 PAGE_CHUNK = CHUNK.model_copy(
     update={"id": "web#1", "doc": "web", "text": "Yatay geçiş\nKayıt silme başlatılır."}
 )
 SEARCHING = LABELS.model_copy(update={"search_terms": ["yatay geçiş"]})
+UNCOVERED = Answer(evidence="", covered=False, reply="Bilmiyorum.", sources=[], general_help="")
+FROM_PAGE = Answer(
+    evidence="Kayıt silme başlatılır.",
+    covered=True,
+    reply="Silinir.",
+    sources=["web#1"],
+    general_help="",
+)
 
 
 class FakeSite:
@@ -102,40 +110,67 @@ class FakeSite:
         return self.pages
 
 
-def weak_search(monkeypatch: pytest.MonkeyPatch) -> None:
+class TwoAnswersLLM(FakeLLM):
+    """The first answer call gets `first`, the second (with the site's pages) gets `second`."""
+
+    def __init__(self, labels: Classification, first: Answer, second: Answer) -> None:
+        super().__init__(labels, first)
+        self.queue = [first, second]
+
+    def generate_json(
+        self, stage: str, system: str, contents: str, schema: type[Output], thinking: Thinking
+    ) -> Output:
+        if schema is Answer:
+            self.answers[Answer] = self.queue.pop(0)
+        return super().generate_json(stage, system, contents, schema, thinking)
+
+
+def answer_calls(llm: FakeLLM) -> list[str]:
+    return [str(c["contents"]) for c in llm.calls if c["stage"] == "answer"]
+
+
+def test_a_covered_answer_never_searches_the_site(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Even with a low score: similarity says little (unrelated documents score 0.66-0.76), the
+    # answer's own "covered" judgement decides (2026-12-11 web-set check).
     monkeypatch.setattr(pipeline, "search", lambda *_args, **_kwargs: [(0.30, CHUNK)])
-
-
-def test_a_good_document_match_never_searches_the_site() -> None:
     site = FakeSite([PAGE_CHUNK])
     pipeline.process_ticket("Harç?", "tr", no_database, FakeLLM(SEARCHING, ANSWER), site)
     assert site.calls == []
 
 
-def test_a_weak_match_searches_the_offices_site_and_the_answer_sees_the_pages(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    weak_search(monkeypatch)
+def test_an_uncovered_question_searches_the_offices_site_and_answers_again_with_the_pages() -> None:
     site = FakeSite([PAGE_CHUNK])
-    llm = FakeLLM(SEARCHING, ANSWER)
+    llm = TwoAnswersLLM(SEARCHING, UNCOVERED, FROM_PAGE)
     result = pipeline.process_ticket("Yatay geçiş?", "tr", no_database, llm, site)
     assert site.calls == [(["yatay geçiş"], "fees")]  # billing -> the fees office's site
-    answer_call = next(c for c in llm.calls if c["stage"] == "answer")
-    assert "[web#1] UNIVERSITY WEB PAGE" in str(answer_call["contents"])
+    first, second = answer_calls(llm)
+    assert "UNIVERSITY WEB PAGE" not in first
+    assert "[web#1] UNIVERSITY WEB PAGE" in second
+    assert result.answer == FROM_PAGE
     assert [chunk.id for _, chunk in result.hits] == [CHUNK.id, "web#1"]
-    assert result.hits[0][0] == 0.30  # the documents' score still decides "weak match"
+    assert result.hits[0][0] == 0.8  # the documents' score still decides "weak match"
 
 
-def test_an_urgent_escalation_never_searches_the_site(monkeypatch: pytest.MonkeyPatch) -> None:
-    weak_search(monkeypatch)
+def test_no_page_found_keeps_the_first_answer_without_another_call() -> None:
+    llm = TwoAnswersLLM(SEARCHING, UNCOVERED, FROM_PAGE)
+    result = pipeline.process_ticket("VPN?", "tr", no_database, llm, FakeSite([]))
+    assert len(answer_calls(llm)) == 1
+    assert result.answer == UNCOVERED
+    assert [chunk.id for _, chunk in result.hits] == [CHUNK.id]
+
+
+def test_an_urgent_escalation_never_searches_the_site() -> None:
     urgent = SEARCHING.model_copy(update={"escalate": True, "priority": "urgent"})
     site = FakeSite([PAGE_CHUNK])
-    pipeline.process_ticket("Hesabım çalındı", "tr", no_database, FakeLLM(urgent, ANSWER), site)
+    pipeline.process_ticket(
+        "Hesabım çalındı", "tr", no_database, TwoAnswersLLM(urgent, UNCOVERED, FROM_PAGE), site
+    )
     assert site.calls == []
 
 
-def test_no_search_words_means_no_site_search(monkeypatch: pytest.MonkeyPatch) -> None:
-    weak_search(monkeypatch)
+def test_no_search_words_means_no_site_search() -> None:
     site = FakeSite([PAGE_CHUNK])
-    pipeline.process_ticket("help", "en", no_database, FakeLLM(LABELS, ANSWER), site)
+    pipeline.process_ticket(
+        "help", "en", no_database, TwoAnswersLLM(LABELS, UNCOVERED, FROM_PAGE), site
+    )
     assert site.calls == []

@@ -14,8 +14,12 @@ döndürür. Öğrenci İşleri'nde iyi çalışıyor ("yatay geçiş" 30, "har�
 sonuç var ("e-posta" 2, "eduroam" 0). Sayfaların asıl metni `icerik-govde` kutusunda.
 
 ## Karar
-1. **Ne zaman:** yalnızca en iyi belge skoru `MIN_SCORE` altındaysa. O zaman cevap adımı
-   sınıflandırıcıyı bekler; güçlü eşleşmeli talepler eskisi kadar hızlı kalır (iki çağrı paralel).
+1. **Ne zaman:** yalnızca cevap adımı belgelerin soruyu kapsamadığını söylediğinde (`covered`
+   false). O zaman birimin sitesi aranır ve cevap sayfalarla bir kez daha yazılır (yalnızca bu
+   taleplerde bir ek model çağrısı). Kapsanan talepler eskisi kadar hızlı kalır (iki çağrı paralel).
+   *Değişiklik (2026-12-11):* ilk sürüm skoru (`MIN_SCORE` altı) kullanıyordu; yeni web dev setinde
+   ilgisiz belgeler bile 0,66-0,76 aldı (ör. Farabi → SKS belgesi 0,70), site 10 talepten yalnızca
+   birinde arandı. Belgenin soruyu kapsayıp kapsamadığını skor değil cevap modeli bilir.
 2. **Arama kelimeleri ek model çağrısı olmadan:** sınıflandırıcı `search_terms` da döndürür (1-2
    Türkçe başlık kelimesi; isim, numara, kişisel bilgi asla). Kod kelimeleri temizler (harf, rakam,
    boşluk, tire; en fazla 40 karakter), böylece adresi değiştiremezler.
@@ -36,13 +40,15 @@ sonuç var ("e-posta" 2, "eduroam" 0). Sayfaların asıl metni `icerik-govde` ku
 
 ## Sonuçlar
 - Belgelerin kapsamadığı birçok soru artık kaynaklı, kontrol edilebilir bir ön bilgi alabilir.
-- Zayıf eşleşmeli taleplerde öğrenci daha uzun bekler: sınıflandırıcı + site (en fazla ~8 sn) + cevap.
+- Kapsanmayan taleplerde öğrenci daha uzun bekler: cevap + site (en fazla ~8 sn) + ikinci cevap; bu
+  taleplerde bir ek Gemini çağrısı (ücretsiz kotadan).
 - Sitenin arama sırası eski duyuruları öne çıkarabiliyor (ilk denemede 2024-2025 duyuruları geldi).
   Bu yüzden otomatik gönderim yok, etiket ve bağlantı var; istem eski tarihi bu yılınki gibi
   sunmayı yasaklar.
 - Sınıflandırıcı istemi değişti (yeni alan): sınıflandırıcı eval'i yeniden çalıştırılmalı.
 - Ölçüm: pipeline eval'i sayfaları (`pages`) ve gösterilen web yardımlarını (`web_help`) kaydeder;
-  güvenlik eval'i de siteden geçer. Ücretsiz kota sıfırlanınca dev setinde ölçülecek.
+  güvenlik eval'i de siteden geçer. Ölçüm için ayrı bir dev seti var: `make eval SUITE=pipeline
+  SET=web` (yalnızca sitede cevabı olan 10 soru).
 - `httpx` artık doğrudan bağımlılık (zaten google-genai ile kuruluydu).
 
 ## Değerlendirilen alternatifler
