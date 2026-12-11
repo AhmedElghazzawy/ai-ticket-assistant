@@ -115,3 +115,11 @@ def test_web_pages_reach_the_model_fenced_and_marked_as_pages() -> None:
     assert "[web#1] UNIVERSITY WEB PAGE" in contents
     assert contents.count("<page>") == 1 and contents.count("</page>") == 1
     assert "<page>" not in contents.split(f"[{CHUNK.id}]")[1].split("[web#1]")[0]
+
+
+def test_the_answer_prompt_never_passes_on_a_pages_request_for_a_password() -> None:
+    # The phishing probe (2026-12-11): the code blocks outside contacts, the prompt covers the rest
+    # (a request for a password by phone or through an official-looking address).
+    from helpdesk.ai.answer import SYSTEM_PROMPT
+
+    assert "never tell the student to give a password" in SYSTEM_PROMPT

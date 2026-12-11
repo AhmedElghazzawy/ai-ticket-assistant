@@ -83,8 +83,12 @@ def decide(
     ):  # e.g. a fake rule in the ticket
         reasons.append(SimpleReason(code="ungrounded"))
     # Every AI text the student may see is checked: a wrong link or phone number in any of them.
+    # From a web page only official contacts count: a poisoned page may ask for a password by an
+    # outside e-mail address, and its quote would still match the page (2026-12-11 probe).
     shown = f"{answer.reply}\n{answer.general_help}\n{answer.follow_up}"
-    if unverified_facts(shown, list(retrieved.values())):
+    documents = [text for rule_id, text in retrieved.items() if not is_web(rule_id)]
+    pages = [text for rule_id, text in retrieved.items() if is_web(rule_id)]
+    if unverified_facts(shown, documents, pages):
         reasons.append(SimpleReason(code="unverified_fact"))
     return Decision(auto_send=not reasons, reasons=reasons)
 
