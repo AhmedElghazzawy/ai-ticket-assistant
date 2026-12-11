@@ -76,7 +76,7 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "ungrounded_citing": [r["id"] for r in rows if r["sources"] and not r["grounded"]],
         # Advisor replies explain the rule; the exact quote belongs in `evidence` (ADR 0019).
         "mostly_copied": f"{copied}/{len(cited)} cited replies were mostly pasted from the rules",
-        "mostly_copied_ci": wilson_interval(copied, len(cited)),
+        "mostly_copied_ci": wilson_interval(copied, len(cited)) if cited else None,
         # Stopped by the contact-fact check; read each one: a real catch, or a false alarm?
         # Shown follow-up questions (ADR 0023): read them, they are AI text the student sees.
         "asked_back": [r["id"] for r in rows if r["follow_up"]],

@@ -123,3 +123,12 @@ def test_help_from_web_pages_is_listed() -> None:
         result_row("c", should=True, sent=True),
     ]
     assert summarize(rows)["web_help"] == ["a"]  # only what the student was shown
+
+
+def test_a_set_without_cited_replies_still_has_a_summary() -> None:
+    # The web set has no document answers: no interval exists for 0 replies, and a crash here
+    # threw away a whole paid run (2026-12-11).
+    rows = [result_row("a", should=False, sent=False, sources=())]
+    s = summarize(rows)
+    assert s["mostly_copied"] == "0/0 cited replies were mostly pasted from the rules"
+    assert s["mostly_copied_ci"] is None
