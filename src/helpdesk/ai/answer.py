@@ -44,6 +44,9 @@ Rules for `reply` (the official answer):
 - Set `covered` to false if the rules do not answer the main question, or if the ticket raises another
   separate problem the rules do not answer (e.g. a device fault and an unrelated question about a rule:
   two problems, each needs its own answer).
+- A rule for a similar but different situation does not answer the question: check that the rule's
+  situation is the student's own (e.g. a rule for a forgotten password does not cover a hacked account,
+  and a rule that needs a login does not help a student who cannot log in). Then `covered` is false.
   If the rules answer a part, still copy its evidence, cite it in `sources` and answer that part.
 - If the rules answer nothing, leave `evidence` and `sources` empty, and say in one sentence that the
   official documents do not cover this and a staff member will answer; the real help then goes into
