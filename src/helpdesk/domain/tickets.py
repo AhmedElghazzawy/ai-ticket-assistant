@@ -27,7 +27,9 @@ TEST_PATH = TICKETS_PATH.parent / "test_tickets.jsonl"
 REALISTIC_PATH = (
     TICKETS_PATH.parent / "realistic_tickets.jsonl"
 )  # typos, mixed TR/EN, several issues
-DATASETS = {"dev": TICKETS_PATH, "test": TEST_PATH, "realistic": REALISTIC_PATH}
+# A dev set (tunable) of questions answered on bilecik.edu.tr but not in our documents (ADR 0024).
+WEB_PATH = TICKETS_PATH.parent / "web_tickets.jsonl"
+DATASETS = {"dev": TICKETS_PATH, "test": TEST_PATH, "realistic": REALISTIC_PATH, "web": WEB_PATH}
 
 
 class Ticket(BaseModel):

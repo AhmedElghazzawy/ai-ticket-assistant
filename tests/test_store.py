@@ -297,3 +297,20 @@ def save_ticket_v6(connection: Connection) -> int:
     ).fetchone()
     assert row is not None
     return int(row["id"])
+
+
+def test_a_web_page_source_is_saved_as_one(db: Connection) -> None:
+    # The page labels it "not checked by staff" (docs/decisions/0024); documents stay unmarked.
+    page = CHUNK.model_copy(update={"id": "web#1", "doc": "web", "url": "https://bilecik.edu.tr/x"})
+    base = result(False)
+    with_page = base.model_copy(
+        update={
+            "hits": [*base.hits, (0.0, page)],
+            "answer": base.answer.model_copy(update={"sources": [CHUNK.id, "web#1"]}),
+        }
+    )
+    ticket = get_ticket(db, save_ticket(db, "Yatay geçiş?", "tr", with_page))
+    assert ticket is not None
+    assert [(s.id, s.web) for s in ticket.sources] == [(CHUNK.id, False), ("web#1", True)]
+    old = {"id": "harc_ucretler.tr#5", "title": "t", "section": "s", "url": "https://x"}
+    assert StoredSource.model_validate(old).web is False  # rows from before this change

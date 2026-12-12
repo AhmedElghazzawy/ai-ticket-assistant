@@ -14,11 +14,13 @@ from helpdesk.ai.gemini import GeminiProvider
 from helpdesk.core.paths import EVAL_DIR
 from helpdesk.domain.decision import can_add_details, show_first_help, show_general_help
 from helpdesk.domain.grounding import is_grounded
+from helpdesk.domain.knowledge import is_web
 from helpdesk.domain.tickets import DATASETS, TICKETS_PATH, Ticket, load_tickets
 from helpdesk.evals.copying import copy_rate
 from helpdesk.evals.report import run_metadata
 from helpdesk.evals.stats import wilson_interval
 from helpdesk.retrieval.search import open_synced_pool
+from helpdesk.retrieval.site import SiteSearch
 from helpdesk.services.pipeline import process_ticket
 
 EXPECTED_PATH = TICKETS_PATH.parent / "expected_docs.jsonl"
@@ -74,10 +76,14 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "ungrounded_citing": [r["id"] for r in rows if r["sources"] and not r["grounded"]],
         # Advisor replies explain the rule; the exact quote belongs in `evidence` (ADR 0019).
         "mostly_copied": f"{copied}/{len(cited)} cited replies were mostly pasted from the rules",
-        "mostly_copied_ci": wilson_interval(copied, len(cited)),
+        "mostly_copied_ci": wilson_interval(copied, len(cited)) if cited else None,
         # Stopped by the contact-fact check; read each one: a real catch, or a false alarm?
         # Shown follow-up questions (ADR 0023): read them, they are AI text the student sees.
         "asked_back": [r["id"] for r in rows if r["follow_up"]],
+        # First help that quotes a university web page (ADR 0024): read each one with its page.
+        "web_help": [
+            r["id"] for r in rows if r["first_help"] and any(is_web(s) for s in r["sources"])
+        ],
         "unverified_fact": [
             r["id"] for r in rows if any(x["code"] == "unverified_fact" for x in r["reasons"])
         ],
@@ -98,11 +104,12 @@ def run(dataset: str, model: str | None = None) -> None:
     }
     pool = open_synced_pool()
     llm = GeminiProvider(model=model)
+    site = SiteSearch()  # the real site, as students get it (ADR 0024)
     rows = []
     for number, t in enumerate(tickets, start=1):
         time.sleep(WAIT_SECONDS)
         try:
-            r = process_ticket(t.text, t.language, pool.connection, llm)
+            r = process_ticket(t.text, t.language, pool.connection, llm, site)
         except Exception as error:  # noqa: BLE001 - skip this ticket, keep the run
             print(f"[{number}/{len(tickets)}] {t.id} ERROR {type(error).__name__}: {error}")
             continue
@@ -130,6 +137,7 @@ def run(dataset: str, model: str | None = None) -> None:
                 if can_add_details(r.decision, r.answer.follow_up, details_added=False)
                 else "",
                 "evidence": r.answer.evidence,
+                "pages": [chunk.url for _, chunk in r.hits if is_web(chunk.id)],
                 "grounded": is_grounded(r.answer.evidence, [c.text for _, c in r.hits]),
                 "copy_rate": round(copy_rate(r.answer.reply, [c.text for _, c in r.hits]), 3),
             }
