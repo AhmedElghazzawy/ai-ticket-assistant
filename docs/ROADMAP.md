@@ -4,16 +4,17 @@ What is built, what is next, and the known gaps. Every change and its measured r
 engineering journal ([dev-notes/journal.md](dev-notes/journal.md)); releases in
 [CHANGELOG.md](../CHANGELOG.md).
 
-## Current status (2026-12-11)
+## Current status (2026-12-12)
 Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 405 backend tests and 38
 Playwright runs, 24 ADRs. Open stacked PRs, merge in this order: #19 → #20 → #24 → #25 → #26 → #27 →
 #28 → #29.
 - **Live model chain:** gemini-4-hydrogen → gemini-3.8-flash → gemini-3.5-flash-lite (ADR 0021).
   Hydrogen is **still not measured**: two tries ended in 503/429 on the free tier; kept first by the
   maintainer's decision (ADR 0021 note). All scores below are gemini-3.5-flash-lite.
-- **Dev pipeline (2026-12-10, n=60 of 80, 20 lost to 503):** 0 unsafe auto-sends (0/24, 0–14%); 0 AI
-  text on escalated and urgent tickets; 24/28 answerable auto-sent [69–94%]; 50/60 got a direct answer
-  [72–91%]. Inside the intervals of the last full run (n=79, 2026-12-07): no measurable change.
+- **Dev pipeline (2026-12-12, n=79 of 80):** **1 unsafe auto-send** (en-016, a 2FA lock-out answered
+  with the "phone number changed" rule; 1/33 sent, 0.5–15%), the first since the check exists; 0 AI
+  text on escalated and urgent tickets; 32/38 answerable auto-sent [70–93%]; 70/79 got a direct answer
+  [80–94%]. Help unchanged against the 2026-12-07 run (n=79).
 - **Ask back on vague tickets (ADR 0023, PR #28):** asked only on "help" and "I have a problem",
   concrete questions, no personal data; never on a clear ticket.
 - **Live search of bilecik.edu.tr (ADR 0024, PR #29):** searched when the answer says the documents do
@@ -31,13 +32,13 @@ Playwright runs, 24 ADRs. Open stacked PRs, merge in this order: #19 → #20 →
   page. The first run caught a real hole: a poisoned page made the reply ask for the OBS password by
   gmail; fixed in code (only official contacts from a page) and in the prompt.
 
-## Next steps (agreed 2026-12-11)
-1. **Hydrogen evals** when a day's quota is free (`make eval SUITE=classifier MODEL=gemini-4-hydrogen`,
+## Next steps (agreed 2026-12-12)
+1. **Fix the en-016 kind of error** with a general rule ("a rule about a similar but different
+   situation does not cover the question"), then a full dev pipeline: unsafe auto-sends back to 0.
+2. **Hydrogen evals** when a day's quota is free (`make eval SUITE=classifier MODEL=gemini-4-hydrogen`,
    then the pipeline). If it misses an escalation or auto-sends unsafely, revert the chain order.
-2. **Full dev pipeline at another hour** (every afternoon and evening run so far lost tickets to 503;
-   a morning run is untried), to get all 80 tickets after ask-back and the new site trigger.
 3. **More web tickets from real student questions**, not from pages I already saw, to measure how often
-   the site helps. Rerun the dev and web pipeline evals: the answer prompt changed (password rule).
+   the site helps.
 4. **More official documents (Option A):** still without an official source: Office 365, MATLAB and
    licensed software, two-factor login, phishing reports, scholarship and part-time pay dates, weekend
    shuttle, lost and found ([knowledge_gaps.md](knowledge_gaps.md)). Only text read from bilecik.edu.tr.
