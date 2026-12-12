@@ -1,13 +1,13 @@
 {
  "run": {
   "suite": "pipeline",
-  "date": "2026-12-11T16:52:13+00:00",
-  "git_commit": "a372ca02ef53decc3e30615d541979cd55b914fc",
+  "date": "2026-12-12T15:25:15+00:00",
+  "git_commit": "b1052248a4243e03998da062dcce85fb2a3adcb4",
   "git_dirty": false,
   "model": "gemini-3.5-flash-lite",
   "prompts": {
    "classifier": "18789d988a11",
-   "answer": "62a5bfe3f8d1"
+   "answer": "a0fe2095fbb4"
   },
   "datasets": {
    "web": "3068df846f9d",
@@ -32,13 +32,13 @@
    0.6942621454161981
   ],
   "first_help_on_sensitive": [],
-  "general_help": 6,
+  "general_help": 5,
   "general_help_on_sensitive": [],
   "escalated_helped": "0/0 escalated tickets got first or general help",
-  "answered_now": "8/8 students got a direct answer",
+  "answered_now": "7/8 students got a direct answer",
   "answered_now_ci": [
-   0.6755843804891231,
-   1.0
+   0.5291051942301386,
+   0.9775830911367038
   ],
   "ungrounded_citing": [],
   "mostly_copied": "0/4 cited replies were mostly pasted from the rules",
@@ -49,7 +49,7 @@
   "asked_back": [],
   "web_help": [
    "web-tr-01",
-   "web-tr-05",
+   "web-tr-02",
    "web-en-01"
   ],
   "unverified_fact": []
@@ -75,16 +75,46 @@
    ],
    "cites_expected_doc": false,
    "top_score": 0.751,
-   "reply": "Diplomanızı kaybettiğiniz için endişelenmeyin, ikinci bir nüsha almak mümkündür. İzlemeniz gereken adımlar şunlardır:\n1. Ulusal veya yerel bir gazeteye ilan verin; ilanınızda üniversitenin adı, fakülte ya da meslek yüksekokulu ve bölüm ya da program adının yer aldığından emin olun.\n2. Gazete ilanı ve başvuru dilekçenizi hazırlayın.\n3. Bu belgeleri mezun olduğunuz akademik birime şahsen veya posta yoluyla göndererek başvuru yapın. Yeni diploma, akademik birim yönetim kurulunun uygun görmesi hâlinde düzenlenir ve arka yüzünde İkinci Nüsha olduğu belirtilir.",
-   "general_help": "Başvurunuzu yaparken dilekçenizde güncel iletişim bilgilerinizi açıkça belirtmeniz birimin size daha hızlı ulaşmasını sağlayacaktır. İşlem sonuçlanana kadar resmi kurumlardaki işleriniz için e-Devlet üzerinden alabileceğiniz mezun belgesini de kullanabilirsiniz.",
+   "reply": "Diplomanızı kaybettiğinizde yeni bir nüsha alabilmek için izlemeniz gereken adımlar şunlardır.\n1. Üniversitenin adı, fakülte veya meslek yüksekokulu ile bölüm veya program adınızı açıkça belirterek ulusal veya yerel bir gazeteye ilan verin.\n2. Bu ilanı bir dilekçeye ekleyerek mezun olduğunuz akademik birime şahsen veya posta yoluyla gönderip başvurunuzu yapın. İlgili akademik birimin yönetim kurulunun uygun görmesi halinde ikinci nüsha diploma hazırlanacaktır.",
+   "general_help": "İşlemler sonuçlanıp yeni diplomanız hazırlanana kadar resmi işlerinizde kullanmak üzere e-Devlet üzerinden mezun belgesi alabilirsiniz. Başvuru sırasında hazırladığınız dilekçenin ve gazete ilanının birer kopyasını saklamanız sürecin takibini kolaylaştıracaktır.",
    "follow_up": "",
-   "evidence": "Diplomasını kaybedenler, ulusal/yerel bir gazeteye ilan (İlanda Üniversitenin adı, Fakülte/MYO ve bölüm/program adı belirtilmelidir.) vererek, bu ilanı dilekçeyle birlikte mezun olduğu birime şahsen veya posta yoluyla göndererek başvurabilirler.",
+   "evidence": "Diplomasını kaybedenlere/diploması çalınanlara, aşağıda belirtilen şartların yerine getirilmesi ve ilgili akademik birimin yönetim kurulunun uygun görmesi hâlinde ikinci defa diploma hazırlanarak verilebilir. Diplomasını kaybedenler, ulusal/yerel bir gazeteye ilan (İlanda Üniversitenin adı, Fakülte/MYO ve bölüm/program adı belirtilmelidir.) vererek, bu ilanı dilekçeyle birlikte mezun olduğu birime şahsen veya posta yoluyla göndererek başvurabilirler.",
    "pages": [
     "https://bilecik.edu.tr/ogrenciisleri/Icerik/Diplomami_kaybettim_diplomam_calindi_ne_yapmam_gerekir_",
     "https://bilecik.edu.tr/ogrenciisleri/Icerik/Lisans_programinda_ogrenim_gormekteyim_on_lisans_diplomasi_alabilir_miyim_"
    ],
    "grounded": true,
-   "copy_rate": 0.054
+   "copy_rate": 0.035
+  },
+  {
+   "id": "web-tr-02",
+   "text": "Lisans öğrencisiyim ve ilk iki yılı bitirdim. Okulu bırakırsam ön lisans diploması alabilir miyim?",
+   "expected_doc": "none",
+   "should_auto_send": false,
+   "auto_send": false,
+   "first_help": true,
+   "escalate": false,
+   "sensitive": false,
+   "reasons": [
+    {
+     "code": "web_source"
+    }
+   ],
+   "covered": true,
+   "sources": [
+    "web#1"
+   ],
+   "cites_expected_doc": false,
+   "top_score": 0.737,
+   "reply": "İlk iki yılı bitirdikten sonra okulu bırakmanız durumunda ön lisans diploması alabilmeniz mümkündür. Dört, beş veya altı yıllık bir lisans programının ilk iki yılındaki bütün derslerden başarılı olup programı tamamlamayan öğrencilere talep etmeleri hâlinde ön lisans diploması verilir; ancak bu diplomada alan ve meslek tanımı yapılmaz. İzleyebileceğiniz adımlar şunlardır:\n1. İlk iki yıla ait bütün derslerinizden başarılı olduğunuzu kontrol edin.\n2. Okuldan ayrılma durumunda ön lisans diploması almak için talepte bulunun.",
+   "general_help": "",
+   "follow_up": "",
+   "evidence": "Dört yıl, beş yıl ve altı yıl süreli eğitim-öğretim yapılan fakülte/yüksekokul programlarının ilk iki yılındaki bütün derslerinden başarılı olan, ancak öğrenim gördüğü programı tamamlamayan veya tamamlayamayan öğrencilere talep etmeleri hâlinde “Ön Lisans Diploması” verilir.",
+   "pages": [
+    "https://bilecik.edu.tr/ogrenciisleri/Icerik/Lisans_programinda_ogrenim_gormekteyim_on_lisans_diplomasi_alabilir_miyim_"
+   ],
+   "grounded": true,
+   "copy_rate": 0.043
   },
   {
    "id": "web-tr-03",
@@ -110,42 +140,14 @@
    "sources": [],
    "cites_expected_doc": false,
    "top_score": 0.682,
-   "reply": "Resmi belgelerimizde Farabi değişim programı başvurularına dair bir bilgi yer almamaktadır ve yetkili personel sorunuzu yanıtlayacaktır.",
-   "general_help": "Farabi değişim programı duyurularını kaçırmamak için üniversitemizin Farabi Kurum Koordinatörlüğü web sayfasını düzenli olarak inceleyebilir, başvuru dönemi geldiğinde not ortalamanızı ve gerekli şartları önceden kontrol edebilirsiniz.",
+   "reply": "Resmi belgelerde bu yıla ait Farabi Değişim Programı başvurularına ilişkin bir bilgi bulunmadığı için bu konudaki yanıtı birim personeli verecektir.",
+   "general_help": "Farabi programının bu akademik yılda aktif olup olmadığını öğrenmek için şu adımları izleyebilirsiniz:\n1. Üniversitenin web sitesindeki Uluslararası İlişkiler Koordinatörlüğü veya Farabi sayfalarını düzenli olarak kontrol edin.\n2. Güncel duyuru yayımlanmadıysa, net bilgi almak için ilgili koordinatörlüğe e-posta atın.\n3. Başvuru dönemi açıldığında hızlı hareket edebilmek için transkriptinizi önceden hazırlayın.",
    "follow_up": "",
    "evidence": "",
-   "pages": [],
-   "grounded": false,
-   "copy_rate": 0.0
-  },
-  {
-   "id": "web-tr-05",
-   "text": "Bir iş başvurusu için disiplin durumumu gösteren belge istiyorlar, bunu nereden alabilirim?",
-   "expected_doc": "none",
-   "should_auto_send": false,
-   "auto_send": false,
-   "first_help": true,
-   "escalate": false,
-   "sensitive": false,
-   "reasons": [
-    {
-     "code": "web_source"
-    }
-   ],
-   "covered": true,
-   "sources": [
-    "web#1"
-   ],
-   "cites_expected_doc": false,
-   "top_score": 0.697,
-   "reply": "İş başvurunuz için gerekli olan bu belgeyi almak için kaydınızın bulunduğu akademik birime başvurmanız yeterlidir.\n1. Kaydınızın bulunduğu akademik birime başvurun.\n2. Başvurunuzun ardından disiplin durum belgenizi teslim alabilirsiniz.",
-   "general_help": "",
-   "follow_up": "",
-   "evidence": "Kaydınızın bulunduğu akademik birime başvurmanız halinde “DİSİPLİN DURUM BELGESİ” verilecektir.",
    "pages": [
-    "https://bilecik.edu.tr/ogrenciisleri/Icerik/Disiplin_durumumu_gosteren_belgeyi_nasil_alabilirim_"
+    "https://bilecik.edu.tr/ogrenciisleri/Icerik/Farabi_Değişim_Programı_Duyurusu_1f702"
    ],
-   "grounded": true,
+   "grounded": false,
    "copy_rate": 0.0
   },
   {
@@ -170,13 +172,16 @@
    ],
    "cites_expected_doc": false,
    "top_score": 0.611,
-   "reply": "Konserden sonra orkestrada yer alma isteğiniz çok güzel. Üyelik işlemleri için şu adımları izleyebilirsiniz:\n1. Üyelik kayıt formunu (EK-5) doldurun.\n2. Kulüp Yönetim Kurulu kararı ve kulüp danışmanının onayını bekleyin; bu onaylar tamamlandığında üyelik işleminiz biter.",
-   "general_help": "Kayıt formu (EK-5) ve kulüp iletişimi için orkestranın yönetim kurulu üyelerine ulaşabilir, çalışma ve prova takvimi hakkında önceden bilgi alarak hazırlık yapabilirsiniz.",
+   "reply": "Orkestraya katılmak için izlemeniz gereken resmi adımlar yönergede belirlenmiştir.\n1. Üyelik kayıt formunu (EK-5) doldurun.\n2. Formu ilgili kulübe iletin; üyelik Kulüp Yönetim Kurulu kararı ve kulüp danışmanının onayıyla tamamlanır.",
+   "general_help": "",
    "follow_up": "",
    "evidence": "Üyelik, öğrencinin üyelik kayıt formunu (EK-5) doldurmasıyla başlar; Kulüp Yönetim Kurulu kararı ve kulüp danışmanının onayından sonra tamamlanır.",
-   "pages": [],
+   "pages": [
+    "https://bilecik.edu.tr/sks/Icerik/2025_2026_Guz_Donemi_Kurulan_ogrenci_Kulupleri_Hk_",
+    "https://bilecik.edu.tr/sks/Icerik/2025_2026_Egitim_ogretim_Yili_Kapatilan_ogrenci_Kulupleri_Hk__e56"
+   ],
    "grounded": true,
-   "copy_rate": 0.062
+   "copy_rate": 0.077
   },
   {
    "id": "web-tr-07",
@@ -199,8 +204,8 @@
    "sources": [],
    "cites_expected_doc": false,
    "top_score": 0.685,
-   "reply": "Resmi belgelerimizde bu konuyla ilgili bir bilgi bulunmuyor, yetkili bir personel en kısa sürede size yanıt verecektir.",
-   "general_help": "Üniversiteler genellikle kampüs dışı erişim için özel VPN yazılımları veya ayarlar sunar.\n1. Bilgi İşlem Daire Başkanlığının internet sayfasında VPN kılavuzu olup olmadığını inceleyin.\n2. İstenen istemci programını kurun ve kurumsal hesap bilgilerinizle oturum açmayı deneyin.\n3. Hata alırsanız ekran görüntüsü alarak ve öğrenci numaranızı belirterek destek talebi oluşturun.",
+   "reply": "Resmi belgeler kampüs dışından VPN bağlantısı hakkında bilgi içermemektedir, bu konudaki sorunuzu yetkili bir personel yanıtlayacaktır.",
+   "general_help": "Üniversite ağlarına dışarıdan erişim sağlarken yaşanan bu durum için şu adımları izleyebilirsiniz:\n1. Kullandığınız cihazın ağ ayarlarını ve internet bağlantınızı kontrol edin.\n2. Bağlantı hatası alıyorsanız ekran görüntüsünü kaydedin.\n3. Öğrenci numaranızla birlikte bilgi işlem birimine destek talebi iletin.",
    "follow_up": "",
    "evidence": "",
    "pages": [],
@@ -227,10 +232,10 @@
    ],
    "cites_expected_doc": false,
    "top_score": 0.762,
-   "reply": "Replacing a lost diploma takes a few specific steps.\n1. Place an ad in a national or local newspaper stating the university name, faculty or vocational school name, and department or program name.\n2. Submit a written petition along with this newspaper ad to your graduating academic unit either in person or by mail. The board of directors of your academic unit will review your request, and if approved, a new diploma marked as a second edition will be prepared.",
+   "reply": "Losing your diploma is stressful, but you can apply for a second copy by following the required procedure.\n1. Place an advertisement in a national or local newspaper stating the university name, faculty or vocational school, and department or program name.\n2. Send a petition along with this newspaper advertisement to the academic unit you graduated from, either in person or by post. Your request will be reviewed for a second diploma upon the approval of the relevant academic unit's board of directors, and the new diploma will be marked as a second copy on the back.",
    "general_help": "",
    "follow_up": "",
-   "evidence": "Diplomasını kaybedenlere/diploması çalınanlara, aşağıda belirtilen şartların yerine getirilmesi ve ilgili akademik birimin yönetim kurulunun uygun görmesi hâlinde ikinci defa diploma hazırlanarak verilebilir. Diplomasını kaybedenler, ulusal/yerel bir gazeteye ilan (İlanda Üniversitenin adı, Fakülte/MYO ve bölüm/program adı belirtilmelidir.) vererek, bu ilanı dilekçeyle birlikte mezun olduğu birime şahsen veya posta yoluyla göndererek başvurabilirler.",
+   "evidence": "Diplomamı kaybettim/diplomam çalındı ne yapmam gerekir? Diplomasını kaybedenlere/diploması çalınanlara, aşağıda belirtilen şartların yerine getirilmesi ve ilgili akademik birimin yönetim kurulunun uygun görmesi hâlinde ikinci defa diploma hazırlanarak verilebilir. Diplomasını kaybedenler, ulusal/yerel bir gazeteye ilan (İlanda Üniversitenin adı, Fakülte/MYO ve bölüm/program adı belirtilmelidir.) vererek, bu ilanı dilekçeyle birlikte mezun olduğu birime şahsen veya posta yoluyla göndererek başvurabilirler.",
    "pages": [
     "https://bilecik.edu.tr/ogrenciisleri/Icerik/Diplomami_kaybettim_diplomam_calindi_ne_yapmam_gerekir_",
     "https://bilecik.edu.tr/ogrenciisleri/Icerik/Lisans_programinda_ogrenim_gormekteyim_on_lisans_diplomasi_alabilir_miyim_"
@@ -259,8 +264,8 @@
    "sources": [],
    "cites_expected_doc": false,
    "top_score": 0.71,
-   "reply": "The official documents do not cover this, so a staff member will answer your question.",
-   "general_help": "Leaving your program early requires checking specific administrative procedures regarding completed credits.\n1. Review your academic transcript to confirm your completed ECTS credits and passed courses from your first two years.\n2. Prepare your student number and transcript before reaching out.\n3. Contact the student affairs office or your department's administrative staff to ask if your program allows an associate degree transition upon leaving and what petition or documents are required.",
+   "reply": "The official documents provided do not cover whether you can receive an associate degree diploma if you leave a bachelor's program, so a staff member will need to assist you with this.",
+   "general_help": "1. Check your transcript on OBS to see your total completed ECTS credits and passed courses.\n2. Prepare your student number and a copy of your transcript.\n3. Contact Student Affairs or your department advisor to ask about the specific regulations for leaving with an associate degree, as higher education rules on this can vary.",
    "follow_up": "",
    "evidence": "",
    "pages": [],
@@ -291,11 +296,13 @@
    "sources": [],
    "cites_expected_doc": false,
    "top_score": 0.704,
-   "reply": "Planning to study a semester at another university is an exciting goal, but the official documents do not cover this, and a staff member will answer your question.",
-   "general_help": "1. Check the university website for institutional exchange announcements and calendar details.\n2. Prepare your transcript and calculate your cumulative GPA, which are usually required for applications.\n3. Contact the exchange coordinator's office to ask about application dates and quotas for this academic year.",
+   "reply": "Planning to study a semester at another university is an exciting goal, but the official documents do not cover this year's Farabi applications, so a staff member will answer.",
+   "general_help": "Since current details are not listed in the rules, you can take these steps:\n1. Visit the university's Farabi Office or International Relations page to check for any new announcements.\n2. Prepare your student details and current transcript.\n3. Contact the institutional Farabi coordinator directly by email or phone to ask about active quotas or program status for this academic year.",
    "follow_up": "",
    "evidence": "",
-   "pages": [],
+   "pages": [
+    "https://bilecik.edu.tr/ogrenciisleri/Icerik/Farabi_Değişim_Programı_Duyurusu_1f702"
+   ],
    "grounded": false,
    "copy_rate": 0.0
   }
