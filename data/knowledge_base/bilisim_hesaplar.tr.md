@@ -39,3 +39,13 @@ Canlı ders programları OBS'de görülür. "Canlı ders sistemi bilgisayarını
 - Kaynak: BŞEÜ Bilgi İşlem Daire Başkanlığı, E-posta Ayarları (Öğrenci)
 - Bağlantı: https://bilecik.edu.tr/bilgiislem/Icerik/E_posta_Ayarları_(Öğrenci)_7db25
 "Oluşturulan e-posta hesabı, öğrencilik hakları devam ettiği sürece kullanılabilmektedir. Öğrencilik hakları sonlandığında, e-posta hesabı kullanım hizmeti de otomatik olarak sonlandırılmaktadır." E-posta sınırları: "Her bir öğrenci e-posta hesabının kotası 25 Megabayt’tır." Bir e-postada en fazla 3 alıcı olabilir, bir hesaptan günde en fazla 10 e-posta gönderilebilir, bir e-postanın toplam boyutu en fazla 15 MB olabilir; virüslü ve çalıştırılabilir dosyalar (exe, com, pif, bat vb.) gönderilemez. "Öğrenciler, e-posta hesabındaki kişisel verilerinin yedeklemesinden sorumludur" E-posta programı (Outlook, Thunderbird vb.) için sunucu ogrenci.bilecik.edu.tr'dir: IMAP bağlantı noktası 143, POP3 bağlantı noktası 110, güvenlik tipi TLS veya STARTTLS; kullanıcı adı e-posta adresi, parola ÖBS/SOFRA parolasıdır.
+
+## Windows cihazlarda eduroam için güvenlik sertifikası
+- Kaynak: BŞEÜ Bilgi İşlem Daire Başkanlığı, Öğrenci Destek Hizmetleri
+- Bağlantı: https://bilecik.edu.tr/bilgiislem/Icerik/Öğrenci_Destek_Hizmetleri_94c6d
+"Windows işletim sistemine sahip cihazların eduroam ağına bağlanabilmesi için “Bilecik Şeyh Edebali Üniversitesi Güvenlik Sertifikası”nı indirip yüklemeleri gerekmektedir." Sertifikanın indirilme adımları http://sertifika.bilecik.edu.tr/ adresinde anlatılır. "Kablosuz ağa bağlantı hakkında bilgileri eduroam.bilecik.edu.tr web sayfasından detaylı şekilde bulabilirsiniz." İlgili birim: Bilgi İşlem Daire Başkanlığı.
+
+## Bilgi İşlem Daire Başkanlığına ulaşmak
+- Kaynak: BŞEÜ Bilgi İşlem Daire Başkanlığı, İletişim
+- Bağlantı: https://bilecik.edu.tr/bilgiislem/Icerik/İletişim_997cf
+Bilgi İşlem Daire Başkanlığının sayfasında verilen iletişim bilgileri: Telefon (Çağrı Merkezi): 0228 214 10 41. E-posta: bilgiislem@bilecik.edu.tr. Belgegeçer (faks): 0228 214 10 42. Adres: Bilecik Şeyh Edebali Üniversitesi Rektörlüğü Bilgi İşlem Daire Başkanlığı, Pelitözü Mah. Fatih Sultan Mehmet Bulvarı No:27 11100 Merkez/BİLECİK. Sayfa, öğrenciler için ayrı bir arıza bildirim formu veya çalışma saatleri belirtmez.

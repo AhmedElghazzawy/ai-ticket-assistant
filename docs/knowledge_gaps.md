@@ -47,3 +47,18 @@ biraz iyimser olacaktır. Asıl ölçü, kilitli setlerdeki son çalıştırmad�
 `expected_docs.jsonl` içindeki kilitli ticket'ların beklenen belgeleri bu adımda değiştirilmedi: yeni
 bölümlerin kilitli ticket'ları cevaplayıp cevaplamadığı, son çalıştırmadan önce model çıktılarına
 bakmadan ayrıca etiketlenmelidir.
+
+## Güncelleme (2026-12-07)
+Kaynak: 2026-12-07 dev pipeline eval'inde belgelerin kapsamadığı 32 talep (yalnızca dev set).
+- **Eklendi:** Bilgi İşlem iletişim bilgileri ve Windows için eduroam güvenlik sertifikası
+  (`bilisim_hesaplar`); 2026-2027 kısmi zamanlı çalışma başvuruları, saatlik ücret ve çalışma sınırları
+  (`sks_hizmetleri`). Her cümle bilecik.edu.tr sayfasından okunarak alındı.
+- **Koddan gösteriliyor (ADR 0022):** yönlendirilen her talepte birimin resmî telefonu ve e-postası.
+  Telefon numarası bilgi tabanında dursa da model onu ancak soru "kimi arayayım" ise kullanır.
+- **Resmî kaynağı hâlâ bulunamayanlar:** Office 365 lisansı, MATLAB ve diğer lisanslı yazılımlar, iki
+  aşamalı doğrulama, oltalama (phishing) bildirimi, projektör ve yazıcı arızası için ayrı birim, burs ve
+  kısmi zamanlı ücretin ödeme tarihi (yönergenin PDF'i bozuk yazı tipiyle kodlanmış; birebir alıntı
+  yapılamadı), hafta sonu servis saatleri, kayıp eşya.
+- **Bilerek dışarıda bırakıldı:** Bilgi İşlem'in "Uzaktan Yardım" sayfasındaki AnyDesk vb. araçlar:
+  sayfa öğrencilere yönelik olduğunu söylemiyor ve öğrenciye uzaktan erişim programı kurdurmak bilinen
+  bir dolandırıcılık kalıbı.

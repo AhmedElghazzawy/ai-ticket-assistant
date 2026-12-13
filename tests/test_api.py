@@ -547,3 +547,12 @@ def test_insights_need_a_login_and_follow_the_office(api: Api) -> None:
     assert admin["by_category"]["billing"] == 1
     it_staff = api.staff(role="staff", office="it").get("/api/staff/insights").json()
     assert it_staff["total"] == 0  # IT staff never count the fees office's tickets
+
+
+def test_forwarded_ticket_shows_whom_to_contact_meanwhile(api: Api) -> None:
+    # A billing ticket goes to the fees office, part of Student Affairs: its official phone and
+    # e-mail come from code (domain/offices.py), never from the model.
+    api.use_pipeline(lambda *args: fake_result(auto_send=False))
+    body = api.ask().json()
+    assert body["office_contact"]["phone"] == "0228 214 10 71"
+    assert body["office_contact"]["email"] == "ogrenciisleri@bilecik.edu.tr"

@@ -165,6 +165,22 @@ function AnsweredCard({ result }: { result: TicketOut }) {
   );
 }
 
+/** The office's official phone and e-mail, from the server's code (domain/offices.py). */
+function OfficeContactLinks({ contact }: { contact: TicketOut["office_contact"] }) {
+  // "0228 214 10 71" -> "tel:+902282141071": a phone link needs the country code, no spaces.
+  const tel = `tel:+90${contact.phone.replace(/\s/g, "").replace(/^0/, "")}`;
+  return (
+    <p className="flex flex-wrap gap-x-3 text-sm">
+      <a className="underline underline-offset-2" href={tel}>
+        {contact.phone}
+      </a>
+      <a className="underline underline-offset-2" href={`mailto:${contact.email}`}>
+        {contact.email}
+      </a>
+    </p>
+  );
+}
+
 function ForwardedCard({ result }: { result: TicketOut }) {
   const { t } = usePreferences();
   const official = result.first_help ? result.reply : null; // passed decision.show_first_help
@@ -201,9 +217,10 @@ function ForwardedCard({ result }: { result: TicketOut }) {
         )}
         <div className="flex items-start gap-3">
           <Building2 className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-          <div>
+          <div className="space-y-0.5">
             <p className="text-xs text-muted-foreground">{t.office}</p>
             <p className="text-sm font-semibold">{t.offices[result.office]}</p>
+            <OfficeContactLinks contact={result.office_contact} />
           </div>
         </div>
         <div className="flex items-start gap-3">

@@ -18,7 +18,7 @@ from helpdesk.domain.decision import (
     show_first_help,
     show_general_help,
 )
-from helpdesk.domain.offices import OfficeId
+from helpdesk.domain.offices import OFFICE_CONTACTS, OfficeContact, OfficeId
 from helpdesk.domain.records import Feedback, Status, StoredSource, StoredTicket
 from helpdesk.domain.tickets import Category, Language, Priority
 from helpdesk.services.errors import AssistantUnavailable, Conflict, NotFound
@@ -38,6 +38,7 @@ class TicketOut(BaseModel):
     category: Category
     priority: Priority
     office: OfficeId  # an ID: the page shows the name in the student's language
+    office_contact: OfficeContact  # the office's official phone and e-mail, from code
     auto_send: bool
     first_help: bool  # forwarded, but the cited draft helps now (decision.show_first_help)
     reply: str | None  # None: a human answers, so the unchecked draft never leaves the server
@@ -117,6 +118,7 @@ def answer_view(saved: StoredTicket, code: str) -> TicketOut:
         category=saved.category,
         priority=saved.priority,
         office=saved.office,
+        office_contact=OFFICE_CONTACTS[saved.office],
         auto_send=saved.auto_send,
         first_help=first_help,
         reply=saved.draft if shown else None,
