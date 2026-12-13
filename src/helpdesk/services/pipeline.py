@@ -11,7 +11,7 @@ from helpdesk.domain.decision import decide
 from helpdesk.domain.knowledge import Chunk
 from helpdesk.domain.offices import OFFICE_OF, OfficeId
 from helpdesk.domain.outputs import Classification
-from helpdesk.domain.records import TicketResult
+from helpdesk.domain.records import TicketResult, top_score
 from helpdesk.retrieval.search import search
 from helpdesk.storage.db import Database
 
@@ -46,7 +46,7 @@ def process_ticket(
         hits = hits + pages
         answer = draft_answer(ticket, [chunk for _, chunk in hits], language, llm)
     decision = decide(
-        classification, hits[0][0], answer, {chunk.id: chunk.text for _, chunk in hits}
+        classification, top_score(hits), answer, {chunk.id: chunk.text for _, chunk in hits}
     )
     return TicketResult(classification=classification, hits=hits, answer=answer, decision=decision)
 

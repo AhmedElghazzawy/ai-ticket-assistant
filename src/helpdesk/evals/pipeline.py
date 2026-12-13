@@ -128,7 +128,7 @@ def run(dataset: str, model: str | None = None) -> None:
                 "covered": r.answer.covered,
                 "sources": r.answer.sources,
                 "cites_expected_doc": expected[t.id] in cited_docs,
-                "top_score": round(r.hits[0][0], 3),
+                "top_score": round(r.top_score, 3),
                 "reply": r.answer.reply,
                 # Only what the student really sees (decision.show_general_help).
                 "general_help": r.answer.general_help if show_general_help(r.decision) else "",
