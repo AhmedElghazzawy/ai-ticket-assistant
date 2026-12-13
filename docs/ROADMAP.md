@@ -6,12 +6,12 @@ engineering journal ([dev-notes/journal.md](dev-notes/journal.md)); releases in
 
 ## Current status (2026-12-13)
 Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 405 backend tests and 38
-Playwright runs, 25 ADRs. Open stacked PRs, merge in this order: #19 → #20 → #24 → #25 → #26 → #27 →
+Playwright runs, 26 ADRs. Open stacked PRs, merge in this order: #19 → #20 → #24 → #25 → #26 → #27 →
 #28 → #29 → #31.
 - **Live model chain:** gemini-4-hydrogen → gemini-3.8-flash → gemini-3.5-flash-lite (ADR 0021).
   Hydrogen, partial (2026-12-13, n=22 before its daily 429): labels 86.4% [67–95%], 0 missed
-  escalations, the same as Flash-Lite on those tickets; its free limit looks like ~20–25 requests a
-  day (about 10 tickets). Kept first by the maintainer's decision (ADR 0021 note). All other scores
+  escalations, the same as Flash-Lite on those tickets; its free limit is 20 requests a day (Google's
+  429 body, seen in a trace), about 10 tickets. Kept first by the maintainer's decision (ADR 0021 note). All other scores
   below are gemini-3.5-flash-lite.
 - **Dev pipeline (2026-12-13, n=80 of 80, PR #31):** 0 unsafe auto-sends (0/33, 0–10%); 0 AI text on
   escalated and urgent tickets; 33/38 answerable auto-sent [73–94%]; 68/80 got a direct answer
@@ -35,17 +35,14 @@ Playwright runs, 25 ADRs. Open stacked PRs, merge in this order: #19 → #20 →
   page. The first run caught a real hole: a poisoned page made the reply ask for the OBS password by
   gmail; fixed in code (only official contacts from a page) and in the prompt.
 
-## Next steps (agreed 2026-12-12)
-1. **Decide the chain order with the Hydrogen numbers** (maintainer): no label gain seen on 22 tickets,
-   ~10 tickets a day before its limit, earlier 503s. A Hydrogen pipeline eval is not possible on its
-   quota (about 2 calls per ticket).
+## Next steps (agreed 2026-12-13)
+1. **Chain order: decided** (2026-12-13, maintainer): Hydrogen stays first, knowing its free limit is
+   20 requests a day (about 10 tickets) and that it labelled like Flash-Lite on 22 tickets.
 2. **More web tickets from real student questions**, not from pages I already saw, to measure how often
    the site helps.
 3. **More official documents (Option A):** still without an official source: Office 365, MATLAB and
    licensed software, two-factor login, phishing reports, scholarship and part-time pay dates, weekend
    shuttle, lost and found ([knowledge_gaps.md](knowledge_gaps.md)). Only text read from bilecik.edu.tr.
-4. **Open question for the maintainer:** the free RPM/RPD of gemini-4-hydrogen at
-   aistudio.google.com/rate-limit.
 
 ## Milestones
 
@@ -61,7 +58,7 @@ Playwright runs, 25 ADRs. Open stacked PRs, merge in this order: #19 → #20 →
 | Evaluation platform | Partial | Done: one command (`make eval`), versioned results (commit, prompt, dataset and KB hashes). Next: eval workflow in CI, model comparison |
 | Hybrid retrieval | Tried, rejected | Full-text + pgvector with RRF was worse on dev (hit@3 100% → 94%, MRR 95% → 90%), no gain on the locked sets (ADR 0025); MRR now in the retrieval eval |
 | Larger evaluation set | Next | 200+ labelled dev tickets (LLM-drafted candidates, every label reviewed by the maintainer); model comparison incl. a local open model |
-| Tracing | Next | OpenTelemetry spans per ticket (classify, embed, search, answer, which model answered), local Jaeger |
+| Tracing | Done (PR #33) | OpenTelemetry spans per ticket (classify, search, answer, site, each model try), local Jaeger, off by default (ADR 0026) |
 | Better advice | Next | "What you can do" steps that end with who to contact; needs a dev eval |
 | Follow-up questions | Built (PR #28) | Ask the student for missing details once, in the same ticket (ADR 0023) |
 

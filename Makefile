@@ -23,6 +23,9 @@ up: ## Build and run the whole app at http://127.0.0.1:8000
 down: ## Stop the containers (the database volume is kept)
 	docker compose down
 
+trace: ## Start a local Jaeger for traces at http://127.0.0.1:16686 (then OTEL_ENDPOINT=http://127.0.0.1:4318 make serve)
+	docker compose --profile tracing up -d jaeger
+
 serve: ## API with auto-reload at http://127.0.0.1:8000 (frontend dev server: cd frontend && npm run dev)
 	uv run uvicorn helpdesk.api.app:create_app --factory --reload
 

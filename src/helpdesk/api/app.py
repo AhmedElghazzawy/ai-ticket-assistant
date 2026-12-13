@@ -23,6 +23,7 @@ from psycopg_pool import ConnectionPool
 from helpdesk.ai.gemini import GeminiProvider
 from helpdesk.api.deps import LazyPool, Services
 from helpdesk.api.routers import login, staff, tickets, web
+from helpdesk.core import tracing
 from helpdesk.core.logs import configure, get_logger
 from helpdesk.core.paths import ROOT
 from helpdesk.core.settings import AppSettings, get_app_settings
@@ -79,6 +80,7 @@ def create_app(
     pass their own."""
     settings = settings or get_app_settings()  # a bad setting stops the app here, before serving
     configure(settings.log_format)
+    tracing.configure(settings.otel_endpoint)  # off unless OTEL_ENDPOINT is set (ADR 0026)
     load_index()  # fail at startup, not on the first ticket, if the search index is out of date
     services = Services(
         settings=settings,

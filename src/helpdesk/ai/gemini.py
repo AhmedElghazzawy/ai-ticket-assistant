@@ -13,6 +13,7 @@ from helpdesk.ai.provider import Output, Thinking
 from helpdesk.ai.resilience import ModelHealth, first_answer
 from helpdesk.core.logs import get_logger
 from helpdesk.core.settings import get_gemini_settings
+from helpdesk.core.tracing import span
 
 logger = get_logger(__name__)
 
@@ -70,8 +71,19 @@ def generate(
 ) -> types.GenerateContentResponse:
     """One Gemini call, timed and logged (tokens, estimated cost). Never logs the contents."""
     started = time.perf_counter()
-    response = get_client().models.generate_content(model=model, contents=contents, config=config)
-    usage = response.usage_metadata
+    # One span per try, so a trace shows which model of the live chain answered (and which failed).
+    with span("gemini_call", {"gen_ai.request.model": model, "helpdesk.stage": stage}) as current:
+        response = get_client().models.generate_content(
+            model=model, contents=contents, config=config
+        )
+        usage = response.usage_metadata
+        if usage:
+            current.set_attributes(
+                {
+                    "gen_ai.usage.input_tokens": usage.prompt_token_count or 0,
+                    "gen_ai.usage.output_tokens": usage.candidates_token_count or 0,
+                }
+            )
     logger.info(
         "gemini_call",
         stage=stage,
