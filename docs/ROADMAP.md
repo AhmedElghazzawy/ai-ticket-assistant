@@ -75,4 +75,10 @@ Playwright runs, 26 ADRs. Open stacked PRs, merge in this order: #19 → #20 →
 - **Synthetic data:** tickets are written from real BŞEÜ systems and common problems, not collected
   from real students.
 - **Brand:** the official BŞEÜ logo is not used without the university's permission.
-- **Release:** no v1.0 tag or demo video yet.
+- **Release:** no v1.0 tag or demo video yet. Checklist for v1.0:
+  1. Pipeline eval on the 120 dev tickets with the current rules (PR #35), 0 unsafe auto-sends.
+  2. One final score on the two locked sets (classifier and pipeline), recorded and never tuned on
+     (ADR 0003); README "Results" updated from the saved files only.
+  3. Free uptime monitor on `/api/health`, so the live site does not sleep.
+  4. Demo video, recorded by the maintainer with [demo-video.md](demo-video.md).
+  5. CHANGELOG `[Unreleased]` → `[1.0.0]`, tag `v1.0.0` and a GitHub release that links the video.

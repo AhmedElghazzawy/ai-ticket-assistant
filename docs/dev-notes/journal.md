@@ -2098,3 +2098,8 @@ Both at commit 7a8068e (clean tree), files saved in `eval/`. Locked sets: only t
 - **Pattern in the mistakes:** All 9 new-ticket mistakes include a wrong priority (7 of them only the priority). When the model escalates it raises priority to high (tr-046, tr-050, en-053, and old en-024), although the rulebook judges priority by the deadline only. en-048 (your escalate decision): the model picked `billing` + high instead of `account_access`, treating the money problem as the more urgent one.
 - **Honest caveat:** some "mistakes" may be my labels, not the model's: tr-043 (Erasmus deadline next week; I said high, the model said low because it is only a question) and en-056 (maximum period ends; I said medium) are debatable. Worth a look by the maintainer before any prompt change.
 - **Not run:** the pipeline eval on 120 (about 240 calls): today's quota is partly used; after the reset (~11:00 TR).
+
+## Release preparation: demo script and v1.0 checklist (2026-12-13, night)
+Branch `docs/release-prep`. While the free quota is used up (reset ~11:00 TR), work that needs no model calls.
+- `docs/demo-video.md`: a 2–3 minute recording script in six scenes on the live site (a clear answer with its source, a forwarded money error with first help and the decision trace, the staff demo, the measured results, the stack), with dev-set tickets only and no personal data. The maintainer records it.
+- ROADMAP "Known gaps": a five-step v1.0 checklist: the pipeline eval on 120, one final locked-set score never tuned on, an uptime monitor, the video, the tag and release.
