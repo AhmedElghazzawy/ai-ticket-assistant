@@ -97,12 +97,18 @@ Her birinin bir karar kaydı var: [`docs/decisions/`](docs/decisions/).
 Bütün sayılar [`eval/`](eval/) klasöründeki kayıtlı çalıştırmalardan gelir. Köşeli parantezler %95
 Wilson güven aralığıdır; örnekler küçük olduğu için aralıklar geniştir.
 
-> **Hangi sürümü ölçüyorlar.** Sınıflandırıcı ve arama sayıları güncel kodla aynıdır. Pipeline sayıları
-> (otomatik gönderim, ön bilgi) 2026-10-23/24'te, cevap adımı doğrudan cevap ve genel bilgi verecek
-> şekilde değiştirilmeden (2026-11-05, ADR 0013) **önce** ölçüldü. 2026-11-17'deki dev tekrarı Gemini
-> yoğunluğu yüzünden yarım kaldı (80 talepten 52'si ölçüldü) ve iki sorunlu bir talepte **bir güvensiz
-> otomatik gönderim** buldu (yazıcı arızası ve GPA sorusu: GPA kısmı cevaplandı, yazıcı sorunu Bilgi
-> İşlem'e hiç ulaşmadı). Bu düzeltiliyor; tablo tam bir çalıştırmayla güncellenecek.
+> **Hangi sürümü ölçüyorlar.** Sınıflandırıcı ve arama sayıları güncel kodla aynıdır. Kilitli
+> setlerdeki pipeline sayıları 2026-10-23/24'te, cevap adımı doğrudan cevap ve genel bilgi verecek
+> şekilde değiştirilmeden (2026-11-05, ADR 0013) **önce** ölçüldü; cevap adımı tamamlanınca yeniden
+> ölçülecek. 2026-11-17'deki dev tekrarı iki sorunlu bir talepte **bir güvensiz otomatik gönderim**
+> buldu (yazıcı arızası ve GPA sorusu: GPA kısmı cevaplandı, yazıcı sorunu Bilgi İşlem'e hiç ulaşmadı).
+> 2026-11-28'de düzeltildi (bir talep, ancak her ayrı sorunu cevaplanıyorsa "karşılanmış" sayılır);
+> düzeltmeden sonraki tam dev çalıştırması aşağıdadır.
+
+**Geliştirme seti, güncel cevap adımı** (80 talep, 2026-11-28; prompt'lar bu sette yazıldığı için
+iyimserdir): **0 güvensiz otomatik gönderim**, 0 kaynaksız alıntı, escalate edilen taleplerde 0 genel
+bilgi veya ön bilgi; cevaplanabilir 38 talebin 34'ü otomatik gönderildi [%76–96]; 80 öğrencinin 57'si
+doğrudan cevap aldı [%61–80].
 
 **Gerçekçi kilitli set** (40 talep, 20 TR + 20 EN, ayar için hiç kullanılmadı): uzun ve dağınık
 mesajlar, yazım hataları, Türkçe karakter kullanılmayan metinler, karışık dil, iki sorunlu talepler, takip
@@ -137,8 +143,8 @@ escalation gerektiren hiçbir talepte gösterilmedi.
 - 0 / 11 kaçırılan escalation, gerçek oranın sıfır olduğunu kanıtlamaz: üst sınır yaklaşık %26'dır.
 - Prompt'lar dev setiyle yazıldı, bu yüzden dev skorları iyimserdir (ilk çalıştırmada kilitli setten
   yaklaşık 10 puan yüksek).
-- Güncel cevap adımı (ADR 0013) ve büyüyen bilgi tabanı için henüz tam bir pipeline çalıştırması yok
-  (yukarıdaki nota bakın).
+- Güncel cevap adımı (ADR 0013) ve büyüyen bilgi tabanı için tam pipeline çalıştırması yalnızca
+  geliştirme setinde var, kilitli setlerde henüz yok (yukarıdaki nota bakın).
 
 ## Özellikler
 

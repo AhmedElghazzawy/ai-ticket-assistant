@@ -28,7 +28,8 @@ class Answer(BaseModel):
         description="The exact sentence(s) copied from the rules that answer the ticket, or an empty string if none do."
     )
     covered: bool = Field(
-        description="True if the rules answer the student's main question, even if a side detail is missing."
+        description="True if the rules answer every separate problem in the ticket; a missing side "
+        "detail of the same question does not count as a separate problem."
     )
     reply: str = Field(
         description="A short, polite reply to the student, using only facts from the rules."

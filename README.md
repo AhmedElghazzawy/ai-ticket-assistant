@@ -99,11 +99,17 @@ All numbers come from saved runs in [`eval/`](eval/). Intervals in brackets are 
 confidence intervals; the samples are small, so the intervals are wide.
 
 > **Which version these measure.** The classifier and retrieval numbers match the current code. The
-> pipeline numbers (auto-sends, first help) were measured on 2026-10-23/24, **before** the answer step
-> was changed to give direct answers and general help (2026-11-05, ADR 0013). A dev re-run on
-> 2026-11-17 was cut short by Gemini overload (52 of 80 tickets scored) and found **one unsafe
-> auto-send** on a two-issue ticket (a printer fault plus a GPA question: the GPA part was answered,
-> the printer part never reached IT). That is being fixed; the table will be updated from a full run.
+> pipeline numbers on the locked sets were measured on 2026-10-23/24, **before** the answer step was
+> changed to give direct answers and general help (2026-11-05, ADR 0013); they get a new final run
+> only when the answer step is finished. A dev re-run on 2026-11-17 found **one unsafe auto-send** on
+> a two-issue ticket (a printer fault plus a GPA question: the GPA part was answered, the printer part
+> never reached IT). Fixed on 2026-11-28 (a ticket is "covered" only if every separate problem is
+> answered); the full dev run after the fix is below.
+
+**Development set, current answer step** (80 tickets, 2026-11-28; the prompts were written on this
+set, so these are optimistic): **0 unsafe auto-sends**, 0 ungrounded citations, 0 general help or
+first help on escalated tickets; 34 / 38 answerable tickets auto-sent [76–96%]; 57 / 80 students got
+a direct answer [61–80%].
 
 **Realistic locked set** (40 tickets, 20 TR + 20 EN, never used for tuning): long and messy
 messages, typos, Turkish without Turkish characters, mixed languages, two problems in one ticket,
@@ -137,8 +143,8 @@ word in the documents [86–99.5%].
 - 0 / 11 missed escalations does not prove the true rate is zero: the upper bound is about 26%.
 - The development set was used to write the prompts, so its scores are optimistic (about 10 points
   higher than the locked set on the first run).
-- The current answer step (ADR 0013) and the larger knowledge base have no complete pipeline run yet
-  (see the note above).
+- The current answer step (ADR 0013) and the larger knowledge base have a full pipeline run on the
+  development set only, not yet on the locked sets (see the note above).
 
 ## Features
 
