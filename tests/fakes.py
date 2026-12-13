@@ -25,6 +25,7 @@ def fake_result(
     escalate: bool = False,
     priority: Priority = "low",
     forward_reason: SimpleReason | WeakMatch | None = None,
+    follow_up: str = "",
 ) -> TicketResult:
     """A hand-made pipeline result. Forwarded results default to an urgent escalation, the one case
     that shows the student no AI text at all (docs/decisions/0020)."""
@@ -41,6 +42,7 @@ def fake_result(
             reply="SECRET DRAFT",
             sources=[CHUNK.id],
             general_help="SECRET GENERAL HELP",
+            follow_up=follow_up,
         ),
         decision=Decision(auto_send=auto_send, reasons=[] if auto_send else reasons),
     )

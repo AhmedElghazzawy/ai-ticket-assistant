@@ -25,6 +25,7 @@ const BASE: TicketOut = {
   reply: null,
   sources: [],
   general_help: null,
+  follow_up: null,
   emergency: false,
   access_code: "secret-code-1234567890",
   reasons: [],
@@ -80,6 +81,28 @@ test("a forwarded ticket shows the office's official phone and e-mail", async ({
     "href",
     "mailto:ogrenciisleri@bilecik.edu.tr",
   );
+});
+
+test("a vague ticket asks one question and the answer replaces the card", async ({ page }) => {
+  let sent: unknown = null;
+  await page.route("**/api/tickets/42/details", (route) => {
+    sent = route.request().postDataJSON();
+    return route.fulfill({
+      json: {
+        ...BASE,
+        auto_send: true,
+        reply: "OBS şifresi SOFRA'dan yenilenir.",
+        sources: [SOURCE],
+      },
+    });
+  });
+  await askWithAnswer(page, { follow_up: "Hangi sayfa açılmıyor?" });
+  await expect(page.getByText("Hangi sayfa açılmıyor?")).toBeVisible();
+  await page.getByRole("textbox", { name: "Cevabınızı buraya yazın" }).fill("Giriş sayfası");
+  await page.getByRole("button", { name: "Cevabı gönder" }).click();
+  await expect(page.getByText("OBS şifresi SOFRA'dan yenilenir.")).toBeVisible();
+  await expect(page.getByText("Hangi sayfa açılmıyor?")).toBeHidden();
+  expect(sent).toEqual({ code: BASE.access_code, text: "Giriş sayfası" });
 });
 
 test("general help is shown labeled as not official", async ({ page }) => {

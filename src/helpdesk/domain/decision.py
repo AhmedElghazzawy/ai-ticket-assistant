@@ -75,8 +75,9 @@ def decide(
         answer.evidence, list(retrieved.values())
     ):  # e.g. a fake rule in the ticket
         reasons.append(SimpleReason(code="ungrounded"))
-    # Both texts reach the student, so a wrong link or phone number in either one is checked.
-    if unverified_facts(f"{answer.reply}\n{answer.general_help}", list(retrieved.values())):
+    # Every AI text the student may see is checked: a wrong link or phone number in any of them.
+    shown = f"{answer.reply}\n{answer.general_help}\n{answer.follow_up}"
+    if unverified_facts(shown, list(retrieved.values())):
         reasons.append(SimpleReason(code="unverified_fact"))
     return Decision(auto_send=not reasons, reasons=reasons)
 
@@ -106,6 +107,15 @@ def show_first_help(decision: Decision) -> bool:
 # ticket, a planted rule in the ticket (docs/decisions/0013) or a link or phone number not in the
 # rules (docs/decisions/0019) does.
 NO_GENERAL_HELP = {"ungrounded", "unverified_fact"}
+
+
+def can_add_details(decision: Decision, follow_up: str, details_added: bool) -> bool:
+    """The student may answer the model's question once, in the same ticket (docs/decisions/0023):
+    only on a forwarded ticket with a question, never on a sensitive one, never twice, and never
+    when the AI text failed a check (a planted rule, an unverified link or phone number)."""
+    codes = _codes(decision)
+    blocked = codes >= SENSITIVE or bool(codes & NO_GENERAL_HELP)
+    return not decision.auto_send and bool(follow_up.strip()) and not details_added and not blocked
 
 
 def show_general_help(decision: Decision) -> bool:

@@ -14,10 +14,12 @@ from helpdesk.domain.outputs import Answer, Classification
 from helpdesk.domain.records import StoredSource, TicketResult
 from helpdesk.domain.tickets import Priority
 from helpdesk.storage import db as store
-from helpdesk.storage.db import Connection
+from helpdesk.storage.db import Connection, token_hash
 from helpdesk.storage.staff import insert_staff
 from helpdesk.storage.tickets import (
+    add_details,
     get_ticket,
+    list_events,
     list_tickets,
     mark_handled,
     reassign,
@@ -37,7 +39,7 @@ CHUNK = Chunk(
 )
 
 
-def result(auto_send: bool, priority: Priority = "low") -> TicketResult:
+def result(auto_send: bool, priority: Priority = "low", follow_up: str = "") -> TicketResult:
     """A hand-made pipeline result: a billing ticket that cites one retrieved rule."""
     return TicketResult(
         classification=Classification(
@@ -50,6 +52,7 @@ def result(auto_send: bool, priority: Priority = "low") -> TicketResult:
             reply="a draft",
             sources=[CHUNK.id],
             general_help="general advice",
+            follow_up=follow_up,
         ),
         decision=Decision(
             auto_send=auto_send,
@@ -234,3 +237,63 @@ def test_sources_saved_before_the_source_field_still_load() -> None:
     # Live rows from before 2026-10-23 have no "source" key in their JSON.
     old = {"id": "harc_ucretler.tr#5", "title": "t", "section": "s", "url": "https://x"}
     assert StoredSource.model_validate(old).source == ""
+
+
+def test_the_follow_up_question_is_saved_and_no_details_yet(db: Connection) -> None:
+    number = save_ticket(db, "obs calismiyor", "tr", result(False, follow_up="Hangi sayfa?"))
+    ticket = get_ticket(db, number)
+    assert ticket is not None and ticket.follow_up == "Hangi sayfa?" and ticket.details is None
+
+
+def test_details_update_the_same_ticket_once(db: Connection) -> None:
+    # The student answers the question; the new run replaces the answer in the same ticket.
+    number = save_ticket(
+        db, "obs calismiyor", "tr", result(False, follow_up="Hangi sayfa?"), token_hash("c")
+    )
+    assert add_details(db, number, "c", "Giriş sayfası hata veriyor", result(True))
+    ticket = get_ticket(db, number)
+    assert ticket is not None and ticket.details == "Giriş sayfası hata veriyor"
+    assert ticket.text == "obs calismiyor"  # the original message is kept as it was
+    assert ticket.auto_send and ticket.status == "auto_sent"
+    assert ticket.follow_up == "Hangi sayfa?"  # staff see the question the student answered
+    assert [e.kind for e in list_events(db, number)] == ["created", "details_added"]
+    # One round only: a second answer changes nothing.
+    assert not add_details(db, number, "c", "again", result(False))
+
+
+def test_adding_details_needs_the_code(db: Connection) -> None:
+    number = save_ticket(db, "help", "tr", result(False, follow_up="?"), token_hash("c"))
+    assert not add_details(db, number, "wrong", "details", result(True))
+    ticket = get_ticket(db, number)
+    assert ticket is not None and ticket.details is None
+
+
+def test_no_details_after_staff_replied(db: Connection, clerk: int) -> None:
+    number = save_ticket(db, "help", "tr", result(False, follow_up="?"), token_hash("c"))
+    mark_handled(db, number, "staff answer", clerk)
+    assert not add_details(db, number, "c", "details", result(True))
+
+
+def test_tickets_saved_before_follow_up_questions_still_load(
+    schema: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(store, "MIGRATIONS", {n: s for n, s in store.MIGRATIONS.items() if n <= 6})
+    old = store.connect(None, schema)
+    number = save_ticket_v6(old)
+    monkeypatch.undo()
+    store.migrate(old)
+    ticket = get_ticket(old, number)
+    old.close()
+    assert ticket is not None and ticket.follow_up == "" and ticket.details is None
+
+
+def save_ticket_v6(connection: Connection) -> int:
+    """A row as migration 6 stored it, without the follow-up columns."""
+    row = connection.execute(
+        "INSERT INTO tickets (language, text, category, priority, escalate, ai_reason, office,"
+        " auto_send, reasons, top_score, draft, covered, sources, status)"
+        " VALUES ('tr', 'q', 'billing', 'low', false, 'r', 'fees', false, '[]', 0.7, 'd', false,"
+        " '[]', 'open') RETURNING id"
+    ).fetchone()
+    assert row is not None
+    return int(row["id"])

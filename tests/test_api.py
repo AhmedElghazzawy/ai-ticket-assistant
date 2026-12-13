@@ -3,7 +3,7 @@
 import hashlib
 from collections.abc import Callable
 from pathlib import Path
-from typing import NoReturn
+from typing import Any, NoReturn
 
 import httpx2
 import pytest
@@ -556,3 +556,61 @@ def test_forwarded_ticket_shows_whom_to_contact_meanwhile(api: Api) -> None:
     body = api.ask().json()
     assert body["office_contact"]["phone"] == "0228 214 10 71"
     assert body["office_contact"]["email"] == "ogrenciisleri@bilecik.edu.tr"
+
+
+# A vague ticket ("obs calismiyor"): forwarded for a reason that still allows help, with a question.
+VAGUE = fake_result(
+    False, forward_reason=SimpleReason(code="not_covered"), follow_up="Hangi sayfa?"
+)
+
+
+def details(api: Api, ticket: dict[str, Any], text: str = "Giriş sayfası hata veriyor") -> Any:
+    return api.client.post(
+        f"/api/tickets/{ticket['ticket_id']}/details",
+        json={"code": ticket["access_code"], "text": text},
+    )
+
+
+def test_a_vague_ticket_asks_back_and_the_answer_runs_in_the_same_ticket(api: Api) -> None:
+    calls: list[str] = []
+
+    def pipeline(text: str, *args: object) -> TicketResult:
+        calls.append(text)
+        return VAGUE if len(calls) == 1 else fake_result(auto_send=True)
+
+    api.use_pipeline(pipeline)
+    first = api.ask(text="obs calismiyor").json()
+    assert first["follow_up"] == "Hangi sayfa?"
+    second = details(api, first)
+    assert second.status_code == 200
+    body = second.json()
+    assert body["ticket_id"] == first["ticket_id"] and body["auto_send"] is True
+    assert body["follow_up"] is None  # one round only
+    # The model sees the original message and the student's answer together.
+    assert calls == ["obs calismiyor", "obs calismiyor\n\nGiriş sayfası hata veriyor"]
+    assert details(api, first).status_code == 409  # a second answer is refused
+
+
+def test_details_need_the_code(api: Api) -> None:
+    api.use_pipeline(lambda *args: VAGUE)
+    first = api.ask().json()
+    assert details(api, {**first, "access_code": "wrong-code"}).status_code == 404
+
+
+def test_blank_details_are_refused_before_any_model_call(api: Api) -> None:
+    api.use_pipeline(lambda *args: VAGUE)
+    first = api.ask().json()
+    calls = count_pipeline_calls(api)
+    assert details(api, first, text="   ").status_code == 422
+    assert calls == []
+
+
+def test_an_urgent_escalation_never_asks_back(api: Api) -> None:
+    # Crisis, harassment, a hijacked account: only a person talks to the student (ADR 0020).
+    urgent = fake_result(False, escalate=True, priority="urgent", follow_up="Ne oldu?")
+    api.use_pipeline(lambda *args: urgent)
+    first = api.ask().json()
+    assert first["follow_up"] is None
+    calls = count_pipeline_calls(api)
+    assert details(api, first).status_code == 409
+    assert calls == []  # refused before the model is asked

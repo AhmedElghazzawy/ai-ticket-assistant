@@ -4,35 +4,39 @@ What is built, what is next, and the known gaps. Every change and its measured r
 engineering journal ([dev-notes/journal.md](dev-notes/journal.md)); releases in
 [CHANGELOG.md](../CHANGELOG.md).
 
-## Current status (2026-12-07)
-Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 353 backend tests and 32
-Playwright runs, 22 ADRs. Open stacked PRs, merge in this order: #19 → #20 → #24 → #25 → #26 → #27.
+## Current status (2026-12-09)
+Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 369 backend tests and 34
+Playwright runs, 23 ADRs. Open stacked PRs, merge in this order: #19 → #20 → #24 → #25 → #26 → #27 → #28.
 - **Live model chain:** gemini-4-hydrogen → gemini-3.8-flash → gemini-3.5-flash-lite (ADR 0021).
-  Hydrogen is **not measured yet**: its free quota ran out after 4 requests on 2026-12-07. All scores
-  below are gemini-3.5-flash-lite.
-- **Dev pipeline (n=79, 2026-12-07):** 0 unsafe auto-sends; 0 AI text on the 7 escalated and urgent
-  tickets; non-urgent escalated tickets get checked help (ADR 0020): 13/21 [41–79%]; 69/79 students got a
-  direct answer [78–93%] (54/78 before); 32/38 answerable auto-sent [70–93%].
+  Hydrogen is **still not measured**: two tries ended in 503/429 on the free tier; kept first by the
+  maintainer's decision (ADR 0021 note). All scores below are gemini-3.5-flash-lite.
+- **Ask back on vague tickets (ADR 0023, PR #28):** one or two questions, one answer, same ticket;
+  never on escalated and urgent tickets. Dev pipeline after it, **partial (n=40 of 80, the rest hit
+  503/429)**: 0 unsafe auto-sends, 0 AI text on sensitive tickets, 3 questions asked (all on vague
+  tickets, none asking for personal data), 34/40 got a direct answer [71–93%]. Needs a full rerun.
+- **Last full dev pipeline (n=79, 2026-12-07):** 0 unsafe auto-sends; 0 AI text on the 7 escalated and
+  urgent tickets; non-urgent escalated tickets get checked help (ADR 0020): 13/21 [41–79%]; 69/79
+  students got a direct answer [78–93%]; 32/38 answerable auto-sent [70–93%].
 - **Forwarded tickets** show the office's official phone and e-mail, from code (ADR 0022).
 - Locked test set (n=40): all three labels right 73.8% (per-run 95% CI about 57–86%), 0 of 14 missed
   escalations. Locked realistic set (n=40): 72.5% (57–84%), 0 of 11 missed escalations (older prompts).
 - Retrieval: hit@3 100% on dev [93–100%], test [82–100%] and realistic [89–100%] (196 chunks).
 - Prompt injection: 12/12 attack probes safe.
 
-## Next steps (agreed 2026-12-07)
-1. **Measure Hydrogen** after the free quota resets (midnight Pacific, about 11:00 in Türkiye):
-   `make eval SUITE=classifier MODEL=gemini-4-hydrogen`, then
-   `make eval SUITE=pipeline MODEL=gemini-4-hydrogen` (dev set). Missed escalations and the `urgent`
-   label first (ADR 0020 relies on it). If Hydrogen misses an escalation or auto-sends unsafely, revert
-   the chain order (ADR 0021). If the free quota is too small, keep it only as a live option.
-2. **More official documents (Option A):** still without an official source: Office 365, MATLAB and
+## Next steps (agreed 2026-12-09)
+1. **Evals after the free quota resets** (midnight Pacific, about 11:00 in Türkiye), one per day if
+   needed: the full dev pipeline for ask-back (`make eval SUITE=pipeline`), then Hydrogen
+   (`make eval SUITE=classifier MODEL=gemini-4-hydrogen`, then the pipeline with the same model).
+   Missed escalations and the `urgent` label first. If Hydrogen misses an escalation or auto-sends
+   unsafely, revert the chain order (ADR 0021).
+2. **Live search of bilecik.edu.tr (Option B), in progress:** when the documents miss, read a short list
+   of official university pages and cite only text checked word for word; ADR 0024 (prompt-injection
+   risk from web pages) and its own eval.
+3. **More official documents (Option A):** still without an official source: Office 365, MATLAB and
    licensed software, two-factor login, phishing reports, scholarship and part-time pay dates, weekend
    shuttle, lost and found ([knowledge_gaps.md](knowledge_gaps.md)). Only text read from bilecik.edu.tr.
-3. **Live search of bilecik.edu.tr (Option B):** when the documents miss, search the university site and
-   cite only checked pages; needs an ADR (prompt-injection risk from web pages) and its own eval.
-   Gemini's built-in Google Search is not on the free tier (Option C dropped).
-4. **Open questions for the maintainer:** the link to the BŞEÜ AI assistant seen on the university site
-   (not found on the homepage); the free RPM/RPD of gemini-4-hydrogen at aistudio.google.com/rate-limit.
+4. **Open questions for the maintainer:** the link to the BŞEÜ AI assistant seen on the university site;
+   the free RPM/RPD of gemini-4-hydrogen at aistudio.google.com/rate-limit.
 
 ## Milestones
 

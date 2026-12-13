@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { AskForAPersonData, AskForAPersonErrors, AskForAPersonResponses, CreateTicketData, CreateTicketErrors, CreateTicketResponses, DemoLogInData, DemoLogInResponses, GiveFeedbackData, GiveFeedbackErrors, GiveFeedbackResponses, HealthData, HealthResponses, LogInData, LogInErrors, LoginOptionsData, LoginOptionsResponses, LogInResponses, LogOutData, LogOutResponses, LookupTicketData, LookupTicketErrors, LookupTicketResponses, MeData, MeResponses, StaffGetData, StaffGetErrors, StaffGetResponses, StaffHistoryData, StaffHistoryErrors, StaffHistoryResponses, StaffInsightsData, StaffInsightsResponses, StaffListData, StaffListErrors, StaffListResponses, StaffReassignData, StaffReassignErrors, StaffReassignResponses, StaffReplyData, StaffReplyErrors, StaffReplyResponses } from './types.gen';
+import type { AddDetailsData, AddDetailsErrors, AddDetailsResponses, AskForAPersonData, AskForAPersonErrors, AskForAPersonResponses, CreateTicketData, CreateTicketErrors, CreateTicketResponses, DemoLogInData, DemoLogInResponses, GiveFeedbackData, GiveFeedbackErrors, GiveFeedbackResponses, HealthData, HealthResponses, LogInData, LogInErrors, LoginOptionsData, LoginOptionsResponses, LogInResponses, LogOutData, LogOutResponses, LookupTicketData, LookupTicketErrors, LookupTicketResponses, MeData, MeResponses, StaffGetData, StaffGetErrors, StaffGetResponses, StaffHistoryData, StaffHistoryErrors, StaffHistoryResponses, StaffInsightsData, StaffInsightsResponses, StaffListData, StaffListErrors, StaffListResponses, StaffReassignData, StaffReassignErrors, StaffReassignResponses, StaffReplyData, StaffReplyErrors, StaffReplyResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -139,6 +139,21 @@ export const createTicket = <ThrowOnError extends boolean = false>(options: Opti
  */
 export const lookupTicket = <ThrowOnError extends boolean = false>(options: Options<LookupTicketData, ThrowOnError>): RequestResult<LookupTicketResponses, LookupTicketErrors, ThrowOnError> => (options.client ?? client).post<LookupTicketResponses, LookupTicketErrors, ThrowOnError>({
     url: '/api/tickets/lookup',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Add Details
+ *
+ * The student answers the assistant's question on a vague ticket, once (docs/decisions/0023).
+ * A model run, so it has the same limits as a new ticket.
+ */
+export const addDetails = <ThrowOnError extends boolean = false>(options: Options<AddDetailsData, ThrowOnError>): RequestResult<AddDetailsResponses, AddDetailsErrors, ThrowOnError> => (options.client ?? client).post<AddDetailsResponses, AddDetailsErrors, ThrowOnError>({
+    url: '/api/tickets/{ticket_id}/details',
     ...options,
     headers: {
         'Content-Type': 'application/json',

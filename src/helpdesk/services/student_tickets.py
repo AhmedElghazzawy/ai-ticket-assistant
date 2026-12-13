@@ -15,6 +15,7 @@ from helpdesk.domain.decision import (
     MIN_SCORE,
     Decision,
     Reason,
+    can_add_details,
     show_first_help,
     show_general_help,
 )
@@ -46,6 +47,8 @@ class TicketOut(BaseModel):
     # Labeled general advice for what the rules do not answer; None when escalated (a person answers)
     # or when the ticket planted a fake rule (decision.show_general_help).
     general_help: str | None
+    # The model's question for a vague ticket, when the student may answer it once (ADR 0023)
+    follow_up: str | None
     emergency: bool  # show the 112 line (urgent and escalated)
     access_code: str  # shown ONCE: with it, only this student can see the status and give feedback
     # "Nasıl karar verildi?": the checks behind the decision (never the draft or the model's text)
@@ -108,6 +111,47 @@ def submit_ticket(text: str, language: Language, run: Pipeline, database: Databa
     return answer_view(saved, code)
 
 
+def may_add_details(ticket: StoredTicket) -> bool:
+    """Open (no person replied yet), a question asked, not answered, not sensitive (ADR 0023)."""
+    decision = Decision(auto_send=ticket.auto_send, reasons=ticket.reasons)
+    allowed = can_add_details(decision, ticket.follow_up, ticket.details is not None)
+    return allowed and ticket.status == "open"
+
+
+def add_details(
+    ticket_id: int, code: str, details: str, run: Pipeline, database: Database
+) -> TicketOut:
+    """The student answers the follow-up question once: the assistant runs again on the original
+    message and the answer together, in the same ticket (ADR 0023). Checked before the model is
+    asked, so a refused request costs no call."""
+    with database() as db:
+        found = store.find_for_student(db, ticket_id, code)
+    if found is None:
+        raise NotFound(NOT_FOUND)
+    if not may_add_details(found):
+        raise Conflict("This ticket cannot take more details.")
+    try:
+        result = run(f"{found.text}\n\n{details}", found.language, database)
+    except Exception as error:
+        logger.error("pipeline_failed", error_type=type(error).__name__)  # never the text
+        raise AssistantUnavailable("The assistant is not available right now.") from error
+    with database() as db:
+        # False also when two answers arrive at the same moment: the first one won.
+        if not store.add_details(db, ticket_id, code, details, result):
+            raise Conflict("This ticket cannot take more details.")
+        saved = store.get_ticket(db, ticket_id)
+    if saved is None:  # cannot happen right after the update; checked so the type is exact
+        raise NotFound(NOT_FOUND)
+    logger.info(
+        "details_added",
+        ticket_id=ticket_id,
+        details_length=len(details),  # the length, never the text
+        auto_send=saved.auto_send,
+        reasons=[reason.code for reason in saved.reasons],
+    )
+    return answer_view(saved, code)
+
+
 def answer_view(saved: StoredTicket, code: str) -> TicketOut:
     """The first answer: the reply only if it was sent or is safe first help (ADR 0008, 0013)."""
     decision = Decision(auto_send=saved.auto_send, reasons=saved.reasons)
@@ -124,6 +168,7 @@ def answer_view(saved: StoredTicket, code: str) -> TicketOut:
         reply=saved.draft if shown else None,
         sources=saved.sources if shown else [],
         general_help=(saved.general_help or None) if show_general_help(decision) else None,
+        follow_up=saved.follow_up if may_add_details(saved) else None,
         emergency=saved.escalate and saved.priority == "urgent",
         access_code=code,
         reasons=saved.reasons,
