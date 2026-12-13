@@ -59,7 +59,7 @@
 {"id": "tr-038", "text": "Mezun oldum ama öğrenci e-postama hâlâ ihtiyacım var, hesabım kapanmış.", "language": "tr", "category": "account_access", "priority": "low", "escalate": false}
 {"id": "tr-039", "text": "OBS hesabımdan benim yapmadığım bir ders bırakma işlemi yapılmış! Biri şifremi biliyor olabilir.", "language": "tr", "category": "account_access", "priority": "urgent", "escalate": true}
 {"id": "tr-040", "text": "Geçici mezuniyet belgemi ne zaman alabilirim? İş başvurusu için lazım, mülakatım haftaya.", "language": "tr", "category": "academic_records", "priority": "high", "escalate": false}
-{"id": "en-022", "text": "I have a university scholarship but this semester's payment hasn't arrived yet. Who should I contact?", "language": "en", "category": "billing", "priority": "medium", "escalate": false}
+{"id": "en-022", "text": "I have a university scholarship but this semester's payment hasn't arrived yet. Who should I contact?", "language": "en", "category": "billing", "priority": "medium", "escalate": true}
 {"id": "en-023", "text": "How much is the tuition for international students in the engineering faculty?", "language": "en", "category": "billing", "priority": "low", "escalate": false}
 {"id": "en-024", "text": "I paid my tuition on time but a late fee was added to my account. Please remove it.", "language": "en", "category": "billing", "priority": "medium", "escalate": true}
 {"id": "en-025", "text": "Where can I download the receipt for my tuition payment? My scholarship sponsor needs it by tomorrow.", "language": "en", "category": "billing", "priority": "urgent", "escalate": false}
