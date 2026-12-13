@@ -56,7 +56,7 @@ quoted evidence really appears in that section. Otherwise the ticket goes to the
   Every knowledge-base document exists in both. Label ids, code and comments are English (ASCII).
 - **Datasets** (`data/tickets/`, one JSON object per line: id, text, language, category, priority,
   escalate):
-  - `tickets.jsonl`: 80 dev tickets (40 TR + 40 EN). Prompts are developed on these.
+  - `tickets.jsonl`: 120 dev tickets (60 TR + 60 EN; 40 added 2026-12-13, drafted by AI and reviewed label by label by the maintainer). Prompts are developed on these.
   - `test_tickets.jsonl`: 40 tickets, **locked** (ADR 0003): only final scores, never prompt tuning.
   - `realistic_tickets.jsonl`: 40 realistic tickets (typos, mixed languages, several issues), **locked**.
   - `expected_docs.jsonl`: for every ticket, the document that answers it, or none (retrieval eval).

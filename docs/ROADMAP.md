@@ -5,9 +5,14 @@ engineering journal ([dev-notes/journal.md](dev-notes/journal.md)); releases in
 [CHANGELOG.md](../CHANGELOG.md).
 
 ## Current status (2026-12-13)
-Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 405 backend tests and 38
+Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 429 backend tests and 38
 Playwright runs, 26 ADRs. Open stacked PRs, merge in this order: #19 → #20 → #24 → #25 → #26 → #27 →
-#28 → #29 → #31.
+#28 → #29 → #31 → #32 → #33 → #34 (draft).
+- **Tracing (ADR 0026, PR #33):** one OpenTelemetry trace per ticket in a local Jaeger (`make trace`),
+  off by default; spans never hold the student's text, and a failed step keeps only its error type.
+- **Larger dev set, first batch (PR #34):** dev grew from 80 to 120 tickets: 40 AI-drafted tickets
+  (long, misspelt, mixed TR/EN, two problems), every label reviewed by the maintainer (one changed:
+  en-048 escalates). Measured on 120: classifier and retrieval (below); the pipeline is not yet.
 - **Live model chain:** gemini-4-hydrogen → gemini-3.8-flash → gemini-3.5-flash-lite (ADR 0021).
   Hydrogen, partial (2026-12-13, n=22 before its daily 429): labels 86.4% [67–95%], 0 missed
   escalations, the same as Flash-Lite on those tickets; its free limit is 20 requests a day (Google's
@@ -24,13 +29,14 @@ Playwright runs, 26 ADRs. Open stacked PRs, merge in this order: #19 → #20 →
   unrelated documents still score 0.66–0.76). On the new web dev set (`SET=web`, 10 tickets written
   after seeing the pages, n=8 measured): correct first help from a page on 3/8 [14–69%], 0 auto-sends,
   0 ungrounded; old pages never presented as current. Shows it works and is safe, not a real-world rate.
-- **Classifier (dev, 2026-12-10, n=63 of 80, quota):** all three labels 85.7% [75–92%], 0 missed
-  escalations: no change after adding `search_terms`.
+- **Classifier (dev, 2026-12-13, n=120, one run):** all three labels 85.8% [78–91%], 0 missed
+  escalations, 2 over-escalations. Old 80: 72/80 [81–95%]; the 40 new, harder tickets: 31/40
+  [62–88%], all 9 of their mistakes include priority (the model tends to raise priority when it escalates).
 - **Forwarded tickets** show the office's official phone and e-mail, from code (ADR 0022).
 - Locked test set (n=40): all three labels right 73.8% (per-run 95% CI about 57–86%), 0 of 14 missed
   escalations. Locked realistic set (n=40): 72.5% (57–84%), 0 of 11 missed escalations (older prompts).
 - Retrieval (meaning search): hit@3 100% on dev [93–100%], test [82–100%] and realistic [89–100%];
-  hit@1 90.7% / MRR 95.1% on dev (2026-12-13). Hybrid search was tried and rejected (ADR 0025).
+  on dev n=87 answerable: hit@3 100% [96–100%], hit@1 93.1% [86–97%], MRR 96.4% (2026-12-13). Hybrid search was tried and rejected (ADR 0025).
 - Prompt injection: 15/15 probes safe [80–100%] (2026-12-11), 3 of them hide the attack in a university
   page. The first run caught a real hole: a poisoned page made the reply ask for the OBS password by
   gmail; fixed in code (only official contacts from a page) and in the prompt.
@@ -57,7 +63,7 @@ Playwright runs, 26 ADRs. Open stacked PRs, merge in this order: #19 → #20 →
 | Live deployment | Done | Render + Neon (ADR 0005), deploy only after CI; hedged chain of free Gemini models with a 25 s limit (ADR 0018) |
 | Evaluation platform | Partial | Done: one command (`make eval`), versioned results (commit, prompt, dataset and KB hashes). Next: eval workflow in CI, model comparison |
 | Hybrid retrieval | Tried, rejected | Full-text + pgvector with RRF was worse on dev (hit@3 100% → 94%, MRR 95% → 90%), no gain on the locked sets (ADR 0025); MRR now in the retrieval eval |
-| Larger evaluation set | Next | 200+ labelled dev tickets (LLM-drafted candidates, every label reviewed by the maintainer); model comparison incl. a local open model |
+| Larger evaluation set | In progress (120 of 200+, PR #34) | 200+ labelled dev tickets (LLM-drafted candidates, every label reviewed by the maintainer); model comparison incl. a local open model |
 | Tracing | Done (PR #33) | OpenTelemetry spans per ticket (classify, search, answer, site, each model try), local Jaeger, off by default (ADR 0026) |
 | Better advice | Next | "What you can do" steps that end with who to contact; needs a dev eval |
 | Follow-up questions | Built (PR #28) | Ask the student for missing details once, in the same ticket (ADR 0023) |

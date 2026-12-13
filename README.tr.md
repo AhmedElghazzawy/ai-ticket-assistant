@@ -265,7 +265,7 @@ src/helpdesk/        Backend paketi; her katman yalnızca altındaki katmanları
   evals/             Sınıflandırma, arama, tüm akış ve güvenlik değerlendirmeleri; Wilson aralıkları
 frontend/            React uygulaması (öğrenci sohbeti, Taleplerim, personel paneli) ve Playwright testleri
 data/knowledge_base/ Resmî kaynaklı 28 belge (TR + EN)
-data/tickets/        Etiketli talepler: dev (80), kilitli test (40), kilitli gerçekçi set (40)
+data/tickets/        Etiketli talepler: dev (120), kilitli test (40), kilitli gerçekçi set (40)
 eval/                Kayıtlı değerlendirme sonuçları
 docs/                Dizin, etiket kural kitabı, karar kayıtları, yol haritası, sorun kataloğu, günlük
 tests/               Gerçek Postgres üzerinde 314 pytest testi; her AI çağrısı taklit edilir
