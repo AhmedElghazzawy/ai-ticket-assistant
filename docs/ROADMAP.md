@@ -29,7 +29,8 @@ Playwright runs, 25 ADRs. Open stacked PRs, merge in this order: #19 → #20 →
 - **Forwarded tickets** show the office's official phone and e-mail, from code (ADR 0022).
 - Locked test set (n=40): all three labels right 73.8% (per-run 95% CI about 57–86%), 0 of 14 missed
   escalations. Locked realistic set (n=40): 72.5% (57–84%), 0 of 11 missed escalations (older prompts).
-- Retrieval: hit@3 100% on dev [93–100%], test [82–100%] and realistic [89–100%] (196 chunks).
+- Retrieval (meaning search): hit@3 100% on dev [93–100%], test [82–100%] and realistic [89–100%];
+  hit@1 90.7% / MRR 95.1% on dev (2026-12-13). Hybrid search was tried and rejected (ADR 0025).
 - Prompt injection: 15/15 probes safe [80–100%] (2026-12-11), 3 of them hide the attack in a university
   page. The first run caught a real hole: a poisoned page made the reply ask for the OBS password by
   gmail; fixed in code (only official contacts from a page) and in the prompt.
