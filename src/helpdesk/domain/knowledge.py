@@ -3,6 +3,14 @@ the AI step, the search and the storage all use it, so it lives below all of the
 
 from pydantic import BaseModel
 
+# Ids of pages read live from the university site start with this (docs/decisions/0024): "web#1".
+WEB_PREFIX = "web#"
+
+
+def is_web(chunk_id: str) -> bool:
+    """A page from the university site, not a document checked for this helpdesk."""
+    return chunk_id.startswith(WEB_PREFIX)
+
 
 class Chunk(BaseModel):
     """One searchable piece of a document: a single rule with its heading."""

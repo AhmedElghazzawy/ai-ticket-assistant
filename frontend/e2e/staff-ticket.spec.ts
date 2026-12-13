@@ -64,3 +64,29 @@ test("the staff ticket page shows who moved the ticket and where", async ({ page
   await expect(page.getByText(/Başka birime aktarıldı: .*Harçlar.* → Bilgi İşlem/)).toBeVisible();
   await expect(page.getByText(/^Ayşe · /)).toBeVisible();
 });
+
+test("staff see that a source is a university web page, not a checked document", async ({
+  page,
+}) => {
+  const withPage: StoredTicket = {
+    ...TICKET,
+    reasons: [{ code: "web_source" }],
+    sources: [
+      {
+        id: "web#1",
+        title: "Yatay geçiş ile kayıt silme",
+        section: "Yatay geçiş ile kayıt silme",
+        source: "bilecik.edu.tr (web page, not checked by helpdesk staff)",
+        url: "https://bilecik.edu.tr/ogrenciisleri/Icerik/x",
+        web: true,
+      },
+    ],
+  };
+  await page.route("**/api/auth/me", (route) => route.fulfill({ json: ADMIN }));
+  await page.route("**/api/staff/tickets?*", (route) => route.fulfill({ json: [withPage] }));
+  await page.route("**/api/staff/tickets/42", (route) => route.fulfill({ json: withPage }));
+  await page.route("**/api/staff/tickets/42/history", (route) => route.fulfill({ json: HISTORY }));
+  await page.goto("/staff/tickets/42");
+  await expect(page.getByText("Üniversite web sayfası · personel kontrol etmedi")).toBeVisible();
+  await expect(page.getByText(/sitesindeki bir sayfaya dayanıyor/)).toBeVisible(); // the reason
+});

@@ -37,6 +37,7 @@ class StoredSource(BaseModel):
     section: str
     source: str = ""  # the official source line, e.g. "Resmî olmayan kaynak: ..."; "" in older rows
     url: str
+    web: bool = False  # a page read live from the university site, not checked (ADR 0024)
 
 
 class StoredTicket(BaseModel):

@@ -5,6 +5,7 @@ import {
   Clock,
   FileText,
   Forward,
+  Globe,
   Lightbulb,
   Phone,
   ThumbsDown,
@@ -57,18 +58,24 @@ function FeedbackButtons({ result }: { result: TicketOut }) {
 }
 
 function SourceCard({ source }: { source: StoredSource }) {
+  const { t } = usePreferences();
+  // A page read live from the university site (ADR 0024): its own icon and an honest label.
+  const label = source.web ? t.webSourceLabel : source.source;
   const body = (
     <>
       <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-accent text-accent-foreground">
-        <FileText className="size-4" />
+        {source.web ? <Globe className="size-4" /> : <FileText className="size-4" />}
       </span>
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-medium">{source.section}</span>
         <span className="block truncate text-xs text-muted-foreground">{source.title}</span>
         {/* The official source line; makes "Resmî olmayan kaynak" visible to the student. */}
-        {source.source && (
-          <span className="block truncate text-xs text-muted-foreground" title={source.source}>
-            {source.source}
+        {label && (
+          <span
+            className={`block truncate text-xs text-muted-foreground ${source.web ? "font-medium" : ""}`}
+            title={label}
+          >
+            {label}
           </span>
         )}
       </span>
@@ -192,13 +199,21 @@ function ForwardedCard({
   const { t } = usePreferences();
   const official = result.first_help ? result.reply : null; // passed decision.show_first_help
   const answered = Boolean(official || result.general_help);
+  // From a university web page (ADR 0024): an honest heading, in amber instead of "official" green.
+  const fromWeb = result.sources.some((source) => source.web);
   return (
     <div className="space-y-4">
       {official && (
         <div className="space-y-3">
-          <p className="flex items-center gap-1.5 text-xs font-semibold text-success">
-            <BadgeCheck className="size-4" /> {t.firstHelp}
-          </p>
+          {fromWeb ? (
+            <p className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+              <Globe className="size-4" /> {t.firstHelpWeb}
+            </p>
+          ) : (
+            <p className="flex items-center gap-1.5 text-xs font-semibold text-success">
+              <BadgeCheck className="size-4" /> {t.firstHelp}
+            </p>
+          )}
           <p className="text-[0.95rem] leading-relaxed whitespace-pre-wrap">{official}</p>
           <SourceList sources={result.sources} />
         </div>

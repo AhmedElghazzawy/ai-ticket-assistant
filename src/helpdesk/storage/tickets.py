@@ -7,6 +7,7 @@ from typing import Any
 from psycopg.types.json import Jsonb
 
 from helpdesk.core.paths import DATA_DIR
+from helpdesk.domain.knowledge import is_web
 from helpdesk.domain.offices import OFFICE_OF, OfficeId
 from helpdesk.domain.records import (
     Feedback,
@@ -34,6 +35,7 @@ def _result_columns(result: TicketResult) -> dict[str, Any]:
             section=cited[i].section,
             source=cited[i].source,
             url=cited[i].url,
+            web=is_web(i),
         )
         for i in answer.sources
         if i in cited  # a cited id that was never retrieved is not shown (the decision flags it)

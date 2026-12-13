@@ -13,6 +13,7 @@ dependencies = [
     "structlog>=26.1.0",          # structured logs: one JSON line per event
     "fastapi>=0.143.0",           # the web API behind the student chat page
     "uvicorn>=0.54.0",            # the server that runs the FastAPI app
+    "httpx>=0.28.1",              # read the university site when the documents miss (ADR 0024)
 ]
 
 [build-system]

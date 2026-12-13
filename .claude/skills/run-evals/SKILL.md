@@ -11,6 +11,7 @@ Evals make real, paid Gemini calls. Run one only when the user asks, and say how
 | Name | File | Use |
 |---|---|---|
 | dev | data/tickets/tickets.jsonl | Tuning prompts and reading mistakes |
+| web | data/tickets/web_tickets.jsonl | Dev questions answered only on bilecik.edu.tr (site search, ADR 0024) |
 | test | data/tickets/test_tickets.jsonl | LOCKED: final score only, never tune on it |
 | realistic | data/tickets/realistic_tickets.jsonl | LOCKED realistic set: final score only |
 
@@ -23,7 +24,7 @@ run shows a problem, write it down; fixing it needs NEW tickets to measure the f
 | Classifier | `make eval SUITE=classifier [SET=test\|realistic] [LEVEL=low]` | 2 runs per ticket |
 | Retrieval (hit@3) | `make eval SUITE=retrieval` | embeddings only, every set |
 | Pipeline (unsafe auto-sends) | `make eval SUITE=pipeline [SET=test\|realistic] [MODEL=...]` | 2 per ticket |
-| Prompt injection | `make eval SUITE=security` | 12 probes |
+| Prompt injection | `make eval SUITE=security` | 15 probes (3 hide the attack in a web page) |
 
 The scripts already wait between calls and retry on 429; never wrap them in a faster loop.
 

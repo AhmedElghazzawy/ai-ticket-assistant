@@ -159,6 +159,15 @@ for the slower of the two model calls, not for both. Each model call goes throug
 (ADR 0018): a busy model hands over at once, a slow one is raced by the next after 9 s, and nobody waits
 past 25 s; then the student gets a 503 and the log gets only the error type.
 
+When the answer says the documents do not cover the question (`covered` false), the
+classifier's `search_terms` search the office's own pages on bilecik.edu.tr (`retrieval/site.py`, the
+site's title search, at most 2 pages, 4 s per request), and the pages join the retrieved rules as
+`web#1`, `web#2`, fenced in `<page>` tags, and the answer is written once more with them (one extra
+model call, for those tickets only). Not the retrieval score: unrelated documents still score 0.66-0.76,
+so a low score almost never happens. Never for an escalated and urgent ticket; a failing site only
+means no pages. An answer citing a page is never auto-sent (`web_source`) and is shown, if its quotes
+pass, under the heading "from a page of the university site (not checked by staff)".
+
 ### Ask for a person, then a staff reply
 
 ```mermaid
@@ -299,6 +308,7 @@ erDiagram
 | Threat | Defence | Where |
 |---|---|---|
 | Prompt injection in the ticket | ticket fenced as data; evidence must appear in retrieved text | `ai/fence.py`, `domain/grounding.py`, ADR 0010 |
+| Prompt injection in a university web page | page text fenced in `<page>`, never auto-sent, quotes checked word for word, only `/<office>/Icerik/` links on bilecik.edu.tr, no redirects, size and time limits | `retrieval/site.py`, `ai/fence.py`, ADR 0024 |
 | Cost abuse of the paid model | per-visitor limits + a system-wide daily cap, checked before any model call | `api/security.py`, `routers/tickets.py`, `student_tickets.daily_cap_reached` |
 | Spoofed client IP | only the trusted proxy header is read | ADR 0007 |
 | Staff account takeover | Argon2id, lockout per account and per address, one message for every failure, HttpOnly + Secure + SameSite cookie | `services/auth.py` |

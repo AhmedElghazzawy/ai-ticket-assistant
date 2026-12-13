@@ -6,6 +6,7 @@ import {
   Bot,
   CircleCheck,
   FileText,
+  Globe,
   Send,
   ShieldAlert,
   UserRound,
@@ -79,15 +80,22 @@ function TicketHistory({ ticketId }: { ticketId: number }) {
 }
 
 function SourceItem({ source }: { source: StoredSource }) {
+  const { t } = usePreferences();
+  // A page read live from the university site (ADR 0024): staff check it before reusing the draft.
+  const label = source.web ? t.webSourceLabel : source.source;
   return (
     <li className="flex items-start gap-3 rounded-lg border bg-background p-3">
-      <FileText className="mt-0.5 size-4 shrink-0 text-accent-foreground" />
+      {source.web ? (
+        <Globe className="mt-0.5 size-4 shrink-0 text-accent-foreground" />
+      ) : (
+        <FileText className="mt-0.5 size-4 shrink-0 text-accent-foreground" />
+      )}
       <div className="min-w-0 flex-1">
         <p className="text-sm font-medium">{source.section}</p>
         <p className="truncate text-xs text-muted-foreground">{source.title}</p>
-        {source.source && (
-          <p className="truncate text-xs text-muted-foreground" title={source.source}>
-            {source.source}
+        {label && (
+          <p className="truncate text-xs text-muted-foreground" title={label}>
+            {label}
           </p>
         )}
         <p className="mt-1 font-mono text-[0.7rem] text-muted-foreground">{source.id}</p>

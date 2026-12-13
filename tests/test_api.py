@@ -126,6 +126,7 @@ def test_auto_sent_answer_has_reply_and_source(api: Api) -> None:
             "section": "Kayıt sildirince iade",
             "source": "Öğrenci İşleri SSS",  # shown on the card (e.g. "Resmî olmayan kaynak: ...")
             "url": CHUNK.url,
+            "web": False,  # a checked document, not a university web page (ADR 0024)
         }
     ]
     assert body["office"] == "fees"  # an ID: the page shows the name in the student's language

@@ -1,7 +1,10 @@
 """Tests for the single eval command: arguments are checked before any paid call is made."""
 
+import json
+
 import pytest
 
+from helpdesk.domain.tickets import DATASETS, load_tickets
 from helpdesk.evals import __main__ as cli
 from helpdesk.evals import classifier, pipeline, retrieval, security
 
@@ -19,6 +22,18 @@ def test_another_model_can_be_compared() -> None:
 
 def test_a_locked_set_can_be_chosen() -> None:
     assert cli.parse(["pipeline", "--set", "realistic"]).dataset == "realistic"
+
+
+def test_the_web_set_can_be_chosen() -> None:
+    # Tickets answered on the university site but not in our documents (ADR 0024).
+    assert cli.parse(["pipeline", "--set", "web"]).dataset == "web"
+
+
+@pytest.mark.parametrize("name", list(DATASETS))
+def test_every_ticket_has_an_expected_document(name: str) -> None:
+    # The pipeline and retrieval evals look each ticket up; a missing line would stop a paid run.
+    expected = {json.loads(line)["id"] for line in pipeline.EXPECTED_PATH.read_text().splitlines()}
+    assert {t.id for t in load_tickets(DATASETS[name])} <= expected
 
 
 @pytest.mark.parametrize(

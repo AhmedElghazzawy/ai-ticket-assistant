@@ -28,6 +28,13 @@ Every individual change, with its reason and measured result, is in the engineer
   question's embedding has an 8 s limit (ADR 0018, replaces 0014 and 0015).
 
 ### Added
+- **Live search of the university site**: when the answer says no document covers the question, the office's own pages on
+  bilecik.edu.tr are searched and read (at most 2) and the answer is written again with them; an answer quoting a page word for word is shown as
+  first help labeled "not checked by staff", never auto-sent; page text is fenced as untrusted data
+  (ADR 0024).
+- **Poisoned-page defence**: from a university page only official contacts (bilecik.edu.tr, .gov.tr,
+  0228 numbers) count in the contact check, and the answer never passes on a request for a password,
+  code or ID number; 3 new security probes hide the attack in a page (15/15 safe).
 - **Ask back on vague tickets**: for "help" or "obs calismiyor" the assistant asks one or two
   questions; the student answers once and the answer runs in the same ticket; never on escalated and
   urgent tickets (ADR 0023).
