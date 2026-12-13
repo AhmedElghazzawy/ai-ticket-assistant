@@ -1,8 +1,8 @@
 {
  "run": {
   "suite": "retrieval",
-  "date": "2026-12-13T12:46:42+00:00",
-  "git_commit": "5ce4a36e723ba5a6df6634fe77a93c12137cf8b2",
+  "date": "2026-12-13T16:59:39+00:00",
+  "git_commit": "7a8068e708559459469b64a217befc39388398c8",
   "git_dirty": false,
   "model": "gemini-embedding-2",
   "prompts": {
@@ -10,34 +10,34 @@
    "answer": "3cb6412eb850"
   },
   "datasets": {
-   "dev": "1efbceae030e",
+   "dev": "22e27d7d13e8",
    "test": "783dce4de16a",
    "realistic": "e953e0608b8a",
    "web": "3068df846f9d",
-   "expected_docs": "bbb14aa4267a"
+   "expected_docs": "05536398aa73"
   },
   "kb_index": "bc332649624e"
  },
  "dev": {
   "summary": {
-   "answerable": 54,
-   "hit@1": 0.9074074074074074,
+   "answerable": 87,
+   "hit@1": 0.9310344827586207,
    "hit@1_ci": [
-    0.8008987246934547,
-    0.9597994579294327
+    0.8576013386151231,
+    0.9680115964278528
    ],
    "hit@3": 1.0,
    "hit@3_ci": [
-    0.9335841332189981,
+    0.957711004649852,
     1.0
    ],
-   "mrr": 0.9506172839506173,
+   "mrr": 0.9636015325670498,
    "top_score_answerable": [
     0.636,
-    0.753
+    0.758
    ],
    "top_score_none": [
-    0.67,
+    0.672,
     0.77
    ],
    "misses": []
@@ -1158,6 +1158,566 @@
      "belgeler_hesaplar.en#3",
      "belgeler_hesaplar.en#8",
      "belgeler_hesaplar.en#9"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "tr-041",
+    "language": "tr",
+    "expected": "ders_kaydi",
+    "top_score": 0.798,
+    "top_chunks": [
+     "ders_kaydi.tr#6",
+     "ders_kaydi.tr#4",
+     "ders_kaydi.tr#2"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "tr-042",
+    "language": "tr",
+    "expected": "bilisim_hesaplar",
+    "top_score": 0.776,
+    "top_chunks": [
+     "bilisim_hesaplar.tr#7",
+     "belgeler_hesaplar.tr#2",
+     "bilisim_hesaplar.tr#6"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "tr-043",
+    "language": "tr",
+    "expected": "none",
+    "top_score": 0.737,
+    "top_chunks": [
+     "belgeler_hesaplar.tr#3",
+     "belgeler_hesaplar.tr#9",
+     "belgeler_hesaplar.tr#4"
+    ],
+    "rank": null,
+    "hit1": false,
+    "hit3": false
+   },
+   {
+    "id": "tr-044",
+    "language": "tr",
+    "expected": "sks_hizmetleri",
+    "top_score": 0.77,
+    "top_chunks": [
+     "sks_hizmetleri.tr#2",
+     "kampus_yasami.tr#5",
+     "sks_hizmetleri.tr#1"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "tr-045",
+    "language": "tr",
+    "expected": "sinavlar",
+    "top_score": 0.761,
+    "top_chunks": [
+     "sinavlar.tr#1",
+     "sinavlar.tr#4",
+     "sinavlar.tr#3"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "tr-046",
+    "language": "tr",
+    "expected": "ders_kaydi",
+    "top_score": 0.799,
+    "top_chunks": [
+     "ders_kaydi.tr#3",
+     "ders_kaydi.tr#1",
+     "ders_kaydi.tr#6"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "tr-047",
+    "language": "tr",
+    "expected": "akademik_izin",
+    "top_score": 0.817,
+    "top_chunks": [
+     "akademik_izin.tr#2",
+     "akademik_izin.tr#1",
+     "akademik_izin.tr#4"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "tr-048",
+    "language": "tr",
+    "expected": "sks_hizmetleri",
+    "top_score": 0.726,
+    "top_chunks": [
+     "sks_hizmetleri.tr#8",
+     "ders_kaydi.tr#4",
+     "sks_hizmetleri.tr#3"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "tr-049",
+    "language": "tr",
+    "expected": "none",
+    "top_score": 0.731,
+    "top_chunks": [
+     "bilisim_hesaplar.tr#7",
+     "bilisim_hesaplar.tr#9",
+     "bilisim_hesaplar.tr#2"
+    ],
+    "rank": null,
+    "hit1": false,
+    "hit3": false
+   },
+   {
+    "id": "tr-050",
+    "language": "tr",
+    "expected": "harc_ucretler",
+    "top_score": 0.749,
+    "top_chunks": [
+     "harc_ucretler.tr#1",
+     "harc_ucretler.tr#12",
+     "harc_ucretler.tr#11"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "tr-051",
+    "language": "tr",
+    "expected": "none",
+    "top_score": 0.628,
+    "top_chunks": [
+     "sinavlar.tr#2",
+     "akademik_izin.tr#2",
+     "sinavlar.tr#3"
+    ],
+    "rank": null,
+    "hit1": false,
+    "hit3": false
+   },
+   {
+    "id": "tr-052",
+    "language": "tr",
+    "expected": "yaz_okulu",
+    "top_score": 0.807,
+    "top_chunks": [
+     "yaz_okulu.tr#4",
+     "muafiyet_intibak.tr#4",
+     "yaz_okulu.tr#3"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "tr-053",
+    "language": "tr",
+    "expected": "harc_ucretler",
+    "top_score": 0.814,
+    "top_chunks": [
+     "harc_ucretler.tr#5",
+     "harc_ucretler.tr#6",
+     "harc_ucretler.tr#3"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "tr-054",
+    "language": "tr",
+    "expected": "none",
+    "top_score": 0.668,
+    "top_chunks": [
+     "kampus_yasami.tr#10",
+     "kampus_yasami.tr#11",
+     "kampus_yasami.tr#12"
+    ],
+    "rank": null,
+    "hit1": false,
+    "hit3": false
+   },
+   {
+    "id": "tr-055",
+    "language": "tr",
+    "expected": "staj",
+    "top_score": 0.805,
+    "top_chunks": [
+     "staj.tr#3",
+     "staj.tr#5",
+     "staj.tr#1"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "tr-056",
+    "language": "tr",
+    "expected": "kampus_yasami",
+    "top_score": 0.678,
+    "top_chunks": [
+     "kampus_yasami.tr#6",
+     "kampus_yasami.tr#12",
+     "kampus_yasami.tr#1"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "tr-057",
+    "language": "tr",
+    "expected": "none",
+    "top_score": 0.707,
+    "top_chunks": [
+     "belgeler_hesaplar.tr#4",
+     "belgeler_hesaplar.tr#7",
+     "sinavlar.tr#3"
+    ],
+    "rank": null,
+    "hit1": false,
+    "hit3": false
+   },
+   {
+    "id": "tr-058",
+    "language": "tr",
+    "expected": "notlar_ortalama",
+    "top_score": 0.755,
+    "top_chunks": [
+     "notlar_ortalama.tr#1",
+     "notlar_ortalama.tr#4",
+     "notlar_ortalama.tr#3"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "tr-059",
+    "language": "tr",
+    "expected": "kampus_yasami",
+    "top_score": 0.764,
+    "top_chunks": [
+     "kampus_yasami.tr#1",
+     "kampus_yasami.tr#2",
+     "kampus_yasami.tr#3"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "tr-060",
+    "language": "tr",
+    "expected": "bilisim_hesaplar",
+    "top_score": 0.794,
+    "top_chunks": [
+     "bilisim_hesaplar.tr#6",
+     "bilisim_hesaplar.tr#4",
+     "bilisim_hesaplar.tr#8"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "en-041",
+    "language": "en",
+    "expected": "harc_ucretler",
+    "top_score": 0.718,
+    "top_chunks": [
+     "harc_ucretler.en#9",
+     "harc_ucretler.en#3",
+     "harc_ucretler.en#13"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "en-042",
+    "language": "en",
+    "expected": "staj",
+    "top_score": 0.742,
+    "top_chunks": [
+     "staj.en#2",
+     "belgeler_hesaplar.en#3",
+     "staj.en#1"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "en-043",
+    "language": "en",
+    "expected": "bilisim_hesaplar",
+    "top_score": 0.781,
+    "top_chunks": [
+     "bilisim_hesaplar.en#10",
+     "bilisim_hesaplar.en#5",
+     "bilisim_hesaplar.en#6"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "en-044",
+    "language": "en",
+    "expected": "sks_hizmetleri",
+    "top_score": 0.85,
+    "top_chunks": [
+     "sks_hizmetleri.en#6",
+     "sks_hizmetleri.en#5",
+     "kampus_yasami.en#9"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "en-045",
+    "language": "en",
+    "expected": "sinavlar",
+    "top_score": 0.698,
+    "top_chunks": [
+     "notlar_ortalama.en#3",
+     "sinavlar.en#5",
+     "notlar_ortalama.en#2"
+    ],
+    "rank": 2,
+    "hit1": false,
+    "hit3": true
+   },
+   {
+    "id": "en-046",
+    "language": "en",
+    "expected": "none",
+    "top_score": 0.642,
+    "top_chunks": [
+     "sks_hizmetleri.en#3",
+     "bilisim_hesaplar.en#9",
+     "sks_hizmetleri.en#8"
+    ],
+    "rank": null,
+    "hit1": false,
+    "hit3": false
+   },
+   {
+    "id": "en-047",
+    "language": "en",
+    "expected": "devam_sure_mezuniyet",
+    "top_score": 0.792,
+    "top_chunks": [
+     "devam_sure_mezuniyet.en#1",
+     "yaz_okulu.en#3",
+     "staj.en#4"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "en-048",
+    "language": "en",
+    "expected": "belgeler_hesaplar",
+    "top_score": 0.764,
+    "top_chunks": [
+     "belgeler_hesaplar.en#2",
+     "bilisim_hesaplar.en#7",
+     "bilisim_hesaplar.en#3"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "en-049",
+    "language": "en",
+    "expected": "akademik_izin",
+    "top_score": 0.805,
+    "top_chunks": [
+     "akademik_izin.en#5",
+     "belgeler_hesaplar.en#8",
+     "belgeler_hesaplar.en#5"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "en-050",
+    "language": "en",
+    "expected": "belgeler_hesaplar",
+    "top_score": 0.724,
+    "top_chunks": [
+     "belgeler_hesaplar.en#6",
+     "belgeler_hesaplar.en#3",
+     "sinavlar.en#2"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "en-051",
+    "language": "en",
+    "expected": "none",
+    "top_score": 0.658,
+    "top_chunks": [
+     "bilisim_hesaplar.en#6",
+     "bilisim_hesaplar.en#7",
+     "bilisim_hesaplar.en#8"
+    ],
+    "rank": null,
+    "hit1": false,
+    "hit3": false
+   },
+   {
+    "id": "en-052",
+    "language": "en",
+    "expected": "bilisim_hesaplar",
+    "top_score": 0.789,
+    "top_chunks": [
+     "bilisim_hesaplar.en#8",
+     "bilisim_hesaplar.en#4",
+     "bilisim_hesaplar.en#6"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "en-053",
+    "language": "en",
+    "expected": "sinavlar",
+    "top_score": 0.704,
+    "top_chunks": [
+     "sinavlar.en#3",
+     "sinavlar.en#2",
+     "sinavlar.en#4"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "en-054",
+    "language": "en",
+    "expected": "ders_kaydi",
+    "top_score": 0.688,
+    "top_chunks": [
+     "ders_kaydi.en#3",
+     "ders_kaydi.en#2",
+     "ders_kaydi.en#4"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "en-055",
+    "language": "en",
+    "expected": "sks_hizmetleri",
+    "top_score": 0.744,
+    "top_chunks": [
+     "sks_hizmetleri.en#7",
+     "kampus_yasami.en#10",
+     "kampus_yasami.en#4"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "en-056",
+    "language": "en",
+    "expected": "devam_sure_mezuniyet",
+    "top_score": 0.816,
+    "top_chunks": [
+     "devam_sure_mezuniyet.en#3",
+     "devam_sure_mezuniyet.en#2",
+     "sinavlar.en#5"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "en-057",
+    "language": "en",
+    "expected": "sks_hizmetleri",
+    "top_score": 0.773,
+    "top_chunks": [
+     "sks_hizmetleri.en#3",
+     "sks_hizmetleri.en#4",
+     "sks_hizmetleri.en#1"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "en-058",
+    "language": "en",
+    "expected": "bilisim_hesaplar",
+    "top_score": 0.731,
+    "top_chunks": [
+     "bilisim_hesaplar.en#7",
+     "bilisim_hesaplar.en#1",
+     "bilisim_hesaplar.en#11"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "en-059",
+    "language": "en",
+    "expected": "ders_kaydi",
+    "top_score": 0.756,
+    "top_chunks": [
+     "ders_kaydi.en#4",
+     "akademik_izin.en#2",
+     "akademik_izin.en#1"
+    ],
+    "rank": 1,
+    "hit1": true,
+    "hit3": true
+   },
+   {
+    "id": "en-060",
+    "language": "en",
+    "expected": "kampus_yasami",
+    "top_score": 0.756,
+    "top_chunks": [
+     "kampus_yasami.en#12",
+     "kampus_yasami.en#8",
+     "kampus_yasami.en#4"
     ],
     "rank": 1,
     "hit1": true,
