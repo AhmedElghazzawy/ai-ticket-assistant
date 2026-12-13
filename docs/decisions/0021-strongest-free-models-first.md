@@ -32,6 +32,12 @@ sona alınır (ADR 0018), böylece site hiçbir zaman cevapsız kalmaz. `gemini-
   önce sınıflandırıcı, sonra pipeline eval'i Hydrogen ile çalıştırılır; kaçırılan escalation veya
   güvensiz otomatik gönderim çıkarsa sıra geri alınır.
 - Yoğun anlarda ilk iki model atlanabilir: öğrenci birkaç saniye fazla bekleyebilir.
+- **2026-12-09 ikinci deneme (kota sıfırlandıktan sonra, 15:20):** yine 0 talep ölçüldü: 503 ve 504
+  hataları, ardından 5 talepten sonra 429 (eval istemcisi talep başına 5 kez denediği için yaklaşık
+  20-25 istek). Hydrogen ücretsiz katmanda ölçülebilir değil; canlıda takıldığında öğrenci hedge
+  nedeniyle 9 sn, iki model takılırsa yaklaşık 18 sn fazla bekleyebilir ve cevabı çoğunlukla
+  3.5-flash-lite yazar. Önerilen sıra (3.5-flash-lite önce) proje sahibine soruldu; sahibi Hydrogen'i
+  önde tutmayı seçti.
 - Loglardaki maliyet tahmini 3.5-flash-lite fiyatlarıyla hesaplanır; Hydrogen için yanlıştır
   (ücretsiz katmanda gerçek maliyet zaten sıfırdır).
 - Ücretsiz katmanda Google verileri ürünlerini geliştirmek için kullanabilir (fiyat sayfası,

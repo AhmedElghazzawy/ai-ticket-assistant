@@ -22,7 +22,7 @@ run shows a problem, write it down; fixing it needs NEW tickets to measure the f
 |---|---|---|
 | Classifier | `make eval SUITE=classifier [SET=test\|realistic] [LEVEL=low]` | 2 runs per ticket |
 | Retrieval (hit@3) | `make eval SUITE=retrieval` | embeddings only, every set |
-| Pipeline (unsafe auto-sends) | `make eval SUITE=pipeline [SET=test\|realistic]` | 2 per ticket |
+| Pipeline (unsafe auto-sends) | `make eval SUITE=pipeline [SET=test\|realistic] [MODEL=...]` | 2 per ticket |
 | Prompt injection | `make eval SUITE=security` | 12 probes |
 
 The scripts already wait between calls and retry on 429; never wrap them in a faster loop.

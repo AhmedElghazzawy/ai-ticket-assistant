@@ -29,8 +29,8 @@ def test_a_locked_set_can_be_chosen() -> None:
         ["retrieval", "--set", "dev"],  # retrieval always scores every set
         ["security", "--set", "test"],  # security has its own probes
         ["pipeline", "--level", "low"],  # only the classifier has a thinking-level choice
-        ["pipeline", "--model", "gemini-3.6-flash"],  # the model comparison is the classifier's
         ["classifier", "--runs", "0"],
+        ["pipeline", "--runs", "1"],  # the pipeline asks each ticket once
     ],
 )
 def test_wrong_arguments_stop_before_any_call(argv: list[str]) -> None:
@@ -47,12 +47,14 @@ def test_each_suite_runs_its_own_eval(monkeypatch: pytest.MonkeyPatch) -> None:
 
     cli.main(["classifier", "--level", "low", "--set", "test", "--model", "m", "--runs", "1"])
     cli.main(["pipeline"])
+    cli.main(["pipeline", "--model", "gemini-4-hydrogen"])
     cli.main(["retrieval"])
     cli.main(["security"])
 
     assert calls == [
         ("classifier", "low", "test", "m", 1),
-        ("pipeline", "dev"),
+        ("pipeline", "dev", None),
+        ("pipeline", "dev", "gemini-4-hydrogen"),
         ("retrieval",),
         ("security",),
     ]
@@ -64,4 +66,14 @@ def test_each_compared_model_gets_its_own_result_file() -> None:
     assert classifier.result_path("high", "realistic", None).name == "results_high_realistic.json"
     assert classifier.result_path("high", "dev", "gemini-3.6-flash").name == (
         "results_high_gemini-3.6-flash.json"
+    )
+
+
+def test_the_pipeline_can_measure_another_model_in_its_own_file() -> None:
+    # The live chain starts with gemini-4-hydrogen (ADR 0021); its pipeline score must not
+    # overwrite the main model's.
+    assert cli.parse(["pipeline", "--model", "gemini-4-hydrogen"]).model == "gemini-4-hydrogen"
+    assert pipeline.result_path("dev", None).name == "pipeline_results_dev.json"
+    assert pipeline.result_path("dev", "gemini-4-hydrogen").name == (
+        "pipeline_results_dev_gemini-4-hydrogen.json"
     )

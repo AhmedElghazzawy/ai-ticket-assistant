@@ -4,16 +4,35 @@ What is built, what is next, and the known gaps. Every change and its measured r
 engineering journal ([dev-notes/journal.md](dev-notes/journal.md)); releases in
 [CHANGELOG.md](../CHANGELOG.md).
 
-## Current status (2026-11-17)
-Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 314 backend tests
-(coverage 88%) and 30 Playwright runs, CI green, 18 ADRs. Latest measured scores (details and intervals
-in the README):
-- Locked test set (n=40): all three labels right 73.8% (mean of 2 runs; per-run 95% CI about 57–86%),
-  0 of 14 missed escalations.
-- Locked realistic set (n=40): all three labels right 72.5% (57–84%), 0 of 11 missed escalations;
-  pipeline 0 unsafe auto-sends, 15/40 answered automatically.
-- Retrieval: hit@3 100% on dev (n=47, 92–100%) and realistic (n=30, 89–100%); hit@1 91% on dev.
+## Current status (2026-12-07)
+Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 353 backend tests and 32
+Playwright runs, 22 ADRs. Open stacked PRs, merge in this order: #19 → #20 → #24 → #25 → #26 → #27.
+- **Live model chain:** gemini-4-hydrogen → gemini-3.8-flash → gemini-3.5-flash-lite (ADR 0021).
+  Hydrogen is **not measured yet**: its free quota ran out after 4 requests on 2026-12-07. All scores
+  below are gemini-3.5-flash-lite.
+- **Dev pipeline (n=79, 2026-12-07):** 0 unsafe auto-sends; 0 AI text on the 7 escalated and urgent
+  tickets; non-urgent escalated tickets get checked help (ADR 0020): 13/21 [41–79%]; 69/79 students got a
+  direct answer [78–93%] (54/78 before); 32/38 answerable auto-sent [70–93%].
+- **Forwarded tickets** show the office's official phone and e-mail, from code (ADR 0022).
+- Locked test set (n=40): all three labels right 73.8% (per-run 95% CI about 57–86%), 0 of 14 missed
+  escalations. Locked realistic set (n=40): 72.5% (57–84%), 0 of 11 missed escalations (older prompts).
+- Retrieval: hit@3 100% on dev [93–100%], test [82–100%] and realistic [89–100%] (196 chunks).
 - Prompt injection: 12/12 attack probes safe.
+
+## Next steps (agreed 2026-12-07)
+1. **Measure Hydrogen** after the free quota resets (midnight Pacific, about 11:00 in Türkiye):
+   `make eval SUITE=classifier MODEL=gemini-4-hydrogen`, then
+   `make eval SUITE=pipeline MODEL=gemini-4-hydrogen` (dev set). Missed escalations and the `urgent`
+   label first (ADR 0020 relies on it). If Hydrogen misses an escalation or auto-sends unsafely, revert
+   the chain order (ADR 0021). If the free quota is too small, keep it only as a live option.
+2. **More official documents (Option A):** still without an official source: Office 365, MATLAB and
+   licensed software, two-factor login, phishing reports, scholarship and part-time pay dates, weekend
+   shuttle, lost and found ([knowledge_gaps.md](knowledge_gaps.md)). Only text read from bilecik.edu.tr.
+3. **Live search of bilecik.edu.tr (Option B):** when the documents miss, search the university site and
+   cite only checked pages; needs an ADR (prompt-injection risk from web pages) and its own eval.
+   Gemini's built-in Google Search is not on the free tier (Option C dropped).
+4. **Open questions for the maintainer:** the link to the BŞEÜ AI assistant seen on the university site
+   (not found on the homepage); the free RPM/RPD of gemini-4-hydrogen at aistudio.google.com/rate-limit.
 
 ## Milestones
 
