@@ -9,8 +9,10 @@ Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 405 
 Playwright runs, 24 ADRs. Open stacked PRs, merge in this order: #19 → #20 → #24 → #25 → #26 → #27 →
 #28 → #29 → #31.
 - **Live model chain:** gemini-4-hydrogen → gemini-3.8-flash → gemini-3.5-flash-lite (ADR 0021).
-  Hydrogen is **still not measured**: two tries ended in 503/429 on the free tier; kept first by the
-  maintainer's decision (ADR 0021 note). All scores below are gemini-3.5-flash-lite.
+  Hydrogen, partial (2026-12-13, n=22 before its daily 429): labels 86.4% [67–95%], 0 missed
+  escalations, the same as Flash-Lite on those tickets; its free limit looks like ~20–25 requests a
+  day (about 10 tickets). Kept first by the maintainer's decision (ADR 0021 note). All other scores
+  below are gemini-3.5-flash-lite.
 - **Dev pipeline (2026-12-13, n=80 of 80, PR #31):** 0 unsafe auto-sends (0/33, 0–10%); 0 AI text on
   escalated and urgent tickets; 33/38 answerable auto-sent [73–94%]; 68/80 got a direct answer
   [76–91%]. The run before (2026-12-12) had 1 unsafe auto-send (en-016, a 2FA lock-out answered with
@@ -33,8 +35,9 @@ Playwright runs, 24 ADRs. Open stacked PRs, merge in this order: #19 → #20 →
   gmail; fixed in code (only official contacts from a page) and in the prompt.
 
 ## Next steps (agreed 2026-12-12)
-1. **Hydrogen evals** when a day's quota is free (`make eval SUITE=classifier MODEL=gemini-4-hydrogen`,
-   then the pipeline). If it misses an escalation or auto-sends unsafely, revert the chain order.
+1. **Decide the chain order with the Hydrogen numbers** (maintainer): no label gain seen on 22 tickets,
+   ~10 tickets a day before its limit, earlier 503s. A Hydrogen pipeline eval is not possible on its
+   quota (about 2 calls per ticket).
 2. **More web tickets from real student questions**, not from pages I already saw, to measure how often
    the site helps.
 3. **More official documents (Option A):** still without an official source: Office 365, MATLAB and
