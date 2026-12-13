@@ -95,6 +95,7 @@ def test_app_settings_need_no_api_key_and_have_safe_defaults(
     assert settings.demo_mode is False
     assert settings.client_ip_header == ""  # no proxy header trusted unless named
     assert settings.daily_ticket_cap == 300
+    assert settings.otel_endpoint == ""  # tracing off unless asked for (ADR 0026)
     assert "127.0.0.1:5433" in settings.database_url.get_secret_value()  # compose.yaml's Postgres
 
 
@@ -107,6 +108,7 @@ def test_app_settings_read_the_environment(monkeypatch: pytest.MonkeyPatch) -> N
         DEMO_MODE="true",
         CLIENT_IP_HEADER="CF-Connecting-IP",
         DAILY_TICKET_CAP="2",
+        OTEL_ENDPOINT="http://127.0.0.1:4318",
     )
     assert settings.database_url.get_secret_value() == "postgresql://u:p@neon.example/db"
     assert settings.log_format == "json"
@@ -114,6 +116,7 @@ def test_app_settings_read_the_environment(monkeypatch: pytest.MonkeyPatch) -> N
     assert settings.demo_mode is True
     assert settings.client_ip_header == "cf-connecting-ip"  # HTTP header names ignore case
     assert settings.daily_ticket_cap == 2
+    assert settings.otel_endpoint == "http://127.0.0.1:4318"
 
 
 @pytest.mark.parametrize(

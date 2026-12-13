@@ -14,6 +14,9 @@ dependencies = [
     "fastapi>=0.143.0",           # the web API behind the student chat page
     "uvicorn>=0.54.0",            # the server that runs the FastAPI app
     "httpx>=0.28.1",              # read the university site when the documents miss (ADR 0024)
+    "opentelemetry-api>=1.46.1",
+    "opentelemetry-sdk>=1.46.1",
+    "opentelemetry-exporter-otlp-proto-http>=1.46.1",
 ]
 
 [build-system]

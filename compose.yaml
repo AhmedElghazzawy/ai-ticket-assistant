@@ -30,5 +30,13 @@ services:
         condition: service_healthy # start the app only when the database answers
     restart: unless-stopped
 
+  jaeger:
+    # Traces of each ticket (ADR 0026), only when asked for: make trace, then http://127.0.0.1:16686
+    image: jaegertracing/jaeger:2.11.0@sha256:b585df1b6299bbbd16bf7c679da30389349736e4b6bc8f4f500142a75bf26ca8
+    profiles: ["tracing"] # not started by "docker compose up"
+    ports:
+      - "127.0.0.1:16686:16686" # the Jaeger web page
+      - "127.0.0.1:4318:4318" # OTLP over HTTP: where the app sends spans
+
 volumes:
   postgres-data:

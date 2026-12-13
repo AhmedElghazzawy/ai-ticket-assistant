@@ -88,7 +88,7 @@ flowchart BT
 
 | Layer | Modules | Rule |
 |---|---|---|
-| `core` | `settings.py` (the only environment reads, validated at startup), `paths.py`, `logs.py` | no helpdesk imports |
+| `core` | `settings.py` (the only environment reads, validated at startup), `paths.py`, `logs.py`, `tracing.py` | no helpdesk imports |
 | `domain` | `decision.py` (auto-send rules), `grounding.py`, `offices.py`, `tickets.py` (labels, datasets), `outputs.py` (LLM output schemas), `records.py` (saved ticket, history event), `knowledge.py` (`Chunk`), `staff.py` | pure: no I/O, no model, no database |
 | `ai` | `provider.py` (`LLMProvider` protocol), `gemini.py`, `classifier.py`, `answer.py`, `fence.py` | talks to the model only through `LLMProvider` |
 | `storage` | `db.py` (pool, append-only migrations), `tickets.py`, `staff.py` | the **only** place with SQL |
@@ -167,6 +167,11 @@ model call, for those tickets only). Not the retrieval score: unrelated document
 so a low score almost never happens. Never for an escalated and urgent ticket; a failing site only
 means no pages. An answer citing a page is never auto-sent (`web_source`) and is shown, if its quotes
 pass, under the heading "from a page of the university site (not checked by staff)".
+
+Each ticket is one OpenTelemetry trace (ADR 0026, `core/tracing.py`): `ticket` → `classify`, `search`,
+`answer`, `site_search`, `answer_with_pages`, and a `gemini_call` per model try (model, stage, tokens).
+Off unless `OTEL_ENDPOINT` is set (`make trace` starts a local Jaeger). Spans hold labels, counts and
+timings, never the student's text; a failed step keeps only the error's type.
 
 ### Ask for a person, then a staff reply
 
@@ -314,7 +319,7 @@ erDiagram
 | Staff account takeover | Argon2id, lockout per account and per address, one message for every failure, HttpOnly + Secure + SameSite cookie | `services/auth.py` |
 | CSRF | same-origin check on every changing route | `api/security.py::same_origin` |
 | Cross-office access | one access rule; another office's ticket looks missing | `services/staff_desk.py::visible_ticket` |
-| Personal data in logs | only ids, lengths, codes and error types are logged | `services/`, `core/logs.py` |
+| Personal data in logs and traces | only ids, lengths, codes and error types are logged or traced | `services/`, `core/logs.py`, `core/tracing.py` |
 | Student ticket access | random 128-bit code shown once, only its hash stored; same 404 for a wrong code and an unknown number | ADR 0009 |
 | Tampering with history | append-only `ticket_events`, enforced by a database trigger | ADR 0017 |
 | Secrets | environment only; the secrets file is git- and docker-ignored; agent hooks block it | `core/settings.py`, `.claude/` |

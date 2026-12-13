@@ -39,6 +39,8 @@ class AppSettings(BaseSettings):
     client_ip_header: str = ""
     # The whole system's tickets per day (UTC): at ~$0.0074 per ticket, 300 cost at most ~$2.20.
     daily_ticket_cap: int = Field(default=300, ge=0)
+    # Where to send traces over OTLP/HTTP, e.g. a local Jaeger (make trace). Empty: tracing off.
+    otel_endpoint: str = ""
 
     @field_validator("log_format", "client_ip_header", mode="before")
     @classmethod

@@ -12,6 +12,7 @@ from fastapi.testclient import TestClient
 from harness import PASSWORD, Api
 
 from helpdesk.api.security import RateLimiter
+from helpdesk.core import tracing
 from helpdesk.domain.decision import MIN_SCORE, SimpleReason, WeakMatch
 from helpdesk.domain.records import TicketResult
 
@@ -615,3 +616,13 @@ def test_an_urgent_escalation_never_asks_back(api: Api) -> None:
     calls = count_pipeline_calls(api)
     assert details(api, first).status_code == 409
     assert calls == []  # refused before the model is asked
+
+
+def test_the_app_turns_tracing_on_only_with_an_endpoint(
+    make_api: Callable[..., Api], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # ADR 0026: the app sends spans only where OTEL_ENDPOINT points (e.g. a local Jaeger).
+    seen: list[str] = []
+    monkeypatch.setattr(tracing, "configure", seen.append)
+    make_api(otel_endpoint="http://127.0.0.1:4318")
+    assert seen == ["http://127.0.0.1:4318"]
