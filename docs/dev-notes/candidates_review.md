@@ -1,5 +1,7 @@
 # Candidate dev tickets: review (snapshot 2026-12-13)
 
+**Reviewed and promoted (2026-12-13):** the maintainer approved every row; one change: en-048 `escalate` → yes. All 40 are now in `tickets.jsonl`. The table below shows the proposals as they were before the review.
+
 40 drafted tickets for the dev set, aimed at what the dev set lacks: long messages, Turkish typed without Turkish letters, mixed TR/EN, two problems in one ticket, English `high` tickets and escalation edge cases. **No eval reads them** until you approve them.
 
 How to review: read each row; for every label you disagree with, tell me the id and the right label (e.g. "tr-060: account_access"). I set `status` to `approved` for the rest, then `uv run python tools/review_candidates.py promote` moves them into `tickets.jsonl` and `expected_docs.jsonl`. The source of truth is `data/tickets/candidates.jsonl`; this page is a snapshot for reading.

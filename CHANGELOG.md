@@ -28,6 +28,7 @@ Every individual change, with its reason and measured result, is in the engineer
   question's embedding has an 8 s limit (ADR 0018, replaces 0014 and 0015).
 
 ### Added
+- **Bigger dev set**: 120 tickets (was 80), 40 new long, misspelt, mixed-language and two-problem tickets drafted by AI and reviewed label by label by the maintainer; `tools/review_candidates.py` checks drafts (near-copies of any set) and promotes approved ones.
 - **Tracing**: one OpenTelemetry trace per ticket (steps, each model try, tokens, timings), sent to a
   local Jaeger with `make trace`; off by default; never the student's text, only error types (ADR 0026).
 - **Live search of the university site**: when the answer says no document covers the question, the office's own pages on

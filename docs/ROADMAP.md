@@ -10,9 +10,9 @@ Playwright runs, 26 ADRs. Open stacked PRs, merge in this order: #19 → #20 →
 #28 → #29 → #31 → #32 → #33 → #34 (draft).
 - **Tracing (ADR 0026, PR #33):** one OpenTelemetry trace per ticket in a local Jaeger (`make trace`),
   off by default; spans never hold the student's text, and a failed step keeps only its error type.
-- **Larger dev set, first batch (draft PR #34):** 40 drafted tickets (long, misspelt, mixed TR/EN,
-  two problems) in `candidates.jsonl`, read by no eval, waiting for the maintainer to review every
-  label before `tools/review_candidates.py promote`.
+- **Larger dev set, first batch (PR #34):** dev grew from 80 to 120 tickets: 40 AI-drafted tickets
+  (long, misspelt, mixed TR/EN, two problems), every label reviewed by the maintainer (one changed:
+  en-048 escalates). No eval has run on the 120 yet; the scores below are on the old 80.
 - **Live model chain:** gemini-4-hydrogen → gemini-3.8-flash → gemini-3.5-flash-lite (ADR 0021).
   Hydrogen, partial (2026-12-13, n=22 before its daily 429): labels 86.4% [67–95%], 0 missed
   escalations, the same as Flash-Lite on those tickets; its free limit is 20 requests a day (Google's
@@ -62,7 +62,7 @@ Playwright runs, 26 ADRs. Open stacked PRs, merge in this order: #19 → #20 →
 | Live deployment | Done | Render + Neon (ADR 0005), deploy only after CI; hedged chain of free Gemini models with a 25 s limit (ADR 0018) |
 | Evaluation platform | Partial | Done: one command (`make eval`), versioned results (commit, prompt, dataset and KB hashes). Next: eval workflow in CI, model comparison |
 | Hybrid retrieval | Tried, rejected | Full-text + pgvector with RRF was worse on dev (hit@3 100% → 94%, MRR 95% → 90%), no gain on the locked sets (ADR 0025); MRR now in the retrieval eval |
-| Larger evaluation set | Next | 200+ labelled dev tickets (LLM-drafted candidates, every label reviewed by the maintainer); model comparison incl. a local open model |
+| Larger evaluation set | In progress (120 of 200+, PR #34) | 200+ labelled dev tickets (LLM-drafted candidates, every label reviewed by the maintainer); model comparison incl. a local open model |
 | Tracing | Done (PR #33) | OpenTelemetry spans per ticket (classify, search, answer, site, each model try), local Jaeger, off by default (ADR 0026) |
 | Better advice | Next | "What you can do" steps that end with who to contact; needs a dev eval |
 | Follow-up questions | Built (PR #28) | Ask the student for missing details once, in the same ticket (ADR 0023) |

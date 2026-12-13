@@ -263,7 +263,7 @@ src/helpdesk/        Backend package; a layer imports only the layers below it (
   evals/             Classifier, retrieval, pipeline and security evals; Wilson intervals
 frontend/            React app (student chat, Taleplerim, staff console) and Playwright tests
 data/knowledge_base/ The 28 official-source documents (TR + EN)
-data/tickets/        Labelled tickets: dev (80), locked test (40), locked realistic (40)
+data/tickets/        Labelled tickets: dev (120), locked test (40), locked realistic (40)
 eval/                Saved evaluation results
 docs/                Index, label rulebook, decision records, roadmap, problem catalogue, journal
 tests/               314 pytest tests against a real Postgres; every AI call is faked

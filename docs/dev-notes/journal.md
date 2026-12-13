@@ -2083,3 +2083,9 @@ Branch `feat/dev-candidates` (stacked on `feat/tracing`, PR #33). The "larger ev
 - **40 drafts** (tr-041..060, en-041..060), each with proposed labels, expected document and the rulebook reason; review page `docs/dev-notes/candidates_review.md`. The check caught one near-copy (tr-048 vs dev tr-009), replaced. Mix: 12 escalations, 6 urgent, 7 high, 7 with no answering document, 15 `academic_records`.
 - **Waiting for the maintainer:** every label must be reviewed before promotion (ROADMAP: "every label reviewed by the maintainer"). I wrote them knowing the documents and the rulebook, so they are easier to label than real tickets.
 - ROADMAP "Current status" updated at the end of the session (maintainer's OK): tracing, the 40 drafts waiting for review, the merge order up to #34, 429 tests.
+
+## The 40 drafts reviewed and promoted: dev set 80 → 120 (2026-12-13)
+- **Maintainer's review:** every row read; the three uncertain rows decided: tr-060 stays `it_support`, tr-056 stays `campus_life`, **en-048 escalates** (a missing scholarship payment needs a person to check the record). `review_candidates.py check` (0 problems), then `promote`: `tickets.jsonl` 120, `expected_docs.jsonl` +40, `candidates.jsonl` empty.
+- **Inconsistency to decide:** dev en-022 ("this semester's scholarship payment hasn't arrived yet. Who should I contact?") is labelled `escalate: false`, the same situation as en-048's second problem. Not changed: an existing dev label changes only with the maintainer's OK.
+- **New mix:** 34 escalations (was 21), 17 urgent, 18 high, 2 tickets over 300 characters, 6 Turkish tickets without Turkish letters. Median length 91.
+- **Not yet measured:** no eval on the 120. The classifier and pipeline evals on all of them need about 240 calls each, more than a day of free quota for the chain; to run with the maintainer's OK, one suite at a time.
