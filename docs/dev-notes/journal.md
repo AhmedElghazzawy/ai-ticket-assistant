@@ -2103,3 +2103,9 @@ Both at commit 7a8068e (clean tree), files saved in `eval/`. Locked sets: only t
 Branch `docs/release-prep`. While the free quota is used up (reset ~11:00 TR), work that needs no model calls.
 - `docs/demo-video.md`: a 2–3 minute recording script in six scenes on the live site (a clear answer with its source, a forwarded money error with first help and the decision trace, the staff demo, the measured results, the stack), with dev-set tickets only and no personal data. The maintainer records it.
 - ROADMAP "Known gaps": a five-step v1.0 checklist: the pipeline eval on 120, one final locked-set score never tuned on, an uptime monitor, the video, the tag and release.
+
+## Dependabot: skip the two upgrades that cannot work yet (2026-12-13, night)
+Branch `chore/dependabot-skip-breaking`. No model calls.
+- **#22** (Docker base `python:3.12` → `3.15`) fails: the image has no Python 3.12 and the project is pinned to 3.12. Dependabot now skips minor and major Python image updates; 3.12.x patches still come.
+- **#30** (20 frontend updates) fails because one of them is TypeScript 6 → 7, the native rewrite, which breaks `@hey-api/openapi-ts` (the API-client generator). Dependabot now skips TypeScript major updates, so the other updates can come in a PR that passes CI. To lift when openapi-ts supports TypeScript 7.
+- Not touched: #4, #21, #23 (Dependabot), #17 (the maintainer's interim report).
