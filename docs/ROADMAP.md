@@ -6,7 +6,7 @@ engineering journal ([dev-notes/journal.md](dev-notes/journal.md)); releases in
 
 ## Current status (2026-12-13)
 Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 405 backend tests and 38
-Playwright runs, 24 ADRs. Open stacked PRs, merge in this order: #19 → #20 → #24 → #25 → #26 → #27 →
+Playwright runs, 25 ADRs. Open stacked PRs, merge in this order: #19 → #20 → #24 → #25 → #26 → #27 →
 #28 → #29 → #31.
 - **Live model chain:** gemini-4-hydrogen → gemini-3.8-flash → gemini-3.5-flash-lite (ADR 0021).
   Hydrogen, partial (2026-12-13, n=22 before its daily 429): labels 86.4% [67–95%], 0 missed
@@ -58,7 +58,7 @@ Playwright runs, 24 ADRs. Open stacked PRs, merge in this order: #19 → #20 →
 | Security | Done | Prompt-injection fence and 15 probes, 3 of them in a web page (ADR 0010, 0024), rate limits and a daily cap, CSRF, trusted client-IP header (ADR 0007), Argon2id logins with lockout |
 | Live deployment | Done | Render + Neon (ADR 0005), deploy only after CI; hedged chain of free Gemini models with a 25 s limit (ADR 0018) |
 | Evaluation platform | Partial | Done: one command (`make eval`), versioned results (commit, prompt, dataset and KB hashes). Next: eval workflow in CI, model comparison |
-| Hybrid retrieval | Next | Postgres full-text search + pgvector with reciprocal rank fusion; hit@1 and MRR before/after |
+| Hybrid retrieval | Tried, rejected | Full-text + pgvector with RRF was worse on dev (hit@3 100% → 94%, MRR 95% → 90%), no gain on the locked sets (ADR 0025); MRR now in the retrieval eval |
 | Larger evaluation set | Next | 200+ labelled dev tickets (LLM-drafted candidates, every label reviewed by the maintainer); model comparison incl. a local open model |
 | Tracing | Next | OpenTelemetry spans per ticket (classify, embed, search, answer, which model answered), local Jaeger |
 | Better advice | Next | "What you can do" steps that end with who to contact; needs a dev eval |

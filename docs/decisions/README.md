@@ -28,5 +28,6 @@ Projedeki önemli seçimler, her biri kısa bir dosyada: bağlam, karar, sonuçl
 | [0022](0022-office-contacts-from-code.md) | Yönlendirilen talepte birimin resmî telefonu ve e-postası koddan gösterilir (faks numaraları hariç) | Kabul edildi |
 | [0023](0023-ask-back-on-vague-tickets.md) | Belirsiz taleplerde bir kez geri soru; cevap aynı talepte yeniden çalışır (acil escalate taleplerinde asla) | Kabul edildi |
 | [0024](0024-live-search-of-the-university-site.md) | Belgeler eşleşmediğinde birimin bilecik.edu.tr sayfalarında arama; sayfa güvenilmez veri, asla otomatik gönderilmez | Kabul edildi |
+| [0025](0025-hybrid-retrieval-rejected.md) | Hibrit arama (anlam + anahtar kelime, RRF) denendi: dev setinde daha kötü, reddedildi | Reddedildi |
 
 Yeni bir önemli karar alındığında bir sonraki numarayla yeni dosya eklenir. Bir karar değişirse eski dosya silinmez: durumu "Yerini aldı: 00XX" olur.

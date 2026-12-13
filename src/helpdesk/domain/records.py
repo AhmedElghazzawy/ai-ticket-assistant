@@ -30,8 +30,8 @@ class TicketResult(BaseModel):
 
 
 def top_score(hits: list[tuple[float, Chunk]]) -> float:
-    """The closest rule in meaning among the hits. Not simply the first hit: hybrid retrieval may rank
-    a keyword match first (ADR 0025). Site pages are scored 0, so they never raise it."""
+    """The closest rule in meaning among the hits, whatever their order; site pages are scored 0, so
+    they never raise it."""
     return max((score for score, _ in hits), default=0.0)
 
 

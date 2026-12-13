@@ -177,8 +177,8 @@ def test_no_search_words_means_no_site_search() -> None:
 
 
 def test_the_best_score_among_the_hits_decides_weak_match(monkeypatch: pytest.MonkeyPatch) -> None:
-    # Hybrid retrieval (ADR 0025) may rank a keyword match first with a lower cosine score; "weak
-    # match" still means "no rule the answer sees is close in meaning".
+    # "Weak match" means "no rule the answer sees is close in meaning", whatever the hits' order
+    # (a rejected ranking, ADR 0025, put a lower-scored rule first).
     keyword_first = CHUNK.model_copy(update={"id": "belgeler_hesaplar.tr#9"})
     monkeypatch.setattr(
         pipeline, "search", lambda *_args, **_kwargs: [(0.60, keyword_first), (0.80, CHUNK)]

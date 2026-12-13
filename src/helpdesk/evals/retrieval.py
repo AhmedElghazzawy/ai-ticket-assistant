@@ -1,5 +1,4 @@
-"""Measure retrieval: is the right document first, or in the top 3, for each ticket? The meaning
-search alone and the hybrid search (ADR 0025) are scored side by side on the same vectors.
+"""Measure retrieval: is the right document first, or in the top 3, for each ticket?
 
 Run: make eval SUITE=retrieval   (every dataset; embedding calls only)
 """
@@ -13,7 +12,7 @@ from helpdesk.domain.tickets import DATASETS, TICKETS_PATH, load_tickets
 from helpdesk.evals.report import run_metadata
 from helpdesk.evals.stats import wilson_interval
 from helpdesk.retrieval.embeddings import EMBED_MODEL, embed, query_text
-from helpdesk.retrieval.search import hybrid, nearest, open_synced_pool
+from helpdesk.retrieval.search import nearest, open_synced_pool
 
 EXPECTED_PATH = TICKETS_PATH.parent / "expected_docs.jsonl"
 RESULTS_PATH = EVAL_DIR / "retrieval_results.json"
@@ -85,25 +84,19 @@ def run() -> None:
 
     datasets = {**DATASETS, "expected_docs": EXPECTED_PATH}
     results: dict[str, Any] = {"run": run_metadata("retrieval", EMBED_MODEL, datasets)}
-    methods = ("vector", "hybrid")  # the same vectors, so only the search differs
     for name, tickets in sets.items():
-        results[name] = {}
-        for method in methods:
-            rows = []
-            for t in tickets:
-                with pool.connection() as connection:
-                    if method == "hybrid":
-                        ranked = hybrid(connection, vectors[t.id], t.text, K, t.language)
-                    else:
-                        ranked = nearest(connection, vectors[t.id], K, t.language)
-                scored = [(score, chunk.id) for score, chunk in ranked]
-                rows.append(score_row(t.id, t.language, expected[t.id], scored))
-            summary = summarize(rows)
-            results[name][method] = {"summary": summary, "rows": rows}
-            print(
-                f"{name:9} {method:6}: {summary['answerable']:3} answerable | hit@1"
-                f" {rate(summary['hit@1'])} | hit@3 {rate(summary['hit@3'])} | MRR"
-                f" {rate(summary['mrr'])} | not in top {K}: {summary['misses'] or 'none'}"
-            )
+        rows = []
+        for t in tickets:
+            with pool.connection() as connection:
+                ranked = nearest(connection, vectors[t.id], K, t.language)
+            scored = [(score, chunk.id) for score, chunk in ranked]
+            rows.append(score_row(t.id, t.language, expected[t.id], scored))
+        summary = summarize(rows)
+        results[name] = {"summary": summary, "rows": rows}
+        print(
+            f"{name:9}: {summary['answerable']:3} answerable | hit@1 {rate(summary['hit@1'])} |"
+            f" hit@3 {rate(summary['hit@3'])} | MRR {rate(summary['mrr'])} |"
+            f" not in top {K}: {summary['misses'] or 'none'}"
+        )
     RESULTS_PATH.write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\nSaved to {RESULTS_PATH.relative_to(RESULTS_PATH.parent.parent)}")
