@@ -139,7 +139,7 @@ function GeneralHelp({ text }: { text: string }) {
       <p className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
         <Lightbulb className="size-4" /> {t.generalHelp}
       </p>
-      <p className="text-[0.95rem] leading-relaxed">{text}</p>
+      <p className="text-[0.95rem] leading-relaxed whitespace-pre-wrap">{text}</p>
       <p className="text-xs text-muted-foreground">{t.generalHelpNote}</p>
     </div>
   );
@@ -152,7 +152,7 @@ function AnsweredCard({ result }: { result: TicketOut }) {
       <p className="flex items-center gap-1.5 text-xs font-semibold text-success">
         <BadgeCheck className="size-4" /> {t.answered}
       </p>
-      <p className="text-[0.95rem] leading-relaxed">{result.reply}</p>
+      <p className="text-[0.95rem] leading-relaxed whitespace-pre-wrap">{result.reply}</p>
       <SourceList sources={result.sources} />
       {result.general_help && <GeneralHelp text={result.general_help} />}
       <AskSpecialist ticketId={result.ticket_id} code={result.access_code} office={result.office} />
@@ -176,7 +176,7 @@ function ForwardedCard({ result }: { result: TicketOut }) {
           <p className="flex items-center gap-1.5 text-xs font-semibold text-success">
             <BadgeCheck className="size-4" /> {t.firstHelp}
           </p>
-          <p className="text-[0.95rem] leading-relaxed">{official}</p>
+          <p className="text-[0.95rem] leading-relaxed whitespace-pre-wrap">{official}</p>
           <SourceList sources={result.sources} />
         </div>
       )}

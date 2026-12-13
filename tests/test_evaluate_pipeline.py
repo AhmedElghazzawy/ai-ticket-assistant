@@ -37,6 +37,9 @@ def result_row(
     escalate: bool = False,
     cites: bool = True,
     grounded: bool = True,
+    copy_rate: float = 0.0,
+    sources: tuple[str, ...] = ("doc.en#1",),
+    reasons: tuple[str, ...] = (),
 ) -> dict[str, object]:
     return {
         "id": tid,
@@ -46,8 +49,10 @@ def result_row(
         "general_help": general_help,
         "escalate": escalate,
         "cites_expected_doc": cites,
-        "sources": ["doc.en#1"],
+        "sources": list(sources),
         "grounded": grounded,
+        "copy_rate": copy_rate,
+        "reasons": [{"code": code} for code in reasons],
     }
 
 
@@ -76,3 +81,17 @@ def test_pipeline_summary_counts_and_intervals() -> None:
     # A direct answer of any kind: official, first help, or general advice (a, b, c, d, f, g).
     assert s["answered_now"] == "6/7 students got a direct answer"
     assert s["answered_now_ci"] == wilson_interval(6, 7)
+
+
+def test_copied_replies_and_unverified_facts_are_counted() -> None:
+    rows = [
+        result_row("a", should=True, sent=True, copy_rate=0.8),  # mostly pasted from the rules
+        result_row("b", should=True, sent=True, copy_rate=0.2),
+        result_row("c", should=True, sent=False, copy_rate=0.9, sources=()),  # cites nothing
+        result_row("d", should=True, sent=False, reasons=("unverified_fact",)),
+    ]
+    s = summarize(rows)
+    # Only cited replies are measured: an uncited one has no rule it could have copied.
+    assert s["mostly_copied"] == "1/3 cited replies were mostly pasted from the rules"
+    assert s["mostly_copied_ci"] == wilson_interval(1, 3)
+    assert s["unverified_fact"] == ["d"]

@@ -44,6 +44,15 @@ def test_draft_answer_sends_language_ticket_and_rules_and_drops_a_source_note() 
     assert "<ticket>" in contents and f"[{CHUNK.id}]" in contents
 
 
+def test_draft_answer_puts_steps_on_their_own_lines_in_both_parts() -> None:
+    inline = "Şunu yapın: 1. Giriş yapın. 2. Şifreyi yenileyin."
+    llm = FakeLLM(ANSWER.model_copy(update={"reply": inline, "general_help": inline}))
+    answer = draft_answer("Şifremi unuttum", [CHUNK], "tr", llm)
+    assert (
+        answer.reply == answer.general_help == "Şunu yapın:\n1. Giriş yapın.\n2. Şifreyi yenileyin."
+    )
+
+
 def no_database() -> NoReturn:
     raise AssertionError("the search is faked, so the database is never used")
 

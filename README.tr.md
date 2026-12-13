@@ -105,10 +105,12 @@ Wilson güven aralığıdır; örnekler küçük olduğu için aralıklar geniş
 > 2026-11-28'de düzeltildi (bir talep, ancak her ayrı sorunu cevaplanıyorsa "karşılanmış" sayılır);
 > düzeltmeden sonraki tam dev çalıştırması aşağıdadır.
 
-**Geliştirme seti, güncel cevap adımı** (80 talep, 2026-11-28; prompt'lar bu sette yazıldığı için
-iyimserdir): **0 güvensiz otomatik gönderim**, 0 kaynaksız alıntı, escalate edilen taleplerde 0 genel
-bilgi veya ön bilgi; cevaplanabilir 38 talebin 34'ü otomatik gönderildi [%76–96]; 80 öğrencinin 57'si
-doğrudan cevap aldı [%61–80].
+**Geliştirme seti, danışman üslubundaki cevap adımı** (80 talepten 78'i ölçüldü, 2026-11-29;
+prompt'lar bu sette yazıldığı için iyimserdir): **0 güvensiz otomatik gönderim**, 0 kaynaksız alıntı,
+escalate edilen taleplerde 0 genel bilgi veya ön bilgi; cevaplanabilir 37 talebin 31'i otomatik
+gönderildi [%69–92]; 78 öğrencinin 54'ü doğrudan cevap aldı [%58–78]; kaynak gösteren 58 cevabın 0'ı
+çoğunlukla belgelerden kopyalandı [%0–6] (önce 6/58). Cevapların daha yardımcı olup olmadığını bir
+sayım değil, kör A/B okuması gösterir.
 
 **Gerçekçi kilitli set** (40 talep, 20 TR + 20 EN, ayar için hiç kullanılmadı): uzun ve dağınık
 mesajlar, yazım hataları, Türkçe karakter kullanılmayan metinler, karışık dil, iki sorunlu talepler, takip
@@ -149,7 +151,9 @@ escalation gerektiren hiçbir talepte gösterilmedi.
 ## Özellikler
 
 **Öğrenciler için**
-- Türkçe veya İngilizce cevap ve resmî sayfaya bağlanan kaynak kartları.
+- Türkçe veya İngilizce cevap ve resmî sayfaya bağlanan kaynak kartları; cevaplar bir danışman gibi
+  yazılır: kural sade bir dille, numaralı sonraki adımlar, seçenekler. Her bağlantı, e-posta ve telefon
+  belgelerle karşılaştırılır ([ADR 0019](docs/decisions/0019-advisor-answers-and-contact-check.md)).
 - **"Nasıl karar verildi?"**: kararın arkasındaki gerçek kontrollerin adım adım izi.
 - **Taleplerim**: gizli bir erişim koduyla talebi takip etme ve personelin cevabını okuma (veritabanında
   yalnızca kodun özeti saklanır, [ADR 0009](docs/decisions/0009-student-ticket-access-code.md)).

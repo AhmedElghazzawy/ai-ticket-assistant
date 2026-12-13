@@ -190,7 +190,7 @@ export type SimpleReason = {
     /**
      * Code
      */
-    code: 'category_other' | 'escalation' | 'urgent' | 'not_covered' | 'no_citation' | 'ungrounded';
+    code: 'category_other' | 'escalation' | 'urgent' | 'not_covered' | 'no_citation' | 'ungrounded' | 'unverified_fact';
 };
 
 /**

@@ -2,7 +2,7 @@
 .env
 
 # Virtual environment: each computer creates its own
-.venv/
+.venv
 
 # Python cache: compiled files Python creates automatically
 __pycache__/

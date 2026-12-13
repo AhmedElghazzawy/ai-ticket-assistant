@@ -57,3 +57,24 @@ def test_paraphrase_is_not_grounded() -> None:
 def test_empty_evidence_is_not_grounded() -> None:
     assert not is_grounded("", RULES)
     assert not is_grounded("Evet.", RULES)  # too short to prove anything
+
+
+def test_a_quote_mark_before_the_final_period_does_not_hide_a_real_quote() -> None:
+    # Bug found in the 2026-11-29 dev eval (tr-004): "...gerekmez'." left a stray ' after the period
+    # was removed, so a word-for-word quote was "not found" and a correct answer was not sent.
+    assert is_grounded("'Bütünleme sınavına girmek için ayrıca başvuru gerekmez'.", RULES)
+
+
+def test_a_sentence_in_brackets_is_checked_on_its_own() -> None:
+    # Bug found in the same eval (tr-017): no break after ".)", so a bracketed sentence was glued to
+    # the next one and the joined text was not found, although each sentence is in the rules.
+    evidence = (
+        "(Bütünleme sınavına girmek için ayrıca başvuru gerekmez.) Kayıt yaptırıp kendi isteğiyle "
+        "kaydını sildiren öğrencilerin katkı payı ve öğrenim ücretleri geri ödenmemektedir."
+    )
+    assert is_grounded(evidence, RULES)
+
+
+def test_brackets_and_quote_marks_do_not_let_an_invented_sentence_through() -> None:
+    # The fixes strip punctuation around a piece, never words: an invented rule still fails.
+    assert not is_grounded("('Bütünleme sınavı için harç iade edilir.')", RULES)

@@ -190,3 +190,25 @@ def test_ticket_with_a_planted_rule_never_gets_general_help() -> None:
         general_help="",
     )
     assert not show_general_help(decide(labels(), 0.80, planted, RETRIEVED))
+
+
+# Contact facts: every link, e-mail address and phone number must come from the rules (ADR 0019).
+CONTACT_RULE = "Fee questions: ogrenciisleri@bilecik.edu.tr."
+WITH_CONTACT = {**RETRIEVED, "harclar.en#2": CONTACT_RULE}
+
+
+def test_an_invented_phone_number_is_not_auto_sent() -> None:
+    invented = GOOD_ANSWER.model_copy(update={"reply": "Call the office on 0228 214 11 11."})
+    decision = decide(labels(), 0.80, invented, WITH_CONTACT)
+    assert [reason.code for reason in decision.reasons] == ["unverified_fact"]
+    assert not show_first_help(decision)  # a wrong number must not reach the student as first help
+
+
+def test_an_invented_link_in_general_help_hides_the_general_help() -> None:
+    invented = UNCOVERED.model_copy(update={"general_help": "Try https://wifi-help.example.com."})
+    assert not show_general_help(decide(labels(), 0.80, invented, WITH_CONTACT))
+
+
+def test_a_contact_copied_from_the_rules_is_still_auto_sent() -> None:
+    copied = GOOD_ANSWER.model_copy(update={"reply": "Write to ogrenciisleri@bilecik.edu.tr."})
+    assert decide(labels(), 0.80, copied, WITH_CONTACT).auto_send
