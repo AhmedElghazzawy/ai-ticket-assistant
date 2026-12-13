@@ -5,9 +5,14 @@ engineering journal ([dev-notes/journal.md](dev-notes/journal.md)); releases in
 [CHANGELOG.md](../CHANGELOG.md).
 
 ## Current status (2026-12-13)
-Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 405 backend tests and 38
+Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 429 backend tests and 38
 Playwright runs, 26 ADRs. Open stacked PRs, merge in this order: #19 → #20 → #24 → #25 → #26 → #27 →
-#28 → #29 → #31.
+#28 → #29 → #31 → #32 → #33 → #34 (draft).
+- **Tracing (ADR 0026, PR #33):** one OpenTelemetry trace per ticket in a local Jaeger (`make trace`),
+  off by default; spans never hold the student's text, and a failed step keeps only its error type.
+- **Larger dev set, first batch (draft PR #34):** 40 drafted tickets (long, misspelt, mixed TR/EN,
+  two problems) in `candidates.jsonl`, read by no eval, waiting for the maintainer to review every
+  label before `tools/review_candidates.py promote`.
 - **Live model chain:** gemini-4-hydrogen → gemini-3.8-flash → gemini-3.5-flash-lite (ADR 0021).
   Hydrogen, partial (2026-12-13, n=22 before its daily 429): labels 86.4% [67–95%], 0 missed
   escalations, the same as Flash-Lite on those tickets; its free limit is 20 requests a day (Google's
