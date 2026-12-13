@@ -2098,3 +2098,9 @@ Both at commit 7a8068e (clean tree), files saved in `eval/`. Locked sets: only t
 - **Pattern in the mistakes:** All 9 new-ticket mistakes include a wrong priority (7 of them only the priority). When the model escalates it raises priority to high (tr-046, tr-050, en-053, and old en-024), although the rulebook judges priority by the deadline only. en-048 (your escalate decision): the model picked `billing` + high instead of `account_access`, treating the money problem as the more urgent one.
 - **Honest caveat:** some "mistakes" may be my labels, not the model's: tr-043 (Erasmus deadline next week; I said high, the model said low because it is only a question) and en-056 (maximum period ends; I said medium) are debatable. Worth a look by the maintainer before any prompt change.
 - **Not run:** the pipeline eval on 120 (about 240 calls): today's quota is partly used; after the reset (~11:00 TR).
+
+## Dependabot: skip the two upgrades that cannot work yet (2026-12-13, night)
+Branch `chore/dependabot-skip-breaking`. No model calls.
+- **#22** (Docker base `python:3.12` → `3.15`) fails: the image has no Python 3.12 and the project is pinned to 3.12. Dependabot now skips minor and major Python image updates; 3.12.x patches still come.
+- **#30** (20 frontend updates) fails because one of them is TypeScript 6 → 7, the native rewrite, which breaks `@hey-api/openapi-ts` (the API-client generator). Dependabot now skips TypeScript major updates, so the other updates can come in a PR that passes CI. To lift when openapi-ts supports TypeScript 7.
+- Not touched: #4, #21, #23 (Dependabot), #17 (the maintainer's interim report).
