@@ -210,7 +210,7 @@ Güvenlik açığı bildirmek için: [SECURITY.md](SECURITY.md).
 
 | Katman | Araçlar |
 |---|---|
-| LLM | Google Gemini, ücretsiz katman: canlıda model zinciri `gemini-3.5-flash-lite` → `gemini-4-hydrogen` → `gemini-3.1-flash-lite`, 9 sn sonra hedge, 25 sn sınır (ADR 0018; aşağıdaki skorlar 3.5-flash-lite ile ölçüldü), `gemini-embedding-2` |
+| LLM | Google Gemini, ücretsiz katman: canlıda model zinciri `gemini-4-hydrogen` → `gemini-3.8-flash` → `gemini-3.5-flash-lite`, 9 sn sonra hedge, 25 sn sınır (ADR 0018, 0021; aşağıdaki skorlar 3.5-flash-lite ile ölçüldü, iki güçlü model henüz ölçülmedi), `gemini-embedding-2` |
 | Backend | Python 3.12, FastAPI, pydantic-settings, structlog, psycopg 3 |
 | Veritabanı | PostgreSQL 18 + pgvector (üretimde Neon) |
 | Frontend | React 19, TypeScript, Vite, Tailwind CSS, shadcn/ui, TanStack Router + Query; API istemcisi OpenAPI şemasından üretilir |
