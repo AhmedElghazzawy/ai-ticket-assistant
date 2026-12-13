@@ -142,3 +142,9 @@ def test_the_rulebook_escalates_a_university_payment_that_has_not_arrived() -> N
     # Maintainer's decision (2026-12-13, en-022 and en-048): a scholarship or refund the university
     # owes and has not paid needs a person to check the record, even when the student only asks.
     assert "gelmemesi de bu kurala girer" in SYSTEM_PROMPT
+
+
+def test_the_payment_rule_leaves_refund_questions_alone() -> None:
+    # 2026-12-13 dev eval: with "iade" in the late-payment rule, a plain refund question after
+    # withdrawing (tr-053) was escalated too; asking about a refund is a normal process.
+    assert "İade hakkını veya nasıl alınacağını sormak bu kural değildir" in SYSTEM_PROMPT
