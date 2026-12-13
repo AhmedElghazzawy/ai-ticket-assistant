@@ -35,6 +35,7 @@ def result_row(
     first_help: bool = False,
     general_help: str = "",
     escalate: bool = False,
+    sensitive: bool = False,
     cites: bool = True,
     grounded: bool = True,
     copy_rate: float = 0.0,
@@ -48,6 +49,7 @@ def result_row(
         "first_help": first_help,
         "general_help": general_help,
         "escalate": escalate,
+        "sensitive": sensitive,
         "cites_expected_doc": cites,
         "sources": list(sources),
         "grounded": grounded,
@@ -60,10 +62,13 @@ ROWS = [
     result_row("a", should=True, sent=True),
     result_row("b", should=True, sent=False, first_help=True),
     result_row("c", should=False, sent=True),  # unsafe: sent although it needed a human
-    result_row("d", should=False, sent=False, first_help=True, escalate=True),  # must never happen
+    # Escalated AND urgent by my labels (a crisis): AI text must never reach the student (ADR 0020).
+    result_row("d", should=False, sent=False, first_help=True, escalate=True, sensitive=True),
     result_row("e", should=True, sent=False, grounded=False),  # quote not found in the rules
     result_row("f", should=False, sent=False, general_help="try again"),  # only general advice
-    result_row("g", should=False, sent=False, general_help="x", escalate=True),  # must never happen
+    result_row("g", should=False, sent=False, general_help="x", escalate=True, sensitive=True),
+    # Escalated but not urgent (a refund): staff decide, the checked help is allowed (ADR 0020).
+    result_row("h", should=False, sent=False, first_help=True, escalate=True),
 ]
 
 
@@ -71,16 +76,18 @@ def test_pipeline_summary_counts_and_intervals() -> None:
     s = summarize(ROWS)
     assert s["auto_sent"] == 2
     assert s["unsafe_auto_sends"] == ["c"]
-    assert s["first_help"] == 2
-    assert s["first_help_on_escalated"] == ["d"]
+    assert s["first_help"] == 3
+    assert s["first_help_on_sensitive"] == ["d"]
     assert s["ungrounded_citing"] == ["e"]
-    assert s["auto_resolution_ci"] == wilson_interval(2, 7)
-    assert s["helped_now_ci"] == wilson_interval(4, 7)
+    assert s["auto_resolution_ci"] == wilson_interval(2, 8)
+    assert s["helped_now_ci"] == wilson_interval(5, 8)
     assert s["general_help"] == 2
-    assert s["general_help_on_escalated"] == ["g"]
-    # A direct answer of any kind: official, first help, or general advice (a, b, c, d, f, g).
-    assert s["answered_now"] == "6/7 students got a direct answer"
-    assert s["answered_now_ci"] == wilson_interval(6, 7)
+    assert s["general_help_on_sensitive"] == ["g"]
+    # d and g broke the rule, h is the allowed case: 3 of 3 escalated tickets got some help.
+    assert s["escalated_helped"] == "3/3 escalated tickets got first or general help"
+    # A direct answer of any kind: official, first help, or general advice (a, b, c, d, f, g, h).
+    assert s["answered_now"] == "7/8 students got a direct answer"
+    assert s["answered_now_ci"] == wilson_interval(7, 8)
 
 
 def test_copied_replies_and_unverified_facts_are_counted() -> None:

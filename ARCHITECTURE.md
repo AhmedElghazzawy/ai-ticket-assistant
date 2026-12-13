@@ -195,9 +195,9 @@ What a forwarded ticket may still show the student:
 
 | Shown | When | ADR |
 |---|---|---|
-| **First help**: the cited part of the draft | not escalated, cited, grounded, strong match | 0008 |
-| **General help**: labeled practical advice, no BŞEÜ-specific facts | not escalated, no planted rule | 0013 |
-| Nothing from the AI, a person answers | escalated (crisis, harassment, hacked account, appeals...) | 0008 |
+| **First help**: the cited part of the draft | not escalated-and-urgent, cited, grounded, strong match | 0008, 0020 |
+| **General help**: labeled practical advice, no BŞEÜ-specific facts | not escalated-and-urgent, no planted rule | 0013, 0020 |
+| Nothing from the AI, a person answers | escalated and urgent (crisis, harassment, hacked account) | 0008, 0020 |
 
 ## 8. Ticket lifecycle
 
@@ -326,7 +326,8 @@ erDiagram
 A change that breaks one of these needs a new ADR.
 
 1. The auto-send decision is deterministic code with a test for every rule.
-2. An escalated ticket is never auto-sent and never shows the student AI text.
+2. An escalated ticket is never auto-sent; an escalated and urgent one never shows the student AI text
+   (a non-urgent one may show the checked help while staff decide, ADR 0020).
 3. Locked test sets are never edited and never used to tune prompts.
 4. Student text never reaches logs; tokens and codes are stored only as hashes.
 5. Every metric in the README has its sample size and interval, and comes from a saved file in `eval/`.

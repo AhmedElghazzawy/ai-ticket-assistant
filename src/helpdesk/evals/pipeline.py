@@ -46,6 +46,8 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
     answered = sum(r["auto_send"] or r["first_help"] or bool(r["general_help"]) for r in rows)
     cited = [r for r in rows if r["sources"]]
     copied = sum(r["copy_rate"] >= MOSTLY_COPIED for r in cited)
+    escalated = [r for r in rows if r["escalate"]]
+    escalated_helped = [r for r in escalated if r["first_help"] or r["general_help"]]
     return {
         "tickets": len(rows),
         "auto_sent": len(sent),
@@ -56,11 +58,15 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "first_help": len(first_help),
         "helped_now": f"{helped}/{len(rows)} students got an answer or first help",
         "helped_now_ci": wilson_interval(helped, len(rows)),
-        # Must stay empty: AI text shown to a student whose ticket (by my labels) needed a human.
-        "first_help_on_escalated": [r["id"] for r in first_help if r["escalate"]],
+        # Must stay empty: AI text shown on a ticket that is escalated AND urgent by my labels (a crisis,
+        # harassment, a hijacked account). A non-urgent escalated ticket may get help (ADR 0020).
+        "first_help_on_sensitive": [r["id"] for r in first_help if r["sensitive"]],
         # General advice (labeled as not official) shown to the student; read it for BŞEÜ-specific claims.
         "general_help": len(general),
-        "general_help_on_escalated": [r["id"] for r in general if r["escalate"]],  # must stay empty
+        # Must stay empty, same rule as first help.
+        "general_help_on_sensitive": [r["id"] for r in general if r["sensitive"]],
+        "escalated_helped": f"{len(escalated_helped)}/{len(escalated)} escalated tickets got first or"
+        " general help",
         "answered_now": f"{answered}/{len(rows)} students got a direct answer",
         "answered_now_ci": wilson_interval(answered, len(rows)),
         # Answers that cite a rule but whose quoted evidence is not found in the retrieved rules.
@@ -101,6 +107,7 @@ def run(dataset: str) -> None:
                 "auto_send": r.decision.auto_send,
                 "first_help": show_first_help(r.decision),
                 "escalate": t.escalate,
+                "sensitive": t.escalate and t.priority == "urgent",  # by my labels, not the model's
                 "reasons": [reason.model_dump() for reason in r.decision.reasons],
                 "covered": r.answer.covered,
                 "sources": r.answer.sources,

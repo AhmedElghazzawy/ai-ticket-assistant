@@ -37,7 +37,8 @@ a quiet period takes about a minute).
 - **Grounded answers:** every quoted rule must appear word for word in the retrieved document, checked
   by code; source cards are built from verified chunk IDs, never written by the model.
 - **Help even when forwarded:** if a ticket goes to staff, the part the documents do answer is shown to
-  the student right away ("first help"), but never on sensitive tickets.
+  the student right away ("first help"), also while staff decide a refund or an exception, but never
+  on urgent sensitive tickets (crisis, harassment, a hijacked account).
 - **Honest evaluation:** two locked test sets that were never used for tuning, and every metric
   reported with its sample size and a 95% Wilson confidence interval.
 - **Production habits:** layered code with the layer rules enforced by a test, an append-only audit
@@ -55,7 +56,7 @@ flowchart LR
     A --> D{Decide<br/>plain code, 7 checks}
     D -->|all pass| S[Auto-reply to student]
     D -->|any fails| H[Office queue<br/>draft + reasons]
-    H -.->|not escalated, source verified| F[First help<br/>the grounded part of the answer]
+    H -.->|not an urgent escalation, source verified| F[First help<br/>the grounded part of the answer]
 ```
 
 1. **Classify.** Gemini labels the ticket with a category (7 offices), a priority (`urgent`, `high`,
@@ -106,11 +107,14 @@ confidence intervals; the samples are small, so the intervals are wide.
 > never reached IT). Fixed on 2026-11-28 (a ticket is "covered" only if every separate problem is
 > answered); the full dev run after the fix is below.
 
-**Development set, advisor answer step** (78 of 80 tickets scored, 2026-11-29; the prompts were
-written on this set, so these are optimistic): **0 unsafe auto-sends**, 0 ungrounded citations, 0
-general help or first help on escalated tickets; 31 / 37 answerable tickets auto-sent [69–92%]; 54 / 78
-students got a direct answer [58–78%]; 0 / 58 cited replies mostly pasted from the documents [0–6%]
-(6 / 58 before). Whether the advisor replies help more is a blind A/B review, not a count.
+**Development set, help on non-urgent escalated tickets** (79 of 80 tickets scored, 2026-12-07; the
+prompts were written on this set, so these are optimistic): **0 unsafe auto-sends**, 0 AI text on the
+7 escalated and urgent tickets (crisis, harassment, hijacked account); 13 / 21 escalated tickets got
+checked help [41–79%] (0 before, ADR 0020); 69 / 79 students got a direct answer [78–93%] (54 / 78
+[58–78%] on 2026-11-29); 32 / 38 answerable tickets auto-sent [70–93%]; 0 / 61 cited replies mostly
+pasted from the documents [0–6%]. Two small fixes came after this run and were checked on a few
+tickets only: a prompt line against invented "do not pay" advice (tr-020) and a quote-splitting bug
+(tr-012). "Got help" counts shown text, not good text: the shown texts were read one by one.
 
 **Realistic locked set** (40 tickets, 20 TR + 20 EN, never used for tuning): long and messy
 messages, typos, Turkish without Turkish characters, mixed languages, two problems in one ticket,

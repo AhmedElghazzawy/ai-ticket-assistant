@@ -31,7 +31,7 @@ def send(api: Api, **headers: str) -> tuple[list[MutableMapping[str, Any]], str]
 def test_ticket_created_has_the_decision_but_not_the_text(api: Api) -> None:
     logs, _ = send(api)
     [created] = [entry for entry in logs if entry["event"] == "ticket_created"]
-    assert created["auto_send"] is False and created["reasons"] == ["escalation"]
+    assert created["auto_send"] is False and created["reasons"] == ["escalation", "urgent"]
     assert created["office"] == "fees" and created["text_length"] == len(SECRET)
     assert all("Ayşe" not in str(entry) and "12345678901" not in str(entry) for entry in logs)
 

@@ -111,7 +111,7 @@ def test_forwarded_ticket_never_shows_the_draft(api: Api) -> None:
     assert response.json()["reply"] is None
     assert response.json()["sources"] == []
     assert "SECRET DRAFT" not in response.text  # not even hidden somewhere in the response
-    assert response.json()["general_help"] is None  # escalated: no AI text at all
+    assert response.json()["general_help"] is None  # urgent escalation: no AI text at all
     assert "SECRET GENERAL HELP" not in response.text
 
 
@@ -167,11 +167,20 @@ def test_answer_explains_how_it_was_decided(api: Api) -> None:
     assert "ai_reason" not in body  # the model's own explanation stays with staff
 
 
-def test_escalated_ticket_shows_no_first_help(api: Api) -> None:
-    api.use_pipeline(lambda *args: fake_result(False, escalate=True))
+def test_urgent_escalated_ticket_shows_no_first_help(api: Api) -> None:
+    api.use_pipeline(lambda *args: fake_result(False, escalate=True, priority="urgent"))
     body = api.ask().json()
     assert body["first_help"] is False
     assert body["reply"] is None
+
+
+def test_escalated_ticket_that_is_not_urgent_shows_the_checked_help(api: Api) -> None:
+    # A refund: staff decide, but the student sees the checked steps now (docs/decisions/0020).
+    escalated = fake_result(False, escalate=True, forward_reason=SimpleReason(code="escalation"))
+    api.use_pipeline(lambda *args: escalated)
+    body = api.ask().json()
+    assert body["first_help"] is True and body["reply"] == "SECRET DRAFT"
+    assert body["general_help"] == "SECRET GENERAL HELP"
 
 
 def test_urgent_escalation_shows_emergency(api: Api) -> None:
@@ -284,7 +293,7 @@ def test_staff_queue_lists_open_tickets_with_the_draft(api: Api) -> None:
     [ticket] = api.staff().get("/api/staff/tickets").json()
     assert ticket["id"] == number and ticket["status"] == "open"
     assert ticket["draft"] == "SECRET DRAFT"  # staff DO see the draft (students never do)
-    assert ticket["reasons"] == [{"code": "escalation"}]
+    assert ticket["reasons"] == [{"code": "escalation"}, {"code": "urgent"}]
 
 
 def test_unknown_ticket_numbers_give_404(api: Api) -> None:

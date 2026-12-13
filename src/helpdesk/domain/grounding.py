@@ -9,9 +9,12 @@ import unicodedata
 
 # A rule id the model may put in front of a quote, e.g. "[sinavlar.tr#4]".
 CHUNK_ID = re.compile(r"\[[\w.]+#\d+\]")
-# Where one quoted piece ends and the next begins: a line break, an ellipsis, or a sentence end
-# (which may be followed by a closing quote or bracket: `gerekmez." "Kayıt`, `alınabilir.) Öğrenci`).
-PIECE_BREAK = re.compile(r"\n+|\.\.\.|…|(?<=[.!?;:])[\"'”’»)]?\s+")
+# Where one quoted piece ends and the next begins: a line break, an ellipsis, a word joining two
+# quotes (`gerekmez." ve "Kayıt`; only between quote marks, so a "ve" inside a rule stays), or a
+# sentence end (which may be followed by a closing quote or bracket: `alınabilir.) Öğrenci`).
+PIECE_BREAK = re.compile(
+    r"\n+|\.\.\.|…|[\"”’»]\s+(?:ve|and)\s+(?=[\"“‘«])|(?<=[.!?;:])[\"'”’»)]?\s+"
+)
 # Punctuation around a quoted piece, never part of the rule's words. At the end it may come in any
 # order: `gerekmez'.` and `gerekmez.'` are the same quote.
 EDGE = " \"'-*•()"

@@ -78,3 +78,23 @@ def test_a_sentence_in_brackets_is_checked_on_its_own() -> None:
 def test_brackets_and_quote_marks_do_not_let_an_invented_sentence_through() -> None:
     # The fixes strip punctuation around a piece, never words: an invented rule still fails.
     assert not is_grounded("('Bütünleme sınavı için harç iade edilir.')", RULES)
+
+
+def test_two_quotes_joined_by_and_are_checked_one_by_one() -> None:
+    # Bug found in the 2026-12-07 dev eval (tr-012): '"..." ve "..."' kept 've "' glued to the second
+    # quote, so two word-for-word quotes were "not found" and a correct answer was forwarded.
+    for joiner in ("ve", "and"):
+        evidence = (
+            '"Kayıt yaptırıp kendi isteğiyle kaydını sildiren öğrencilerin katkı payı ve öğrenim '
+            f'ücretleri geri ödenmemektedir." {joiner} "Bütünleme sınavına girmek için ayrıca '
+            'başvuru gerekmez."'
+        )
+        assert is_grounded(evidence, RULES)
+
+
+def test_an_invented_quote_joined_by_and_is_still_caught() -> None:
+    evidence = (
+        '"Bütünleme sınavına girmek için ayrıca başvuru gerekmez." ve "Bütünleme sınavı için harç '
+        'iade edilir."'
+    )
+    assert not is_grounded(evidence, RULES)
