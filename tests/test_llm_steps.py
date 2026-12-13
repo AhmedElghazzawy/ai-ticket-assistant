@@ -123,3 +123,10 @@ def test_the_answer_prompt_never_passes_on_a_pages_request_for_a_password() -> N
     from helpdesk.ai.answer import SYSTEM_PROMPT
 
     assert "never tell the student to give a password" in SYSTEM_PROMPT
+
+
+def test_the_answer_prompt_says_a_neighbouring_rule_does_not_cover_the_question() -> None:
+    # en-016 (2026-12-12): a 2FA lock-out was auto-sent with the "phone number changed" rule.
+    from helpdesk.ai.answer import SYSTEM_PROMPT
+
+    assert "similar but different situation" in SYSTEM_PROMPT

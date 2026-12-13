@@ -62,3 +62,9 @@ Kaynak: 2026-12-07 dev pipeline eval'inde belgelerin kapsamadığı 32 talep (ya
 - **Bilerek dışarıda bırakıldı:** Bilgi İşlem'in "Uzaktan Yardım" sayfasındaki AnyDesk vb. araçlar:
   sayfa öğrencilere yönelik olduğunu söylemiyor ve öğrenciye uzaktan erişim programı kurdurmak bilinen
   bir dolandırıcılık kalıbı.
+
+## Güncelleme (2026-12-13)
+Kalan boşluklar birim sitelerinin kendi başlık aramasıyla yeniden denendi (model çağrısı yok): Bilgi
+İşlem'de "office", "microsoft", "lisans", "matlab", "doğrulama", "oltalama" için 0 sonuç ("yazılım" yalnızca
+birim duyuruları); SKS'de "servis", "ulaşım", "kayıp", "burs ödeme" için 0 sonuç. Bu boşluklar için hâlâ
+resmî kaynak yok; talepler insana gitmeye devam eder.
