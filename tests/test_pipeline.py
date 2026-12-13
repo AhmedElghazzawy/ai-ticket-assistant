@@ -174,3 +174,15 @@ def test_no_search_words_means_no_site_search() -> None:
         "help", "en", no_database, TwoAnswersLLM(LABELS, UNCOVERED, FROM_PAGE), site
     )
     assert site.calls == []
+
+
+def test_the_best_score_among_the_hits_decides_weak_match(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Hybrid retrieval (ADR 0025) may rank a keyword match first with a lower cosine score; "weak
+    # match" still means "no rule the answer sees is close in meaning".
+    keyword_first = CHUNK.model_copy(update={"id": "belgeler_hesaplar.tr#9"})
+    monkeypatch.setattr(
+        pipeline, "search", lambda *_args, **_kwargs: [(0.60, keyword_first), (0.80, CHUNK)]
+    )
+    result = pipeline.process_ticket("Harç?", "tr", no_database, FakeLLM(LABELS, ANSWER))
+    assert result.top_score == 0.80
+    assert "weak_match" not in [reason.code for reason in result.decision.reasons]

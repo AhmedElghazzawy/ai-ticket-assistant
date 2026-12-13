@@ -1,4 +1,4 @@
-"""Find the knowledge-base chunks that best match a ticket, using embeddings.
+"""Find the knowledge-base chunks that best match a ticket: meaning (embeddings) and keywords.
 
 Build the index once: uv run python -m helpdesk.retrieval.search
 """
@@ -103,14 +103,66 @@ def nearest(
     return [(row["score"], Chunk.model_validate(row)) for row in rows]
 
 
+RRF_K = 60  # the usual constant of reciprocal rank fusion (Cormack et al., 2009); not tuned here
+CANDIDATES = 20  # how deep each search looks before fusing
+
+
+def fuse(rankings: list[list[str]], k: int) -> list[str]:
+    """Reciprocal rank fusion: each ranking gives a chunk 1 / (RRF_K + rank). Only ranks are used,
+    so a cosine similarity and a keyword rank never need to be on the same scale (ADR 0025).
+    Ties are broken by id, so the same ticket always gets the same rules."""
+    totals: dict[str, float] = {}
+    for ranking in rankings:
+        for rank, chunk_id in enumerate(ranking, start=1):
+            totals[chunk_id] = totals.get(chunk_id, 0.0) + 1 / (RRF_K + rank)
+    return sorted(totals, key=lambda chunk_id: (-totals[chunk_id], chunk_id))[:k]
+
+
+# The same dictionary per row as the stored column (migration 8); words are joined with OR, because
+# a ticket's words rarely all appear in one rule. plainto_tsquery drops any search syntax in the text.
+KEYWORD_QUERY = (
+    "replace(plainto_tsquery(CASE language WHEN 'tr' THEN 'turkish'::regconfig"
+    " ELSE 'english'::regconfig END, %(text)s)::text, ' & ', ' | ')::tsquery"
+)
+
+
+def keyword_matches(
+    connection: Connection, query: list[float], text: str, k: int, language: str | None = None
+) -> list[tuple[float, Chunk]]:
+    """The k chunks that share the most (stemmed) words with the ticket, best first. The score is
+    still the cosine similarity to the query vector, so every hit is scored the same way."""
+    rows = connection.execute(
+        "SELECT id, doc, language, title, source, url, text,"
+        " 1 - (embedding <=> %(query)s::vector) AS score FROM kb_chunks"
+        " WHERE (%(language)s::text IS NULL OR language = %(language)s)"
+        f" AND tsv @@ {KEYWORD_QUERY}"
+        f" ORDER BY ts_rank(tsv, {KEYWORD_QUERY}) DESC, id LIMIT %(k)s",
+        {"query": vector_literal(query), "text": text, "language": language, "k": k},
+    ).fetchall()
+    return [(row["score"], Chunk.model_validate(row)) for row in rows]
+
+
+def hybrid(
+    connection: Connection, query: list[float], text: str, k: int = 3, language: str | None = None
+) -> list[tuple[float, Chunk]]:
+    """Meaning and keywords fused by rank (ADR 0025): an exact term like "AKTS" or "eduroam" helps
+    even when the meaning search ranks its rule a little lower. Scores stay cosine similarities, so
+    the decision's "weak match" threshold keeps its meaning."""
+    meaning = nearest(connection, query, CANDIDATES, language)
+    words = keyword_matches(connection, query, text, CANDIDATES, language)
+    found = {chunk.id: (score, chunk) for score, chunk in meaning + words}
+    ids = fuse([[c.id for _, c in meaning], [c.id for _, c in words]], k)
+    return [found[chunk_id] for chunk_id in ids]
+
+
 def search(
     ticket: str, database: Database, k: int = 3, language: str | None = None
 ) -> list[tuple[float, Chunk]]:
-    """The k chunks most similar to the ticket, best first. The AI call comes first, so a
-    database connection is borrowed only for the quick SQL query."""
+    """The k chunks that best match the ticket (hybrid, ADR 0025), best first. The AI call comes
+    first, so a database connection is borrowed only for the quick SQL queries."""
     query = embed_query(ticket)
     with database() as connection:
-        hits = nearest(connection, query, k, language)
+        hits = hybrid(connection, query, ticket, k, language)
     if not hits:  # the decision needs a best match; an empty table is a setup error, not "no match"
         raise RuntimeError("The knowledge base is empty in the database. Was sync_index run?")
     return hits

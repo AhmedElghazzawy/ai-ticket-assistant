@@ -142,6 +142,17 @@ ALTER TABLE ticket_events DROP CONSTRAINT ticket_events_kind_check;
 ALTER TABLE ticket_events ADD CONSTRAINT ticket_events_kind_check
     CHECK (kind IN ('created', 'human_requested', 'replied', 'reassigned', 'details_added'));
 """,
+    8: """
+-- Hybrid retrieval (docs/decisions/0025): the chunk's words, stemmed with its own language's
+-- dictionary ("belgeler" -> "belge"), kept up to date by Postgres itself.
+ALTER TABLE kb_chunks ADD COLUMN tsv tsvector GENERATED ALWAYS AS (
+    to_tsvector(
+        CASE language WHEN 'tr' THEN 'turkish'::regconfig ELSE 'english'::regconfig END,
+        title || ' ' || text
+    )
+) STORED;
+CREATE INDEX kb_chunks_tsv ON kb_chunks USING gin (tsv);
+""",
 }
 SCHEMA_VERSION = max(MIGRATIONS)
 

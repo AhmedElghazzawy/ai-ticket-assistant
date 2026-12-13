@@ -130,3 +130,59 @@ def test_every_section_exists_in_turkish_and_english() -> None:
     assert {i.replace(".tr#", ".en#") for i in ids if ".tr#" in i} == {
         i for i in ids if ".en#" in i
     }
+
+
+# Hybrid retrieval (ADR 0025): meaning (pgvector) and keywords (Postgres full-text), fused by rank.
+def test_fusion_rewards_a_chunk_both_searches_rank_high() -> None:
+    # Reciprocal rank fusion: each list gives 1 / (60 + rank); "b" is second in both lists, which
+    # beats "a" (first in meaning only) and "c" (first in keywords only).
+    assert retrieval.fuse([["a", "b", "d"], ["c", "b"]], k=3) == ["b", "a", "c"]
+
+
+def test_fusion_breaks_ties_by_id_so_results_never_flicker() -> None:
+    assert retrieval.fuse([["x", "y"], ["y", "x"]], k=2) == ["x", "y"]
+
+
+def test_fusion_of_one_list_keeps_its_order() -> None:
+    # A ticket whose words match nothing: the meaning search alone decides, as before.
+    assert retrieval.fuse([["c", "a", "b"], []], k=2) == ["c", "a"]
+
+
+def test_every_chunk_gets_keywords_stemmed_in_its_own_language(db: Connection) -> None:
+    retrieval.sync_index(db)
+    rows = db.execute(
+        "SELECT id, tsv::text AS words FROM kb_chunks WHERE id IN"
+        " ('belgeler_hesaplar.tr#1', 'belgeler_hesaplar.en#1')"
+    ).fetchall()
+    words = {row["id"]: row["words"] for row in rows}
+    assert "'belge'" in words["belgeler_hesaplar.tr#1"]  # Turkish stemming: belgeler -> belge
+    assert "'document'" in words["belgeler_hesaplar.en#1"]  # English: documents -> document
+
+
+def test_keyword_search_finds_inflected_words_in_that_language_only(db: Connection) -> None:
+    retrieval.sync_index(db)
+    query = retrieval.load_index()[0][1]
+    hits = retrieval.keyword_matches(db, query, "Diplomamı kaybettim", 5, "tr")
+    assert hits and {chunk.language for _, chunk in hits} == {"tr"}
+    assert all("diploma" in chunk.text.casefold() for _, chunk in hits)  # "Diplomamı" -> diploma
+
+
+def test_hybrid_is_the_fusion_of_both_searches_with_cosine_scores(db: Connection) -> None:
+    retrieval.sync_index(db)
+    index = retrieval.load_index()
+    query = index[5][1]
+    text = "Diplomamı kaybettim, yenisini nasıl alırım?"
+    meaning = retrieval.nearest(db, query, retrieval.CANDIDATES, "tr")
+    words = retrieval.keyword_matches(db, query, text, retrieval.CANDIDATES, "tr")
+    expected = retrieval.fuse([[c.id for _, c in meaning], [c.id for _, c in words]], k=3)
+    hits = retrieval.hybrid(db, query, text, 3, "tr")
+    assert [chunk.id for _, chunk in hits] == expected
+    cosine = {c.id: s for s, c in meaning + words}
+    assert [score for score, _ in hits] == [cosine[chunk.id] for _, chunk in hits]
+
+
+def test_words_that_match_nothing_leave_the_meaning_search_alone(db: Connection) -> None:
+    retrieval.sync_index(db)
+    query = retrieval.load_index()[7][1]
+    hybrid = retrieval.hybrid(db, query, "xqzv wplk", 3, "en")
+    assert hybrid == retrieval.nearest(db, query, 3, "en")

@@ -48,7 +48,7 @@ def _result_columns(result: TicketResult) -> dict[str, Any]:
         "office": OFFICE_OF[c.category],
         "auto_send": decision.auto_send,
         "reasons": Jsonb([reason.model_dump() for reason in decision.reasons]),
-        "top_score": result.hits[0][0] if result.hits else 0.0,
+        "top_score": result.top_score,
         "draft": answer.reply,
         "covered": answer.covered,
         "sources": Jsonb([source.model_dump() for source in sources]),
