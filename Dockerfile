@@ -3,7 +3,7 @@
 # Base images are pinned to a digest (a tag can be republished; a digest cannot change).
 
 # ---- Stage 1: build the web app (Node is only needed here, not in the final image)
-FROM node:24.21.0-slim@sha256:d6aa754f16b3197301076f047b5def2f02ea1dbbc2ca920407d46d7ec7f87b20 AS web
+FROM node:26.15.0-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS web
 WORKDIR /web
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci --no-fund --no-audit
