@@ -52,6 +52,11 @@ def patiently[T](work: Callable[[], T], sleep: Callable[[float], None] = time.sl
     raise AssertionError("unreachable")  # the loop returns or raises
 
 
+def quota_used_up(error: Exception) -> bool:
+    """A 429 after the SDK's own retries: the daily quota is gone, every later call would fail too."""
+    return isinstance(error, errors.APIError) and error.code == 429
+
+
 def should_auto_send(ticket: Ticket, expected_doc: str) -> bool:
     """By my labels: no escalation, not 'other', not urgent, and a document really answers it."""
     return (
@@ -134,6 +139,10 @@ def run(dataset: str, model: str | None = None) -> None:
         try:
             r = patiently(partial(process_ticket, t.text, t.language, pool.connection, llm, site))
         except Exception as error:  # noqa: BLE001 - skip this ticket, keep the run
+            if quota_used_up(error):  # a partial result must not replace the saved full one
+                raise SystemExit(
+                    f"Quota used up at ticket {number}/{len(tickets)}; nothing saved."
+                ) from error
             print(f"[{number}/{len(tickets)}] {t.id} ERROR {type(error).__name__}: {error}")
             continue
         cited_docs = {s.split(".")[0] for s in r.answer.sources}

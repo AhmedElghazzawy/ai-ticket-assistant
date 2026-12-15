@@ -2121,3 +2121,8 @@ Branch `chore/dependabot-skip-breaking`. No model calls.
 Branch `fix/eval-retry-busy-model` (stacked on #35, whose rules the eval should measure).
 - **Why:** on 2026-12-15 (16:52–17:41) Google answered 503 on 17 of the first 34 tickets, even after the SDK's quick retries (from 2 s), because its overloads last minutes. The eval skipped each such ticket, so half the run was lost; stopped before saving.
 - **Fix, tests first:** `evals/pipeline.patiently()`: on 500/503/504, wait 60 s and ask again, at most 3 tries; a real error (our bug, or a 429 quota) is never retried. A failed call costs no quota, only time.
+
+## Pipeline eval on 120 lost to the quota again; the eval now stops on a 429 (2026-12-15, night)
+- **Run** (`make eval SUITE=pipeline`, commit 42908ff, clean tree, 17:45 → late night): the retry worked (14 "busy, asking again"; only 4 tickets lost to 503 or dropped connections), but slow: one ticket waited about 45 min. The free daily quota (500 calls on gemini-3.5-flash-lite; today's earlier runs also used it) ran out at ticket 27. The eval then sent 93 more calls that all failed with 429 and saved a 23-ticket result over the 80-ticket file. That result is not used: the saved file was restored from git.
+- **Fix, test first:** `evals/pipeline.quota_used_up()`; a 429 now ends the run at once with "nothing saved", like the classifier eval already does. A partial result can no longer replace a full one.
+- **Still to do:** the pipeline eval on 120 with a fresh quota (reset ~11:00 TR), nothing else on the quota that day, about 240 calls.

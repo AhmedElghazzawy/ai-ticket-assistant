@@ -177,3 +177,15 @@ def test_the_eval_gives_up_after_a_few_tries_and_never_retries_a_real_error() ->
     with pytest.raises(ValueError):
         patiently(wrong, sleep=lambda _: None)
     assert len(calls) == 1
+
+
+def test_a_used_up_quota_stops_the_eval() -> None:
+    # 2026-12-15: the daily quota ran out at ticket 27; the eval sent 93 more doomed calls and saved
+    # a 23-ticket result over the full one. A 429 now ends the run with nothing saved.
+    from google.genai import errors
+
+    from helpdesk.evals.pipeline import quota_used_up
+
+    assert quota_used_up(errors.ClientError(429, {"error": {"code": 429}}))
+    assert not quota_used_up(errors.ServerError(503, {"error": {"code": 503}}))
+    assert not quota_used_up(ValueError("bad output"))
