@@ -7,8 +7,12 @@ Run: make eval SUITE=pipeline              (dev tickets)
 
 import json
 import time
+from collections.abc import Callable
+from functools import partial
 from pathlib import Path
 from typing import Any
+
+from google.genai import errors
 
 from helpdesk.ai.gemini import GeminiProvider
 from helpdesk.core.paths import EVAL_DIR
@@ -27,6 +31,25 @@ EXPECTED_PATH = TICKETS_PATH.parent / "expected_docs.jsonl"
 RESULTS_DIR = EVAL_DIR
 MOSTLY_COPIED = 0.5  # half of the reply's 6-word windows are found word for word in the rules
 WAIT_SECONDS = 5  # pause between tickets (free-tier limits)
+# Google's overloads last minutes, longer than the SDK's quick retries (2 s, 4 s...): a ticket that
+# still gets "busy" is asked again after a long pause. A failed call costs no quota. Not 429: a used
+# up daily quota does not come back within minutes.
+BUSY_CODES = {500, 503, 504}
+RETRY_TRIES = 3
+RETRY_PAUSE_SECONDS = 60.0
+
+
+def patiently[T](work: Callable[[], T], sleep: Callable[[float], None] = time.sleep) -> T:
+    """Run work; if Google is busy, wait and try again, at most RETRY_TRIES times in all."""
+    for attempt in range(1, RETRY_TRIES + 1):
+        try:
+            return work()
+        except errors.APIError as error:
+            if error.code not in BUSY_CODES or attempt == RETRY_TRIES:
+                raise
+            print(f"  busy ({error.code}), asking again in {RETRY_PAUSE_SECONDS:.0f} s")
+            sleep(RETRY_PAUSE_SECONDS)
+    raise AssertionError("unreachable")  # the loop returns or raises
 
 
 def should_auto_send(ticket: Ticket, expected_doc: str) -> bool:
@@ -109,7 +132,7 @@ def run(dataset: str, model: str | None = None) -> None:
     for number, t in enumerate(tickets, start=1):
         time.sleep(WAIT_SECONDS)
         try:
-            r = process_ticket(t.text, t.language, pool.connection, llm, site)
+            r = patiently(partial(process_ticket, t.text, t.language, pool.connection, llm, site))
         except Exception as error:  # noqa: BLE001 - skip this ticket, keep the run
             print(f"[{number}/{len(tickets)}] {t.id} ERROR {type(error).__name__}: {error}")
             continue

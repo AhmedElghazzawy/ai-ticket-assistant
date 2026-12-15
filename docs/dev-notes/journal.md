@@ -2116,3 +2116,8 @@ Branch `chore/dependabot-skip-breaking`. No model calls.
 - **#22** (Docker base `python:3.12` → `3.15`) fails: the image has no Python 3.12 and the project is pinned to 3.12. Dependabot now skips minor and major Python image updates; 3.12.x patches still come.
 - **#30** (20 frontend updates) fails because one of them is TypeScript 6 → 7, the native rewrite, which breaks `@hey-api/openapi-ts` (the API-client generator). Dependabot now skips TypeScript major updates, so the other updates can come in a PR that passes CI. To lift when openapi-ts supports TypeScript 7.
 - Not touched: #4, #21, #23 (Dependabot), #17 (the maintainer's interim report).
+
+## The pipeline eval asks a busy model again (2026-12-15)
+Branch `fix/eval-retry-busy-model` (stacked on #35, whose rules the eval should measure).
+- **Why:** on 2026-12-15 (16:52–17:41) Google answered 503 on 17 of the first 34 tickets, even after the SDK's quick retries (from 2 s), because its overloads last minutes. The eval skipped each such ticket, so half the run was lost; stopped before saving.
+- **Fix, tests first:** `evals/pipeline.patiently()`: on 500/503/504, wait 60 s and ask again, at most 3 tries; a real error (our bug, or a 429 quota) is never retried. A failed call costs no quota, only time.

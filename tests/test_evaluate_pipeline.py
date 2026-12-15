@@ -132,3 +132,48 @@ def test_a_set_without_cited_replies_still_has_a_summary() -> None:
     s = summarize(rows)
     assert s["mostly_copied"] == "0/0 cited replies were mostly pasted from the rules"
     assert s["mostly_copied_ci"] is None
+
+
+def test_a_busy_model_is_asked_again_after_a_pause() -> None:
+    # 2026-12-15: Google answered 503 on 17 of the first 34 tickets; giving up at once lost half
+    # the run. A failed call costs no quota, so the eval waits and asks again.
+    from google.genai import errors
+
+    from helpdesk.evals.pipeline import RETRY_PAUSE_SECONDS, patiently
+
+    failures = [errors.ServerError(503, {"error": {"code": 503}})]
+    pauses: list[float] = []
+
+    def work() -> str:
+        if failures:
+            raise failures.pop()
+        return "answer"
+
+    assert patiently(work, sleep=pauses.append) == "answer"
+    assert pauses == [RETRY_PAUSE_SECONDS]
+
+
+def test_the_eval_gives_up_after_a_few_tries_and_never_retries_a_real_error() -> None:
+    import pytest
+    from google.genai import errors
+
+    from helpdesk.evals.pipeline import RETRY_TRIES, patiently
+
+    calls: list[int] = []
+
+    def busy() -> str:
+        calls.append(1)
+        raise errors.ServerError(503, {"error": {"code": 503}})
+
+    with pytest.raises(errors.ServerError):
+        patiently(busy, sleep=lambda _: None)
+    assert len(calls) == RETRY_TRIES
+
+    def wrong() -> str:  # our own bug: asking again would not fix it
+        calls.append(1)
+        raise ValueError("bad output")
+
+    calls.clear()
+    with pytest.raises(ValueError):
+        patiently(wrong, sleep=lambda _: None)
+    assert len(calls) == 1
