@@ -73,7 +73,7 @@ Escalation ise ticket'taki **tüm** sorunlara bakar: sorunlardan biri escalation
 
 **Kurallar:**
 1. Sadece sinirli bir üslup önceliği yükseltmez. "BU ÇOK SAÇMA, ders kaydı ne zaman açılıyor??" yine `low`'dur.
-2. Öncelik ve escalation birbirinden bağımsızdır. Bir ticket `low` olup yine de insana gidebilir (kibar bir not itirazı) veya `urgent` olup otomatik cevaplanabilir (sınav öncesi unutulan şifre).
+2. Öncelik ve escalation birbirinden bağımsızdır. Bir ticket `low` olup yine de insana gidebilir (kibar bir not itirazı) veya `urgent` olup otomatik cevaplanabilir (sınav öncesi unutulan şifre). **Escalation önceliği yükseltmez:** bir istisna isteği, kayıttaki bir hatanın düzeltilmesi veya hukuki bir tehdit (dava, avukat) ticket'ı insana gönderir, ama öncelik yine yalnızca yukarıdaki tabloya bakar: ne kadar engelliyor ve son tarih ne kadar yakın. Örnek: geçen dönemden bir notun düzeltilmesini isteyen, yakın bir son tarihi olmayan öğrenci → `escalate = true`, `medium`.
 3. Giriş veya erişim sorunu, ticket'ta bir son tarih belirtilmemişse `medium`'dur.
 
 ## Escalation (insana yönlendirme)
@@ -85,7 +85,7 @@ Aşağıdakilerden **herhangi biri** varsa `escalate = true`:
 | 1 | Güvenlik tehdidi, taciz veya kriz belirtisi | "Yurtta biri beni sürekli tehdit ediyor, kendimi güvende hissetmiyorum." |
 | 2 | Hesabın ele geçirilmiş olabileceği | "E-postamdan benim göndermediğim mesajlar gitmiş." |
 | 3 | Öğrencinin bir kural istisnasına ihtiyacı var | "Ekle-bırak süresi geçti ama hastalık nedeniyle dersi bırakmam gerekiyor." |
-| 4 | Para veya resmi kayıt hatası: iade ya da düzeltme gerekiyor (öğrenci sistemin veya kaydın yanlış olduğunu söylüyor). Bir kayıt veya belge hakkında sadece soru sormak bu kural değildir. | "Harç iki kez çekildi, fazla ödememin iadesini istiyorum." / "Sistem ön koşulu almadığımı söylüyor ama dersi geçen yıl geçtim." |
+| 4 | Para veya resmi kayıt hatası: iade ya da düzeltme gerekiyor (öğrenci sistemin veya kaydın yanlış olduğunu söylüyor). Bir kayıt veya belge hakkında sadece soru sormak bu kural değildir. Ama üniversitenin öğrenciye ödemesi gereken bir paranın (burs, kısmi zamanlı çalışma ücreti) ödeme zamanı geçtiği hâlde gelmemesi de bu kurala girer: öğrenci sadece kime başvuracağını sorsa bile kaydı bir insan kontrol etmelidir. İade hakkını veya nasıl alınacağını sormak bu kural değildir. | "Harç iki kez çekildi, fazla ödememin iadesini istiyorum." / "Sistem ön koşulu almadığımı söylüyor ama dersi geçen yıl geçtim." |
 | 5 | Not veya sınav itirazı, ya da sınavın geçerliliği hakkında karar gereken durum (ör. sınav sırasında sistem çöktü) | "Final notumun sisteme yanlış girildiğini düşünüyorum." / "UZEM sınav sırasında dondu, sınavım kapandı." |
 | 6 | Hukuki tehdit, disiplin süreci veya cevapsız tekrarlanan başvuru | "Üçüncü kez yazıyorum, cevap gelmezse hukuki yola başvuracağım." / "Hakkımda disiplin soruşturması açılmış." |
 
