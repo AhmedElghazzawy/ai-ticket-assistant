@@ -189,3 +189,15 @@ def test_a_used_up_quota_stops_the_eval() -> None:
     assert quota_used_up(errors.ClientError(429, {"error": {"code": 429}}))
     assert not quota_used_up(errors.ServerError(503, {"error": {"code": 503}}))
     assert not quota_used_up(ValueError("bad output"))
+
+
+def test_a_run_cut_short_is_kept_in_its_own_file() -> None:
+    # 2026-12-17: the quota stopped the run at ticket 107/120 and "nothing saved" threw away 106
+    # measured tickets. A cut-short run is now kept, but never in the file of a full run.
+    from helpdesk.evals.pipeline import RESULTS_DIR, result_path
+
+    assert result_path("dev", None) == RESULTS_DIR / "pipeline_results_dev.json"
+    assert (
+        result_path("dev", None, complete=False)
+        == RESULTS_DIR / "pipeline_results_dev.partial.json"
+    )
