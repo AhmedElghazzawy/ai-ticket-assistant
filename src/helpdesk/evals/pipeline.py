@@ -7,8 +7,12 @@ Run: make eval SUITE=pipeline              (dev tickets)
 
 import json
 import time
+from collections.abc import Callable
+from functools import partial
 from pathlib import Path
 from typing import Any
+
+from google.genai import errors
 
 from helpdesk.ai.gemini import GeminiProvider
 from helpdesk.core.paths import EVAL_DIR
@@ -27,6 +31,31 @@ EXPECTED_PATH = TICKETS_PATH.parent / "expected_docs.jsonl"
 RESULTS_DIR = EVAL_DIR
 MOSTLY_COPIED = 0.5  # half of the reply's 6-word windows are found word for word in the rules
 WAIT_SECONDS = 5  # pause between tickets (free-tier limits)
+# Google's overloads last minutes, longer than the SDK's quick retries (2 s, 4 s...): a ticket that
+# still gets "busy" is asked again after a long pause. Failed tries seem to count toward the daily
+# quota (12-17: 232 answered calls, then 429 at the 500 limit), so the tries are few. Not 429: a used
+# up daily quota does not come back within minutes.
+BUSY_CODES = {500, 503, 504}
+RETRY_TRIES = 3
+RETRY_PAUSE_SECONDS = 60.0
+
+
+def patiently[T](work: Callable[[], T], sleep: Callable[[float], None] = time.sleep) -> T:
+    """Run work; if Google is busy, wait and try again, at most RETRY_TRIES times in all."""
+    for attempt in range(1, RETRY_TRIES + 1):
+        try:
+            return work()
+        except errors.APIError as error:
+            if error.code not in BUSY_CODES or attempt == RETRY_TRIES:
+                raise
+            print(f"  busy ({error.code}), asking again in {RETRY_PAUSE_SECONDS:.0f} s")
+            sleep(RETRY_PAUSE_SECONDS)
+    raise AssertionError("unreachable")  # the loop returns or raises
+
+
+def quota_used_up(error: Exception) -> bool:
+    """A 429 after the SDK's own retries: the daily quota is gone, every later call would fail too."""
+    return isinstance(error, errors.APIError) and error.code == 429
 
 
 def should_auto_send(ticket: Ticket, expected_doc: str) -> bool:
@@ -90,10 +119,12 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def result_path(dataset: str, model: str | None) -> Path:
-    """The main model keeps its usual file; a compared model gets its own, so nothing is overwritten."""
+def result_path(dataset: str, model: str | None, complete: bool = True) -> Path:
+    """The main model keeps its usual file; a compared model or a cut-short run gets its own, so a
+    full result is never overwritten."""
     other = f"_{model}" if model else ""
-    return RESULTS_DIR / f"pipeline_results_{dataset}{other}.json"
+    partial = "" if complete else ".partial"
+    return RESULTS_DIR / f"pipeline_results_{dataset}{other}{partial}.json"
 
 
 def run(dataset: str, model: str | None = None) -> None:
@@ -106,11 +137,16 @@ def run(dataset: str, model: str | None = None) -> None:
     llm = GeminiProvider(model=model)
     site = SiteSearch()  # the real site, as students get it (ADR 0024)
     rows = []
+    complete = True
     for number, t in enumerate(tickets, start=1):
         time.sleep(WAIT_SECONDS)
         try:
-            r = process_ticket(t.text, t.language, pool.connection, llm, site)
+            r = patiently(partial(process_ticket, t.text, t.language, pool.connection, llm, site))
         except Exception as error:  # noqa: BLE001 - skip this ticket, keep the run
+            if quota_used_up(error):  # every later call would fail too: keep what was measured
+                print(f"[{number}/{len(tickets)}] Quota used up, stopping: {error}")
+                complete = False
+                break
             print(f"[{number}/{len(tickets)}] {t.id} ERROR {type(error).__name__}: {error}")
             continue
         cited_docs = {s.split(".")[0] for s in r.answer.sources}
@@ -148,7 +184,7 @@ def run(dataset: str, model: str | None = None) -> None:
     print(json.dumps(summary, ensure_ascii=False, indent=1))
     datasets = {dataset: DATASETS[dataset], "expected_docs": EXPECTED_PATH}
     saved = {"run": run_metadata("pipeline", llm.model, datasets), "summary": summary, "rows": rows}
-    path = result_path(dataset, model)
+    path = result_path(dataset, model, complete)
     path.write_text(
         json.dumps(saved, ensure_ascii=False, indent=1),
         encoding="utf-8",

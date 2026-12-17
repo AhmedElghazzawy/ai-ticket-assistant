@@ -2116,3 +2116,23 @@ Branch `chore/dependabot-skip-breaking`. No model calls.
 - **#22** (Docker base `python:3.12` → `3.15`) fails: the image has no Python 3.12 and the project is pinned to 3.12. Dependabot now skips minor and major Python image updates; 3.12.x patches still come.
 - **#30** (20 frontend updates) fails because one of them is TypeScript 6 → 7, the native rewrite, which breaks `@hey-api/openapi-ts` (the API-client generator). Dependabot now skips TypeScript major updates, so the other updates can come in a PR that passes CI. To lift when openapi-ts supports TypeScript 7.
 - Not touched: #4, #21, #23 (Dependabot), #17 (the maintainer's interim report).
+
+## The pipeline eval asks a busy model again (2026-12-15)
+Branch `fix/eval-retry-busy-model` (stacked on #35, whose rules the eval should measure).
+- **Why:** on 2026-12-15 (16:52–17:41) Google answered 503 on 17 of the first 34 tickets, even after the SDK's quick retries (from 2 s), because its overloads last minutes. The eval skipped each such ticket, so half the run was lost; stopped before saving.
+- **Fix, tests first:** `evals/pipeline.patiently()`: on 500/503/504, wait 60 s and ask again, at most 3 tries; a real error (our bug, or a 429 quota) is never retried. A failed call costs no quota, only time.
+
+## Pipeline eval on 120 lost to the quota again; the eval now stops on a 429 (2026-12-15, night)
+- **Run** (`make eval SUITE=pipeline`, commit 42908ff, clean tree, 17:45 → late night): the retry worked (14 "busy, asking again"; only 4 tickets lost to 503 or dropped connections), but slow: one ticket waited about 45 min. The free daily quota (500 calls on gemini-3.5-flash-lite; today's earlier runs also used it) ran out at ticket 27. The eval then sent 93 more calls that all failed with 429 and saved a 23-ticket result over the 80-ticket file. That result is not used: the saved file was restored from git.
+- **Fix, test first:** `evals/pipeline.quota_used_up()`; a 429 now ends the run at once with "nothing saved", like the classifier eval already does. A partial result can no longer replace a full one.
+- **Still to do:** the pipeline eval on 120 with a fresh quota (reset ~11:00 TR), nothing else on the quota that day, about 240 calls.
+
+## Dependency updates merged (2026-12-15, night)
+By the maintainer's decision, four Dependabot PRs merged into main, each with every CI check green (tests, Docker build, browser tests): #39 Python image 3.12.15 → 3.12.16, #23 GitHub Actions minor updates, #38 Node 24 → 26 (the stage that builds the frontend), #40 19 frontend packages (with @babel/core 8 and @types/node 26). CI on main passed after all four; `/api/health` answers 200. No model calls.
+- **Waiting:** #4 (Python packages, with the Gemini SDK 2.28 → 2.32) conflicts with main; it is rebased and merged only after the pipeline eval on 120, so the eval measures the SDK it was built with.
+
+## Pipeline eval on 120 reached ticket 107, then the quota; a cut-short run is now kept (2026-12-17)
+- **Run** (`make eval SUITE=pipeline`, commit b2b4294, clean tree, 17:21 → 21:34): slow in the middle (Google busy: 13 "asking again", one ticket waited about 20 min), 5 tickets lost to dropped connections, 232 calls answered. At ticket 107 a 429 stopped it and, by the rule of 12-15, nothing was saved: 106 measured tickets were thrown away. The message of the 429 was not printed, so it is unknown whether the daily or the per-minute limit was hit (232 answered calls are under the 500 a day; failed tries may count too).
+- **Fix, test first:** a 429 now ends the loop, prints Google's message (quota name only, no ticket text) and saves what was measured to `eval/pipeline_results_<set>.partial.json`. The file of a full run is still never overwritten by a cut-short one.
+- **Rerun at once** (commit 18cfdc2): stopped at the first ticket with 429 `GenerateRequestsPerDayPerProjectPerModel-FreeTier`, limit 500, "retry in 13h22m": the **daily** limit. With only 232 answered calls, the failed tries on a busy model (each "busy" ticket is up to 5 SDK tries, asked up to 3 times) very likely count toward the 500 too; the code comment that said "a failed call costs no quota" is corrected. Nothing was measured, so nothing was saved (an empty run stops at the summary, writing no file).
+- **Next:** start the run right after the reset (~11:00 TR), when Google was fast on 12-17 (35 tickets in the first hour), with nothing else on the quota.
