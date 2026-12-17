@@ -32,7 +32,8 @@ RESULTS_DIR = EVAL_DIR
 MOSTLY_COPIED = 0.5  # half of the reply's 6-word windows are found word for word in the rules
 WAIT_SECONDS = 5  # pause between tickets (free-tier limits)
 # Google's overloads last minutes, longer than the SDK's quick retries (2 s, 4 s...): a ticket that
-# still gets "busy" is asked again after a long pause. A failed call costs no quota. Not 429: a used
+# still gets "busy" is asked again after a long pause. Failed tries seem to count toward the daily
+# quota (12-17: 232 answered calls, then 429 at the 500 limit), so the tries are few. Not 429: a used
 # up daily quota does not come back within minutes.
 BUSY_CODES = {500, 503, 504}
 RETRY_TRIES = 3
