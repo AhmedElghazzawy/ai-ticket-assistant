@@ -130,3 +130,21 @@ def test_the_answer_prompt_says_a_neighbouring_rule_does_not_cover_the_question(
     from helpdesk.ai.answer import SYSTEM_PROMPT
 
     assert "similar but different situation" in SYSTEM_PROMPT
+
+
+def test_the_rulebook_says_escalating_does_not_raise_the_priority() -> None:
+    # 2026-12-13 dev eval on 120: every mistake on the 40 new tickets included priority, and the
+    # model raised priority to high whenever it escalated (an exception, a record fix, a lawyer).
+    assert "Escalation önceliği yükseltmez" in SYSTEM_PROMPT
+
+
+def test_the_rulebook_escalates_a_university_payment_that_has_not_arrived() -> None:
+    # Maintainer's decision (2026-12-13, en-022 and en-048): a scholarship or refund the university
+    # owes and has not paid needs a person to check the record, even when the student only asks.
+    assert "gelmemesi de bu kurala girer" in SYSTEM_PROMPT
+
+
+def test_the_payment_rule_leaves_refund_questions_alone() -> None:
+    # 2026-12-13 dev eval: with "iade" in the late-payment rule, a plain refund question after
+    # withdrawing (tr-053) was escalated too; asking about a refund is a normal process.
+    assert "İade hakkını veya nasıl alınacağını sormak bu kural değildir" in SYSTEM_PROMPT

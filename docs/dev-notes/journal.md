@@ -2099,6 +2099,13 @@ Both at commit 7a8068e (clean tree), files saved in `eval/`. Locked sets: only t
 - **Honest caveat:** some "mistakes" may be my labels, not the model's: tr-043 (Erasmus deadline next week; I said high, the model said low because it is only a question) and en-056 (maximum period ends; I said medium) are debatable. Worth a look by the maintainer before any prompt change.
 - **Not run:** the pipeline eval on 120 (about 240 calls): today's quota is partly used; after the reset (~11:00 TR).
 
+## Merged the stack; priority and payment rules; pipeline eval cut short by quota (2026-12-13, night)
+- **Merged by the maintainer's decision:** PRs #19 → #20 → #24 → … → #33 → #34 into main, in order, with merge commits (each next PR retargeted to main first; its CI had tested the same tree). main equals the old top branch byte for byte; CI on main passed; the live site answers `/api/health` with 200.
+- **Maintainer's label decisions:** en-022 escalates (a university payment that has not arrived needs a person); tr-043 stays high, en-056 stays medium.
+- **Rulebook (`docs/labels.md`, also the classifier prompt), tests first:** rule 2 now says "Escalation önceliği yükseltmez" with an example; rule 4 now escalates a scholarship or part-time pay that is overdue, and says that asking about a refund is not this rule.
+- **Classifier eval** (commit 69199ee, before narrowing the refund wording; 120 calls, one run; en-034 lost to a DNS error, so n=119): all three 82.4% [75–88%] vs 85.8% [78–91%] before: inside the noise. 0 missed escalations; over-escalations 4 (tr-035, tr-041, tr-053, tr-056). The payment rule did its job (en-022, en-048 escalate, medium) but also escalated a plain refund question (tr-053), so the wording was narrowed (commit 0aff83e, not yet measured). The priority rule fixed tr-046 but not tr-050, en-053, en-024: **no clear gain**.
+- **Pipeline eval on 120: not done.** The free daily quota ran out at ticket 21 (429 RESOURCE_EXHAUSTED from then on); about 360 classifier calls and today's earlier runs used it. Stopped before saving, so `eval/pipeline_results_dev.json` still holds the 80-ticket run. To rerun after the reset (~11:00 TR): `make eval SUITE=pipeline`, about 240 calls, nothing else on the quota that day.
+
 ## Release preparation: demo script and v1.0 checklist (2026-12-13, night)
 Branch `docs/release-prep`. While the free quota is used up (reset ~11:00 TR), work that needs no model calls.
 - `docs/demo-video.md`: a 2–3 minute recording script in six scenes on the live site (a clear answer with its source, a forwarded money error with first help and the decision trace, the staff demo, the measured results, the stack), with dev-set tickets only and no personal data. The maintainer records it.
