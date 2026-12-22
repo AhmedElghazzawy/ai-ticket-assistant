@@ -2147,3 +2147,12 @@ By the maintainer's decision, four Dependabot PRs merged into main, each with ev
 
 ## Docs brought up to date (2026-12-22, evening)
 No model calls. The README (EN and TR) had old facts: 314 tests (now 437), 18 ADRs (now 26), 12/12 injection probes (now 15/15 [80–100%], 2026-12-11), and the dev pipeline of 2026-12-07. Now from the saved files: the 80-ticket dev run of 2026-12-13 (0/33 unsafe [0–10%], 68/80 direct answers [76–91%], 33/38 auto-sent [73–94%]), with an honest line on en-016 (unsafe in 2 of the last 3 runs) and the 120-ticket run still being finished. The locked-set table stays as measured until the final v1.0 run. ROADMAP "Current status" (2026-12-22): what is merged, what is open, the partial 120 result. Local merged branches deleted; main merged into the #35 and #41 branches (frontend, Docker and Actions updates only: the pipeline code is unchanged, so the partial run can still be continued).
+
+## v1.0 first; the maintainer's two steps made ready (2026-12-22, night)
+No model calls; documents only.
+- **Decision (maintainer):** ship v1.0 first, for the January report; larger changes after it. The pipeline, prompts, documents and datasets stay unchanged until the eval on 120 and the final locked scores are saved, so the 83 measured tickets can be continued.
+- **Checked without calling a model:** `same_pipeline_code()` is true for the partial file's commit (a007e70) on main, and 37 of the 120 tickets are left.
+- **ROADMAP:** #35 and #41 are merged (it still called them open); why #4 waits.
+- **`docs/uptime-monitor.md`:** the steps for a free external monitor. The live site's first request took 24 s today, after it had gone to sleep.
+- **`docs/demo-video.md`:** rehearse the two live answers first, and do not record on an eval day (same daily quota).
+- **`docs/README.md`:** the ADR range (0026) and links to the two guides.
