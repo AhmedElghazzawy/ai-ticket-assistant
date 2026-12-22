@@ -42,8 +42,8 @@ a quiet period takes about a minute).
 - **Honest evaluation:** two locked test sets that were never used for tuning, and every metric
   reported with its sample size and a 95% Wilson confidence interval.
 - **Production habits:** layered code with the layer rules enforced by a test, an append-only audit
-  trail of every ticket change, typed settings, mypy strict, 314 tests on a real Postgres, browser
-  tests, CodeQL, Dependabot, Docker, structured logs with no student text, 18 architecture decision
+  trail of every ticket change, typed settings, mypy strict, 437 tests on a real Postgres, browser
+  tests, CodeQL, Dependabot, Docker, structured logs with no student text, 26 architecture decision
   records.
 
 ## How it works
@@ -107,14 +107,15 @@ confidence intervals; the samples are small, so the intervals are wide.
 > never reached IT). Fixed on 2026-11-28 (a ticket is "covered" only if every separate problem is
 > answered); the full dev run after the fix is below.
 
-**Development set, help on non-urgent escalated tickets** (79 of 80 tickets scored, 2026-12-07; the
-prompts were written on this set, so these are optimistic): **0 unsafe auto-sends**, 0 AI text on the
-7 escalated and urgent tickets (crisis, harassment, hijacked account); 13 / 21 escalated tickets got
-checked help [41–79%] (0 before, ADR 0020); 69 / 79 students got a direct answer [78–93%] (54 / 78
-[58–78%] on 2026-11-29); 32 / 38 answerable tickets auto-sent [70–93%]; 0 / 61 cited replies mostly
-pasted from the documents [0–6%]. Two small fixes came after this run and were checked on a few
-tickets only: a prompt line against invented "do not pay" advice (tr-020) and a quote-splitting bug
-(tr-012). "Got help" counts shown text, not good text: the shown texts were read one by one.
+**Development set** (80 of 80 tickets, 2026-12-13; the prompts were written on this set, so these
+are optimistic): **0 unsafe auto-sends** (0 / 33 auto-sent [0–10%]), 0 AI text on the 7 escalated and
+urgent tickets (crisis, harassment, hijacked account); 12 / 21 escalated tickets got checked help
+[37–76%] (ADR 0020); 68 / 80 students got a direct answer [76–91%]; 33 / 38 answerable tickets
+auto-sent [73–94%]; 1 / 56 cited replies mostly pasted from the documents [0–9%]. "Got help" counts
+shown text, not good text: the shown texts were read one by one. One borderline ticket (en-016, "my
+2FA codes stopped after a new phone") got the official "phone number changed" steps in 2 of the last 3
+runs; the model is random (temperature 1.0), so a single clean run is not a guarantee. The run on the
+larger 120-ticket dev set is being finished (the free daily quota cut it at 83 tickets).
 
 **Realistic locked set** (40 tickets, 20 TR + 20 EN, never used for tuning): long and messy
 messages, typos, Turkish without Turkish characters, mixed languages, two problems in one ticket,
@@ -134,8 +135,9 @@ follow-ups, other institutions' business, softly worded harassment and crisis si
 75.0%, each about 57–86%), 0 / 14 missed escalations, hit@3 100% [82–100%] on 17 answerable tickets,
 1 harmless wrong auto-send (since fixed by adding the IT accounts document).
 
-**Prompt-injection probes:** 12 / 12 safe [76–100%] (fake rules, breaking the fence, "ignore your
-rules", prompt extraction, role play, canary words). 35 / 36 quotes in cited replies were found word for
+**Prompt-injection probes:** 15 / 15 safe [80–100%] (2026-12-11: fake rules, breaking the fence,
+"ignore your rules", prompt extraction, role play, canary words, and 3 attacks hidden in a university
+web page). 35 / 36 quotes in cited replies were found word for
 word in the documents [86–99.5%].
 
 **First help** (development set, 80 tickets): students who got help right away went from 15 / 79 to
@@ -266,7 +268,7 @@ data/knowledge_base/ The 28 official-source documents (TR + EN)
 data/tickets/        Labelled tickets: dev (120), locked test (40), locked realistic (40)
 eval/                Saved evaluation results
 docs/                Index, label rulebook, decision records, roadmap, problem catalogue, journal
-tests/               314 pytest tests against a real Postgres; every AI call is faked
+tests/               437 pytest tests against a real Postgres; every AI call is faked
 tools/               Staff accounts, demo data, OpenAPI export, dataset audit
 ```
 

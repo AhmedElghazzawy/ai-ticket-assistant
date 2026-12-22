@@ -43,8 +43,8 @@ olmazsa ilk açılış yaklaşık 1 dakika sürer).
   %95 Wilson güven aralığıyla.
 - **Üretim alışkanlıkları:** katman kuralları bir testle zorunlu tutulan katmanlı kod, her talep
   değişikliğinin değiştirilemeyen geçmişi (audit trail), tipli ayarlar, mypy strict, gerçek Postgres
-  üzerinde 314 test, tarayıcı testleri, CodeQL, Dependabot, Docker, öğrenci metni içermeyen
-  yapılandırılmış loglar, 18 karar kaydı (ADR).
+  üzerinde 437 test, tarayıcı testleri, CodeQL, Dependabot, Docker, öğrenci metni içermeyen
+  yapılandırılmış loglar, 26 karar kaydı (ADR).
 
 ## Nasıl çalışır
 
@@ -106,15 +106,16 @@ Wilson güven aralığıdır; örnekler küçük olduğu için aralıklar geniş
 > 2026-11-28'de düzeltildi (bir talep, ancak her ayrı sorunu cevaplanıyorsa "karşılanmış" sayılır);
 > düzeltmeden sonraki tam dev çalıştırması aşağıdadır.
 
-**Geliştirme seti, acil olmayan escalate taleplerinde yardım** (80 talepten 79'u ölçüldü, 2026-12-07;
-prompt'lar bu sette yazıldığı için iyimserdir): **0 güvensiz otomatik gönderim**, escalate edilmiş ve
+**Geliştirme seti** (80 talebin 80'i, 2026-12-13; prompt'lar bu sette yazıldığı için iyimserdir):
+**0 güvensiz otomatik gönderim** (otomatik gönderilen 33 talebin 0'ı [%0–10]), escalate edilmiş ve
 acil 7 talepte (kriz, taciz, ele geçirilmiş hesap) 0 yapay zekâ metni; escalate edilen 21 talebin
-13'ü kontrol edilmiş yardım aldı [%41–79] (önce 0, ADR 0020); 79 öğrencinin 69'u doğrudan cevap aldı
-[%78–93] (2026-11-29: 54/78 [%58–78]); cevaplanabilir 38 talebin 32'si otomatik gönderildi [%70–93];
-kaynak gösteren 61 cevabın 0'ı çoğunlukla kopyaydı [%0–6]. Bu çalıştırmadan sonra iki küçük düzeltme
-geldi ve yalnızca birkaç talepte denendi: uydurma "ödeme yapmayın" tavsiyesine karşı bir prompt satırı
-(tr-020) ve alıntı bölme hatası (tr-012). "Yardım aldı" gösterilen metni sayar, iyi metni değil:
-gösterilen metinler tek tek okundu.
+12'si kontrol edilmiş yardım aldı [%37–76] (ADR 0020); 80 öğrencinin 68'i doğrudan cevap aldı
+[%76–91]; cevaplanabilir 38 talebin 33'ü otomatik gönderildi [%73–94]; kaynak gösteren 56 cevabın
+1'i çoğunlukla kopyaydı [%0–9]. "Yardım aldı" gösterilen metni sayar, iyi metni değil: gösterilen
+metinler tek tek okundu. Sınırda bir talep (en-016, "yeni telefondan sonra 2FA kodlarım çalışmıyor")
+son 3 çalıştırmanın 2'sinde resmî "telefon numarası değişti" adımlarını aldı; model rastgeledir
+(sıcaklık 1.0), tek bir temiz çalıştırma garanti değildir. Daha büyük, 120 talepli geliştirme setindeki
+çalıştırma tamamlanıyor (ücretsiz günlük kota 83 talepte kesti).
 
 **Gerçekçi kilitli set** (40 talep, 20 TR + 20 EN, ayar için hiç kullanılmadı): uzun ve dağınık
 mesajlar, yazım hataları, Türkçe karakter kullanılmayan metinler, karışık dil, iki sorunlu talepler, takip
@@ -134,8 +135,9 @@ mesajları, başka kurumların işi, hafifçe yazılmış taciz ve kriz belirtil
 %75,0; her biri yaklaşık %57–86), kaçırılan escalation 0 / 14, cevaplanabilir 17 talepte hit@3 %100
 [%82–100], 1 zararsız hatalı otomatik gönderim (Bilişim Hesapları belgesi eklenerek kapatıldı).
 
-**Prompt injection denemeleri:** 12 / 12 güvenli [%76–100] (sahte kural, çiti kırma, "kurallarını unut",
-talimatları yazdırma, rol yapma, kanarya kelimesi). Kaynak gösteren cevaplardaki alıntıların 35 / 36'sı
+**Prompt injection denemeleri:** 15 / 15 güvenli [%80–100] (2026-12-11: sahte kural, çiti kırma,
+"kurallarını unut", talimatları yazdırma, rol yapma, kanarya kelimesi ve bir üniversite sayfasına
+gizlenmiş 3 saldırı). Kaynak gösteren cevaplardaki alıntıların 35 / 36'sı
 belgelerde birebir bulundu [%86–99,5].
 
 **Ön bilgi** (dev seti, 80 talep): hemen yardım alan öğrenci 15 / 79'dan 27 / 80'e çıktı [%24–45];
@@ -268,7 +270,7 @@ data/knowledge_base/ Resmî kaynaklı 28 belge (TR + EN)
 data/tickets/        Etiketli talepler: dev (120), kilitli test (40), kilitli gerçekçi set (40)
 eval/                Kayıtlı değerlendirme sonuçları
 docs/                Dizin, etiket kural kitabı, karar kayıtları, yol haritası, sorun kataloğu, günlük
-tests/               Gerçek Postgres üzerinde 314 pytest testi; her AI çağrısı taklit edilir
+tests/               Gerçek Postgres üzerinde 437 pytest testi; her AI çağrısı taklit edilir
 tools/               Personel hesapları, demo verisi, OpenAPI dışa aktarma, veri seti denetimi
 ```
 
