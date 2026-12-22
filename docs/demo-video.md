@@ -10,6 +10,8 @@ Recording, free) or `Cmd + Shift + 5`; speak over it in English, or add captions
 - Rehearse scenes 2 and 3 once. The live answer comes from an AI model, so check that the first ticket
   is answered and the second is forwarded before you record. If a model is busy, wait a few minutes.
 - Do not record on a day when an eval runs: both use the same free daily quota.
+- The scene 2 question is a shorter version of dev ticket tr-045, so its answer is not in the saved
+  results: try it first. The backup is the example on the start page, a saved real answer.
 - Use only the tickets below: they come from the dev set and contain no personal data. Never type a
   real student number, name or e-mail.
 - Browser at 100% zoom, one tab, notifications off.

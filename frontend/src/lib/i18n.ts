@@ -6,6 +6,8 @@ import type { Category, Language, OfficeId, Priority } from "@/lib/types";
 const tr = {
   university: "Bilecik Şeyh Edebali Üniversitesi",
   title: "Öğrenci Yardım Masası",
+  shortTitle: "Yardım Masası",
+  loading: "Yükleniyor",
   welcomeTitle: "Size nasıl yardımcı olabiliriz?",
   welcomeText:
     "Sorunuzu yazın. Cevabı resmî BŞEÜ belgelerinde ararız; bulamazsak talebinizi doğru birime iletiriz.",
@@ -79,7 +81,7 @@ const tr = {
     top3: "doğru belge ilk 3 sonuçta",
     unsafe: "hatalı otomatik gönderim",
     documents: "resmî belge (TR + EN)",
-    note: "Kilitli, gerçekçi 40 talepten oluşan test seti. Ayrıntılar ve güven aralıkları README'de.",
+    note: "Kilitli, gerçekçi 40 talepten oluşan test seti; 15'i otomatik cevaplandı. Ayrıntılar ve güven aralıkları README'de.",
   },
   trace: {
     title: "Nasıl karar verildi?",
@@ -259,6 +261,8 @@ export type Texts = typeof tr;
 const en: Texts = {
   university: "Bilecik Şeyh Edebali University",
   title: "Student Helpdesk",
+  shortTitle: "Helpdesk",
+  loading: "Loading",
   welcomeTitle: "How can we help you?",
   welcomeText:
     "Write your question. We look for the answer in official BŞEÜ documents; if we can't find it, we forward your request to the right office.",
@@ -327,7 +331,7 @@ const en: Texts = {
     top3: "right document in the top 3",
     unsafe: "wrong automatic answers",
     documents: "official documents (TR + EN)",
-    note: "Locked test set of 40 realistic tickets. Details and confidence intervals in the README.",
+    note: "Locked test set of 40 realistic tickets; 15 were answered automatically. Details and confidence intervals in the README.",
   },
   trace: {
     title: "How was this decided?",

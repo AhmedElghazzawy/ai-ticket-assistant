@@ -133,11 +133,19 @@ function MobileBar() {
   const { t } = usePreferences();
   return (
     <header className="sticky top-0 z-10 flex h-14 items-center gap-3 border-b bg-background/80 px-4 backdrop-blur-md lg:hidden">
-      <BrandMark />
-      <Link to="/staff" className="font-heading text-sm font-bold">
-        {t.staff.console}
+      <Link to="/staff" aria-label={t.staff.console} className="flex items-center gap-3">
+        <BrandMark />
+        <span className="font-heading text-sm font-bold max-[399px]:hidden">{t.staff.console}</span>
       </Link>
       <div className="ml-auto flex items-center gap-1.5">
+        <Button
+          variant="ghost"
+          size="icon"
+          render={<Link to="/staff/insights" />}
+          aria-label={t.staff.insights}
+        >
+          <ChartColumn />
+        </Button>
         <LanguageSwitch />
         <ThemeMenu />
         <MobileLogout />

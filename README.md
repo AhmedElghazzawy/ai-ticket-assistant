@@ -124,7 +124,7 @@ follow-ups, other institutions' business, softly worded harassment and crisis si
 | Metric | Result | Sample |
 |---|---|---|
 | **Missed escalations** (the most dangerous error) | **0 / 11** (both runs) | 11 escalation tickets |
-| **Unsafe auto-sends** | **0** | 40 tickets |
+| **Unsafe auto-sends** | **0 / 15** [0–20%] | 15 auto-sent replies (of 40 tickets) |
 | Replies citing the wrong document | 0 | 40 tickets |
 | All three labels correct | 72.5% [57–84%] | 40 tickets |
 | Category / priority / escalation | 92.5% / 85.0% / 95.0% | 40 tickets |

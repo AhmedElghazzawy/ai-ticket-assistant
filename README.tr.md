@@ -124,7 +124,7 @@ mesajları, başka kurumların işi, hafifçe yazılmış taciz ve kriz belirtil
 | Ölçüt | Sonuç | Örnek |
 |---|---|---|
 | **Kaçırılan escalation** (en tehlikeli hata) | **0 / 11** (iki çalıştırmada da) | 11 escalation talebi |
-| **Hatalı otomatik gönderim** | **0** | 40 talep |
+| **Hatalı otomatik gönderim** | **0 / 15** [%0–20] | otomatik gönderilen 15 cevap (40 talepten) |
 | Yanlış belge gösteren cevap | 0 | 40 talep |
 | Üç etiketin üçü de doğru | %72,5 [%57–84] | 40 talep |
 | Kategori / öncelik / escalation | %92,5 / %85,0 / %95,0 | 40 talep |
