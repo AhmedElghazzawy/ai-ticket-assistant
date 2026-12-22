@@ -6,8 +6,12 @@ engineering journal ([dev-notes/journal.md](dev-notes/journal.md)); releases in
 
 ## Current status (2026-12-22)
 Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 437 backend tests,
-Playwright browser tests, 26 ADRs. The stacked PRs #19–#34 and the dependency updates are merged; open:
-#35 (rulebook rules) and #41 (eval on the free tier), to merge after the pipeline eval on 120.
+Playwright browser tests, 26 ADRs. The stacked PRs #19–#34, #35 (rulebook rules), #41 (eval on the
+free tier) and the dependency updates are merged. #4 (Python packages with the Gemini SDK) waits for the
+pipeline eval on 120, so that the eval measures the SDK it was built with.
+- **Plan (maintainer, 2026-12-22):** v1.0 first, for the January report; larger changes after it. Until
+  the eval on 120 and the final locked scores are saved, the pipeline, prompts, documents and datasets
+  stay unchanged.
 - **Pipeline eval on 120 (in progress):** three runs were cut short by the free daily quota (500
   calls, failed tries on a busy model included). The eval now asks a busy model again, keeps a
   cut-short run in `*.partial.json` and continues it the next day if nothing that changes results
@@ -68,7 +72,7 @@ Playwright browser tests, 26 ADRs. The stacked PRs #19–#34 and the dependency 
 | Live deployment | Done | Render + Neon (ADR 0005), deploy only after CI; hedged chain of free Gemini models with a 25 s limit (ADR 0018) |
 | Evaluation platform | Partial | Done: one command (`make eval`), versioned results (commit, prompt, dataset and KB hashes). Next: eval workflow in CI, model comparison |
 | Hybrid retrieval | Tried, rejected | Full-text + pgvector with RRF was worse on dev (hit@3 100% → 94%, MRR 95% → 90%), no gain on the locked sets (ADR 0025); MRR now in the retrieval eval |
-| Larger evaluation set | In progress (120 of 200+, PR #34) | 200+ labelled dev tickets (LLM-drafted candidates, every label reviewed by the maintainer); model comparison incl. a local open model |
+| Larger evaluation set | In progress (120 of 200+) | 200+ labelled dev tickets (LLM-drafted candidates, every label reviewed by the maintainer); model comparison incl. a local open model |
 | Tracing | Done (PR #33) | OpenTelemetry spans per ticket (classify, search, answer, site, each model try), local Jaeger, off by default (ADR 0026) |
 | Better advice | Next | "What you can do" steps that end with who to contact; needs a dev eval |
 | Follow-up questions | Built (PR #28) | Ask the student for missing details once, in the same ticket (ADR 0023) |
@@ -84,6 +88,7 @@ Playwright browser tests, 26 ADRs. The stacked PRs #19–#34 and the dependency 
   1. Pipeline eval on the 120 dev tickets with the current rules (PR #35); 83 measured, 37 to go.
   2. One final score on the two locked sets (classifier and pipeline), recorded and never tuned on
      (ADR 0003); README "Results" updated from the saved files only.
-  3. Free uptime monitor on `/api/health`, so the live site does not sleep.
+  3. Free uptime monitor on `/api/health`, so the live site does not sleep
+     ([uptime-monitor.md](uptime-monitor.md)).
   4. Demo video, recorded by the maintainer with [demo-video.md](demo-video.md).
   5. CHANGELOG `[Unreleased]` → `[1.0.0]`, tag `v1.0.0` and a GitHub release that links the video.

@@ -5,8 +5,11 @@ site, in the order a reviewer cares about. Record on a Mac with QuickTime (File 
 Recording, free) or `Cmd + Shift + 5`; speak over it in English, or add captions.
 
 **Before recording**
-- Open https://bseu-helpdesk.onrender.com once a minute before (free hosting sleeps; the first visit
-  is slow).
+- Open https://bseu-helpdesk.onrender.com a few minutes before and wait until the page appears (free
+  hosting sleeps; the first visit took 24 s on 2026-12-22).
+- Rehearse scenes 2 and 3 once. The live answer comes from an AI model, so check that the first ticket
+  is answered and the second is forwarded before you record. If a model is busy, wait a few minutes.
+- Do not record on a day when an eval runs: both use the same free daily quota.
 - Use only the tickets below: they come from the dev set and contain no personal data. Never type a
   real student number, name or e-mail.
 - Browser at 100% zoom, one tab, notifications off.
