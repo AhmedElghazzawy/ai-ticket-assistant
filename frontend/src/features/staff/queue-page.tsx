@@ -20,6 +20,12 @@ import { PriorityBadge, timeAgo } from "./parts";
 const PRIORITY_ORDER: Priority[] = ["urgent", "high", "medium", "low"];
 const ALL = "all";
 
+/** For searching: Turkish lower case (İ → i, I → ı), then ı = i, so "iade" finds "İade" and
+ *  "id" finds "ID" in every browser language. */
+function searchable(text: string): string {
+  return text.toLocaleLowerCase("tr").replaceAll("ı", "i");
+}
+
 function Stat({ label, value, tone }: { label: string; value: number; tone?: "danger" }) {
   return (
     <div className="rounded-xl border bg-card p-4">
@@ -93,7 +99,7 @@ export function QueuePage() {
   const shown = open
     .filter((ticket) => office === ALL || ticket.office === office)
     .filter((ticket) => priority === ALL || ticket.priority === priority)
-    .filter((ticket) => ticket.text.toLocaleLowerCase().includes(q.toLocaleLowerCase()));
+    .filter((ticket) => searchable(ticket.text).includes(searchable(q)));
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 px-4 py-8 lg:px-8">

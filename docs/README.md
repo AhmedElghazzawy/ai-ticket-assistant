@@ -14,6 +14,7 @@ Where to find what. Start with [README.md](../README.md) for the product and
 | [ROADMAP.md](ROADMAP.md) | Status, milestones and known gaps | English |
 | [demo-video.md](demo-video.md) | The script for the v1.0 demo video | English |
 | [uptime-monitor.md](uptime-monitor.md) | How to keep the free live site awake | English |
+| [release-notes-v1.0.md](release-notes-v1.0.md) | Draft text of the v1.0 release; scores still to fill | English |
 | [CHANGELOG.md](../CHANGELOG.md) | What changed in each release | English |
 | [dev-notes/journal.md](dev-notes/journal.md) | The engineering journal: every change, its reason and its measured result | English |
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | Setup, commands, commit conventions | English |

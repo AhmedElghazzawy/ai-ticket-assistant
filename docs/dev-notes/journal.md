@@ -2164,3 +2164,14 @@ Branch `fix/home-page-results`. No model calls. Only the frontend and documents 
 - **Statistics on phones and tablets:** the only link was in the sidebar, which is hidden below 1024 px. The top bar now has it too.
 - **Blank `/staff`:** the login check was asked twice for a visitor who is not logged in (401, a pause, 401 again), with nothing on the screen. A refusal from the API is no longer asked again (a dropped connection still is), and a "Loading" text appears after 0.3 s.
 - **Demo script:** the scene 2 question is a shorter version of tr-045, one of the 37 tickets not measured yet; the script now says so and names a backup.
+
+## When something fails: five page bugs, and the v1.0 release text (2026-12-22, late night)
+Branch `feat/v1-preparation` (stacked on `fix/home-page-results`, PR #45). No model calls; only the frontend and documents changed, so the cut-short pipeline eval can still be continued. Browser tests first (`frontend/e2e/problems.spec.ts`), seen failing on the old pages.
+- **Lost question:** when an answer failed (busy model, no network) the student had to type the question again. Now a "Tekrar dene" button sends the same question in the same place.
+- **"Taleplerim" said a ticket was gone when the server was only asleep or busy:** every failure was read as "removed". Only a 404 means that now; anything else says the ticket is saved and to try later.
+- **Moving a ticket:** a failed move showed nothing, and after a successful one office staff saw "no ticket with this number", because it had left their office. Now both are confirmed, and office staff return to their queue.
+- **Turkish search:** "iade" did not find "İade" in a browser set to English: its lower case of "İ" is an i plus a separate dot. Both sides now use Turkish lower case, with ı read as i, so "id" still finds "ID".
+- **Unknown address:** its own page with a link home.
+- **`docs/release-notes-v1.0.md`:** a draft of the release text; the scores are marked TO FILL.
+- **Label check before the final score:** 16 locked tickets can change the result (`none`, not escalated, not urgent, not `other`: 11 in the first set, 5 in the realistic one). A review sheet for the maintainer was made outside the repository, with only counts printed. To be done after the 120-ticket eval, because it changes `expected_docs.jsonl`.
+- **Stale number:** the index has 196 chunks since 2026-12-07 (6ea9bfe); README, ARCHITECTURE, ROADMAP and CHANGELOG still said 190. The interim report (24 November) said 190, which was right then.

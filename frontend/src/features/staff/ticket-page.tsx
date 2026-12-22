@@ -16,6 +16,7 @@ import { toast } from "sonner";
 import { usePreferences } from "@/app/preferences";
 import { staffReply } from "@/client";
 import {
+  meOptions,
   staffGetOptions,
   staffHistoryOptions,
   staffReassignMutation,
@@ -175,8 +176,16 @@ function ReplyEditor({ ticket }: { ticket: StoredTicket }) {
 function OfficeSelect({ ticket }: { ticket: StoredTicket }) {
   const { t } = usePreferences();
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  const { data: me } = useQuery(meOptions());
   const reassign = useMutation({
     ...staffReassignMutation(),
+    onSuccess: async (moved) => {
+      toast.success(t.staff.moved, { description: t.offices[moved.office] });
+      // Office staff can no longer open it (the server answers 404): back to their queue.
+      if (me?.office && me.office !== moved.office) await navigate({ to: "/staff" });
+    },
+    onError: () => toast.error(t.staff.moveError),
     onSettled: () => queryClient.invalidateQueries(),
   });
   const offices = Object.keys(t.offices) as OfficeId[];

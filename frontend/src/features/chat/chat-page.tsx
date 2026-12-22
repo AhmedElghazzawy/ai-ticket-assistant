@@ -1,8 +1,9 @@
-import { CircleAlert } from "lucide-react";
+import { CircleAlert, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { usePreferences } from "@/app/preferences";
 import { createTicket } from "@/client";
 import { AppHeader } from "@/components/app-header";
+import { Button } from "@/components/ui/button";
 import { rememberTicket } from "@/lib/my-tickets";
 import type { TicketOut } from "@/lib/types";
 import { AnswerCard } from "./answer-card";
@@ -28,9 +29,19 @@ export function ChatPage() {
     bottom.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [turns]);
 
-  async function ask(question: string) {
+  function ask(question: string) {
     const id = Date.now();
     setTurns((current) => [...current, { id, question }]);
+    void send(id, question);
+  }
+
+  /** Same turn, same question: after a failure nobody has to type it again. */
+  function askAgain({ id, question }: Turn) {
+    setTurns((current) => current.map((turn) => (turn.id === id ? { id, question } : turn)));
+    void send(id, question);
+  }
+
+  async function send(id: number, question: string) {
     const update = (change: Partial<Turn>) =>
       setTurns((current) =>
         current.map((turn) => (turn.id === id ? { ...turn, ...change } : turn)),
@@ -63,9 +74,19 @@ export function ChatPage() {
                 </div>
                 {turn.result && <AnswerCard result={turn.result} />}
                 {turn.error && (
-                  <p className="flex items-center gap-2 text-sm text-destructive">
-                    <CircleAlert className="size-4" /> {turn.error}
-                  </p>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <p role="alert" className="flex items-center gap-2 text-sm text-destructive">
+                      <CircleAlert className="size-4 shrink-0" /> {turn.error}
+                    </p>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      disabled={busy}
+                      onClick={() => askAgain(turn)}
+                    >
+                      <RotateCcw /> {t.tryAgain}
+                    </Button>
+                  </div>
                 )}
                 {!turn.result && !turn.error && <Thinking />}
               </div>
