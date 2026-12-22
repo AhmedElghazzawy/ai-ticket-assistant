@@ -49,7 +49,7 @@ are small, so the intervals are wide.
 | Missed escalations (the most dangerous error) | TO FILL | TO FILL |
 | Unsafe automatic replies, of those sent | TO FILL | TO FILL |
 | All three labels correct | TO FILL | TO FILL |
-| Right document in the top 3 | 17 / 17 [82–100%] | 30 / 30 [89–100%] |
+| Right document in the top 3 | TO FILL | TO FILL |
 
 Development set, 120 tickets (optimistic, because the prompts were written on it): TO FILL.
 
