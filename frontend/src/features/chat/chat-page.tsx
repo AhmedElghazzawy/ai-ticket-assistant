@@ -61,10 +61,16 @@ export function ChatPage() {
     <div className="flex min-h-dvh flex-col">
       <AppHeader onNewChat={() => setTurns([])} />
       <main className="mx-auto w-full max-w-3xl flex-1 px-4">
+        {/* Screen readers hear one short line per change, not the whole answer or the ticking clock.
+            Always on the page: a live region added together with its text is often not read. */}
+        <p role="status" className="sr-only">
+          {busy ? t.working : turns.at(-1)?.result ? t.answerArrived : ""}
+        </p>
         {turns.length === 0 ? (
           <EmptyState onSend={ask} busy={busy} />
         ) : (
           <div className="space-y-6 py-8">
+            <h1 className="sr-only">{t.title}</h1>
             {turns.map((turn) => (
               <div key={turn.id} className="space-y-3">
                 <div className="flex justify-end">

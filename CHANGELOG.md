@@ -15,6 +15,12 @@ Every individual change, with its reason and measured result, is in the engineer
   lost; "Taleplerim" no longer calls a ticket gone when the server is only busy or asleep; staff see
   whether a ticket was moved, and office staff return to their queue; the staff search finds "İade"
   for "iade" in every browser language; an unknown address has its own page.
+- **Staff pages when the server does not answer:** a ticket, its history and the statistics say that
+  they could not load and offer another try (before: "no such ticket", an empty history, endless
+  loading); the queue shows a dash, not "0 open", while the number is unknown.
+- **Accessibility:** a screen reader hears when an answer arrives; staff pages have a main region; the
+  follow-up question's title is readable in dark mode. axe finds no problem on the pages.
+- **Security updates:** certifi and pyasn1 (6 published reports), semver in the frontend tools.
 - **Rulebook (also the classifier's prompt):** escalating a ticket no longer raises its priority
   (priority follows only the deadline table), and a scholarship or part-time pay that is overdue
   escalates even when the student only asks whom to contact; asking about a refund does not.

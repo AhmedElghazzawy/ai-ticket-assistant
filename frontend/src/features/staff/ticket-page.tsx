@@ -14,10 +14,10 @@ import {
 import { useState } from "react";
 import { toast } from "sonner";
 import { usePreferences } from "@/app/preferences";
-import { staffReply } from "@/client";
+import { staffGet, staffReply } from "@/client";
 import {
   meOptions,
-  staffGetOptions,
+  staffGetQueryKey,
   staffHistoryOptions,
   staffReassignMutation,
 } from "@/client/@tanstack/react-query.gen";
@@ -32,7 +32,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import type { OfficeId, StoredSource, StoredTicket, TicketEvent } from "@/lib/types";
-import { PriorityBadge, ReasonList, timeAgo } from "./parts";
+import { LoadError, PriorityBadge, ReasonList, timeAgo } from "./parts";
 
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -58,9 +58,11 @@ function TicketHistory({ ticketId }: { ticketId: number }) {
     <Panel title={t.staff.history}>
       {query.isPending ? (
         <Skeleton className="h-16 w-full" />
+      ) : query.isError ? (
+        <LoadError message={t.staff.historyError} onRetry={() => query.refetch()} />
       ) : (
         <ol className="space-y-3 border-l pl-4">
-          {(query.data ?? []).map((event) => (
+          {query.data.map((event) => (
             <li key={`${event.at}-${event.kind}`} className="relative text-sm">
               <span className="absolute top-1.5 -left-[1.3rem] size-2 rounded-full bg-muted-foreground" />
               <p className="font-medium">
@@ -101,15 +103,17 @@ function SourceItem({ source }: { source: StoredSource }) {
         )}
         <p className="mt-1 font-mono text-[0.7rem] text-muted-foreground">{source.id}</p>
       </div>
-      <a
-        href={source.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={source.title}
-        className="text-muted-foreground hover:text-foreground"
-      >
-        <ArrowUpRight className="size-4" />
-      </a>
+      {source.url && (
+        <a
+          href={source.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={source.title}
+          className="text-muted-foreground hover:text-foreground"
+        >
+          <ArrowUpRight className="size-4" />
+        </a>
+      )}
     </li>
   );
 }
@@ -215,34 +219,52 @@ function OfficeSelect({ ticket }: { ticket: StoredTicket }) {
 export function TicketPage() {
   const { language, t } = usePreferences();
   const { ticketId } = useParams({ from: "/staff/tickets/$ticketId" });
-  const query = useQuery(staffGetOptions({ path: { ticket_id: Number(ticketId) } }));
+  const path = { ticket_id: Number(ticketId) };
+  const query = useQuery({
+    queryKey: staffGetQueryKey({ path }),
+    queryFn: async () => {
+      const { data, error, response } = await staffGet({ path });
+      if (data) return data;
+      // 404: no such ticket, or another office's. 422: the address holds no number.
+      if (response?.status === 404 || response?.status === 422) return null;
+      throw error; // asleep, busy or offline: the ticket may well exist
+    },
+  });
   const ticket = query.data;
 
   if (query.isPending) {
     return (
-      <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 lg:px-8">
+      <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 lg:px-8">
         <Skeleton className="h-8 w-40" />
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Skeleton className="h-64" />
           <Skeleton className="h-64" />
         </div>
-      </div>
+      </main>
+    );
+  }
+
+  if (query.isError && !ticket) {
+    return (
+      <main>
+        <LoadError message={t.staff.ticketError} onRetry={() => query.refetch()} />
+      </main>
     );
   }
 
   if (!ticket) {
     return (
-      <div className="px-4 py-16 text-center text-sm text-muted-foreground">
+      <main className="px-4 py-16 text-center text-sm text-muted-foreground">
         #{ticketId}: {t.staff.notFound}{" "}
         <Link to="/staff" className="underline">
           {t.staff.back}
         </Link>
-      </div>
+      </main>
     );
   }
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 lg:px-8">
+    <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 lg:px-8">
       <div className="space-y-3">
         <Link
           to="/staff"
@@ -330,6 +352,6 @@ export function TicketPage() {
           </Panel>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

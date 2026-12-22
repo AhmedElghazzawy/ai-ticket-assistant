@@ -1,6 +1,6 @@
 // When something goes wrong, the page says what happened and nothing the person wrote is lost.
-import { expect, type Page, test } from "@playwright/test";
-import type { Staff, StoredTicket } from "../src/client/types.gen";
+import { expect, type Page, type Route, test } from "@playwright/test";
+import type { Staff, StaffInsightsResponse, StoredTicket } from "../src/client/types.gen";
 
 const OFFICER: Staff = {
   id: 2,
@@ -34,6 +34,27 @@ const TICKET: StoredTicket = {
   demo: false,
   feedback: null,
   human_requested_at: null,
+};
+
+const INSIGHTS: StaffInsightsResponse = {
+  total: 1,
+  outcomes: { auto_sent: 0, first_help_waiting: 0, waiting: 1, handled: 0 },
+  first_help_total: 0,
+  human_requested: 0,
+  median_reply_minutes: null,
+  handled_n: 0,
+  feedback_helpful: 0,
+  feedback_n: 0,
+  by_category: {
+    account_access: 0,
+    it_support: 0,
+    registration: 0,
+    academic_records: 0,
+    billing: 1,
+    campus_life: 0,
+    other: 0,
+  },
+  by_day: [{ day: "2026-11-14", count: 1 }],
 };
 
 async function openStaffTicket(page: Page, reassignStatus: number) {
@@ -123,4 +144,54 @@ test("an unknown address offers the way back", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Sayfa bulunamadı" })).toBeVisible();
   await page.getByRole("link", { name: "Ana sayfaya dön" }).click();
   await expect(page).toHaveURL(/\/$/);
+});
+
+test.describe("staff pages when the server does not answer", () => {
+  let down: boolean;
+  test.beforeEach(async ({ page }) => {
+    down = true;
+    const orDown = (json: unknown) => (route: Route) =>
+      down ? route.fulfill({ status: 503, body: "asleep" }) : route.fulfill({ json });
+    await page.route("**/api/auth/me", (route) => route.fulfill({ json: OFFICER }));
+    await page.route("**/api/staff/tickets?*", orDown([TICKET]));
+    await page.route("**/api/staff/insights", orDown(INSIGHTS));
+    await page.route("**/api/staff/tickets/42", orDown(TICKET));
+    await page.route("**/api/staff/tickets/42/history", orDown([]));
+  });
+
+  for (const [path, afterwards] of [
+    ["/staff/tickets/42", TICKET.text],
+    ["/staff/insights", "Medyan cevap süresi"],
+  ] as const) {
+    test(`${path} says it could not load, and can try again`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.getByRole("alert")).toContainText("yüklenemedi");
+      await expect(page.getByText("Bu numarada bir talep yok")).toBeHidden(); // it may exist
+      down = false;
+      await page.getByRole("button", { name: "Tekrar dene" }).click();
+      await expect(page.getByText(afterwards)).toBeVisible();
+    });
+  }
+
+  test("the queue never claims zero open tickets", async ({ page }) => {
+    await page.goto("/staff");
+    await expect(page.getByText("Talepler yüklenemedi")).toBeVisible();
+    await expect(page.getByText("0", { exact: true })).toHaveCount(0);
+  });
+
+  test("a history that did not load is not shown as empty", async ({ page }) => {
+    await page.route("**/api/staff/tickets/42", (route) => route.fulfill({ json: TICKET }));
+    await page.goto("/staff/tickets/42");
+    await expect(page.getByRole("alert")).toContainText("Geçmiş yüklenemedi");
+  });
+});
+
+test("a ticket that really does not exist is still called that", async ({ page }) => {
+  await page.route("**/api/auth/me", (route) => route.fulfill({ json: OFFICER }));
+  await page.route("**/api/staff/tickets?*", (route) => route.fulfill({ json: [] }));
+  await page.route("**/api/staff/tickets/9", (route) =>
+    route.fulfill({ status: 404, json: { detail: "No such ticket" } }),
+  );
+  await page.goto("/staff/tickets/9");
+  await expect(page.getByText("Bu numarada bir talep yok")).toBeVisible();
 });

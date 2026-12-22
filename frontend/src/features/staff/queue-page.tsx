@@ -3,7 +3,6 @@ import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { ChevronRight, Inbox, Search, ShieldAlert, UserRound } from "lucide-react";
 import { usePreferences } from "@/app/preferences";
 import { meOptions, staffListOptions } from "@/client/@tanstack/react-query.gen";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -15,7 +14,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import type { OfficeId, Priority, StoredTicket } from "@/lib/types";
 import type { QueueSearch } from "@/router";
-import { PriorityBadge, timeAgo } from "./parts";
+import { LoadError, PriorityBadge, timeAgo } from "./parts";
 
 const PRIORITY_ORDER: Priority[] = ["urgent", "high", "medium", "low"];
 const ALL = "all";
@@ -26,14 +25,15 @@ function searchable(text: string): string {
   return text.toLocaleLowerCase("tr").replaceAll("ı", "i");
 }
 
-function Stat({ label, value, tone }: { label: string; value: number; tone?: "danger" }) {
+/** A count, or a dash while it is unknown: "0 open" must only ever mean zero. */
+function Stat({ label, value, tone }: { label: string; value?: number; tone?: "danger" }) {
   return (
     <div className="rounded-xl border bg-card p-4">
       <p className="text-xs font-medium text-muted-foreground">{label}</p>
       <p
-        className={`mt-1 font-heading text-2xl font-bold tabular-nums ${tone === "danger" && value > 0 ? "text-destructive" : ""}`}
+        className={`mt-1 font-heading text-2xl font-bold tabular-nums ${tone === "danger" && value ? "text-destructive" : ""}`}
       >
-        {value}
+        {value ?? "–"}
       </p>
     </div>
   );
@@ -92,7 +92,7 @@ export function QueuePage() {
 
   const open = openQuery.data ?? []; // already sorted by the server: urgent first, then oldest
   const today = new Date().toDateString();
-  const handledToday = (handledQuery.data ?? []).filter(
+  const handledToday = handledQuery.data?.filter(
     (ticket) => ticket.handled_at && new Date(ticket.handled_at).toDateString() === today,
   ).length;
   const offices = Object.keys(t.offices) as OfficeId[];
@@ -102,13 +102,13 @@ export function QueuePage() {
     .filter((ticket) => searchable(ticket.text).includes(searchable(q)));
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-4 py-8 lg:px-8">
+    <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 lg:px-8">
       <h1 className="font-heading text-2xl font-bold tracking-tight">{t.staff.queue}</h1>
       <div className="grid grid-cols-3 gap-3">
-        <Stat label={t.staff.open} value={open.length} />
+        <Stat label={t.staff.open} value={openQuery.data?.length} />
         <Stat
           label={t.staff.urgentOpen}
-          value={open.filter((ticket) => ticket.priority === "urgent").length}
+          value={openQuery.data?.filter((ticket) => ticket.priority === "urgent").length}
           tone="danger"
         />
         <Stat label={t.staff.handledToday} value={handledToday} />
@@ -173,13 +173,9 @@ export function QueuePage() {
               <Skeleton className="h-4 w-full" />
             </div>
           ))
-        ) : openQuery.isError ? (
-          <div className="flex flex-col items-center gap-3 py-16 text-sm text-muted-foreground">
-            {t.staff.loadError}
-            <Button variant="outline" size="sm" onClick={() => openQuery.refetch()}>
-              {t.staff.retry}
-            </Button>
-          </div>
+        ) : openQuery.isError && !openQuery.data ? (
+          // Once loaded, one missed refresh keeps the list: the next one is 15 seconds away.
+          <LoadError message={t.staff.loadError} onRetry={() => openQuery.refetch()} />
         ) : shown.length === 0 ? (
           <p className="flex flex-col items-center gap-2 py-16 text-sm text-muted-foreground">
             <Inbox className="size-6" /> {t.staff.emptyQueue}
@@ -188,6 +184,6 @@ export function QueuePage() {
           shown.map((ticket) => <TicketRow key={ticket.id} ticket={ticket} />)
         )}
       </div>
-    </div>
+    </main>
   );
 }

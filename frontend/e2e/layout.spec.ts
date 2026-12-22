@@ -101,3 +101,13 @@ test("the staff page says it is loading while the login check is slow", async ({
   answer();
   await expect(page.getByRole("heading", { name: "Personel girişi" })).toBeVisible();
 });
+
+test("staff pages have one main region, so screen readers can jump past the menu", async ({
+  page,
+}) => {
+  await page.route("**/api/auth/me", (route) => route.fulfill({ json: ADMIN }));
+  await page.route("**/api/staff/tickets*", (route) => route.fulfill({ json: [] }));
+  await page.goto("/staff");
+  await expect(page.getByRole("main").getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByRole("main")).toHaveCount(1);
+});

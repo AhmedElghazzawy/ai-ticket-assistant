@@ -23,6 +23,7 @@ const tr = {
   steps: ["Okunuyor", "Resmî belgelerde aranıyor", "Cevap yazılıyor"],
   working: "Yapay zekâ talebiniz üzerinde çalışıyor",
   elapsed: (s: number) => `${s} sn`,
+  answerArrived: "Cevap geldi.",
   answered: "Resmî belgelere dayanarak yanıtlandı",
   forwarded: "İlgili birime iletildi",
   forwardedText:
@@ -158,6 +159,7 @@ const tr = {
       count: "Sayı",
       share: "Pay",
       day: "Gün",
+      loadError: "İstatistikler yüklenemedi. Lütfen tekrar deneyin.",
       empty: "Bu kapsamda henüz talep yok.",
     },
     studentView: "Öğrenci sayfası",
@@ -212,6 +214,8 @@ const tr = {
     escalated: "İnsan incelemesi gerekli",
     humanRequested: "Otomatik cevaptan sonra öğrenci uzman istedi",
     history: "Geçmiş",
+    historyError: "Geçmiş yüklenemedi.",
+    ticketError: "Talep yüklenemedi. Lütfen tekrar deneyin.",
     historyEvents: {
       created: "Talep oluşturuldu",
       human_requested: "Öğrenci bir uzman istedi",
@@ -285,6 +289,7 @@ const en: Texts = {
   steps: ["Reading", "Searching official documents", "Writing the answer"],
   working: "The AI is working on your request",
   elapsed: (s: number) => `${s} s`,
+  answerArrived: "The answer has arrived.",
   answered: "Answered from official documents",
   forwarded: "Forwarded to the right office",
   forwardedText:
@@ -419,6 +424,7 @@ const en: Texts = {
       count: "Count",
       share: "Share",
       day: "Day",
+      loadError: "Could not load the insights. Please try again.",
       empty: "No tickets in this scope yet.",
     },
     studentView: "Student page",
@@ -473,6 +479,8 @@ const en: Texts = {
     escalated: "Needs human review",
     humanRequested: "Student asked for a person after the automatic answer",
     history: "History",
+    historyError: "Could not load the history.",
+    ticketError: "Could not load the ticket. Please try again.",
     historyEvents: {
       created: "Ticket created",
       human_requested: "Student asked for a person",
