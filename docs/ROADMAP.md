@@ -4,10 +4,15 @@ What is built, what is next, and the known gaps. Every change and its measured r
 engineering journal ([dev-notes/journal.md](dev-notes/journal.md)); releases in
 [CHANGELOG.md](../CHANGELOG.md).
 
-## Current status (2026-12-13)
-Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 429 backend tests and 38
-Playwright runs, 26 ADRs. Open stacked PRs, merge in this order: #19 → #20 → #24 → #25 → #26 → #27 →
-#28 → #29 → #31 → #32 → #33 → #34 (draft).
+## Current status (2026-12-22)
+Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 437 backend tests,
+Playwright browser tests, 26 ADRs. The stacked PRs #19–#34 and the dependency updates are merged; open:
+#35 (rulebook rules) and #41 (eval on the free tier), to merge after the pipeline eval on 120.
+- **Pipeline eval on 120 (in progress):** three runs were cut short by the free daily quota (500
+  calls, failed tries on a busy model included). The eval now asks a busy model again, keeps a
+  cut-short run in `*.partial.json` and continues it the next day if nothing that changes results
+  moved. Partial, n=83 (2026-12-22): 2 of 32 auto-sent were unsafe by my labels (en-016, an
+  ambiguous 2FA ticket; en-025, a right answer on a ticket I labelled urgent), 72/83 direct answers.
 - **Tracing (ADR 0026, PR #33):** one OpenTelemetry trace per ticket in a local Jaeger (`make trace`),
   off by default; spans never hold the student's text, and a failed step keeps only its error type.
 - **Larger dev set, first batch (PR #34):** dev grew from 80 to 120 tickets: 40 AI-drafted tickets
@@ -76,7 +81,7 @@ Playwright runs, 26 ADRs. Open stacked PRs, merge in this order: #19 → #20 →
   from real students.
 - **Brand:** the official BŞEÜ logo is not used without the university's permission.
 - **Release:** no v1.0 tag or demo video yet. Checklist for v1.0:
-  1. Pipeline eval on the 120 dev tickets with the current rules (PR #35), 0 unsafe auto-sends.
+  1. Pipeline eval on the 120 dev tickets with the current rules (PR #35); 83 measured, 37 to go.
   2. One final score on the two locked sets (classifier and pipeline), recorded and never tuned on
      (ADR 0003); README "Results" updated from the saved files only.
   3. Free uptime monitor on `/api/health`, so the live site does not sleep.

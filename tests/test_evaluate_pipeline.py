@@ -132,3 +132,107 @@ def test_a_set_without_cited_replies_still_has_a_summary() -> None:
     s = summarize(rows)
     assert s["mostly_copied"] == "0/0 cited replies were mostly pasted from the rules"
     assert s["mostly_copied_ci"] is None
+
+
+def test_a_busy_model_is_asked_again_after_a_pause() -> None:
+    # 2026-12-15: Google answered 503 on 17 of the first 34 tickets; giving up at once lost half
+    # the run. A failed call costs no quota, so the eval waits and asks again.
+    from google.genai import errors
+
+    from helpdesk.evals.pipeline import RETRY_PAUSE_SECONDS, patiently
+
+    failures = [errors.ServerError(503, {"error": {"code": 503}})]
+    pauses: list[float] = []
+
+    def work() -> str:
+        if failures:
+            raise failures.pop()
+        return "answer"
+
+    assert patiently(work, sleep=pauses.append) == "answer"
+    assert pauses == [RETRY_PAUSE_SECONDS]
+
+
+def test_the_eval_gives_up_after_a_few_tries_and_never_retries_a_real_error() -> None:
+    import pytest
+    from google.genai import errors
+
+    from helpdesk.evals.pipeline import RETRY_TRIES, patiently
+
+    calls: list[int] = []
+
+    def busy() -> str:
+        calls.append(1)
+        raise errors.ServerError(503, {"error": {"code": 503}})
+
+    with pytest.raises(errors.ServerError):
+        patiently(busy, sleep=lambda _: None)
+    assert len(calls) == RETRY_TRIES
+
+    def wrong() -> str:  # our own bug: asking again would not fix it
+        calls.append(1)
+        raise ValueError("bad output")
+
+    calls.clear()
+    with pytest.raises(ValueError):
+        patiently(wrong, sleep=lambda _: None)
+    assert len(calls) == 1
+
+
+def test_a_used_up_quota_stops_the_eval() -> None:
+    # 2026-12-15: the daily quota ran out at ticket 27; the eval sent 93 more doomed calls and saved
+    # a 23-ticket result over the full one. A 429 now ends the run with nothing saved.
+    from google.genai import errors
+
+    from helpdesk.evals.pipeline import quota_used_up
+
+    assert quota_used_up(errors.ClientError(429, {"error": {"code": 429}}))
+    assert not quota_used_up(errors.ServerError(503, {"error": {"code": 503}}))
+    assert not quota_used_up(ValueError("bad output"))
+
+
+def test_a_run_cut_short_is_kept_in_its_own_file() -> None:
+    # 2026-12-17: the quota stopped the run at ticket 107/120 and "nothing saved" threw away 106
+    # measured tickets. A cut-short run is now kept, but never in the file of a full run.
+    from helpdesk.evals.pipeline import RESULTS_DIR, result_path
+
+    assert result_path("dev", None) == RESULTS_DIR / "pipeline_results_dev.json"
+    assert (
+        result_path("dev", None, complete=False)
+        == RESULTS_DIR / "pipeline_results_dev.partial.json"
+    )
+
+
+def _run(**changes: object) -> dict[str, object]:
+    setup: dict[str, object] = {
+        "suite": "pipeline",
+        "git_commit": "a1",
+        "git_dirty": False,
+        "model": "gemini-3.5-flash-lite",
+        "prompts": {"classifier": "c1", "answer": "a1"},
+        "datasets": {"dev": "d1", "expected_docs": "e1"},
+        "kb_index": "k1",
+    }
+    return setup | changes
+
+
+def test_a_cut_short_run_is_continued_only_with_the_same_setup() -> None:
+    # 2026-12-22: the free daily quota (500 calls, failed tries included) stopped the run at
+    # ticket 84/120. Continuing the next day measures only the rest, if nothing that changes results
+    # moved: model, prompts, data, knowledge base and the pipeline's own code.
+    from helpdesk.evals.pipeline import resumable_rows
+
+    saved = {"run": _run(), "rows": [{"id": "tr-001"}]}
+    now = _run(git_commit="b2")  # a later commit that only touched the eval code
+    assert resumable_rows(saved, now, same_code=True) == [{"id": "tr-001"}]
+    assert resumable_rows(saved, now, same_code=False) == []
+    assert resumable_rows(saved, _run(model="gemini-3.8-flash"), same_code=True) == []
+    assert (
+        resumable_rows(saved, _run(prompts={"classifier": "c2", "answer": "a1"}), same_code=True)
+        == []
+    )
+    assert resumable_rows(saved, _run(kb_index="k2"), same_code=True) == []
+    dirty = {"run": _run(git_dirty=True), "rows": [{"id": "tr-001"}]}
+    assert (
+        resumable_rows(dirty, now, same_code=True) == []
+    )  # an uncommitted change cannot be traced

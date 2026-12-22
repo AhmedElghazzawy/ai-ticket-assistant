@@ -6,12 +6,17 @@ Run: make eval SUITE=pipeline              (dev tickets)
 """
 
 import json
+import subprocess
 import time
+from collections.abc import Callable
+from functools import partial
 from pathlib import Path
 from typing import Any
 
+from google.genai import errors
+
 from helpdesk.ai.gemini import GeminiProvider
-from helpdesk.core.paths import EVAL_DIR
+from helpdesk.core.paths import EVAL_DIR, ROOT
 from helpdesk.domain.decision import can_add_details, show_first_help, show_general_help
 from helpdesk.domain.grounding import is_grounded
 from helpdesk.domain.knowledge import is_web
@@ -27,6 +32,66 @@ EXPECTED_PATH = TICKETS_PATH.parent / "expected_docs.jsonl"
 RESULTS_DIR = EVAL_DIR
 MOSTLY_COPIED = 0.5  # half of the reply's 6-word windows are found word for word in the rules
 WAIT_SECONDS = 5  # pause between tickets (free-tier limits)
+# Google's overloads last minutes, longer than the SDK's quick retries (2 s, 4 s...): a ticket that
+# still gets "busy" is asked again after a long pause. Failed tries seem to count toward the daily
+# quota (12-17: 232 answered calls, then 429 at the 500 limit), so the tries are few. Not 429: a used
+# up daily quota does not come back within minutes.
+BUSY_CODES = {500, 503, 504}
+RETRY_TRIES = 3
+RETRY_PAUSE_SECONDS = 60.0
+
+
+def patiently[T](work: Callable[[], T], sleep: Callable[[float], None] = time.sleep) -> T:
+    """Run work; if Google is busy, wait and try again, at most RETRY_TRIES times in all."""
+    for attempt in range(1, RETRY_TRIES + 1):
+        try:
+            return work()
+        except errors.APIError as error:
+            if error.code not in BUSY_CODES or attempt == RETRY_TRIES:
+                raise
+            print(f"  busy ({error.code}), asking again in {RETRY_PAUSE_SECONDS:.0f} s")
+            sleep(RETRY_PAUSE_SECONDS)
+    raise AssertionError("unreachable")  # the loop returns or raises
+
+
+def quota_used_up(error: Exception) -> bool:
+    """A 429 after the SDK's own retries: the daily quota is gone, every later call would fail too."""
+    return isinstance(error, errors.APIError) and error.code == 429
+
+
+# What changes a result besides the code: a cut-short run is continued only if all of these match.
+SETUP_KEYS = ("suite", "model", "prompts", "datasets", "kb_index")
+# The code that makes the results; the eval's own code may change between the two parts.
+PIPELINE_CODE = ("src/helpdesk", ":!src/helpdesk/evals", "data/knowledge_base")
+
+
+def resumable_rows(
+    saved: dict[str, Any], current: dict[str, Any], same_code: bool
+) -> list[dict[str, Any]]:
+    """The rows of a cut-short run that this run may continue: same setup, committed code, and no
+    change to the pipeline's code since. Anything else starts over."""
+    old = saved["run"]
+    if not same_code or old["git_dirty"] or any(old[k] != current[k] for k in SETUP_KEYS):
+        return []
+    return list(saved["rows"])
+
+
+def same_pipeline_code(commit: str) -> bool:
+    """True if the pipeline's code and documents are the same at `commit` as in the working tree."""
+    try:
+        diff = subprocess.run(
+            ["git", "diff", "--quiet", commit, "--", *PIPELINE_CODE], cwd=ROOT, check=False
+        )
+    except OSError:  # no git: cannot prove it, so start over
+        return False
+    return diff.returncode == 0
+
+
+def earlier_part(path: Path, current: dict[str, Any]) -> list[dict[str, Any]]:
+    if not path.exists():
+        return []
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    return resumable_rows(saved, current, same_pipeline_code(saved["run"]["git_commit"]))
 
 
 def should_auto_send(ticket: Ticket, expected_doc: str) -> bool:
@@ -90,10 +155,12 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def result_path(dataset: str, model: str | None) -> Path:
-    """The main model keeps its usual file; a compared model gets its own, so nothing is overwritten."""
+def result_path(dataset: str, model: str | None, complete: bool = True) -> Path:
+    """The main model keeps its usual file; a compared model or a cut-short run gets its own, so a
+    full result is never overwritten."""
     other = f"_{model}" if model else ""
-    return RESULTS_DIR / f"pipeline_results_{dataset}{other}.json"
+    partial = "" if complete else ".partial"
+    return RESULTS_DIR / f"pipeline_results_{dataset}{other}{partial}.json"
 
 
 def run(dataset: str, model: str | None = None) -> None:
@@ -105,12 +172,27 @@ def run(dataset: str, model: str | None = None) -> None:
     pool = open_synced_pool()
     llm = GeminiProvider(model=model)
     site = SiteSearch()  # the real site, as students get it (ADR 0024)
-    rows = []
+    datasets = {dataset: DATASETS[dataset], "expected_docs": EXPECTED_PATH}
+    current = run_metadata("pipeline", llm.model, datasets)
+    partial_path = result_path(dataset, model, complete=False)
+    rows = earlier_part(partial_path, current)
+    if rows:  # the free daily quota cut the last run short: measure only the rest
+        earlier = json.loads(partial_path.read_text(encoding="utf-8"))["run"]
+        current["continues"] = {k: earlier[k] for k in ("git_commit", "date")} | {"rows": len(rows)}
+        print(f"Continuing a cut-short run: {len(rows)} tickets already measured")
+    done = {row["id"] for row in rows}
+    complete = True
     for number, t in enumerate(tickets, start=1):
+        if t.id in done:
+            continue
         time.sleep(WAIT_SECONDS)
         try:
-            r = process_ticket(t.text, t.language, pool.connection, llm, site)
+            r = patiently(partial(process_ticket, t.text, t.language, pool.connection, llm, site))
         except Exception as error:  # noqa: BLE001 - skip this ticket, keep the run
+            if quota_used_up(error):  # every later call would fail too: keep what was measured
+                print(f"[{number}/{len(tickets)}] Quota used up, stopping: {error}")
+                complete = False
+                break
             print(f"[{number}/{len(tickets)}] {t.id} ERROR {type(error).__name__}: {error}")
             continue
         cited_docs = {s.split(".")[0] for s in r.answer.sources}
@@ -120,6 +202,9 @@ def run(dataset: str, model: str | None = None) -> None:
                 "text": t.text,
                 "expected_doc": expected[t.id],
                 "should_auto_send": should_auto_send(t, expected[t.id]),
+                "model_labels": r.classification.model_dump(
+                    include={"category", "priority", "escalate"}
+                ),
                 "auto_send": r.decision.auto_send,
                 "first_help": show_first_help(r.decision),
                 "escalate": t.escalate,
@@ -144,13 +229,17 @@ def run(dataset: str, model: str | None = None) -> None:
         )
         print(f"[{number}/{len(tickets)}] {t.id} auto_send={r.decision.auto_send}", flush=True)
 
+    if not rows:
+        print("No ticket measured; nothing saved.")
+        return
     summary = summarize(rows)
     print(json.dumps(summary, ensure_ascii=False, indent=1))
-    datasets = {dataset: DATASETS[dataset], "expected_docs": EXPECTED_PATH}
-    saved = {"run": run_metadata("pipeline", llm.model, datasets), "summary": summary, "rows": rows}
-    path = result_path(dataset, model)
+    saved = {"run": current, "summary": summary, "rows": rows}
+    path = result_path(dataset, model, complete)
     path.write_text(
         json.dumps(saved, ensure_ascii=False, indent=1),
         encoding="utf-8",
     )
     print(f"Saved to {path.relative_to(RESULTS_DIR.parent)}")
+    if complete:  # its rows are now part of the full result
+        partial_path.unlink(missing_ok=True)
