@@ -7,6 +7,12 @@ Every individual change, with its reason and measured result, is in the engineer
 ## [Unreleased]
 
 ### Fixed
+- **Rulebook (also the classifier's prompt):** escalating a ticket no longer raises its priority
+  (priority follows only the deadline table), and a scholarship or part-time pay that is overdue
+  escalates even when the student only asks whom to contact; asking about a refund does not.
+- **Evals on the free tier:** the pipeline eval asks a busy model again after a pause instead of
+  skipping the ticket, stops at once when the daily quota is used up, keeps what it measured in a
+  separate `.partial.json`, and the next run continues it when nothing that changes results moved.
 - The live model chain now hands over to the next model when Google drops or refuses the connection
   (`httpx.RemoteProtocolError`, `ConnectError`); before, the student saw "can't respond right now"
   although another model could answer (seen 12 times in the 2026-11-17 dev eval).
