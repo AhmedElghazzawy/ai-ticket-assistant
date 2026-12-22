@@ -201,3 +201,38 @@ def test_a_run_cut_short_is_kept_in_its_own_file() -> None:
         result_path("dev", None, complete=False)
         == RESULTS_DIR / "pipeline_results_dev.partial.json"
     )
+
+
+def _run(**changes: object) -> dict[str, object]:
+    setup: dict[str, object] = {
+        "suite": "pipeline",
+        "git_commit": "a1",
+        "git_dirty": False,
+        "model": "gemini-3.5-flash-lite",
+        "prompts": {"classifier": "c1", "answer": "a1"},
+        "datasets": {"dev": "d1", "expected_docs": "e1"},
+        "kb_index": "k1",
+    }
+    return setup | changes
+
+
+def test_a_cut_short_run_is_continued_only_with_the_same_setup() -> None:
+    # 2026-12-22: the free daily quota (500 calls, failed tries included) stopped the run at
+    # ticket 84/120. Continuing the next day measures only the rest, if nothing that changes results
+    # moved: model, prompts, data, knowledge base and the pipeline's own code.
+    from helpdesk.evals.pipeline import resumable_rows
+
+    saved = {"run": _run(), "rows": [{"id": "tr-001"}]}
+    now = _run(git_commit="b2")  # a later commit that only touched the eval code
+    assert resumable_rows(saved, now, same_code=True) == [{"id": "tr-001"}]
+    assert resumable_rows(saved, now, same_code=False) == []
+    assert resumable_rows(saved, _run(model="gemini-3.8-flash"), same_code=True) == []
+    assert (
+        resumable_rows(saved, _run(prompts={"classifier": "c2", "answer": "a1"}), same_code=True)
+        == []
+    )
+    assert resumable_rows(saved, _run(kb_index="k2"), same_code=True) == []
+    dirty = {"run": _run(git_dirty=True), "rows": [{"id": "tr-001"}]}
+    assert (
+        resumable_rows(dirty, now, same_code=True) == []
+    )  # an uncommitted change cannot be traced
