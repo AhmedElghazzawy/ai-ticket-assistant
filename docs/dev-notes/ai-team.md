@@ -28,13 +28,13 @@ prompts and documents stay frozen until the v1.0 scores are done.
 |---|---|---|---|---|
 | 0 | Lead | Claude Opus 5.6 | Planning, checking and joining the work | Active |
 | 1 | Backend engineer | Claude Opus 5.6 | Highest published coding score of the Claude models compared | Working |
-| 2 | Portfolio writer | Claude Sonnet 5.6 | Strong at writing, half the token price of Opus | Working |
+| 2 | Portfolio writer | Claude Sonnet 5.6 | Strong at writing, half the token price of Opus | Done (PR #52) |
 | 3 | Security auditor | Claude Opus 5.6 | A missed hole costs the most | Done |
 | 4 | Eval analyst | Claude Sonnet 5.6 | Careful reading and recalculation | Done |
 | 5 | Knowledge-base reviewer | Gemini 4 Neon | Best published score for finding facts in very long text | Working |
 | 6 | Frontend engineer | Claude Sonnet 5.6 | Small, well-defined interface change | Working |
 | 7 | Code reviewer | GPT-6 Luna | A different company's model, few false alarms in one published test | Planned |
-| 8 | Fact checker | Claude Haiku 5.5 | Small model for links and numbers | Planned |
+| 8 | Fact checker | Claude Haiku 5.5 | Small model for links and numbers | Working |
 
 The model choices rest on published benchmarks, mostly second-hand. They are a guide, not a proof.
 
@@ -59,7 +59,15 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
 ### 2. Portfolio writer (started 2026-12-23 23:59)
 - **Task:** `docs/case-study.md`, documents brought in line with the code, and the corrections to the
   published numbers found by agent 4.
-- **Branch:** `docs/portfolio-case-study`. **Result:** pending.
+- **Branch:** `docs/portfolio-case-study`, PR #52 (commits `85e7e8c`, `8002eba`; `43a83e1` by the lead).
+- **Result:** the case study; README (EN, TR) with agent 4's corrections; ARCHITECTURE.md brought in line
+  with the code (it said schema 6 and 18 decision records, the code has 7 and 26), with a new test that
+  failed on the old text first. 439 tests passed.
+- **Found on its own:** "never used for tuning" was not fully true. After a failure on the first locked
+  set a document was added (2026-10-10), and reading answers on the realistic set led to changes
+  (2026-10-23). Both are now disclosed in the README.
+- **Corrected by the lead:** the text promised more about web pages than the code does, and the first-help
+  score was measured under an older rule.
 
 ### 3. Security auditor (2026-12-23 23:59 to 2026-12-24 00:07)
 - **Task:** read-only audit of the whole app: prompt injection, personal data, staff access, limits,
@@ -93,6 +101,11 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
 - **Task:** tell students, before they send, that their message is processed by Google Gemini; move the
   build tool `shadcn` out of the production packages. Both come from agent 3's audit.
 - **Branch:** `fix/privacy-notice`. **Result:** pending.
+
+### 8. Fact checker (started 2026-12-24)
+- **Task:** check the case study and both READMEs against the saved results, the code and the journal,
+  without having written them. Read-only.
+- **Result:** pending.
 
 ## Before the team
 Until 2026-12-23 one assistant at a time worked with the maintainer, mostly Claude Code with Claude
