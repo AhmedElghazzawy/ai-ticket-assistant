@@ -4,7 +4,7 @@ How the BŞEÜ helpdesk assistant is built and why. Written for engineers, revie
 The product overview is in [README.md](README.md) (Turkish: [README.tr.md](README.tr.md)); the
 reasons behind each major choice are in [docs/decisions/](docs/decisions/) (ADRs, in Turkish).
 
-Describes `main` as of 2026-11-14: database schema version 6, 18 ADRs.
+Describes `main` as of 2026-12-24: database schema version 7, 26 ADRs.
 
 **Contents:** 1 [Goals](#1-goals-and-constraints) · 2 [Context](#2-system-context) ·
 3 [Containers](#3-containers-and-deployment) · 4 [Layers](#4-code-layers) ·
@@ -16,9 +16,9 @@ Describes `main` as of 2026-11-14: database schema version 6, 18 ADRs.
 
 | Goal | What it means here |
 |---|---|
-| **Safe answers** | Nothing reaches a student unless deterministic code has checked it against official documents. Sensitive tickets always go to a person. |
-| **Honest measurement** | Every metric has its sample size and a 95% interval; two locked test sets are never used for tuning. |
-| **Privacy (KVKK)** | Student text never reaches logs; secrets and access codes are stored only as hashes. |
+| **Safe answers** | Nothing is sent as the answer unless deterministic code has checked it. A forwarded ticket may still show labelled help. A ticket labelled escalate or urgent always goes to a person. |
+| **Honest measurement** | Every metric has its sample size and a 95% interval; two locked test sets are kept for final scores (exceptions: README, Limitations). |
+| **Privacy (KVKK)** | Student text never reaches logs or traces; session tokens and access codes are stored only as hashes. |
 | **Explainable** | One maintainer must be able to explain every line; complexity must pay for itself. |
 
 Constraints: free tiers (Render web service, Neon Postgres, Gemini API rate limits), a single
@@ -33,10 +33,12 @@ flowchart LR
     system[BŞEÜ Helpdesk Assistant]
     gemini[(Google Gemini API<br/>classify, answer, embed)]
     docs[/Official BŞEÜ documents<br/>28 files, curated by hand/]
+    site[(bilecik.edu.tr<br/>office pages)]
     student -- "asks, follows tickets, asks for a person" --> system
     staff -- "logs in, reviews queue, replies, reassigns" --> system
     system -- "structured LLM calls" --> gemini
-    docs -- "chunked and embedded at deploy" --> system
+    docs -- "chunked and embedded ahead of time" --> system
+    system -- "title search when the documents miss" --> site
 ```
 
 ## 3. Containers and deployment
@@ -49,17 +51,19 @@ flowchart LR
     subgraph render [Render, Frankfurt: one Docker container]
         api[FastAPI app<br/>JSON API + serves the built SPA]
     end
-    neon[(Neon Postgres 18 + pgvector<br/>tickets · ticket_events · staff · kb_chunks)]
+    neon[(Neon Postgres 18 + pgvector<br/>tickets · ticket_events · staff · sessions · kb_chunks)]
     gemini[(Gemini API)]
     spa -- "HTTPS, typed client generated from OpenAPI" --> api
     api -- "psycopg 3 pool, TLS" --> neon
-    api -- "google-genai, timeouts + backup model" --> gemini
+    api -- "google-genai, hedged model chain" --> gemini
+    api -- "httpx, only when the documents miss" --> site[(bilecik.edu.tr)]
 ```
 
 One deployable unit on purpose: one maintainer gains nothing from separate services, and the free
 tier runs one container (ADR 0004, 0005). Locally `docker compose up` runs the same image next to a
-Postgres container. CI must pass before Render deploys. The SPA's API client is generated from the
-backend's OpenAPI schema, and CI fails if the two drift.
+Postgres container, and `make trace` adds a local Jaeger for traces. CI must pass before Render
+deploys. The SPA's API client is generated from the backend's OpenAPI schema, and CI fails if the two
+drift.
 
 ## 4. Code layers
 
@@ -89,16 +93,16 @@ flowchart BT
 | Layer | Modules | Rule |
 |---|---|---|
 | `core` | `settings.py` (the only environment reads, validated at startup), `paths.py`, `logs.py`, `tracing.py` | no helpdesk imports |
-| `domain` | `decision.py` (auto-send rules), `grounding.py`, `offices.py`, `tickets.py` (labels, datasets), `outputs.py` (LLM output schemas), `records.py` (saved ticket, history event), `knowledge.py` (`Chunk`), `staff.py` | pure: no I/O, no model, no database |
-| `ai` | `provider.py` (`LLMProvider` protocol), `gemini.py`, `classifier.py`, `answer.py`, `fence.py` | talks to the model only through `LLMProvider` |
-| `storage` | `db.py` (pool, append-only migrations), `tickets.py`, `staff.py` | the **only** place with SQL |
-| `retrieval` | `knowledge_base.py`, `embeddings.py`, `search.py` | index sync and nearest-neighbour search |
+| `domain` | `decision.py` (auto-send rules), `grounding.py` (quote check), `facts.py` (contact check), `offices.py` (routing, official contacts), `tickets.py` (labels, datasets), `outputs.py` (LLM output schemas), `records.py` (saved ticket, history event), `knowledge.py` (`Chunk`), `staff.py` | rules and data: no model, no network, no database; only `tickets.py` reads files (the datasets) |
+| `ai` | `provider.py` (`LLMProvider` protocol), `gemini.py`, `resilience.py` (live model chain), `classifier.py`, `answer.py`, `fence.py` | the two model steps use only `LLMProvider` |
+| `storage` | `db.py` (pool, append-only migrations), `tickets.py`, `staff.py` | SQL for tickets, staff and the schema |
+| `retrieval` | `knowledge_base.py`, `embeddings.py`, `search.py` (holds the `kb_chunks` SQL), `site.py` (university site search) | index sync, nearest-neighbour search, page reading |
 | `services` | `pipeline.py`, `student_tickets.py`, `staff_desk.py`, `auth.py`, `insights.py`, `errors.py` | the use cases; raise `NotFound` / `Conflict` / `AssistantUnavailable`, never HTTP errors |
 | `api` | `app.py` (factory, maps service errors to 404/409/503), `deps.py`, `security.py`, `routers/` | input shapes, rate limits, one call into a use case |
-| `evals` | `classifier.py`, `retrieval.py`, `pipeline.py`, `security.py`, `stats.py`, `report.py` | real model calls, versioned results in `eval/` |
+| `evals` | `classifier.py`, `retrieval.py`, `pipeline.py`, `security.py`, `copying.py`, `stats.py`, `report.py` | real model calls, versioned results in `eval/` |
 
 `api/app.py` and `api/deps.py` are the **composition root**: they build the real Gemini client, the
-connection pool and the search index and hand them in. Everything else receives its collaborators as
+site search and the connection pool (with the search index) and hand them in. Everything else receives its collaborators as
 arguments, so each test builds its own app with a fake pipeline and its own database schema.
 
 ## 5. Use cases
@@ -106,6 +110,7 @@ arguments, so each test builds its own app with a fake pipeline and its own data
 | Actor | Use case | Service function | Endpoint |
 |---|---|---|---|
 | Student | Ask a question | `student_tickets.submit_ticket` | `POST /api/tickets` |
+| Student | Answer the follow-up question, once | `student_tickets.add_details` | `POST /api/tickets/{id}/details` |
 | Student | Follow a ticket (Taleplerim) | `student_tickets.lookup` | `POST /api/tickets/lookup` |
 | Student | Ask for a person after an automatic answer | `student_tickets.ask_for_a_person` | `POST /api/tickets/{id}/human` |
 | Student | Rate an answer | `student_tickets.give_feedback` | `POST /api/tickets/{id}/feedback` |
@@ -134,7 +139,7 @@ sequenceDiagram
     participant U as services/student_tickets
     participant P as services/pipeline
     participant C as ai/classifier
-    participant S as retrieval/search
+    participant S as retrieval (search, site)
     participant W as ai/answer
     participant D as domain/decision
     participant DB as storage (Postgres)
@@ -146,7 +151,11 @@ sequenceDiagram
         P->>C: classify (ticket fenced as data)
     and on the request thread
         P->>S: embed + top 3 chunks (pgvector)
-        P->>W: grounded answer: evidence, covered, reply, sources, general_help
+        P->>W: grounded answer: evidence, covered, reply, sources, general_help, follow_up
+    end
+    opt the documents do not cover the question
+        P->>S: search the office's site, read up to 2 pages
+        P->>W: answer again, with the pages
     end
     P->>D: decide(labels, top score, answer, retrieved texts)
     D-->>P: auto_send + reason codes
@@ -155,13 +164,15 @@ sequenceDiagram
 ```
 
 The classifier does not need the answer and the answer does not need the labels, so the student waits
-for the slower of the two model calls, not for both. Each model call goes through the live model chain
-(ADR 0018): a busy model hands over at once, a slow one is raced by the next after 9 s, and nobody waits
-past 25 s; then the student gets a 503 and the log gets only the error type.
+for the slower of the two model calls, not for both. Each model step goes through the live model chain
+(ADR 0018, order in ADR 0021: `gemini-4-hydrogen`, `gemini-3.8-flash`, `gemini-3.5-flash-lite`): a busy
+model hands over at once, a slow one is raced by the next after 9 s, and no model step waits past 25 s.
+If none answers, the student gets a 503 and the log gets only the error type. The question's embedding
+has its own limits (8 s per try, 3 tries). Evals ask one model, never the chain.
 
 When the answer says the documents do not cover the question (`covered` false), the
-classifier's `search_terms` search the office's own pages on bilecik.edu.tr (`retrieval/site.py`, the
-site's title search, at most 2 pages, 4 s per request), and the pages join the retrieved rules as
+classifier's `search_terms` search the office's own pages on bilecik.edu.tr (ADR 0024,
+`retrieval/site.py`, the site's title search, at most 2 pages, 4 s per request), and the pages join the retrieved rules as
 `web#1`, `web#2`, fenced in `<page>` tags, and the answer is written once more with them (one extra
 model call, for those tickets only). Not the retrieval score: unrelated documents still score 0.66-0.76,
 so a low score almost never happens. Never for an escalated and urgent ticket; a failing site only
@@ -172,6 +183,15 @@ Each ticket is one OpenTelemetry trace (ADR 0026, `core/tracing.py`): `ticket` �
 `answer`, `site_search`, `answer_with_pages`, and a `gemini_call` per model try (model, stage, tokens).
 Off unless `OTEL_ENDPOINT` is set (`make trace` starts a local Jaeger). Spans hold labels, counts and
 timings, never the student's text; a failed step keeps only the error's type.
+
+### Answer the follow-up question
+
+On a vague forwarded ticket the answer step may write one or two questions (`follow_up`, ADR 0023). The
+student answers once, with the ticket's code (`POST /api/tickets/{id}/details`): the whole pipeline runs
+again on the original message plus the answer and updates the same ticket, which may now be sent
+automatically. One SQL statement writes the update and its `details_added` event, so two answers at the
+same moment cannot both win. No question is shown on a ticket that is escalated and urgent, or whose AI
+text failed the quote or contact check.
 
 ### Ask for a person, then a staff reply
 
@@ -192,26 +212,34 @@ sequenceDiagram
 
 ## 7. The decision is code, not AI
 
-A reply is sent automatically only if every check passes; each failing check adds a reason code that
-staff and the student's "Nasıl karar verildi?" trace both show (`domain/decision.py`, ADR 0002).
+A reply is sent automatically only if all nine checks pass; each failing check adds a reason code that
+staff and the student's "Nasıl karar verildi?" trace both show (`domain/decision.py`, ADR 0002). The
+labels and `covered` come from the model: code decides what happens with them, it cannot tell whether
+they are right.
 
 | Check | Reason code when it fails |
 |---|---|
 | category is not `other` | `category_other` |
 | the model did not ask to escalate | `escalation` |
 | priority is not `urgent` | `urgent` |
-| best retrieval score ≥ `MIN_SCORE` (0.65) | `weak_match` |
+| no university web page is cited | `web_source` (ADR 0024) |
+| best retrieval score ≥ `MIN_SCORE` (0.65), checked when no page is cited | `weak_match` |
 | the documents answer the main question | `not_covered` |
 | the reply cites only retrieved rules (at least one) | `no_citation` |
 | the quoted evidence appears in a retrieved rule | `ungrounded` (ADR 0010) |
+| every link, e-mail address and phone number in the AI text is in the retrieved text; from a web page only official ones count | `unverified_fact` (ADR 0019) |
 
 What a forwarded ticket may still show the student:
 
 | Shown | When | ADR |
 |---|---|---|
-| **First help**: the cited part of the draft | not escalated-and-urgent, cited, grounded, strong match | 0008, 0020 |
-| **General help**: labeled practical advice, no BŞEÜ-specific facts | not escalated-and-urgent, no planted rule | 0013, 0020 |
+| **First help**: the draft, labelled as partial | not escalated-and-urgent; cited, grounded, contacts verified; strong match, or a cited web page | 0008, 0020, 0024 |
+| **General help**: labeled practical advice, asked to hold no BŞEÜ-specific facts | not escalated-and-urgent, no `ungrounded`, contacts verified | 0013, 0020 |
+| **Follow-up question** | vague and forwarded, not escalated-and-urgent, no `ungrounded`, contacts verified, not answered yet | 0023 |
 | Nothing from the AI, a person answers | escalated and urgent (crisis, harassment, hacked account) | 0008, 0020 |
+
+The office's phone and e-mail shown on a ticket come from code (`domain/offices.py`, ADR 0022), not from
+the model.
 
 ## 8. Ticket lifecycle
 
@@ -221,14 +249,17 @@ stateDiagram-v2
     [*] --> open: any check failed
     auto_sent --> open: student asks for a person (ADR 0016)
     open --> open: staff reassign to another office
+    open --> open: student adds details, a check still fails
+    open --> auto_sent: student adds details, every check passes
     open --> handled: staff reply (exactly one wins)
     handled --> [*]
     auto_sent --> [*]
 ```
 
-`auto_send` records what the system decided; `status` records where the ticket is now. They differ only
-when a student sent an automatic answer on to a person, which keeps evaluations of the decision honest.
-Every transition is written with its `ticket_events` row in the same SQL statement (ADR 0017).
+`auto_send` records what the system decided (the newest run, if the student added details); `status`
+records where the ticket is now. An `auto_send` ticket leaves `auto_sent` only when the student asks for
+a person, so the decision is still on record. Every transition is written with its `ticket_events` row
+in the same SQL statement (ADR 0017).
 
 ## 9. Data model
 
@@ -254,19 +285,22 @@ erDiagram
         bool covered
         jsonb sources "cited chunks"
         text general_help "labeled advice"
+        text follow_up "the model's question"
+        text details "the student's one answer"
         text status "auto_sent | open | handled"
         text final_reply
         timestamptz handled_at
         timestamptz human_requested_at
         text access_hash "SHA-256 of the student's code"
         text feedback "helpful | not_helpful"
+        timestamptz feedback_at
         bool demo
     }
     ticket_events {
         bigint id PK
         bigint ticket_id FK
         timestamptz at
-        text kind "created | human_requested | replied | reassigned"
+        text kind "created | human_requested | replied | reassigned | details_added"
         bigint staff_id FK "NULL: system or student"
         jsonb detail "from / to office ids"
     }
@@ -300,13 +334,14 @@ erDiagram
     }
 ```
 
-- **Migrations** are append-only steps in `storage/db.py::MIGRATIONS`, applied at startup under an
-  advisory lock (safe with several instances starting at once); each has an upgrade test from the
-  previous version.
-- **History** (`ticket_events`) is append-only: a trigger refuses every UPDATE; rows go away only with
-  their ticket (the demo reset).
-- **Search index:** `kb_chunks` is rebuilt from `data/kb_index.json` when the knowledge base changes;
-  exact scan, no ANN index (about 196 rows: fast and never misses).
+- **Migrations** are append-only steps in `storage/db.py::MIGRATIONS`, applied under an advisory lock
+  when the pool opens (safe with several instances starting at once). Upgrades from versions 3, 5 and 6
+  with existing rows are tested (`tests/test_store.py`, `tests/test_ticket_history.py`).
+- **History** (`ticket_events`) is append-only: a trigger refuses every UPDATE, and the code deletes rows
+  only together with their ticket (the demo reset).
+- **Search index:** `make index` embeds the documents into `data/kb_index.json`; the app copies that file
+  into `kb_chunks` when the pool opens. Exact scan, no ANN index (196 rows: fast and never misses).
+  Hybrid full-text + vector search was measured and rejected (ADR 0025).
 
 ## 10. Security and privacy
 
@@ -314,26 +349,30 @@ erDiagram
 |---|---|---|
 | Prompt injection in the ticket | ticket fenced as data; evidence must appear in retrieved text | `ai/fence.py`, `domain/grounding.py`, ADR 0010 |
 | Prompt injection in a university web page | page text fenced in `<page>`, never auto-sent, quotes checked word for word, only `/<office>/Icerik/` links on bilecik.edu.tr, no redirects, size and time limits | `retrieval/site.py`, `ai/fence.py`, ADR 0024 |
-| Cost abuse of the paid model | per-visitor limits + a system-wide daily cap, checked before any model call | `api/security.py`, `routers/tickets.py`, `student_tickets.daily_cap_reached` |
+| Wrong or planted link, e-mail or phone number | every one in the AI text must be in the retrieved text; from a web page only official ones count | `domain/facts.py`, ADR 0019, 0024 |
+| Abuse of the model quota | per-visitor limits and a daily cap on new tickets, checked before any model call | `api/security.py`, `routers/tickets.py`, `student_tickets.daily_cap_reached` |
 | Spoofed client IP | only the trusted proxy header is read | ADR 0007 |
 | Staff account takeover | Argon2id, lockout per account and per address, one message for every failure, HttpOnly + Secure + SameSite cookie | `services/auth.py` |
-| CSRF | same-origin check on every changing route | `api/security.py::same_origin` |
+| CSRF | same-origin check on the login and staff routes, the ones that use a cookie; student routes use none | `api/security.py::same_origin` |
 | Cross-office access | one access rule; another office's ticket looks missing | `services/staff_desk.py::visible_ticket` |
-| Personal data in logs and traces | only ids, lengths, codes and error types are logged or traced | `services/`, `core/logs.py`, `core/tracing.py` |
+| Personal data in logs and traces | only ids, lengths, labels, reason codes, timings and error types; never ticket text | `services/`, `core/logs.py`, `core/tracing.py` |
 | Student ticket access | random 128-bit code shown once, only its hash stored; same 404 for a wrong code and an unknown number | ADR 0009 |
-| Tampering with history | append-only `ticket_events`, enforced by a database trigger | ADR 0017 |
+| Tampering with history | append-only `ticket_events`; a database trigger refuses updates | ADR 0017 |
 | Secrets | environment only; the secrets file is git- and docker-ignored; agent hooks block it | `core/settings.py`, `.claude/` |
 
 ## 11. Quality system
 
 - **CI** (`.github/workflows/ci.yml`): ruff, mypy strict, pytest on a real pgvector Postgres with a
-  coverage gate, the layer test, OpenAPI drift; frontend Biome, TypeScript, build, Playwright on
-  desktop and phone; Docker build. CodeQL and Dependabot weekly.
+  coverage gate, the layer test, OpenAPI drift; frontend Biome, TypeScript, API client drift, build,
+  Playwright on desktop and phone; Docker build. CodeQL on every pull request and weekly; Dependabot
+  opens update pull requests.
+- **This document:** a test (`tests/test_architecture.py`) compares the schema version and ADR count
+  stated at the top with the code.
 - **Tests** fake every model call (`tests/fakes.py`); each test gets its own Postgres schema; every
   rule and every bug fix gets a test written first.
 - **Evals** (`src/helpdesk/evals/`, `make eval SUITE=...`) make real calls and save versioned JSON in
   `eval/` (git commit, prompt, dataset and knowledge-base hashes, model) with Wilson 95% intervals.
-- **Records:** every decision has an ADR; every change has a changelog entry
+- **Records:** significant decisions have an ADR; changes have a journal entry
   ([docs/dev-notes/journal.md](docs/dev-notes/journal.md)); releases are summarised in [CHANGELOG.md](CHANGELOG.md).
 
 ## 12. Invariants
@@ -344,19 +383,22 @@ A change that breaks one of these needs a new ADR.
 2. An escalated ticket is never auto-sent; an escalated and urgent one never shows the student AI text
    (a non-urgent one may show the checked help while staff decide, ADR 0020).
 3. Locked test sets are never edited and never used to tune prompts.
-4. Student text never reaches logs; tokens and codes are stored only as hashes.
+4. Student text never reaches logs or traces; tokens and codes are stored only as hashes.
 5. Every metric in the README has its sample size and interval, and comes from a saved file in `eval/`.
 6. Database migrations are append-only; released steps are never edited.
-7. A layer imports only the layers below it; SQL lives only in `storage/`.
-8. Every change to a ticket is recorded in `ticket_events`, in the same statement as the change.
+7. A layer imports only the layers below it. SQL lives in `storage/`, except the knowledge-base
+   statements in `retrieval/search.py`.
+8. Every change to a ticket's status, office or answer is recorded in `ticket_events`, in the same
+   statement as the change (feedback is stored on the ticket only).
 
 ## 13. Known limits and the way to production
 
 | Today (demo-grade) | Production-grade |
 |---|---|
-| Rate-limit counters live in process memory (correct for one instance) | shared counters in Postgres or Redis (roadmap) |
+| Rate-limit counters and model health live in process memory (correct for one instance) | shared counters in Postgres or Redis |
 | Students have no login; a ticket is reachable from one browser via its code | university SSO and e-mail notifications |
 | One category per ticket | split multi-issue tickets, or route to several offices |
 | Knowledge base updated by hand | an owner per document, review dates, change alerts |
-| Cost and latency are logged per call, not yet stored | an `llm_calls` table and a cost panel (roadmap: tracing) |
+| Cost and latency are logged per call; traces are local and off by default | a hosted trace collector and a cost panel |
+| Free model quotas are small (`gemini-4-hydrogen`: about 20 requests a day) | a paid tier, after measuring each model |
 | Free hosting sleeps after 15 minutes | a paid instance with health-based restarts |

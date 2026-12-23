@@ -49,7 +49,8 @@ e-mail), @ogrenci.bilecik.edu.tr, UZEM at ders.bilecik.edu.tr, Akıllı Kart (st
 Only if every check passes (`src/helpdesk/domain/decision.py`, tested in `tests/test_decision.py`):
 the category is not `other`; the model did not escalate; the priority is not `urgent`; retrieval found
 a strong match; the documents answer the main question; the reply cites a retrieved section; and its
-quoted evidence really appears in that section. Otherwise the ticket goes to the office with the draft.
+quoted evidence really appears in that section; every link, e-mail address and phone number in the AI
+text is in the retrieved sections; and no university web page is cited. Otherwise the ticket goes to the office with the draft.
 
 ## Data rules
 - **Bilingual:** the student picks Turkish or English, and everything they see is in that language.
