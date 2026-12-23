@@ -12,6 +12,7 @@ import {
 import { queryClient } from "@/app/query-client";
 import { meOptions } from "@/client/@tanstack/react-query.gen";
 import { PageLoading } from "@/components/page-loading";
+import { PageNotFound } from "@/components/page-not-found";
 import { ChatPage } from "@/features/chat/chat-page";
 import { MyTicketsPage } from "@/features/chat/my-tickets-page";
 import type { OfficeId, Priority } from "@/lib/types";
@@ -113,6 +114,7 @@ export const router = createRouter({
   // The login check and the staff code can take seconds on free hosting: never a blank page.
   defaultPendingComponent: PageLoading,
   defaultPendingMs: 300,
+  defaultNotFoundComponent: PageNotFound,
 });
 
 // Lets TypeScript check every <Link to="..."> and route parameter in the whole app.

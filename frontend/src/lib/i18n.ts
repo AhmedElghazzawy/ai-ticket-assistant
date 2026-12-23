@@ -23,6 +23,7 @@ const tr = {
   steps: ["Okunuyor", "Resmî belgelerde aranıyor", "Cevap yazılıyor"],
   working: "Yapay zekâ talebiniz üzerinde çalışıyor",
   elapsed: (s: number) => `${s} sn`,
+  answerArrived: "Cevap geldi.",
   answered: "Resmî belgelere dayanarak yanıtlandı",
   forwarded: "İlgili birime iletildi",
   forwardedText:
@@ -68,6 +69,10 @@ const tr = {
   },
   waiting: "Talebiniz ilgili birimde. Cevap verildiğinde burada görünecek.",
   ticketGone: "Bu talep artık görüntülenemiyor.",
+  statusError: "Durum şu anda alınamadı. Talebiniz kayıtlı; biraz sonra tekrar deneyin.",
+  notFound: "Sayfa bulunamadı",
+  notFoundText: "Bu adreste bir sayfa yok. Sorunuzu ana sayfadan sorabilirsiniz.",
+  goHome: "Ana sayfaya dön",
   checkStatus: "Durumu yenile",
   backToChat: "Yeni soru sor",
   showcase: {
@@ -108,6 +113,7 @@ const tr = {
   },
   newChat: "Yeni talep",
   error: "Şu anda cevap veremiyoruz. Lütfen biraz sonra tekrar deneyin.",
+  tryAgain: "Tekrar dene",
   tooMany: "Kısa sürede çok fazla soru gönderdiniz. Lütfen bir dakika bekleyin.",
   notice:
     "Kişisel bir projedir, resmî bir BŞEÜ hizmeti değildir. TC kimlik no, şifre gibi kişisel bilgilerinizi yazmayın.",
@@ -153,6 +159,7 @@ const tr = {
       count: "Sayı",
       share: "Pay",
       day: "Gün",
+      loadError: "İstatistikler yüklenemedi. Lütfen tekrar deneyin.",
       empty: "Bu kapsamda henüz talep yok.",
     },
     studentView: "Öğrenci sayfası",
@@ -196,6 +203,8 @@ const tr = {
     sent: "Cevap gönderildi",
     sentNote: "Talep kapatıldı. Cevap kaydedildi (öğrenciye iletim henüz yok).",
     reassign: "Birimi değiştir",
+    moved: "Talep aktarıldı",
+    moveError: "Talep aktarılamadı. Lütfen tekrar deneyin.",
     category: "Kategori",
     loadError: "Talepler yüklenemedi. Sunucu çalışıyor mu?",
     retry: "Tekrar dene",
@@ -205,6 +214,8 @@ const tr = {
     escalated: "İnsan incelemesi gerekli",
     humanRequested: "Otomatik cevaptan sonra öğrenci uzman istedi",
     history: "Geçmiş",
+    historyError: "Geçmiş yüklenemedi.",
+    ticketError: "Talep yüklenemedi. Lütfen tekrar deneyin.",
     historyEvents: {
       created: "Talep oluşturuldu",
       human_requested: "Öğrenci bir uzman istedi",
@@ -278,6 +289,7 @@ const en: Texts = {
   steps: ["Reading", "Searching official documents", "Writing the answer"],
   working: "The AI is working on your request",
   elapsed: (s: number) => `${s} s`,
+  answerArrived: "The answer has arrived.",
   answered: "Answered from official documents",
   forwarded: "Forwarded to the right office",
   forwardedText:
@@ -318,6 +330,10 @@ const en: Texts = {
   statusLabels: { auto_sent: "Answered", open: "Staff are reviewing it", handled: "Staff replied" },
   waiting: "Your ticket is with the office. The reply will appear here.",
   ticketGone: "This ticket can no longer be shown.",
+  statusError: "We can't get the status right now. Your ticket is saved; try again in a moment.",
+  notFound: "Page not found",
+  notFoundText: "There is no page at this address. You can ask your question on the home page.",
+  goHome: "Go to the home page",
   checkStatus: "Refresh status",
   backToChat: "Ask a new question",
   showcase: {
@@ -358,6 +374,7 @@ const en: Texts = {
   },
   newChat: "New request",
   error: "We can't answer right now. Please try again in a moment.",
+  tryAgain: "Try again",
   tooMany: "You sent many questions in a short time. Please wait a minute.",
   notice:
     "A personal project, not an official BŞEÜ service. Do not write personal data such as your ID number or passwords.",
@@ -407,6 +424,7 @@ const en: Texts = {
       count: "Count",
       share: "Share",
       day: "Day",
+      loadError: "Could not load the insights. Please try again.",
       empty: "No tickets in this scope yet.",
     },
     studentView: "Student page",
@@ -450,6 +468,8 @@ const en: Texts = {
     sentNote:
       "The ticket is closed and the reply saved (delivery to the student is not built yet).",
     reassign: "Reassign office",
+    moved: "Ticket moved",
+    moveError: "The ticket could not be moved. Please try again.",
     category: "Category",
     loadError: "Could not load the tickets. Is the server running?",
     retry: "Try again",
@@ -459,6 +479,8 @@ const en: Texts = {
     escalated: "Needs human review",
     humanRequested: "Student asked for a person after the automatic answer",
     history: "History",
+    historyError: "Could not load the history.",
+    ticketError: "Could not load the ticket. Please try again.",
     historyEvents: {
       created: "Ticket created",
       human_requested: "Student asked for a person",

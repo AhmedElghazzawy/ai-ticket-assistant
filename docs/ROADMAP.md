@@ -64,7 +64,7 @@ pipeline eval on 120, so that the eval measures the SDK it was built with.
 | Milestone | Status | What it delivered |
 |---|---|---|
 | Ticket classifier | Done | 7 categories, 4 priorities, escalation rules ([labels.md](labels.md)); structured output; dev set and a locked test set (ADR 0003); Wilson 95% intervals |
-| Grounded answers | Done | 28 official documents (190 chunks, TR + EN); pgvector search; replies that cite their sections; evidence checked word for word in code; auto-send decided in plain code (ADR 0002, 0010, 0013) |
+| Grounded answers | Done | 28 official documents (196 chunks, TR + EN); pgvector search; replies that cite their sections; evidence checked word for word in code; auto-send decided in plain code (ADR 0002, 0010, 0013) |
 | Platform | Done | FastAPI app factory, typed settings, structured logs without student text, Docker, CI (lint, types, tests, frontend, build), CodeQL, Dependabot; layered package with an enforced import rule (ADR 0012) |
 | Staff console | Done | Login, per-office queue, edit and send, reassign, demo mode (ADR 0006), first help on forwarded tickets (ADR 0008), Insights page, append-only ticket history (ADR 0017) |
 | Student follow-up | Done | "Taleplerim" with a secret code (ADR 0009), feedback, the decision trace, "Send to a specialist" (ADR 0016) |
@@ -91,4 +91,5 @@ pipeline eval on 120, so that the eval measures the SDK it was built with.
   3. Free uptime monitor on `/api/health`, so the live site does not sleep
      ([uptime-monitor.md](uptime-monitor.md)).
   4. Demo video, recorded by the maintainer with [demo-video.md](demo-video.md).
-  5. CHANGELOG `[Unreleased]` → `[1.0.0]`, tag `v1.0.0` and a GitHub release that links the video.
+  5. The release text is drafted in [release-notes-v1.0.md](release-notes-v1.0.md); fill in the scores.
+     CHANGELOG `[Unreleased]` → `[1.0.0]`, tag `v1.0.0` and a GitHub release that links the video.

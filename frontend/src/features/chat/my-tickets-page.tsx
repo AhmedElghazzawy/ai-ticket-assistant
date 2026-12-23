@@ -22,8 +22,12 @@ function TicketStatus({ ticket }: { ticket: MyTicket }) {
   const status = useQuery({
     queryKey: ["my-ticket", ticket.id],
     queryFn: async () => {
-      const { data } = await lookupTicket({ body: { ticket_id: ticket.id, code: ticket.code } });
-      return data ?? null; // null: wrong code or removed (e.g. the demo database was reset)
+      const { data, error, response } = await lookupTicket({
+        body: { ticket_id: ticket.id, code: ticket.code },
+      });
+      if (data) return data;
+      if (response?.status === 404) return null; // wrong code or removed (e.g. a demo reset)
+      throw error; // asleep, busy or offline: the ticket still exists, so never say it is gone
     },
   });
   const date = new Date(ticket.createdAt).toLocaleString(language === "tr" ? "tr-TR" : "en-GB", {
@@ -82,7 +86,9 @@ function TicketStatus({ ticket }: { ticket: MyTicket }) {
             )}
           </div>
         ) : (
-          <p className="text-sm text-muted-foreground">{t.ticketGone}</p>
+          <p className="text-sm text-muted-foreground">
+            {status.isError ? t.statusError : t.ticketGone}
+          </p>
         )}
       </div>
     </li>

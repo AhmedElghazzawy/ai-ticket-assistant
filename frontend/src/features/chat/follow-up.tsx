@@ -36,7 +36,7 @@ export function FollowUp({ ticketId, code, question, onAnswered }: Props) {
 
   return (
     <div className="space-y-2.5 rounded-lg border border-primary/30 bg-primary/5 p-3.5">
-      <p className="flex items-center gap-1.5 text-xs font-semibold text-primary">
+      <p className="flex items-center gap-1.5 text-xs font-semibold text-brand-text">
         <MessageCircleQuestion className="size-4" /> {t.followUpTitle}
       </p>
       <p className="text-[0.95rem] leading-relaxed whitespace-pre-wrap">{question}</p>

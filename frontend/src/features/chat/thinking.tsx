@@ -25,7 +25,7 @@ export function Thinking() {
   return (
     <div className="rounded-2xl border bg-card p-4 sm:p-5">
       <div className="flex items-center justify-between gap-3">
-        <p className="flex items-center gap-2 text-sm font-medium" aria-live="polite">
+        <p className="flex items-center gap-2 text-sm font-medium">
           <span className="relative flex size-2">
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand-text opacity-60" />
             <span className="relative inline-flex size-2 rounded-full bg-brand-text" />

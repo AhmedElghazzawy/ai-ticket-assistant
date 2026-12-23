@@ -1,5 +1,6 @@
 import { CircleAlert, ShieldAlert } from "lucide-react";
 import { usePreferences } from "@/app/preferences";
+import { Button } from "@/components/ui/button";
 import type { Texts } from "@/lib/i18n";
 import type { Language, Priority, Reason } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -72,5 +73,19 @@ export function ReasonList({ reasons }: { reasons: Reason[] }) {
         );
       })}
     </ul>
+  );
+}
+
+/** The server did not answer (asleep, busy, offline): say so and offer another try. Never shown as
+ *  "nothing here", which staff would believe. */
+export function LoadError({ message, onRetry }: { message: string; onRetry: () => void }) {
+  const { t } = usePreferences();
+  return (
+    <div className="flex flex-col items-center gap-3 px-4 py-10 text-center text-sm text-muted-foreground">
+      <p role="alert">{message}</p>
+      <Button variant="outline" size="sm" onClick={onRetry}>
+        {t.staff.retry}
+      </Button>
+    </div>
   );
 }

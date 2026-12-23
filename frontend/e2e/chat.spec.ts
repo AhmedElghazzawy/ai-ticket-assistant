@@ -184,7 +184,7 @@ test("a student can send an automatic answer on to a specialist", async ({ page 
   await expect(page.getByText("Sorununuz çözülmedi mi?")).toBeVisible();
   await expect(page.getByText("Öğrenci İşleri Daire Başkanlığı birimine")).toBeVisible();
   await page.getByRole("button", { name: "Bir uzmana gönder" }).click();
-  await expect(page.getByRole("status")).toContainText("ilgili birime iletildi");
+  await expect(page.getByRole("status").last()).toContainText("ilgili birime iletildi");
   expect(sent).toEqual({ code: BASE.access_code });
 });
 
@@ -268,3 +268,9 @@ for (const language of ["tr", "en"]) {
     }
   });
 }
+
+test("a screen reader hears that the answer arrived", async ({ page }) => {
+  await askWithAnswer(page, { auto_send: true, reply: "Program OBS'de ilan edilir." });
+  await expect(page.getByRole("status")).toHaveText("Cevap geldi.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+});

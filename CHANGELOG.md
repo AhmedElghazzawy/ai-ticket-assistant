@@ -11,6 +11,16 @@ Every individual change, with its reason and measured result, is in the engineer
   phones and tablets; `/staff` shows "Loading" instead of a blank page and no longer asks a refused
   login check twice. The start page counts wrong automatic answers among the 15 sent, not among all 40
   tickets, and a browser test compares its numbers with the saved results.
+- **When something fails:** a question that got no answer has a "try again" button instead of being
+  lost; "Taleplerim" no longer calls a ticket gone when the server is only busy or asleep; staff see
+  whether a ticket was moved, and office staff return to their queue; the staff search finds "İade"
+  for "iade" in every browser language; an unknown address has its own page.
+- **Staff pages when the server does not answer:** a ticket, its history and the statistics say that
+  they could not load and offer another try (before: "no such ticket", an empty history, endless
+  loading); the queue shows a dash, not "0 open", while the number is unknown.
+- **Accessibility:** a screen reader hears when an answer arrives; staff pages have a main region; the
+  follow-up question's title is readable in dark mode. axe finds no problem on the pages.
+- **Security updates:** certifi and pyasn1 (6 published reports), semver in the frontend tools.
 - **Rulebook (also the classifier's prompt):** escalating a ticket no longer raises its priority
   (priority follows only the deadline table), and a scholarship or part-time pay that is overdue
   escalates even when the student only asks whom to contact; asking about a refund does not.
@@ -71,7 +81,7 @@ Every individual change, with its reason and measured result, is in the engineer
 - Students follow their tickets and read staff replies on "Taleplerim" with a secret code (ADR 0009);
   feedback buttons; the "Nasıl karar verildi?" decision trace; the staff Insights page.
 - First help on forwarded tickets: the cited part of the draft, never on escalated tickets (ADR 0008).
-- Knowledge base grown to 28 documents (190 chunks), including grades and GPA.
+- Knowledge base grown to 28 documents (196 chunks), including grades and GPA.
 - One-command versioned evals (`make eval`) with Wilson 95% intervals; a second locked realistic test
   set (40 tickets).
 - English README with a Turkish twin, MIT license, Playwright tests on desktop and phone.

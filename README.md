@@ -89,7 +89,7 @@ Each one has a decision record (Turkish) in [`docs/decisions/`](docs/decisions/)
 | **No LangChain or LangGraph** | The system needs one thing from a model: JSON in a given schema. A one-method `LLMProvider` protocol and a plain pipeline function cover that; a framework would add a large dependency and hide the prompts. A framework is reconsidered only if the flow gains real loops. | [0012](docs/decisions/0012-package-factory-llm-provider.md) |
 | **The model never makes the final call** | Sending or forwarding is seven explicit checks in plain code, each unit-tested; the model only supplies labels and a draft. | [0002](docs/decisions/0002-decision-is-plain-code.md) |
 | **Citations are checked by code** | A cited quote must appear word for word in the retrieved section, and source cards are built from verified chunk ids; this also defeats rules planted in a ticket. | [0010](docs/decisions/0010-prompt-injection-defence.md) |
-| **Postgres + pgvector, no separate vector DB** | Tickets, history and vectors in one database with transactions; 190 chunks do not need a dedicated store. | [0004](docs/decisions/0004-postgres-pgvector.md) |
+| **Postgres + pgvector, no separate vector DB** | Tickets, history and vectors in one database with transactions; 196 chunks do not need a dedicated store. | [0004](docs/decisions/0004-postgres-pgvector.md) |
 | **Two locked test sets** | Prompts are developed on the dev set only; the locked sets give scores that were never tuned on, and a hook blocks any edit to them. | [0003](docs/decisions/0003-locked-test-set.md) |
 | **A hedged chain of free models** | Free-tier models are often busy: a busy model hands over at once, a slow one is raced after 9 s, and no student waits more than 25 s. | [0018](docs/decisions/0018-live-model-chain.md) |
 | **Official and general help kept apart** | The official answer and labeled general advice are separate fields; the page, not the model, adds the "not official" label. | [0013](docs/decisions/0013-direct-answer-and-general-help.md) |
@@ -185,7 +185,7 @@ word in the documents [86–99.5%].
 
 ## Knowledge base
 
-14 topics × 2 languages = 28 documents and 190 chunks, written only from official BŞEÜ sources: the
+14 topics × 2 languages = 28 documents and 196 chunks, written only from official BŞEÜ sources: the
 undergraduate education regulation, exemption, summer school, internship, student club and disabled
 students directives, the student affairs FAQ, the culture and sports (SKS) pages, the library pages, the IT
 department's e-mail page, the 2026-2027 fee tables, the payment guide, the distance-learning (UZEM)

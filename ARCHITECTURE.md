@@ -306,7 +306,7 @@ erDiagram
 - **History** (`ticket_events`) is append-only: a trigger refuses every UPDATE; rows go away only with
   their ticket (the demo reset).
 - **Search index:** `kb_chunks` is rebuilt from `data/kb_index.json` when the knowledge base changes;
-  exact scan, no ANN index (about 190 rows: fast and never misses).
+  exact scan, no ANN index (about 196 rows: fast and never misses).
 
 ## 10. Security and privacy
 
