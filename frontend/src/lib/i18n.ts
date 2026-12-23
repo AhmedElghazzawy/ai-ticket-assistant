@@ -86,7 +86,7 @@ const tr = {
     top3: "doğru belge ilk 3 sonuçta",
     unsafe: "hatalı otomatik gönderim",
     documents: "resmî belge (TR + EN)",
-    note: "Kilitli, gerçekçi 40 talepten oluşan test seti; 15'i otomatik cevaplandı. Ayrıntılar ve güven aralıkları README'de.",
+    note: "Kilitli, gerçekçi 40 talepten oluşan test seti; son çalıştırmada 38 talep ölçüldü, 17'si otomatik cevaplandı. Ayrıntılar ve güven aralıkları README'de.",
   },
   trace: {
     title: "Nasıl karar verildi?",
@@ -347,7 +347,7 @@ const en: Texts = {
     top3: "right document in the top 3",
     unsafe: "wrong automatic answers",
     documents: "official documents (TR + EN)",
-    note: "Locked test set of 40 realistic tickets; 15 were answered automatically. Details and confidence intervals in the README.",
+    note: "Locked test set of 40 realistic tickets; the last run measured 38 and answered 17 automatically. Details and confidence intervals in the README.",
   },
   trace: {
     title: "How was this decided?",

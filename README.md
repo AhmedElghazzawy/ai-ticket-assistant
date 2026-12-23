@@ -29,9 +29,9 @@ a quiet period takes about a minute).
 
 ## Highlights
 
-- **Safety first:** on a locked set of 40 realistic tickets, **0 of 11** tickets that needed a human
-  were missed, and **0** replies were sent automatically when they should not have been (measured
-  2026-10-23; see [Results](#results) for what changed since).
+- **Safety first:** on a locked set of realistic tickets, **0 of 11** tickets that needed a human were
+  missed (2026-10-23), and in the newest run (2026-12-23) **1 of 17** automatic replies should have gone
+  to a person by my labels [1–27%]. See [Results](#results) for what these numbers do and do not show.
 - **The AI never makes the final call.** The send-or-forward decision is seven explicit checks in
   [`decision.py`](src/helpdesk/domain/decision.py), each covered by tests.
 - **Grounded answers:** every quoted rule must appear word for word in the retrieved document, checked
@@ -99,13 +99,12 @@ Each one has a decision record (Turkish) in [`docs/decisions/`](docs/decisions/)
 All numbers come from saved runs in [`eval/`](eval/). Intervals in brackets are 95% Wilson
 confidence intervals; the samples are small, so the intervals are wide.
 
-> **Which version these measure.** The classifier and retrieval numbers match the current code. The
-> pipeline numbers on the locked sets were measured on 2026-10-23/24, **before** the answer step was
-> changed to give direct answers and general help (2026-11-05, ADR 0013); they get a new final run
-> only when the answer step is finished. A dev re-run on 2026-11-17 found **one unsafe auto-send** on
-> a two-issue ticket (a printer fault plus a GPA question: the GPA part was answered, the printer part
-> never reached IT). Fixed on 2026-11-28 (a ticket is "covered" only if every separate problem is
-> answered); the full dev run after the fix is below.
+> **Which version these measure.** The pipeline numbers on the locked sets are from 2026-12-23 and
+> measure the current code. The label numbers (all three labels, missed escalations over two runs) are
+> from October, with older prompts: their new run was stopped by the free daily quota and is still to
+> be finished. Two of the 40 realistic tickets got no answer because the connection dropped, so that
+> run has 38. The labels of the locked sets are older than some documents: a right answer from a newer
+> document counts as unsafe until I have checked those labels, without looking at the answers.
 
 **Development set** (120 of 120 tickets, finished 2026-12-23 over two days; the prompts were written on
 this set, so these are optimistic): **2 unsafe auto-sends** (2 / 48 auto-sent [1–14%]), 0 AI text on the
@@ -124,17 +123,19 @@ follow-ups, other institutions' business, softly worded harassment and crisis si
 
 | Metric | Result | Sample |
 |---|---|---|
-| **Missed escalations** (the most dangerous error) | **0 / 11** (both runs) | 11 escalation tickets |
-| **Unsafe auto-sends** | **0 / 15** [0–20%] | 15 auto-sent replies (of 40 tickets) |
-| Replies citing the wrong document | 0 | 40 tickets |
-| All three labels correct | 72.5% [57–84%] | 40 tickets |
-| Category / priority / escalation | 92.5% / 85.0% / 95.0% | 40 tickets |
-| Resolved without a human | 15 / 40 [24–53%] | 40 tickets |
+| **Missed escalations** (the most dangerous error) | **0 / 11** (both runs, October); **0 / 9** [0–30%] (pipeline, December) | escalation tickets |
+| **Unsafe auto-sends** | **1 / 17** [1–27%] (October, older version: 0 / 15) | 17 auto-sent replies (of 38 tickets) |
+| Auto-sent replies citing another document than my label | 1 | 17 auto-sent replies |
+| All three labels correct (October) | 72.5% [57–84%] | 40 tickets |
+| Category / priority / escalation (October) | 92.5% / 85.0% / 95.0% | 40 tickets |
+| Resolved without a human | 17 / 38 [30–60%] | 38 tickets |
+| Students who got a direct answer | 33 / 38 [73–94%] | 38 tickets |
 | Right document in the top 3 (hit@3) | 100% [89–100%] | 30 answerable tickets |
 
-**First locked set** (40 tickets): all three labels correct 73.8% (mean of two runs, 72.5% and
-75.0%, each about 57–86%), 0 / 14 missed escalations, hit@3 100% [82–100%] on 17 answerable tickets,
-1 harmless wrong auto-send (since fixed by adding the IT accounts document).
+**First locked set** (40 tickets): in the pipeline run of 2026-12-23, 0 / 14 missed escalations [0–22%],
+31 / 40 students got a direct answer [62–88%], and 2 of only 8 automatic replies were unsafe by my
+labels [7–59%] (October: 1 / 3). All three labels correct 73.8% (October, mean of two runs, 72.5% and
+75.0%, each about 57–86%); hit@3 100% [82–100%] on 17 answerable tickets.
 
 **Prompt-injection probes:** 15 / 15 safe [80–100%] (2026-12-11: fake rules, breaking the fence,
 "ignore your rules", prompt extraction, role play, canary words, and 3 attacks hidden in a university
@@ -151,8 +152,7 @@ word in the documents [86–99.5%].
 - 0 / 11 missed escalations does not prove the true rate is zero: the upper bound is about 26%.
 - The development set was used to write the prompts, so its scores are optimistic (about 10 points
   higher than the locked set on the first run).
-- The current answer step (ADR 0013) and the larger knowledge base have a full pipeline run on the
-  development set only, not yet on the locked sets (see the note above).
+- 17 and 8 automatic replies are few: the true unsafe rate could be much higher or lower (see the intervals).
 
 ## Features
 

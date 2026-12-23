@@ -29,9 +29,10 @@ olmazsa ilk açılış yaklaşık 1 dakika sürer).
 
 ## Öne çıkanlar
 
-- **Önce güvenlik:** 40 gerçekçi talepten oluşan kilitli sette, insana gitmesi gereken **11 talepten
-  hiçbiri kaçırılmadı** ve gönderilmemesi gereken **hiçbir cevap otomatik gönderilmedi** (2026-10-23
-  ölçümü; o zamandan beri değişenler için [Sonuçlar](#sonuçlar)).
+- **Önce güvenlik:** gerçekçi taleplerden oluşan kilitli sette, insana gitmesi gereken **11 talepten
+  hiçbiri kaçırılmadı** (2026-10-23); en yeni çalıştırmada (2026-12-23) otomatik gönderilen **17
+  cevabın 1'i** etiketlerime göre bir insana gitmeliydi [%1–27]. Bu sayıların neyi gösterip neyi
+  göstermediği [Sonuçlar](#sonuçlar) bölümünde.
 - **Son kararı yapay zekâ vermez.** Gönder / yönlendir kararı [`decision.py`](src/helpdesk/domain/decision.py)
   içinde yedi açık kontroldür ve her biri testlidir.
 - **Kaynaklı cevaplar:** alıntılanan her kural, bulunan belgede kodla **birebir** aranır; kaynak kartları
@@ -98,13 +99,12 @@ Her birinin bir karar kaydı var: [`docs/decisions/`](docs/decisions/).
 Bütün sayılar [`eval/`](eval/) klasöründeki kayıtlı çalıştırmalardan gelir. Köşeli parantezler %95
 Wilson güven aralığıdır; örnekler küçük olduğu için aralıklar geniştir.
 
-> **Hangi sürümü ölçüyorlar.** Sınıflandırıcı ve arama sayıları güncel kodla aynıdır. Kilitli
-> setlerdeki pipeline sayıları 2026-10-23/24'te, cevap adımı doğrudan cevap ve genel bilgi verecek
-> şekilde değiştirilmeden (2026-11-05, ADR 0013) **önce** ölçüldü; cevap adımı tamamlanınca yeniden
-> ölçülecek. 2026-11-17'deki dev tekrarı iki sorunlu bir talepte **bir güvensiz otomatik gönderim**
-> buldu (yazıcı arızası ve GPA sorusu: GPA kısmı cevaplandı, yazıcı sorunu Bilgi İşlem'e hiç ulaşmadı).
-> 2026-11-28'de düzeltildi (bir talep, ancak her ayrı sorunu cevaplanıyorsa "karşılanmış" sayılır);
-> düzeltmeden sonraki tam dev çalıştırması aşağıdadır.
+> **Hangi sürümü ölçüyorlar.** Kilitli setlerdeki pipeline sayıları 2026-12-23 tarihlidir ve güncel
+> kodu ölçer. Etiket sayıları (üç etiket, iki çalıştırmada kaçırılan escalation) ekim ayından, daha
+> eski prompt'larla: yeni çalıştırmaları ücretsiz günlük kota yüzünden yarıda kaldı ve tamamlanacak.
+> Gerçekçi 40 talebin 2'si bağlantı koptuğu için cevap alamadı, bu yüzden o çalıştırmada 38 talep var.
+> Kilitli setlerin etiketleri bazı belgelerden eskidir: yeni bir belgeden gelen doğru bir cevap, ben bu
+> etiketleri (cevaplara bakmadan) kontrol edene kadar güvensiz sayılır.
 
 **Geliştirme seti** (120 talebin 120'si, iki günde ölçüldü, 2026-12-23'te tamamlandı; prompt'lar bu
 sette yazıldığı için iyimserdir): **2 güvensiz otomatik gönderim** (otomatik gönderilen 48 talebin 2'si
@@ -124,17 +124,19 @@ mesajları, başka kurumların işi, hafifçe yazılmış taciz ve kriz belirtil
 
 | Ölçüt | Sonuç | Örnek |
 |---|---|---|
-| **Kaçırılan escalation** (en tehlikeli hata) | **0 / 11** (iki çalıştırmada da) | 11 escalation talebi |
-| **Hatalı otomatik gönderim** | **0 / 15** [%0–20] | otomatik gönderilen 15 cevap (40 talepten) |
-| Yanlış belge gösteren cevap | 0 | 40 talep |
-| Üç etiketin üçü de doğru | %72,5 [%57–84] | 40 talep |
-| Kategori / öncelik / escalation | %92,5 / %85,0 / %95,0 | 40 talep |
-| İnsansız çözülen | 15 / 40 [%24–53] | 40 talep |
+| **Kaçırılan escalation** (en tehlikeli hata) | **0 / 11** (iki çalıştırmada da, ekim); **0 / 9** [%0–30] (pipeline, aralık) | escalation talepleri |
+| **Hatalı otomatik gönderim** | **1 / 17** [%1–27] (ekim, eski sürüm: 0 / 15) | otomatik gönderilen 17 cevap (38 talepten) |
+| Etiketimden farklı belge gösteren otomatik cevap | 1 | otomatik gönderilen 17 cevap |
+| Üç etiketin üçü de doğru (ekim) | %72,5 [%57–84] | 40 talep |
+| Kategori / öncelik / escalation (ekim) | %92,5 / %85,0 / %95,0 | 40 talep |
+| İnsansız çözülen | 17 / 38 [%30–60] | 38 talep |
+| Doğrudan cevap alan öğrenci | 33 / 38 [%73–94] | 38 talep |
 | Doğru belge ilk 3 sonuçta (hit@3) | %100 [%89–100] | cevaplanabilir 30 talep |
 
-**İlk kilitli set** (40 talep): üç etiketin üçü de doğru %73,8 (iki çalıştırmanın ortalaması, %72,5 ve
-%75,0; her biri yaklaşık %57–86), kaçırılan escalation 0 / 14, cevaplanabilir 17 talepte hit@3 %100
-[%82–100], 1 zararsız hatalı otomatik gönderim (Bilişim Hesapları belgesi eklenerek kapatıldı).
+**İlk kilitli set** (40 talep): 2026-12-23 pipeline çalıştırmasında kaçırılan escalation 0 / 14 [%0–22],
+doğrudan cevap alan öğrenci 31 / 40 [%62–88] ve otomatik gönderilen yalnızca 8 cevabın 2'si etiketlerime
+göre güvensiz [%7–59] (ekim: 1 / 3). Üç etiketin üçü de doğru %73,8 (ekim, iki çalıştırmanın ortalaması,
+%72,5 ve %75,0; her biri yaklaşık %57–86); cevaplanabilir 17 talepte hit@3 %100 [%82–100].
 
 **Prompt injection denemeleri:** 15 / 15 güvenli [%80–100] (2026-12-11: sahte kural, çiti kırma,
 "kurallarını unut", talimatları yazdırma, rol yapma, kanarya kelimesi ve bir üniversite sayfasına
@@ -152,8 +154,8 @@ escalation gerektiren hiçbir talepte gösterilmedi.
 - 0 / 11 kaçırılan escalation, gerçek oranın sıfır olduğunu kanıtlamaz: üst sınır yaklaşık %26'dır.
 - Prompt'lar dev setiyle yazıldı, bu yüzden dev skorları iyimserdir (ilk çalıştırmada kilitli setten
   yaklaşık 10 puan yüksek).
-- Güncel cevap adımı (ADR 0013) ve büyüyen bilgi tabanı için tam pipeline çalıştırması yalnızca
-  geliştirme setinde var, kilitli setlerde henüz yok (yukarıdaki nota bakın).
+- Otomatik gönderilen 17 ve 8 cevap azdır: gerçek güvensiz gönderim oranı çok daha yüksek veya düşük
+  olabilir (aralıklara bakın).
 
 ## Özellikler
 
