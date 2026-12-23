@@ -27,13 +27,13 @@ prompts and documents stay frozen until the v1.0 scores are done.
 | # | Role | Model | Why this model | Status |
 |---|---|---|---|---|
 | 0 | Lead | Claude Opus 5.6 | Planning, checking and joining the work | Active |
-| 1 | Backend engineer | Claude Opus 5.6 | Highest published coding score of the Claude models compared | Working |
+| 1 | Backend engineer | Claude Opus 5.6 | Highest published coding score of the Claude models compared | Built, in review |
 | 2 | Portfolio writer | Claude Sonnet 5.6 | Strong at writing, half the token price of Opus | Done (PR #52) |
 | 3 | Security auditor | Claude Opus 5.6 | A missed hole costs the most | Done |
 | 4 | Eval analyst | Claude Sonnet 5.6 | Careful reading and recalculation | Done |
 | 5 | Knowledge-base reviewer | Gemini 4 Neon | Best published score for finding facts in very long text | Done |
-| 6 | Frontend engineer | Claude Sonnet 5.6 | Small, well-defined interface change | Done (PR open) |
-| 7 | Code reviewer | GPT-6 Luna | A different company's model, few false alarms in one published test | Planned |
+| 6 | Frontend engineer | Claude Sonnet 5.6 | Small, well-defined interface change | Done (PR #53) |
+| 7 | Code reviewer | GPT-6 Luna | A different company's model, few false alarms in one published test | Working |
 | 8 | Fact checker | Claude Haiku 5.5 | Small model for links and numbers | Working |
 
 The model choices rest on published benchmarks, mostly second-hand. They are a guide, not a proof.
@@ -54,7 +54,14 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
 ### 1. Backend engineer (started 2026-12-23 23:59)
 - **Task:** let the classifier eval measure free local models through Ollama, and write a comparison
   with Gemini. Evaluation only: production does not change.
-- **Branch:** `feat/local-model-eval`. **Result:** pending.
+- **Branch:** `feat/local-model-eval` (commits `dc1f1ff`, `6f66ebd`, `39df95c`, `ffc844d`).
+- **How:** tests with a faked server, then two or three dev tickets on the real local models.
+- **Result:** an adapter for Ollama, a comparison command and ADR 0027. 499 tests passed. No scores yet:
+  the full runs come after the review. `qwen3:4b` needs about 2 minutes per ticket on this Mac.
+- **Found on the way:** Ollama can cut a long prompt without saying so and still answer in valid JSON.
+  With a small context, 3,093 tokens became 1,026. The adapter turns this off.
+- **Checked by the lead:** the adapter, the comparison, and that the Gemini path keeps its file names,
+  waits and quota handling.
 
 ### 2. Portfolio writer (started 2026-12-23 23:59)
 - **Task:** `docs/case-study.md`, documents brought in line with the code, and the corrections to the
@@ -126,6 +133,11 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
 - **Checked by the lead:** the code, and each part of the sentence against Google's terms.
 - **Found on the way:** the same terms limit who may use a service built on the free tier (age, region,
   consumer use). That is a decision for the maintainer, not for an agent.
+
+### 7. Code reviewer (started 2026-12-24)
+- **Task:** independent review of agent 1's and agent 6's code by a model from another company.
+  Read-only.
+- **Result:** pending.
 
 ### 8. Fact checker (started 2026-12-24)
 - **Task:** check the case study and both READMEs against the saved results, the code and the journal,
