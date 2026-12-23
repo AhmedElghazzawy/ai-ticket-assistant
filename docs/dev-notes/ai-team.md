@@ -32,7 +32,7 @@ prompts and documents stay frozen until the v1.0 scores are done.
 | 3 | Security auditor | Claude Opus 5.6 | A missed hole costs the most | Done |
 | 4 | Eval analyst | Claude Sonnet 5.6 | Careful reading and recalculation | Done |
 | 5 | Knowledge-base reviewer | Gemini 4 Neon | Best published score for finding facts in very long text | Done |
-| 6 | Frontend engineer | Claude Sonnet 5.6 | Small, well-defined interface change | Working |
+| 6 | Frontend engineer | Claude Sonnet 5.6 | Small, well-defined interface change | Done (PR open) |
 | 7 | Code reviewer | GPT-6 Luna | A different company's model, few false alarms in one published test | Planned |
 | 8 | Fact checker | Claude Haiku 5.5 | Small model for links and numbers | Working |
 
@@ -118,7 +118,14 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
 ### 6. Frontend engineer (started 2026-12-24 00:06)
 - **Task:** tell students, before they send, that their message is processed by Google Gemini; move the
   build tool `shadcn` out of the production packages. Both come from agent 3's audit.
-- **Branch:** `fix/privacy-notice`. **Result:** pending.
+- **Branch:** `fix/privacy-notice` (commits `8068cdd`, `e622967`).
+- **How:** the browser test came first and failed in all 8 cases, then passed after the change.
+- **Result:** one sentence in Turkish and English at every box whose text goes to the model. Known
+  vulnerabilities in the production packages: 1 critical and 1 moderate before, 0 after, with no version
+  changed. 96 browser tests passed.
+- **Checked by the lead:** the code, and each part of the sentence against Google's terms.
+- **Found on the way:** the same terms limit who may use a service built on the free tier (age, region,
+  consumer use). That is a decision for the maintainer, not for an agent.
 
 ### 8. Fact checker (started 2026-12-24)
 - **Task:** check the case study and both READMEs against the saved results, the code and the journal,
