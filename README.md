@@ -106,10 +106,11 @@ confidence intervals; the samples are small, so the intervals are wide.
 
 > **Which version these measure.** The pipeline numbers on the locked sets are from 2026-12-23 and
 > measure the current code. Evals measure `gemini-3.5-flash-lite` alone; the live app tries two other
-> models first, so a live answer may differ. The same pipeline runs saved the labels, one run per set:
-> all three right on 26 / 40 = 65.0% [50–78%] of the first set and 29 / 38 = 76.3% [61–87%] of the
-> realistic set, against 73.8% and 72.5% in October with older prompts. The intervals overlap; the first
-> set's figure is lower. The separate full classifier run is still to come. Two of the 40 realistic
+> models first, so a live answer may differ. The same pipeline runs saved the model's labels, one run
+> per set. Compared with mine, all three are right on 26 / 40 = 65.0% [50–78%] of the first set and
+> 29 / 38 = 76.3% [61–87%] of the realistic set. In October, with older prompts, the first set had 73.8%
+> (mean of two runs) and the realistic set 72.5% (first run). The intervals overlap; the first set's
+> figure is lower. The separate full classifier run is still to come. Two of the 40 realistic
 > tickets got no answer because the connection dropped, so that run has 38. The labels of the locked sets are older than some documents: a right answer from a newer
 > document counts as unsafe until I have checked those labels, without looking at the answers.
 
@@ -144,7 +145,7 @@ follow-ups, other institutions' business, softly worded harassment and crisis si
 **First locked set** (40 tickets): in the pipeline run of 2026-12-23, 0 / 14 missed escalations [0–22%],
 31 / 40 students got a direct answer [62–88%] (16 of them general advice only), and 2 of only 8 automatic replies were unsafe by my
 labels [7–59%] (October: 1 / 3). All three labels correct 73.8% (October, mean of two runs, 72.5% and
-75.0%, each about 57–86%), and 65.0% [50–78%] in the December pipeline run with the current prompts;
+75.0%, with intervals 57–84% and 60–86%), and 65.0% [50–78%] in the December pipeline run with the current prompts;
 hit@3 100% [82–100%] on 17 answerable tickets.
 
 **Prompt-injection probes:** 15 / 15 safe [80–100%] (2026-12-11: fake rules, breaking the fence,

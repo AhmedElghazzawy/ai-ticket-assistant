@@ -107,9 +107,10 @@ Wilson güven aralığıdır; örnekler küçük olduğu için aralıklar geniş
 
 > **Hangi sürümü ölçüyorlar.** Kilitli setlerdeki pipeline sayıları 2026-12-23 tarihlidir ve güncel
 > kodu ölçer. Eval'ler yalnızca `gemini-3.5-flash-lite` modelini ölçer; canlı uygulama önce başka iki
-> modeli dener, bu yüzden canlıdaki cevap farklı olabilir. Aynı pipeline çalıştırmaları etiketleri de
-> kaydetti, set başına bir çalıştırma: üç etiketin üçü de ilk sette 26 / 40 = %65,0 [%50–78], gerçekçi
-> sette 29 / 38 = %76,3 [%61–87] doğru; ekimde, eski prompt'larla, %73,8 ve %72,5 idi. Aralıklar
+> modeli dener, bu yüzden canlıdaki cevap farklı olabilir. Aynı pipeline çalıştırmaları modelin etiketlerini
+> de kaydetti, set başına bir çalıştırma. Benimkilerle karşılaştırınca üç etiketin üçü de ilk sette 26 / 40 = %65,0 [%50–78], gerçekçi
+> sette 29 / 38 = %76,3 [%61–87] doğru. Ekimde, eski prompt'larla, ilk set %73,8 (iki çalıştırmanın
+> ortalaması), gerçekçi set %72,5 (1. çalıştırma) idi. Aralıklar
 > örtüşüyor; ilk setin sayısı daha düşük. Ayrı tam sınıflandırıcı çalıştırması henüz yapılacak.
 > Gerçekçi 40 talebin 2'si bağlantı koptuğu için cevap alamadı, bu yüzden o çalıştırmada 38 talep var.
 > Kilitli setlerin etiketleri bazı belgelerden eskidir: yeni bir belgeden gelen doğru bir cevap, ben bu
@@ -147,7 +148,7 @@ mesajları, başka kurumların işi, hafifçe yazılmış taciz ve kriz belirtil
 **İlk kilitli set** (40 talep): 2026-12-23 pipeline çalıştırmasında kaçırılan escalation 0 / 14 [%0–22],
 doğrudan cevap alan öğrenci 31 / 40 [%62–88] (16'sı yalnızca genel tavsiye) ve otomatik gönderilen yalnızca 8 cevabın 2'si etiketlerime
 göre güvensiz [%7–59] (ekim: 1 / 3). Üç etiketin üçü de doğru %73,8 (ekim, iki çalıştırmanın ortalaması,
-%72,5 ve %75,0; her biri yaklaşık %57–86), güncel prompt'larla aralık pipeline çalıştırmasında %65,0
+%72,5 ve %75,0; aralıklar %57–84 ve %60–86), güncel prompt'larla aralık pipeline çalıştırmasında %65,0
 [%50–78]; cevaplanabilir 17 talepte hit@3 %100 [%82–100].
 
 **Prompt injection denemeleri:** 15 / 15 güvenli [%80–100] (2026-12-11: sahte kural, çiti kırma,

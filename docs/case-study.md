@@ -99,13 +99,14 @@ One pipeline run per set, 2026-12-23, `gemini-3.5-flash-lite`; brackets are 95% 
 | Missed escalations | 0 / 14 [0–22%] | 0 / 9 [0–30%]; the 2 lost tickets also needed escalation |
 | Unsafe, of those sent automatically | 2 / 8 [7–59%] | 1 / 17 [1–27%] |
 | Answerable tickets sent automatically | 6 / 11 [28–79%] | 16 / 20 [58–92%] |
-| Students shown an answer or general advice | 31 / 40 [62–88%] | 33 / 38 [73–94%] |
+| Students shown an automatic reply, first help or general advice | 31 / 40 [62–88%] | 33 / 38 [73–94%] |
 | General advice only (not from documents) | 16 of those 31 | 9 of those 33 |
 | All three labels correct | 26 / 40 [50–78%] | 29 / 38 [61–87%] |
 
 "Unsafe" means sent although my labels say a person should handle it, or that no document answers it.
-Some labels are older than the documents, so a right answer can count as unsafe. In October, with older
-prompts, the label scores were 73.8% and 72.5%; the intervals overlap.
+Some labels are older than the documents, so a right answer can count as unsafe. The last row
+compares the labels saved in each run with mine. In October, with older prompts, it was 72.5% and 75.0% on
+the first set and 72.5% and 77.5% on the realistic one (two runs each); the intervals overlap.
 
 On the 120 [development tickets](../eval/pipeline_results_dev.json), which the prompts were written on,
 2 of 48 automatic replies were unsafe [1–14%]. One was a right answer on a ticket I labelled urgent. The
