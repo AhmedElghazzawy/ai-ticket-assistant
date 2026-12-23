@@ -66,11 +66,13 @@ data: ## Check the dev tickets and print a summary (no AI calls)
 index: ## Rebuild data/kb_index.json after a knowledge-base change (paid embedding calls)
 	uv run python -m helpdesk.retrieval.search
 
-# Evals call the paid model. SET: dev (default), web (site-only questions), test or realistic (locked: measure only, never tune).
+# Evals call the Gemini model (daily quota), or with PROVIDER=ollama a free model on this computer:
+# classifier only, needs MODEL, never a locked set (ADR 0027). SET: dev (default), web (site-only questions), test or realistic (locked: measure only, never tune).
 SUITE ?=
 SET ?=
 LEVEL ?=
 MODEL ?=
 RUNS ?=
-eval: ## One eval, versioned in eval/: make eval SUITE=classifier|pipeline|retrieval|security [SET=..] [LEVEL=..] [MODEL=..] [RUNS=..]
-	uv run python -m helpdesk.evals $(SUITE) $(if $(SET),--set $(SET)) $(if $(LEVEL),--level $(LEVEL)) $(if $(MODEL),--model $(MODEL)) $(if $(RUNS),--runs $(RUNS))
+PROVIDER ?=
+eval: ## One eval, versioned in eval/: make eval SUITE=classifier|pipeline|retrieval|security [SET=..] [LEVEL=..] [MODEL=..] [RUNS=..] [PROVIDER=gemini|ollama]
+	uv run python -m helpdesk.evals $(SUITE) $(if $(SET),--set $(SET)) $(if $(LEVEL),--level $(LEVEL)) $(if $(MODEL),--model $(MODEL)) $(if $(RUNS),--runs $(RUNS)) $(if $(PROVIDER),--provider $(PROVIDER))

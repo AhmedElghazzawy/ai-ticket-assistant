@@ -3,9 +3,13 @@
 Run: make eval SUITE=classifier                 (dev tickets, thinking level high)
      make eval SUITE=classifier SET=test        (the LOCKED test tickets: measure only, never tune on them)
      make eval SUITE=classifier SET=realistic   (LOCKED realistic tickets: measure only)
+     make eval SUITE=classifier PROVIDER=ollama MODEL=qwen3:4b RUNS=1   (a free model on this computer)
 """
 
+import dataclasses
 import json
+import re
+import statistics
 import time
 from datetime import datetime
 from pathlib import Path
@@ -18,8 +22,9 @@ from helpdesk.ai.gemini import GeminiProvider
 from helpdesk.ai.provider import LLMProvider, Thinking
 from helpdesk.core.paths import EVAL_DIR
 from helpdesk.domain.tickets import DATASETS, Ticket, load_tickets
+from helpdesk.evals.ollama import NoValidAnswer, OllamaProvider, OllamaUnusable
 from helpdesk.evals.report import run_metadata
-from helpdesk.evals.stats import wilson_interval
+from helpdesk.evals.stats import percentile, wilson_interval
 
 RUNS = 2  # each ticket is classified twice, to measure consistency
 WAIT_SECONDS = 5  # pause between calls to stay under the free-tier requests-per-minute limit
@@ -29,34 +34,65 @@ Predictions = dict[
 ]  # ticket id -> {"reason", "category", "priority", "escalate"}
 
 
+@dataclasses.dataclass
+class Run:
+    """One pass over the tickets. A ticket without a valid answer stays visible: it has seconds and
+    a failure, but no prediction."""
+
+    predictions: Predictions = dataclasses.field(default_factory=dict)
+    # Every ticket that was asked, also without a valid answer.
+    seconds: dict[str, float] = dataclasses.field(default_factory=dict)
+    failures: dict[str, str] = dataclasses.field(default_factory=dict)  # ticket id -> what happened
+
+    def summary(self) -> dict[str, Any]:
+        times = list(self.seconds.values())
+        return {
+            "attempted": len(times),
+            "no_valid_answer": len(self.failures),
+            "failures": self.failures,
+            "seconds_median": round(statistics.median(times), 2) if times else None,
+            "seconds_p95": round(percentile(times, 0.95), 2) if times else None,
+            "seconds": self.seconds,
+        }
+
+
 def predict_all(
-    tickets: list[Ticket], llm: LLMProvider, thinking: Thinking, run_count: int = RUNS
-) -> list[Predictions]:
+    tickets: list[Ticket],
+    llm: LLMProvider,
+    thinking: Thinking,
+    run_count: int = RUNS,
+    wait_seconds: float = WAIT_SECONDS,
+) -> list[Run]:
     """Classify every ticket `run_count` times. Stops early (keeping what it has) if the quota is used up."""
-    runs: list[Predictions] = []
+    runs: list[Run] = []
     for run_number in range(1, run_count + 1):
-        predictions: Predictions = {}
-        runs.append(predictions)
+        run = Run()
+        runs.append(run)
         for number, ticket in enumerate(tickets, start=1):
-            time.sleep(WAIT_SECONDS)
+            time.sleep(wait_seconds)
+            place = f"run {run_number} [{number}/{len(tickets)}] {ticket.id}"
+            started = time.perf_counter()
             try:
-                predictions[ticket.id] = classify(ticket.text, llm, thinking).model_dump()
+                run.predictions[ticket.id] = classify(ticket.text, llm, thinking).model_dump()
+                outcome = ""
+            except OllamaUnusable:  # every later ticket would fail too
+                raise
+            except NoValidAnswer as error:  # its message never repeats the ticket, so it is saved
+                run.failures[ticket.id] = str(error)
+                outcome = f" ERROR {error}"
             except errors.ClientError as error:
                 if error.code == 429:
                     print(
                         f"Quota used up (429) in run {run_number}. Stopping; partial results are kept."
                     )
                     return runs
-                print(
-                    f"run {run_number} [{number}/{len(tickets)}] {ticket.id} ERROR {error.code}: {error.message}"
-                )
-                continue
+                run.failures[ticket.id] = f"{type(error).__name__} {error.code}"
+                outcome = f" ERROR {error.code}: {error.message}"
             except Exception as error:  # noqa: BLE001 - e.g. a timeout: skip this ticket instead of losing the whole run
-                print(
-                    f"run {run_number} [{number}/{len(tickets)}] {ticket.id} ERROR {type(error).__name__}: {error}"
-                )
-                continue
-            print(f"run {run_number} [{number}/{len(tickets)}] {ticket.id}", flush=True)
+                run.failures[ticket.id] = type(error).__name__
+                outcome = f" ERROR {type(error).__name__}: {error}"
+            run.seconds[ticket.id] = round(time.perf_counter() - started, 2)
+            print(f"{place}{outcome}", flush=True)
     return runs
 
 
@@ -129,6 +165,11 @@ def print_report(results: dict[str, Any]) -> None:
     if results["score_run1"]["n"] == 0:
         print("No ticket was classified, nothing to score.")
         return
+    first = results["attempts"][0]
+    print(
+        f"No valid answer: {first['no_valid_answer']} of {first['attempted']} (left out of the scores "
+        f"below); seconds per ticket: median {first['seconds_median']}, p95 {first['seconds_p95']}"
+    )
     print(f"{'':22}{'all':>7}{'tr':>7}{'en':>7}   95% CI (all, n={results['score_run1']['n']})")
     for key in ("category", "priority", "escalate", "all_three", "priority_within_one"):
         row = [results[s].get(key) for s in ("score_run1", "score_run1_tr", "score_run1_en")]
@@ -168,18 +209,46 @@ def result_path(level: Thinking, dataset: str, model: str | None) -> Path:
     return RESULTS_DIR / f"results_{level}{suffix}{other}.json"
 
 
-def run(level: Thinking, dataset: str, model: str | None = None, run_count: int = RUNS) -> None:
+def ollama_result_path(dataset: str, model: str) -> Path:
+    """A local model's own file; ":" and "/" in its name are not safe in a file name. No thinking
+    level in the name: what the model really did is inside."""
+    suffix = "" if dataset == "dev" else f"_{dataset}"
+    return RESULTS_DIR / f"results_ollama{suffix}_{re.sub(r'[^A-Za-z0-9.-]', '_', model)}.json"
+
+
+def run(
+    level: Thinking,
+    dataset: str,
+    model: str | None = None,
+    run_count: int = RUNS,
+    provider: str = "gemini",
+) -> None:
     tickets = load_tickets(DATASETS[dataset])
-    llm = GeminiProvider(model=model)
-    runs = predict_all(tickets, llm, level, run_count)
+    llm: LLMProvider
+    if provider == "ollama":
+        if model is None:
+            raise ValueError("a local run needs a model name")
+        llm = local = OllamaProvider(model)
+        attempts = predict_all(tickets, llm, level, run_count, wait_seconds=0)
+        path = ollama_result_path(dataset, llm.model)
+        thinking, extra = local.thinking_used(), {"ollama": local.details()}
+    else:
+        llm = GeminiProvider(model=model)
+        attempts = predict_all(tickets, llm, level, run_count)
+        path = result_path(level, dataset, model)
+        thinking, extra = level.upper(), {}  # "HIGH" / "LOW", as in the saved results
+    runs = [attempt.predictions for attempt in attempts]
     by_language = {lang: [t for t in tickets if t.language == lang] for lang in ("tr", "en")}
     results = {
         "run": run_metadata("classifier", llm.model, {dataset: DATASETS[dataset]}),
         "date": datetime.now().isoformat(timespec="seconds"),
+        "provider": provider,
         "model": llm.model,
-        "thinking_level": level.upper(),  # "HIGH" / "LOW", as in the saved results
+        "thinking_level": thinking,
+        **extra,
         "dataset": dataset,
         "runs": len(runs),
+        "attempts": [attempt.summary() for attempt in attempts],
         "score_run1": score(tickets, runs[0]),
         "score_run1_tr": score(by_language["tr"], runs[0]),
         "score_run1_en": score(by_language["en"], runs[0]),
@@ -188,7 +257,6 @@ def run(level: Thinking, dataset: str, model: str | None = None, run_count: int 
         "predictions": runs,
     }
     RESULTS_DIR.mkdir(exist_ok=True)
-    path = result_path(level, dataset, model)
     path.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
     print_report(results)
     print_mistakes(tickets, runs[0])

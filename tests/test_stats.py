@@ -1,8 +1,8 @@
-"""Tests for the Wilson confidence interval: hand-checked values, no AI calls."""
+"""Tests for the Wilson confidence interval and percentiles: hand-checked values, no AI calls."""
 
 import pytest
 
-from helpdesk.evals.stats import wilson_interval
+from helpdesk.evals.stats import percentile, wilson_interval
 
 
 def test_all_correct_is_not_certain() -> None:
@@ -35,3 +35,16 @@ def test_bigger_sample_gives_narrower_interval() -> None:
 def test_impossible_counts_are_refused(successes: int, n: int) -> None:
     with pytest.raises(ValueError):
         wilson_interval(successes, n)
+
+
+def test_a_percentile_is_a_value_that_was_measured() -> None:
+    values = [float(n) for n in range(20, 0, -1)]  # 20..1, unsorted on purpose
+    assert percentile(values, 0.95) == 19.0
+    assert percentile(values, 1) == 20.0
+    assert percentile([7.0], 0.95) == 7.0
+
+
+@pytest.mark.parametrize(("values", "share"), [([], 0.95), ([1.0], 0), ([1.0], 95)])
+def test_a_percentile_needs_values_and_a_share(values: list[float], share: float) -> None:
+    with pytest.raises(ValueError, match="share"):
+        percentile(values, share)

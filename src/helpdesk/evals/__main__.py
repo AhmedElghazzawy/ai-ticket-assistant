@@ -3,9 +3,11 @@
 Run: make eval SUITE=classifier|pipeline|retrieval|security [SET=dev|test|realistic] [LEVEL=low|high]
      [MODEL=gemini-...] [RUNS=1|2]   (MODEL: classifier or pipeline, another model, own result file;
      LEVEL and RUNS: classifier only)
+     make eval SUITE=classifier PROVIDER=ollama MODEL=qwen3:4b [RUNS=1]   (a free model on this
+     computer, ADR 0027: no quota, but minutes per ticket if the model thinks)
 (or: uv run python -m helpdesk.evals classifier --model gemini-3.6-flash --runs 1)
 
-Evals make real model calls: see .claude/skills/run-evals/SKILL.md before running one.
+Gemini evals use the daily quota: see .claude/skills/run-evals/SKILL.md before running one.
 """
 
 import argparse
@@ -14,9 +16,11 @@ from collections.abc import Sequence
 from helpdesk.ai.classifier import THINKING
 from helpdesk.domain.tickets import DATASETS
 from helpdesk.evals import classifier, pipeline, retrieval, security
+from helpdesk.evals.ollama import OllamaUnusable
 
 SUITES = ("classifier", "pipeline", "retrieval", "security")
 PER_DATASET = ("classifier", "pipeline")  # retrieval scores every set; security has its own probes
+LOCKED = ("test", "realistic")  # ADR 0003: only for final scores
 
 
 def parse(argv: Sequence[str] | None = None) -> argparse.Namespace:
@@ -26,6 +30,12 @@ def parse(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--set", dest="dataset", choices=list(DATASETS))
     parser.add_argument("--level", choices=("low", "high"))
     parser.add_argument("--model", help="classifier or pipeline: another model than GEMINI_MODEL")
+    parser.add_argument(
+        "--provider",
+        choices=("gemini", "ollama"),
+        default="gemini",
+        help="classifier only: ollama asks a local model (needs --model, never a locked set)",
+    )
     parser.add_argument("--runs", type=int, help="classifier only: how often each ticket is asked")
     args = parser.parse_args(argv)
     if args.dataset and args.suite not in PER_DATASET:
@@ -37,6 +47,17 @@ def parse(argv: Sequence[str] | None = None) -> argparse.Namespace:
         parser.error("--model only applies to the classifier and the pipeline")
     if args.runs is not None and args.runs < 1:
         parser.error("--runs must be at least 1")
+    if args.provider == "ollama":
+        if args.suite != "classifier":
+            parser.error("--provider ollama only applies to the classifier")
+        if not args.model:
+            parser.error("--provider ollama needs --model, e.g. qwen3:4b (see: ollama list)")
+        if args.level:
+            parser.error(
+                "--level does not apply to ollama; the result records how the model thought"
+            )
+        if args.dataset in LOCKED:
+            parser.error("local models are exploratory: the locked sets are for final scores only")
     args.dataset = args.dataset or "dev"
     args.level = args.level or THINKING
     args.runs = args.runs or classifier.RUNS
@@ -46,7 +67,10 @@ def parse(argv: Sequence[str] | None = None) -> argparse.Namespace:
 def main(argv: Sequence[str] | None = None) -> None:
     args = parse(argv)
     if args.suite == "classifier":
-        classifier.run(args.level, args.dataset, args.model, args.runs)
+        try:
+            classifier.run(args.level, args.dataset, args.model, args.runs, args.provider)
+        except OllamaUnusable as error:
+            raise SystemExit(f"Stopped, nothing saved: {error}") from None
     elif args.suite == "pipeline":
         pipeline.run(args.dataset, args.model)
     elif args.suite == "retrieval":
