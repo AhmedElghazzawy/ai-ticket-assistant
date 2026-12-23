@@ -21,8 +21,8 @@ A personal project, not an official university service.
 - One follow-up question on a vague ticket ("help"), answered in the same ticket.
 - "Taleplerim": follow a ticket and read the staff reply, without an account.
 - "Nasıl karar verildi?": the checks behind every decision; one click to ask for a person.
-- When no document covers the question, the university's own site is searched. That text is labelled
-  "not checked by staff" and is never sent as an automatic answer.
+- When no document covers the question, the university's own site is searched. An answer that cites
+  such a page is labelled "not checked by staff" and is not sent automatically.
 
 **For staff**
 - A queue per office, an editable draft with its sources, moving tickets between offices, statistics,

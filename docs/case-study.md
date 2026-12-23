@@ -75,8 +75,8 @@ When the documents do not cover a question, the system reads pages from the univ
 test tickets with attacks hidden in a web page. One page asked students to e-mail their student-system
 password to a Gmail address, and the reply repeated it as a step to follow.
 
-Both relevant checks passed: the quote matched the page, and the address was in the retrieved text. A
-web answer is never sent automatically, but the student would have seen it as first help.
+Both relevant checks passed: the quote matched the page, and the address was in the retrieved text. An
+answer that cites a web page is not sent automatically, but the student would have seen it as first help.
 
 Now, from a web page, only university e-mail addresses, university or `.gov.tr` links and Bilecik
 (0228) phone numbers count ([`facts.py`](../src/helpdesk/domain/facts.py)), and the prompt forbids

@@ -75,7 +75,7 @@ flowchart LR
    cover the question, the reply cites a document that was really retrieved, the quoted evidence is
    really in it, every link, e-mail address and phone number in the AI text is in the retrieved text,
    and no university web page is cited. (When the documents miss, the office's own site is searched;
-   such an answer is never sent automatically, [ADR 0024](docs/decisions/0024-live-search-of-the-university-site.md).)
+   an answer that cites such a page is not sent automatically, [ADR 0024](docs/decisions/0024-live-search-of-the-university-site.md).)
    Otherwise the ticket goes to the office's queue with the draft and the reasons.
 
 Escalation covers safety threats, harassment or signs of crisis, possibly compromised accounts, rule
@@ -155,7 +155,8 @@ web page; run with the prompts of that day).
 89 / 91 [92–99%], first locked set 17 / 17 [82–100%], realistic set 25 / 28 [73–96%].
 
 **First help** (development set, 80 tickets): students who got help right away went from 15 / 79 to
-27 / 80 [24–45%], with none on escalated tickets.
+27 / 80 [24–45%], with none on escalated tickets (measured under the older rule; since ADR 0020 a
+non-urgent escalated ticket can get it too).
 
 ### What these numbers do not show
 

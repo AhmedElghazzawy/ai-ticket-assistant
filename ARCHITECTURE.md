@@ -348,7 +348,7 @@ erDiagram
 | Threat | Defence | Where |
 |---|---|---|
 | Prompt injection in the ticket | ticket fenced as data; evidence must appear in retrieved text | `ai/fence.py`, `domain/grounding.py`, ADR 0010 |
-| Prompt injection in a university web page | page text fenced in `<page>`, never auto-sent, quotes checked word for word, only `/<office>/Icerik/` links on bilecik.edu.tr, no redirects, size and time limits | `retrieval/site.py`, `ai/fence.py`, ADR 0024 |
+| Prompt injection in a university web page | page text fenced in `<page>`, an answer citing a page not auto-sent, quotes checked word for word, only `/<office>/Icerik/` links on bilecik.edu.tr, no redirects, size and time limits | `retrieval/site.py`, `ai/fence.py`, ADR 0024 |
 | Wrong or planted link, e-mail or phone number | every one in the AI text must be in the retrieved text; from a web page only official ones count | `domain/facts.py`, ADR 0019, 0024 |
 | Abuse of the model quota | per-visitor limits and a daily cap on new tickets, checked before any model call | `api/security.py`, `routers/tickets.py`, `student_tickets.daily_cap_reached` |
 | Spoofed client IP | only the trusted proxy header is read | ADR 0007 |

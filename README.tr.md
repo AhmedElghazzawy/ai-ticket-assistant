@@ -75,7 +75,7 @@ flowchart LR
    escalation yok, öncelik `urgent` değil, en iyi eşleşme ≥ 0,65, belgeler soruyu cevaplıyor ve cevap
    gerçekten bulunan bir belgeyi kaynak gösteriyor, alıntı o belgede gerçekten var, yapay zekâ metnindeki
    her bağlantı, e-posta ve telefon bulunan metinde geçiyor ve hiçbir üniversite web sayfası kaynak
-   gösterilmiyor. (Belgeler yetmediğinde birimin kendi sitesi aranır; böyle bir cevap asla otomatik
+   gösterilmiyor. (Belgeler yetmediğinde birimin kendi sitesi aranır; böyle bir sayfayı kaynak gösteren cevap otomatik
    gönderilmez, [ADR 0024](docs/decisions/0024-live-search-of-the-university-site.md).) Aksi hâlde talep,
    taslak ve nedenlerle birlikte birimin kuyruğuna gider.
 
@@ -158,7 +158,8 @@ gizlenmiş 3 saldırı; o günkü prompt'larla).
 seti 89 / 91 [%92–99], ilk kilitli set 17 / 17 [%82–100], gerçekçi set 25 / 28 [%73–96].
 
 **Ön bilgi** (dev seti, 80 talep): hemen yardım alan öğrenci 15 / 79'dan 27 / 80'e çıktı [%24–45];
-escalation gerektiren hiçbir talepte gösterilmedi.
+escalation gerektiren hiçbir talepte gösterilmedi (eski kuralla ölçüldü; ADR 0020'den beri acil olmayan
+escalation taleplerinde de gösterilebilir).
 
 ### Bu sayılar neyi göstermez
 

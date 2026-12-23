@@ -7,6 +7,11 @@ Every individual change, with its reason and measured result, is in the engineer
 ## [Unreleased]
 
 ### Fixed
+- **Published numbers and documents:** the label scores of the newest locked runs are shown (65.0% on the
+  first set, lower than October's 73.8%), general advice is counted apart from answers from documents,
+  and two changes made after reading locked-set results are disclosed. ARCHITECTURE.md matches the code
+  again, and a test compares its schema version and number of decision records with the code.
+  New: a [case study](docs/case-study.md).
 - **Pages:** the header title is no longer cut off on phones; the staff statistics can be opened on
   phones and tablets; `/staff` shows "Loading" instead of a blank page and no longer asks a refused
   login check twice. The start page counts wrong automatic answers among the 15 sent, not among all 40
