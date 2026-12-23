@@ -117,6 +117,10 @@ const tr = {
   tooMany: "Kısa sürede çok fazla soru gönderdiniz. Lütfen bir dakika bekleyin.",
   notice:
     "Kişisel bir projedir, resmî bir BŞEÜ hizmeti değildir. TC kimlik no, şifre gibi kişisel bilgilerinizi yazmayın.",
+  // Shown at every box whose text goes to the model. The second half is Google's terms for unpaid
+  // services (docs/decisions/0021): change it if the project moves to a paid tier.
+  aiNotice:
+    "Yazdıklarınız cevap hazırlamak için Google Gemini'ye gönderilir; ücretsiz sürümde Google bunları ürünlerini geliştirmek için kullanabilir ve insan denetçiler okuyabilir.",
   howTitle: "Nasıl çalışır?",
   howSteps: [
     { title: "Sorunuzu yazın", text: "Türkçe veya İngilizce, kendi cümlelerinizle." },
@@ -378,6 +382,8 @@ const en: Texts = {
   tooMany: "You sent many questions in a short time. Please wait a minute.",
   notice:
     "A personal project, not an official BŞEÜ service. Do not write personal data such as your ID number or passwords.",
+  aiNotice:
+    "What you write is sent to Google Gemini to prepare the answer; on the free tier, Google may use it to improve its products and human reviewers may read it.",
   howTitle: "How it works",
   howSteps: [
     { title: "Write your question", text: "In Turkish or English, in your own words." },

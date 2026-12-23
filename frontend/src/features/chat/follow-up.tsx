@@ -1,5 +1,5 @@
 import { MessageCircleQuestion, Send } from "lucide-react";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { usePreferences } from "@/app/preferences";
 import { addDetails } from "@/client";
 import { Button } from "@/components/ui/button";
@@ -20,6 +20,7 @@ export function FollowUp({ ticketId, code, question, onAnswered }: Props) {
   const { t } = usePreferences();
   const [text, setText] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "error">("idle");
+  const noticeId = useId();
 
   async function send() {
     setState("sending");
@@ -42,12 +43,16 @@ export function FollowUp({ ticketId, code, question, onAnswered }: Props) {
       <p className="text-[0.95rem] leading-relaxed whitespace-pre-wrap">{question}</p>
       <textarea
         aria-label={t.followUpPlaceholder}
+        aria-describedby={noticeId}
         className="min-h-20 w-full resize-y rounded-md border bg-background p-2.5 text-sm"
         maxLength={MAX_LENGTH}
         placeholder={t.followUpPlaceholder}
         value={text}
         onChange={(event) => setText(event.target.value)}
       />
+      <p id={noticeId} className="text-xs text-muted-foreground">
+        {t.aiNotice}
+      </p>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs text-muted-foreground">{t.followUpNote}</p>
         <Button size="sm" disabled={!text.trim() || state === "sending"} onClick={send}>
