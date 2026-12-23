@@ -27,7 +27,7 @@ prompts and documents stay frozen until the v1.0 scores are done.
 | # | Role | Model | Why this model | Status |
 |---|---|---|---|---|
 | 0 | Lead | Claude Opus 5.6 | Planning, checking and joining the work | Active |
-| 1 | Backend engineer | Claude Opus 5.6 | Highest published coding score of the Claude models compared | Corrections after the review |
+| 1 | Backend engineer | Claude Opus 5.6 | Highest published coding score of the Claude models compared | Done (PR #54), scores running |
 | 2 | Portfolio writer | Claude Sonnet 5.6 | Strong at writing, half the token price of Opus | Done (PR #52) |
 | 3 | Security auditor | Claude Opus 5.6 | A missed hole costs the most | Done |
 | 4 | Eval analyst | Claude Sonnet 5.6 | Careful reading and recalculation | Done |
@@ -62,6 +62,10 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
   With a small context, 3,093 tokens became 1,026. The adapter turns this off.
 - **Checked by the lead:** the adapter, the comparison, and that the Gemini path keeps its file names,
   waits and quota handling.
+- **Second round, after agent 7's review** (commits `060f1f3`, `9aea500`, `ac82d58`, `33c0867`): a ticket
+  without an answer now counts as wrong, a stopped local run continues where it stopped, a run cannot
+  replace another model's file, and ticket texts are no longer printed. 519 tests passed. Agent 1 also
+  stopped a real run after two tickets and continued it. The lead read every changed line.
 
 ### 2. Portfolio writer (started 2026-12-23 23:59)
 - **Task:** `docs/case-study.md`, documents brought in line with the code, and the corrections to the
@@ -125,7 +129,7 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
 ### 6. Frontend engineer (started 2026-12-24 00:06)
 - **Task:** tell students, before they send, that their message is processed by Google Gemini; move the
   build tool `shadcn` out of the production packages. Both come from agent 3's audit.
-- **Branch:** `fix/privacy-notice` (commits `8068cdd`, `e622967`).
+- **Branch:** `fix/privacy-notice` (commits `8068cdd`, `e622967`; `797c2ff` by the lead).
 - **How:** the browser test came first and failed in all 8 cases, then passed after the change.
 - **Result:** one sentence in Turkish and English at every box whose text goes to the model. Known
   vulnerabilities in the production packages: 1 critical and 1 moderate before, 0 after, with no version
@@ -133,6 +137,10 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
 - **Checked by the lead:** the code, and each part of the sentence against Google's terms.
 - **Found on the way:** the same terms limit who may use a service built on the free tier (age, region,
   consumer use). That is a decision for the maintainer, not for an agent.
+- **Changed after the maintainer saw it:** the sentence named Google Gemini and quoted its terms, and the
+  maintainer found that unprofessional. All agents, the lead included, had approved it. The lead
+  replaced it with one short line without a vendor name; the README keeps the name and the terms.
+  It also replaces two older texts that said the same thing. All 96 browser tests passed.
 
 ### 7. Code reviewer (started 2026-12-24)
 - **Task:** independent review of agent 1's and agent 6's code by a model from another company.
@@ -145,7 +153,7 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
   - Two model names could share one result file.
   - The eval printed ticket texts in the terminal, also for the locked sets.
 - **Worth noting:** the author and the first reviewer, both Claude models, had missed these. This is the
-  reason for a reviewer from another company. Agent 1 corrects them, with a test for each.
+  reason for a reviewer from another company. Agent 1 corrected them.
 
 ### 8. Fact checker (2026-12-24)
 - **Task:** check the case study and both READMEs against the saved results, the code and the journal,
