@@ -17,6 +17,7 @@ Where to find what. Start with [README.md](../README.md) for the product and
 | [release-notes-v1.0.md](release-notes-v1.0.md) | Draft text of the v1.0 release; scores still to fill | English |
 | [CHANGELOG.md](../CHANGELOG.md) | What changed in each release | English |
 | [dev-notes/journal.md](dev-notes/journal.md) | The engineering journal: every change, its reason and its measured result | English |
+| [dev-notes/ai-team.md](dev-notes/ai-team.md) | Which AI agent worked on what, with which model, and how it was checked | English |
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | Setup, commands, commit conventions | English |
 | [SECURITY.md](../SECURITY.md) | How to report a vulnerability | English |
 | [CLAUDE.md](../CLAUDE.md) | The rules the coding agent works under (ADR 0011) | English |

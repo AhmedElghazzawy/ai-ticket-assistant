@@ -1,0 +1,100 @@
+# The AI team: who worked on what, and how
+
+From the night of 2026-12-23 the maintainer asked for a team of AI agents instead of one assistant.
+This file records every agent: its model, its task, what it delivered, and how the result was checked.
+It is kept by the lead agent and updated as each task ends. Times are Istanbul time.
+
+The app itself is not a team of agents: one fixed pipeline answers a ticket, and plain code decides
+whether it is sent (ADR 0002). The agents below only help to build and check the project.
+
+## How the team works
+
+1. **The maintainer** (Ahmed Elghazzawy) sets the goals and limits, decides every label, and approves
+   every merge, release and run that calls Gemini.
+2. **The lead agent** splits the work, writes one brief per agent, checks the results against the code
+   and the saved files, and opens the pull requests.
+3. **Each agent** gets a written brief: goal, known facts, limits, how to verify, what to report. It
+   does not see the conversation. Agents that change files work in their own git worktree (a separate
+   copy of the project on its own branch), so they cannot overwrite each other.
+4. **A reviewer from another company's model** reads new code before it is offered for merging.
+
+Limits given to every agent: no paid services, never read `.env`, no calls to the project's Gemini API,
+no change to the locked test sets, nothing sent to the live site, no push and no merge. The pipeline,
+prompts and documents stay frozen until the v1.0 scores are done.
+
+## The team
+
+| # | Role | Model | Why this model | Status |
+|---|---|---|---|---|
+| 0 | Lead | Claude Opus 5.6 | Planning, checking and joining the work | Active |
+| 1 | Backend engineer | Claude Opus 5.6 | Highest published coding score of the Claude models compared | Working |
+| 2 | Portfolio writer | Claude Sonnet 5.6 | Strong at writing, half the token price of Opus | Working |
+| 3 | Security auditor | Claude Opus 5.6 | A missed hole costs the most | Done |
+| 4 | Eval analyst | Claude Sonnet 5.6 | Careful reading and recalculation | Done |
+| 5 | Knowledge-base reviewer | Gemini 4 Neon | Best published score for finding facts in very long text | Working |
+| 6 | Frontend engineer | Claude Sonnet 5.6 | Small, well-defined interface change | Working |
+| 7 | Code reviewer | GPT-6 Luna | A different company's model, few false alarms in one published test | Planned |
+| 8 | Fact checker | Claude Haiku 5.5 | Small model for links and numbers | Planned |
+
+The model choices rest on published benchmarks, mostly second-hand. They are a guide, not a proof.
+
+## Task log
+
+### 0. Lead
+- **Did:** chose the roles, wrote the briefs, decided that the code for local models lives in `evals/`
+  (the live app cannot import that layer, and the unfinished locked eval can still be continued), and
+  chose `qwen3.5:9b` as a stronger local model for a 16 GB Mac.
+- **Mistake, corrected:** the first brief said the saved dev pipeline run holds Gemini's labels for all
+  120 tickets. Only 37 rows have them. Agent 4 found it, and agent 1 was corrected while working.
+- **Incident (2026-12-24, 00:08):** the agents' program restarted during work, and git stopped answering.
+  The project folder is on the Desktop, which iCloud syncs; with the disk nearly full, iCloud had moved
+  676 git files off the Mac. The lead's 6.6 GB model download probably helped to trigger it. This log
+  was written from a fresh copy outside iCloud. No committed work was lost.
+
+### 1. Backend engineer (started 2026-12-23 23:59)
+- **Task:** let the classifier eval measure free local models through Ollama, and write a comparison
+  with Gemini. Evaluation only: production does not change.
+- **Branch:** `feat/local-model-eval`. **Result:** pending.
+
+### 2. Portfolio writer (started 2026-12-23 23:59)
+- **Task:** `docs/case-study.md`, documents brought in line with the code, and the corrections to the
+  published numbers found by agent 4.
+- **Branch:** `docs/portfolio-case-study`. **Result:** pending.
+
+### 3. Security auditor (2026-12-23 23:59 to 2026-12-24 00:07)
+- **Task:** read-only audit of the whole app: prompt injection, personal data, staff access, limits,
+  dependencies.
+- **How:** read the code, ran 228 existing tests, and tried suspected problems on the local database
+  with scratch scripts outside the repository. No model calls, nothing sent to the live site.
+- **Result:** 0 critical, 0 high, 2 medium, 8 low. Office isolation, access codes, sessions, and the rule
+  that no AI text reaches urgent escalated tickets were found clean.
+- **Checked by the lead:** both medium findings, in the code and with a small test. Both are real. The
+  low findings are not checked yet.
+- **Details:** published here together with the fixes, because this repository is public.
+
+### 4. Eval analyst (2026-12-23 23:59 to 2026-12-24 00:03)
+- **Task:** recompute every published score from the saved files in `eval/`.
+- **How:** Wilson 95% intervals with the project's own `evals/stats.py`; older versions of the files were
+  read from git history. No eval was run.
+- **Result:** most numbers match. Main corrections:
+  - The dev classifier score of 85.8% in the ROADMAP belongs to an older prompt and older labels. The
+    newest saved run is 98/119 = 82.4% [74.5–88.2%], itself made before the last prompt wording.
+  - "Direct answer" also counts general advice that does not come from a document: 26 of 104 on dev.
+  - Several older numbers are shown without their date.
+- **Weakest point of the evaluation:** nothing measures whether a sent answer is correct, only whether
+  it should have been sent.
+
+### 5. Knowledge-base reviewer (started 2026-12-24 00:03)
+- **Task:** read all university documents and all decision records together; report contradictions,
+  rules that go out of date, and places where the code differs from a decision. Read-only.
+- **Result:** pending.
+
+### 6. Frontend engineer (started 2026-12-24 00:06)
+- **Task:** tell students, before they send, that their message is processed by Google Gemini; move the
+  build tool `shadcn` out of the production packages. Both come from agent 3's audit.
+- **Branch:** `fix/privacy-notice`. **Result:** pending.
+
+## Before the team
+Until 2026-12-23 one assistant at a time worked with the maintainer, mostly Claude Code with Claude
+Opus 5.5. Most commits name it in a `Co-Authored-By` line. What was done and why is in
+[journal.md](journal.md), and the rules the assistant works under are in ADR 0011.
