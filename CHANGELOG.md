@@ -32,6 +32,7 @@ Every individual change, with its reason and measured result, is in the engineer
   although another model could answer (seen 12 times in the 2026-11-17 dev eval).
 
 ### Changed
+- **Dependencies:** google-genai 2.32, FastAPI 0.157 and pydantic 2.14.
 - **README:** a one-line pitch, a "Design decisions" table (why no LangChain, plain-code decisions,
   code-checked citations, pgvector, locked sets, the model chain), results dated by the system version
   they measured, and a coverage badge fed by CI (no third-party service).

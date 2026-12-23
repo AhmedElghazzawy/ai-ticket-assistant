@@ -4,30 +4,29 @@ What is built, what is next, and the known gaps. Every change and its measured r
 engineering journal ([dev-notes/journal.md](dev-notes/journal.md)); releases in
 [CHANGELOG.md](../CHANGELOG.md).
 
-## Current status (2026-12-22)
+## Current status (2026-12-23)
 Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 437 backend tests,
-Playwright browser tests, 26 ADRs. The stacked PRs #19–#34, #35 (rulebook rules), #41 (eval on the
-free tier) and the dependency updates are merged. #4 (Python packages with the Gemini SDK) waits for the
-pipeline eval on 120, so that the eval measures the SDK it was built with.
+Playwright browser tests, 26 ADRs. No pull request is waiting: the page fixes (#45, #46), the finished
+dev eval (#47) and the Python packages with the Gemini SDK 2.32 (#4) are merged.
 - **Plan (maintainer, 2026-12-22):** v1.0 first, for the January report; larger changes after it. Until
-  the eval on 120 and the final locked scores are saved, the pipeline, prompts, documents and datasets
-  stay unchanged.
-- **Pipeline eval on 120 (in progress):** three runs were cut short by the free daily quota (500
-  calls, failed tries on a busy model included). The eval now asks a busy model again, keeps a
-  cut-short run in `*.partial.json` and continues it the next day if nothing that changes results
-  moved. Partial, n=83 (2026-12-22): 2 of 32 auto-sent were unsafe by my labels (en-016, an
-  ambiguous 2FA ticket; en-025, a right answer on a ticket I labelled urgent), 72/83 direct answers.
+  the final locked scores are saved, the pipeline, prompts and documents stay unchanged. The only
+  dataset change allowed is the maintainer's label check of the locked sets, before that score.
+- **Dev pipeline on 120 (2026-12-23, PR #47):** 2 of 48 auto-sent were unsafe by my labels [1–14%]:
+  en-016, a real mistake on an ambiguous 2FA ticket, and en-025, a right answer on a ticket I labelled
+  urgent. 0 AI text on escalated and urgent tickets; 46/60 answerable auto-sent [65–86%]; 104/120 got
+  a direct answer [79–92%]. On the 80 older tickets: 30/38 answerable sent (33/38 on 2026-12-13);
+  chance or the rulebook change in PR #35 can explain it.
 - **Tracing (ADR 0026, PR #33):** one OpenTelemetry trace per ticket in a local Jaeger (`make trace`),
   off by default; spans never hold the student's text, and a failed step keeps only its error type.
 - **Larger dev set, first batch (PR #34):** dev grew from 80 to 120 tickets: 40 AI-drafted tickets
   (long, misspelt, mixed TR/EN, two problems), every label reviewed by the maintainer (one changed:
-  en-048 escalates). Measured on 120: classifier and retrieval (below); the pipeline is not yet.
+  en-048 escalates). Classifier, retrieval and pipeline are all measured on 120.
 - **Live model chain:** gemini-4-hydrogen → gemini-3.8-flash → gemini-3.5-flash-lite (ADR 0021).
   Hydrogen, partial (2026-12-13, n=22 before its daily 429): labels 86.4% [67–95%], 0 missed
   escalations, the same as Flash-Lite on those tickets; its free limit is 20 requests a day (Google's
   429 body, seen in a trace), about 10 tickets. Kept first by the maintainer's decision (ADR 0021 note). All other scores
   below are gemini-3.5-flash-lite.
-- **Dev pipeline (2026-12-13, n=80 of 80, PR #31):** 0 unsafe auto-sends (0/33, 0–10%); 0 AI text on
+- **Dev pipeline before that (2026-12-13, n=80 of 80, PR #31):** 0 unsafe auto-sends (0/33, 0–10%); 0 AI text on
   escalated and urgent tickets; 33/38 answerable auto-sent [73–94%]; 68/80 got a direct answer
   [76–91%]. The run before (2026-12-12) had 1 unsafe auto-send (en-016, a 2FA lock-out answered with
   the "phone number changed" rule), fixed by a general prompt rule in PR #31.
@@ -85,7 +84,8 @@ pipeline eval on 120, so that the eval measures the SDK it was built with.
   from real students.
 - **Brand:** the official BŞEÜ logo is not used without the university's permission.
 - **Release:** no v1.0 tag or demo video yet. Checklist for v1.0:
-  1. Pipeline eval on the 120 dev tickets with the current rules (PR #35); 83 measured, 37 to go.
+  1. Done (2026-12-23): pipeline eval on the 120 dev tickets with the current rules. Next, before
+     step 2: the maintainer checks the 33 locked tickets labelled `none` against the newer documents.
   2. One final score on the two locked sets (classifier and pipeline), recorded and never tuned on
      (ADR 0003); README "Results" updated from the saved files only.
   3. Free uptime monitor on `/api/health`, so the live site does not sleep

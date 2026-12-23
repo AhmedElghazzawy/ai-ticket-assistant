@@ -51,7 +51,9 @@ are small, so the intervals are wide.
 | All three labels correct | TO FILL | TO FILL |
 | Right document in the top 3 | TO FILL | TO FILL |
 
-Development set, 120 tickets (optimistic, because the prompts were written on it): TO FILL.
+Development set, 120 tickets (optimistic, because the prompts were written on it): 2 of 48 automatic
+replies were unsafe [1–14%], one a real mistake and one a right answer on an urgent ticket; 46 of 60
+answerable tickets were answered automatically [65–86%]; 104 of 120 students got a direct answer [79–92%].
 
 ## Known limits
 - The tickets are synthetic and labelled by one person. No real student messages were used.
