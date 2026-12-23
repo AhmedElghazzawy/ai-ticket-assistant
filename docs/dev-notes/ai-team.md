@@ -66,6 +66,10 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
   without an answer now counts as wrong, a stopped local run continues where it stopped, a run cannot
   replace another model's file, and ticket texts are no longer printed. 519 tests passed. Agent 1 also
   stopped a real run after two tickets and continued it. The lead read every changed line.
+- **First score (2026-12-24, one run on the 120 dev tickets):** `llama3.2` got all three labels right on
+  19/120 = 15.8% [10–23%] and missed 20 of 35 escalations, at about 2 seconds per ticket. Gemini missed
+  0 of 35 on the same tickets and prompt, but the prompt was improved while testing Gemini on them.
+  `qwen3:4b` is not measured yet: it needs about 4 hours on wall power.
 
 ### 2. Portfolio writer (started 2026-12-23 23:59)
 - **Task:** `docs/case-study.md`, documents brought in line with the code, and the corrections to the
@@ -141,6 +145,21 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
   maintainer found that unprofessional. All agents, the lead included, had approved it. The lead
   replaced it with one short line without a vendor name; the README keeps the name and the terms.
   It also replaces two older texts that said the same thing. All 96 browser tests passed.
+- **Second task, asked by the maintainer:** "is this the best front end this project can have?" Read-only,
+  judged from screenshots of the student and staff pages with invented data. **Answer:** 8 out of 10; small fixes,
+  no redesign. Waiting for the maintainer's decision, all before v1.0:
+  1. On a phone the page scrolls to the end of an answer, not its start (`chat-page.tsx:29`).
+  2. A forwarded student is not told that the reply appears under "My tickets" in the same browser
+     (`i18n.ts:31`, `:299`).
+  3. Staff read "delivery to the student is not built yet" (`i18n.ts:206`, `:470`), which is out of date.
+  4. "Escalation" in Turkish texts, and English number formats in Turkish (`i18n.ts:84`, `:149`, `:203`;
+     `insights-page.tsx:30`).
+  5. Two texts without a separator (`live-example.tsx:79`) and a cut-off office name (`ticket-page.tsx:315`).
+  6. The start page shows 1 unsafe reply of 17, but not the 2 of 8 on the other locked set. The README does.
+
+  After v1.0: on a phone, staff scroll far to reach the reply box, and the queue hides the ticket's age.
+  Not checked: a real phone, a screen reader.
+- **Checked by the lead:** these points in the code, and some of the screenshots.
 
 ### 7. Code reviewer (started 2026-12-24)
 - **Task:** independent review of agent 1's and agent 6's code by a model from another company.
