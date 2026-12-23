@@ -7,6 +7,10 @@ Every individual change, with its reason and measured result, is in the engineer
 ## [Unreleased]
 
 ### Fixed
+- **Pages:** the header title is no longer cut off on phones; the staff statistics can be opened on
+  phones and tablets; `/staff` shows "Loading" instead of a blank page and no longer asks a refused
+  login check twice. The start page counts wrong automatic answers among the 15 sent, not among all 40
+  tickets, and a browser test compares its numbers with the saved results.
 - **Rulebook (also the classifier's prompt):** escalating a ticket no longer raises its priority
   (priority follows only the deadline table), and a scholarship or part-time pay that is overdue
   escalates even when the student only asks whom to contact; asking about a refund does not.

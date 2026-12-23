@@ -2156,3 +2156,11 @@ No model calls; documents only.
 - **`docs/uptime-monitor.md`:** the steps for a free external monitor. The live site's first request took 24 s today, after it had gone to sleep.
 - **`docs/demo-video.md`:** rehearse the two live answers first, and do not record on an eval day (same daily quota).
 - **`docs/README.md`:** the ADR range (0026) and links to the two guides.
+
+## Start page and staff page: four problems found on the live site (2026-12-22, night)
+Branch `fix/home-page-results`. No model calls. Only the frontend and documents changed, so the cut-short pipeline eval can still be continued. Browser tests first (`frontend/e2e/layout.spec.ts`), seen failing for the right reason, then the fixes.
+- **A number that looked too good:** the start page said "0/40" wrong automatic answers. Only 15 of the 40 realistic tickets were answered automatically, so the honest figure is 0/15 [0–20%], not 0/40 [0–9%]. Fixed on the page and in both READMEs. A test now compares the page with the files in `eval/`: after the final locked run it fails until `showcase.ts` is updated, on purpose.
+- **Header on phones:** at 375 px the buttons left about 70 px for "Öğrenci Yardım Masası", which broke into three lines and was cut off. Phones now show a short title, and under 360 px only the tile. Tested at 320, 360, 375 and 412 px in both languages.
+- **Statistics on phones and tablets:** the only link was in the sidebar, which is hidden below 1024 px. The top bar now has it too.
+- **Blank `/staff`:** the login check was asked twice for a visitor who is not logged in (401, a pause, 401 again), with nothing on the screen. A refusal from the API is no longer asked again (a dropped connection still is), and a "Loading" text appears after 0.3 s.
+- **Demo script:** the scene 2 question is a shorter version of tr-045, one of the 37 tickets not measured yet; the script now says so and names a backup.
