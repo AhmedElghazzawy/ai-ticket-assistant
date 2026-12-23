@@ -5,6 +5,7 @@ Where to find what. Start with [README.md](../README.md) for the product and
 
 | Document | What it answers | Language |
 |---|---|---|
+| [case-study.md](case-study.md) | The problem, the design, one failure and the limits, in a few minutes | English |
 | [ARCHITECTURE.md](../ARCHITECTURE.md) | How it is built: context, layers, use cases, flows, data model, security, invariants | English |
 | [decisions/](decisions/) | Why each major choice was made (ADRs 0001-0026) | Turkish |
 | [PROJECT_BRIEF.md](PROJECT_BRIEF.md) | What the system does: labels, offices, routing, auto-send rule, data rules | English |

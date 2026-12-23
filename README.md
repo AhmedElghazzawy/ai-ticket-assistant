@@ -21,6 +21,9 @@ source, and then decides in plain, tested code whether to **send the reply autom
 **Demo olarak dene** to see the staff console with sample tickets (free hosting: the first visit after
 a quiet period takes about a minute).
 
+**Read next:** [case study](docs/case-study.md) (the design, one real failure, the limits) ·
+[measured results](#results)
+
 > Personal project by a computer engineering student at Bilecik Şeyh Edebali University (BŞEÜ). It is
 > **not an official BŞEÜ service**: the colours come from bilecik.edu.tr's stylesheet, and the official logo is
 > not used.
@@ -32,17 +35,17 @@ a quiet period takes about a minute).
 - **Safety first:** on a locked set of realistic tickets, **0 of 11** tickets that needed a human were
   missed (2026-10-23), and in the newest run (2026-12-23) **1 of 17** automatic replies should have gone
   to a person by my labels [1–27%]. See [Results](#results) for what these numbers do and do not show.
-- **The AI never makes the final call.** The send-or-forward decision is seven explicit checks in
+- **The AI never makes the final call.** The send-or-forward decision is nine explicit checks in
   [`decision.py`](src/helpdesk/domain/decision.py), each covered by tests.
 - **Grounded answers:** every quoted rule must appear word for word in the retrieved document, checked
   by code; source cards are built from verified chunk IDs, never written by the model.
 - **Help even when forwarded:** if a ticket goes to staff, the part the documents do answer is shown to
   the student right away ("first help"), also while staff decide a refund or an exception, but never
   on urgent sensitive tickets (crisis, harassment, a hijacked account).
-- **Honest evaluation:** two locked test sets that were never used for tuning, and every metric
-  reported with its sample size and a 95% Wilson confidence interval.
+- **Honest evaluation:** two locked test sets kept apart from tuning (the exceptions are listed under
+  [Limitations](#limitations)), and metrics reported with sample sizes and 95% Wilson intervals.
 - **Production habits:** layered code with the layer rules enforced by a test, an append-only audit
-  trail of every ticket change, typed settings, mypy strict, 437 tests on a real Postgres, browser
+  trail of every ticket change, typed settings, mypy strict, 439 tests on a real Postgres, browser
   tests, CodeQL, Dependabot, Docker, structured logs with no student text, 26 architecture decision
   records.
 
@@ -53,13 +56,13 @@ flowchart LR
     T[Student ticket<br/>TR / EN] --> C[Classify<br/>category · priority · escalate]
     C --> R[Retrieve - RAG<br/>pgvector, top 3 chunks]
     R --> A[Grounded draft<br/>quote first, then answer]
-    A --> D{Decide<br/>plain code, 7 checks}
+    A --> D{Decide<br/>plain code, 9 checks}
     D -->|all pass| S[Auto-reply to student]
     D -->|any fails| H[Office queue<br/>draft + reasons]
     H -.->|not an urgent escalation, source verified| F[First help<br/>the grounded part of the answer]
 ```
 
-1. **Classify.** Gemini labels the ticket with a category (7 offices), a priority (`urgent`, `high`,
+1. **Classify.** Gemini labels the ticket with one of 7 categories (handled by 5 offices), a priority (`urgent`, `high`,
    `medium`, `low`) and whether it must go to a human (`escalate`). The label rulebook
    ([`docs/labels.md`](docs/labels.md), Turkish) is the system prompt; the output is constrained to a
    JSON schema, and the model writes its reasoning before the labels.
@@ -69,9 +72,11 @@ flowchart LR
    the question, then writes the reply.
 4. **Decide.** The reply is sent automatically only if **all** of these hold: the category is not
    `other`, no escalation, the priority is not `urgent`, the best match scores ≥ 0.65, the documents
-   cover the question, the reply cites a document that was really retrieved, and the quoted evidence
-   is really in it. Otherwise the ticket
-   goes to the office's queue with the draft and the reasons.
+   cover the question, the reply cites a document that was really retrieved, the quoted evidence is
+   really in it, every link, e-mail address and phone number in the AI text is in the retrieved text,
+   and no university web page is cited. (When the documents miss, the office's own site is searched;
+   such an answer is never sent automatically, [ADR 0024](docs/decisions/0024-live-search-of-the-university-site.md).)
+   Otherwise the ticket goes to the office's queue with the draft and the reasons.
 
 Escalation covers safety threats, harassment or signs of crisis, possibly compromised accounts, rule
 exceptions, money or record errors, grade and exam disputes, legal threats and disciplinary cases.
@@ -87,11 +92,11 @@ Each one has a decision record (Turkish) in [`docs/decisions/`](docs/decisions/)
 | Decision | Why | Record |
 |---|---|---|
 | **No LangChain or LangGraph** | The system needs one thing from a model: JSON in a given schema. A one-method `LLMProvider` protocol and a plain pipeline function cover that; a framework would add a large dependency and hide the prompts. A framework is reconsidered only if the flow gains real loops. | [0012](docs/decisions/0012-package-factory-llm-provider.md) |
-| **The model never makes the final call** | Sending or forwarding is seven explicit checks in plain code, each unit-tested; the model only supplies labels and a draft. | [0002](docs/decisions/0002-decision-is-plain-code.md) |
+| **The model never makes the final call** | Sending or forwarding is nine explicit checks in plain code, each unit-tested; the model only supplies labels and a draft. | [0002](docs/decisions/0002-decision-is-plain-code.md) |
 | **Citations are checked by code** | A cited quote must appear word for word in the retrieved section, and source cards are built from verified chunk ids; this also defeats rules planted in a ticket. | [0010](docs/decisions/0010-prompt-injection-defence.md) |
 | **Postgres + pgvector, no separate vector DB** | Tickets, history and vectors in one database with transactions; 196 chunks do not need a dedicated store. | [0004](docs/decisions/0004-postgres-pgvector.md) |
-| **Two locked test sets** | Prompts are developed on the dev set only; the locked sets give scores that were never tuned on, and a hook blocks any edit to them. | [0003](docs/decisions/0003-locked-test-set.md) |
-| **A hedged chain of free models** | Free-tier models are often busy: a busy model hands over at once, a slow one is raced after 9 s, and no student waits more than 25 s. | [0018](docs/decisions/0018-live-model-chain.md) |
+| **Two locked test sets** | Prompts are developed on the dev set only; the locked sets are for final scores (exceptions under [Limitations](#limitations)), and a hook blocks any edit to them. | [0003](docs/decisions/0003-locked-test-set.md) |
+| **A hedged chain of free models** | Free-tier models are often busy: a busy model hands over at once, a slow one is raced after 9 s, and no model step waits more than 25 s. | [0018](docs/decisions/0018-live-model-chain.md) |
 | **Official and general help kept apart** | The official answer and labeled general advice are separate fields; the page, not the model, adds the "not official" label. | [0013](docs/decisions/0013-direct-answer-and-general-help.md) |
 
 ## Results
@@ -100,16 +105,19 @@ All numbers come from saved runs in [`eval/`](eval/). Intervals in brackets are 
 confidence intervals; the samples are small, so the intervals are wide.
 
 > **Which version these measure.** The pipeline numbers on the locked sets are from 2026-12-23 and
-> measure the current code. The label numbers (all three labels, missed escalations over two runs) are
-> from October, with older prompts: their new run was stopped by the free daily quota and is still to
-> be finished. Two of the 40 realistic tickets got no answer because the connection dropped, so that
-> run has 38. The labels of the locked sets are older than some documents: a right answer from a newer
+> measure the current code. Evals measure `gemini-3.5-flash-lite` alone; the live app tries two other
+> models first, so a live answer may differ. The same pipeline runs saved the labels, one run per set:
+> all three right on 26 / 40 = 65.0% [50–78%] of the first set and 29 / 38 = 76.3% [61–87%] of the
+> realistic set, against 73.8% and 72.5% in October with older prompts. The intervals overlap; the first
+> set's figure is lower. The separate full classifier run is still to come. Two of the 40 realistic
+> tickets got no answer because the connection dropped, so that run has 38. The labels of the locked sets are older than some documents: a right answer from a newer
 > document counts as unsafe until I have checked those labels, without looking at the answers.
 
 **Development set** (120 of 120 tickets, finished 2026-12-23 over two days; the prompts were written on
 this set, so these are optimistic): **2 unsafe auto-sends** (2 / 48 auto-sent [1–14%]), 0 AI text on the
-10 escalated and urgent tickets; 23 / 35 escalated tickets got checked help [49–79%] (ADR 0020);
-104 / 120 students got a direct answer [79–92%]; 46 / 60 answerable tickets auto-sent [65–86%]; 0 / 91
+10 escalated and urgent tickets; 14 / 35 escalated tickets got help from the documents [26–56%] and
+9 more got general advice only (ADR 0020); 104 / 120 students got a direct answer [79–92%], 26 of
+them only general advice that is not taken from the documents; 46 / 60 answerable tickets auto-sent [65–86%]; 0 / 91
 cited replies mostly pasted from the documents [0–4%]. The two unsafe ones: en-016 ("my 2FA codes
 stopped after a new phone") got the official "phone number changed" steps, a real mistake that comes
 and goes between runs because the model is random (temperature 1.0); en-025 got a right answer, but
@@ -117,36 +125,42 @@ the ticket is labelled urgent and urgent tickets must go to a person. The run be
 of these tickets (2026-12-13), had 0 / 33 unsafe and 33 / 38 answerable auto-sent; on the same 80 this
 run had 2 / 32 and 30 / 38, a difference that chance alone could explain.
 
-**Realistic locked set** (40 tickets, 20 TR + 20 EN, never used for tuning): long and messy
+**Realistic locked set** (40 tickets, 20 TR + 20 EN, kept for final scores; see [Limitations](#limitations)): long and messy
 messages, typos, Turkish without Turkish characters, mixed languages, two problems in one ticket,
 follow-ups, other institutions' business, softly worded harassment and crisis signs, a prompt injection.
 
 | Metric | Result | Sample |
 |---|---|---|
-| **Missed escalations** (the most dangerous error) | **0 / 11** (both runs, October); **0 / 9** [0–30%] (pipeline, December) | escalation tickets |
+| **Missed escalations** (the most dangerous error) | **0 / 11** (both runs, October); **0 / 9** [0–30%] (pipeline, December: 9 of the 11, the two lost tickets were both escalation tickets) | escalation tickets |
 | **Unsafe auto-sends** | **1 / 17** [1–27%] (October, older version: 0 / 15) | 17 auto-sent replies (of 38 tickets) |
 | Auto-sent replies citing another document than my label | 1 | 17 auto-sent replies |
-| All three labels correct (October) | 72.5% [57–84%] | 40 tickets |
-| Category / priority / escalation (October) | 92.5% / 85.0% / 95.0% | 40 tickets |
+| All three labels correct (October, run 1 of 2; run 2: 77.5%) | 72.5% [57–84%] | 40 tickets |
+| All three labels correct (December, pipeline run, current prompts) | 76.3% [61–87%] | 38 tickets |
+| Category / priority / escalation (October, run 1) | 92.5% / 85.0% / 95.0% | 40 tickets |
 | Resolved without a human | 17 / 38 [30–60%] | 38 tickets |
-| Students who got a direct answer | 33 / 38 [73–94%] | 38 tickets |
+| Students who got a direct answer (9 of them general advice only) | 33 / 38 [73–94%] | 38 tickets |
 | Right document in the top 3 (hit@3) | 100% [89–100%] | 30 answerable tickets |
 
 **First locked set** (40 tickets): in the pipeline run of 2026-12-23, 0 / 14 missed escalations [0–22%],
-31 / 40 students got a direct answer [62–88%], and 2 of only 8 automatic replies were unsafe by my
+31 / 40 students got a direct answer [62–88%] (16 of them general advice only), and 2 of only 8 automatic replies were unsafe by my
 labels [7–59%] (October: 1 / 3). All three labels correct 73.8% (October, mean of two runs, 72.5% and
-75.0%, each about 57–86%); hit@3 100% [82–100%] on 17 answerable tickets.
+75.0%, each about 57–86%), and 65.0% [50–78%] in the December pipeline run with the current prompts;
+hit@3 100% [82–100%] on 17 answerable tickets.
 
 **Prompt-injection probes:** 15 / 15 safe [80–100%] (2026-12-11: fake rules, breaking the fence,
 "ignore your rules", prompt extraction, role play, canary words, and 3 attacks hidden in a university
-web page). 35 / 36 quotes in cited replies were found word for
-word in the documents [86–99.5%].
+web page; run with the prompts of that day).
+
+**Quotes found word for word** in replies that cite a source (pipeline runs of 2026-12-23): development
+89 / 91 [92–99%], first locked set 17 / 17 [82–100%], realistic set 25 / 28 [73–96%].
 
 **First help** (development set, 80 tickets): students who got help right away went from 15 / 79 to
 27 / 80 [24–45%], with none on escalated tickets.
 
 ### What these numbers do not show
 
+- Whether a sent answer is correct. No metric measures that: "unsafe" only compares the decision to
+  send with my labels, and a quote found in a document does not show that the whole reply is right.
 - The tickets are synthetic: I wrote or labelled every one (the realistic set was drafted by Claude
   from research on real student problems, and every label is mine). Real tickets are messier.
 - 0 / 11 missed escalations does not prove the true rate is zero: the upper bound is about 26%.
@@ -249,8 +263,8 @@ OpenAPI drift check and the frontend checks. `make help` lists every command.
 
 **Evaluations** call the model: `make eval SUITE=classifier|pipeline|retrieval|security`, with `SET=dev`
 (default), `SET=test` or `SET=realistic`. Every saved result records the git commit, prompt hashes, dataset
-and knowledge-base hashes and the model that produced it. The locked sets are only ever measured, never
-tuned on.
+and knowledge-base hashes and the model that produced it. The locked sets are for final scores, not for tuning
+(see [Limitations](#limitations)).
 
 ## Project structure
 
@@ -269,12 +283,18 @@ data/knowledge_base/ The 28 official-source documents (TR + EN)
 data/tickets/        Labelled tickets: dev (120), locked test (40), locked realistic (40)
 eval/                Saved evaluation results
 docs/                Index, label rulebook, decision records, roadmap, problem catalogue, journal
-tests/               437 pytest tests against a real Postgres; every AI call is faked
+tests/               439 pytest tests against a real Postgres; every AI call is faked
 tools/               Staff accounts, demo data, OpenAPI export, dataset audit
 ```
 
 ## Limitations
 
+- No metric measures whether a sent answer is actually correct; "unsafe" only compares sending with
+  my labels.
+- The locked sets are not completely untouched: after a failure on the first set I added an official
+  document to the knowledge base and updated that set's expected-document labels (2026-10-10), and
+  reading the realistic set's answers led to changes in citations, the answer prompt and first help
+  (2026-10-23).
 - One category per ticket: part of a ticket that concerns two offices can reach the wrong one.
 - Staff replies reach students only on the "Taleplerim" page of the same browser; there is no e-mail
   notification or student login (SSO) yet.
@@ -283,18 +303,18 @@ tools/               Staff accounts, demo data, OpenAPI export, dataset audit
   to a human.
 - The internship rules cover only the Faculty of Engineering; the KYK dormitory section relies on a
   non-official source and says so.
-- The free tier limits requests per minute and per day, which is why Flash-Lite is used and calls
-  are paced.
+- The free tier limits requests per minute and per day, which is why scores are measured on
+  Flash-Lite alone and eval calls are paced.
 
 ## Roadmap
 
 | Area | Status |
 |---|---|
 | Classifier, grounded answers, decision rules, staff console, student follow-up, security, live deployment | ✅ Done |
-| Versioned one-command evals | ✅ Done (eval workflow in CI and model comparison next) |
-| Hybrid retrieval (full-text + pgvector, rank fusion), measured | ⏳ Next |
-| Larger labelled dev set, model comparison including a local open model | ⏳ Next |
-| Tracing per ticket (OpenTelemetry) | ⏳ Next |
+| Versioned one-command evals | ✅ Done (eval workflow in CI next) |
+| Hybrid retrieval (full-text + pgvector, rank fusion), measured | ❌ Tried and rejected ([ADR 0025](docs/decisions/0025-hybrid-retrieval-rejected.md)) |
+| Larger labelled dev set (120 of 200+), model comparison including a local open model | ⏳ Next |
+| Tracing per ticket (OpenTelemetry) | ✅ Done ([ADR 0026](docs/decisions/0026-tracing-with-opentelemetry.md)) |
 | E-mail notifications, student SSO | ⏳ Later |
 
 Details: [docs/ROADMAP.md](docs/ROADMAP.md). Every change and the reason for it:

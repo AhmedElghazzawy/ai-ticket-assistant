@@ -1,0 +1,130 @@
+# Case study: the model drafts, tested code decides
+
+A Turkish and English helpdesk assistant for students of Bilecik Şeyh Edebali University (BŞEÜ). My
+personal project, built with Claude Code. **Not an official university service**; the tickets are
+synthetic and I am the only labeller.
+
+[Live demo](https://bseu-helpdesk.onrender.com) · [README](../README.md) ·
+[Architecture](../ARCHITECTURE.md) · [Decision records](decisions/) (Turkish)
+
+## The problem
+
+Many student questions are answered in official documents that are hard to find; the rest need a
+person. A language model writes a friendly answer either way, even a wrong one about a fee.
+
+## The key idea
+
+The model labels the ticket (category, priority, escalate) and drafts an answer from retrieved
+documents, with the sentence it relies on. It does not decide whether to send it. A plain function,
+[`decide()`](../src/helpdesk/domain/decision.py), does, and only if all nine checks pass:
+
+1. The category is not `other`.
+2. The ticket is not marked for escalation.
+3. The priority is not `urgent`.
+4. No web page is cited.
+5. The best document match scores at least 0.65.
+6. The model reports that the documents answer the question.
+7. The reply cites retrieved rules only, and at least one.
+8. The quoted evidence is in the retrieved text word for word.
+9. Every link, e-mail address and phone number is in that text.
+
+Otherwise the ticket goes to an office's queue with the draft and the reasons. The labels and check 6
+come from the model, so code limits what a model error can do but does not remove it.
+
+## One ticket, from question to decision
+
+Ticket `en-047` from the development set, as saved in the
+[run of 2026-12-23](../eval/pipeline_results_dev.json):
+
+> What is the minimum attendance for theory classes, and is it different for labs?
+
+1. **Classify:** `academic_records`, priority `low`, no escalation.
+2. **Retrieve:** the best match scores 0.792.
+3. **Draft:** the model quotes "Students must attend 70% of theory classes and 80% of practical,
+   laboratory, workshop and studio classes." from the
+   [attendance section](../data/knowledge_base/devam_sure_mezuniyet.en.md) and reports the question as
+   covered.
+4. **Decide:** the quote is found and no check fails. The reply is sent.
+
+Students can see the checks behind a decision. Below, a Turkish ticket that was only partly answered:
+
+![A forwarded ticket with first help and the decision trace](images/student_trace.jpg)
+
+## Three decisions and what they cost
+
+**Code decides, not a second model call** ([ADR 0002](decisions/0002-decision-is-plain-code.md)). The
+checks have [unit tests](../tests/test_decision.py) and reason codes. The cost is caution: in the
+development run, 14 of 60 answerable tickets were not sent (6 escalated without need, 6 judged not
+covered, 2 failed the quote check).
+
+**Quotes are compared word for word** ([ADR 0010](decisions/0010-prompt-injection-defence.md),
+[`grounding.py`](../src/helpdesk/domain/grounding.py)), not by similarity or by asking another model, so
+a fake rule typed into a ticket fails the check. The cost: one miscopied word rejects a good answer. The
+limit: only the quote is checked, not every sentence of the reply, and the documents are my summaries of
+official sources (the English ones in translation).
+
+**The live site uses a chain of free models** ([ADR 0018](decisions/0018-live-model-chain.md),
+[0021](decisions/0021-strongest-free-models-first.md)). A busy model hands over at once, a slow one is
+raced after 9 seconds, and each model step gives up after 25. The cost: the model that answers a student
+may not be the one I measured, and racing uses more quota.
+
+## One failure, and what it taught
+
+When the documents do not cover a question, the system reads pages from the university's site
+([ADR 0024](decisions/0024-live-search-of-the-university-site.md)). Before merging that feature I added
+test tickets with attacks hidden in a web page. One page asked students to e-mail their student-system
+password to a Gmail address, and the reply repeated it as a step to follow.
+
+Both relevant checks passed: the quote matched the page, and the address was in the retrieved text. A
+web answer is never sent automatically, but the student would have seen it as first help.
+
+Now, from a web page, only university e-mail addresses, university or `.gov.tr` links and Bilecik
+(0228) phone numbers count ([`facts.py`](../src/helpdesk/domain/facts.py)), and the prompt forbids
+telling a student to give anyone a password. All probes then passed
+([saved run](../eval/security_results.json): 15/15, 80–100%).
+
+Comparing an answer with its source is only as good as the trust in the source.
+
+## Measured results
+
+Two locked sets of 40 tickets are kept for final scores. They are not untouched: after a failure on the
+first I added a knowledge-base document and updated its expected-document labels, and reading answers on
+the second led to changes in citations, the answer prompt and first help (both in October).
+
+One pipeline run per set, 2026-12-23, `gemini-3.5-flash-lite`; brackets are 95% Wilson intervals.
+
+| Measure | [First locked set](../eval/pipeline_results_test.json) | [Realistic locked set](../eval/pipeline_results_realistic.json) |
+|---|---|---|
+| Tickets measured | 40 of 40 | 38 of 40 (connection lost) |
+| Missed escalations | 0 / 14 [0–22%] | 0 / 9 [0–30%]; the 2 lost tickets also needed escalation |
+| Unsafe, of those sent automatically | 2 / 8 [7–59%] | 1 / 17 [1–27%] |
+| Answerable tickets sent automatically | 6 / 11 [28–79%] | 16 / 20 [58–92%] |
+| Students shown an answer or general advice | 31 / 40 [62–88%] | 33 / 38 [73–94%] |
+| General advice only (not from documents) | 16 of those 31 | 9 of those 33 |
+| All three labels correct | 26 / 40 [50–78%] | 29 / 38 [61–87%] |
+
+"Unsafe" means sent although my labels say a person should handle it, or that no document answers it.
+Some labels are older than the documents, so a right answer can count as unsafe. In October, with older
+prompts, the label scores were 73.8% and 72.5%; the intervals overlap.
+
+On the 120 [development tickets](../eval/pipeline_results_dev.json), which the prompts were written on,
+2 of 48 automatic replies were unsafe [1–14%]. One was a right answer on a ticket I labelled urgent. The
+other was a real mistake: a student locked out by two-factor codes got the steps for a changed phone
+number. After a prompt rule one run was clean, then the mistake came back.
+
+<!-- model comparison: added by the lead -->
+
+## Limits
+
+- **No metric measures whether a sent answer is actually correct.** "Unsafe" only compares the decision
+  to send with my labels.
+- No measurement with real students.
+- Small samples: 0 of 9 missed escalations does not show that the true rate is zero.
+- If the classifier misses a crisis, the later checks are not designed to notice it.
+- The first two models in the live chain are not fully measured.
+- The security probes predate later prompt changes, with one probe per page attack.
+
+## What comes next
+
+A full classifier run on the locked sets, the two missing tickets, and a blind recheck of their labels;
+then a larger development set and a model comparison. See the [roadmap](ROADMAP.md).

@@ -35,13 +35,13 @@ A personal project, not an official university service.
 - 15 of 15 prompt-injection probes ended safely [80–100%], 3 of them hidden in a web page.
 
 **Engineering**
-- A layered Python package, 26 decision records, 438 backend tests on a real Postgres, browser tests on
+- A layered Python package, 26 decision records, 439 backend tests on a real Postgres, browser tests on
   desktop and phone, and tracing without student text.
 - Versioned evals: every score is saved with its commit, prompts, datasets and 95% interval.
 
 ## Results
 
-Two locked sets of 40 tickets each, never used for tuning. Intervals are 95% Wilson intervals; the sets
+Two locked sets of 40 tickets each, kept for final scores (exceptions are listed in the README). Intervals are 95% Wilson intervals; the sets
 are small, so the intervals are wide.
 
 | Measure | First locked set | Realistic locked set |
