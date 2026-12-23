@@ -34,7 +34,7 @@ prompts and documents stay frozen until the v1.0 scores are done.
 | 5 | Knowledge-base reviewer | Gemini 4 Neon | Best published score for finding facts in very long text | Done |
 | 6 | Frontend engineer | Claude Sonnet 5.6 | Small, well-defined interface change | Done (PR #53) |
 | 7 | Code reviewer | GPT-6 Luna | A different company's model, few false alarms in one published test | Working |
-| 8 | Fact checker | Claude Haiku 5.5 | Small model for links and numbers | Working |
+| 8 | Fact checker | Claude Haiku 5.5 | Small model for links and numbers | Done |
 
 The model choices rest on published benchmarks, mostly second-hand. They are a guide, not a proof.
 
@@ -139,10 +139,14 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
   Read-only.
 - **Result:** pending.
 
-### 8. Fact checker (started 2026-12-24)
+### 8. Fact checker (2026-12-24)
 - **Task:** check the case study and both READMEs against the saved results, the code and the journal,
   without having written them. Read-only.
-- **Result:** pending.
+- **Result:** about 170 statements checked. The English and Turkish README agree in every number, and all
+  19 links of the case study work. Three imprecise sentences were real and are corrected in PR #52.
+- **One finding was wrong:** it reported that the label scores 65.0% and 76.3% have no source. The lead
+  recomputed both from the saved labels (26/40 and 29/38), and they are right. The text did not say how
+  they were computed; now it does.
 
 ## Before the team
 Until 2026-12-23 one assistant at a time worked with the maintainer, mostly Claude Code with Claude
