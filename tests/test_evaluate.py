@@ -251,6 +251,34 @@ def test_progress_is_only_used_for_exactly_the_same_setup(key: str) -> None:
     assert classifier.changed_setup(progress, setup | {key: "other"}) == [key]
 
 
+@pytest.mark.parametrize("finished", [True, False])
+def test_two_models_never_share_a_file(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, finished: bool
+) -> None:
+    # "m:4b" and "m_4b" give the same file name: neither a result nor hours of progress may be lost.
+    if finished:
+        local_run(monkeypatch, tmp_path, ScriptedLLM(GOOD, GOOD, GOOD))
+    else:
+        stopped_after_two(monkeypatch, tmp_path)
+    [path] = (tmp_path / "eval").iterdir()
+    before = path.read_text(encoding="utf-8")
+
+    other = ScriptedLLM(GOOD, GOOD, GOOD)
+    other.model = "m_4b"
+    with pytest.raises(OllamaUnusable, match=rf"{path.name} holds the result of m:4b"):
+        local_run(monkeypatch, tmp_path, other)
+    assert len(other.outcomes) == 3  # stopped before the first ticket
+    assert path.read_text(encoding="utf-8") == before
+
+
+def test_the_same_model_can_be_measured_again(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    local_run(monkeypatch, tmp_path, ScriptedLLM(GOOD, GOOD, GOOD))
+    local_run(monkeypatch, tmp_path, ScriptedLLM(GOOD, GOOD, GOOD))
+    assert files(tmp_path) == [FINAL]
+
+
 def test_the_progress_is_replaced_in_one_step(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:

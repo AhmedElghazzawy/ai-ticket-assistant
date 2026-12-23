@@ -249,6 +249,14 @@ def ollama_result_path(dataset: str, model: str) -> Path:
     return RESULTS_DIR / f"results_ollama{suffix}_{re.sub(r'[^A-Za-z0-9.-]', '_', model)}.json"
 
 
+def refuse_other_model(path: Path, model: str) -> None:
+    """Two model names can give one file name ("m:4b" and "m_4b"): never replace the other's file."""
+    if path.exists():
+        holds = json.loads(path.read_text(encoding="utf-8"))["run"]["model"]
+        if holds != model:
+            raise OllamaUnusable(f"{path.name} holds the result of {holds}; move it away first")
+
+
 def replace_file(path: Path, text: str) -> None:
     """Write in one step: a crash in the middle leaves the old file, never half of the new one."""
     temporary = path.with_name(f"{path.name}.tmp")
@@ -329,6 +337,8 @@ def run(
         llm = local = OllamaProvider(model)
         path = ollama_result_path(dataset, llm.model)
         partial = path.with_suffix(".partial.json")
+        for file in (path, partial):
+            refuse_other_model(file, llm.model)
         metadata = run_metadata("classifier", llm.model, datasets)
         attempts = predict_local(tickets, local, level, run_count, metadata, partial)
         thinking, extra = local.thinking_used(level), {"ollama": local.details()}
