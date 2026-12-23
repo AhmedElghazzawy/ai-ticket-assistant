@@ -2193,3 +2193,9 @@ Branch `eval/pipeline-dev-120`. The last 37 tickets were measured after the free
 - **The 40 new, harder tickets:** 16/22 answerable sent [51.8–86.8%], 0/16 unsafe [0–19.4%].
 - **Why 14 answerable tickets were not sent:** 6 escalated without need, 6 "not covered", 2 failed the quote check. All are the safe direction: a person gets the ticket.
 - **README (EN, TR):** the development-set paragraph now describes this run instead of the clean one on 80.
+
+## PR #47 and PR #4 merged; status brought up to date (2026-12-23, evening)
+Branch `docs/status-after-120-eval`, documents only.
+- **Order:** the eval result (#47) first, then the packages (#4), so the saved result belongs to the SDK it was measured on. The final locked score will measure the new SDK.
+- **PR #4:** only `uv.lock` conflicted. It was rebuilt from main's lock file with the updates of the PR, which keeps the newer certifi and pyasn1. 437 tests passed; they fake the model, so they do not prove that the new SDK talks to Gemini.
+- **ROADMAP, release notes, CHANGELOG:** the finished dev result, and what is left before v1.0.
