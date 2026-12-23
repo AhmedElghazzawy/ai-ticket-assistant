@@ -11,7 +11,7 @@ import json
 import re
 import statistics
 import time
-from collections.abc import Collection
+from collections.abc import Callable, Collection
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -28,6 +28,8 @@ from helpdesk.evals.report import run_metadata
 from helpdesk.evals.stats import percentile, wilson_interval
 
 RUNS = 2  # each ticket is classified twice, to measure consistency
+# What a continued run records about its earlier part ("continues": that part was continued too).
+EARLIER_KEYS = ("git_commit", "date", "continues")
 WAIT_SECONDS = 5  # pause between calls to stay under the free-tier requests-per-minute limit
 
 Predictions = dict[
@@ -63,13 +65,19 @@ def predict_all(
     thinking: Thinking,
     run_count: int = RUNS,
     wait_seconds: float = WAIT_SECONDS,
+    runs: list[Run] | None = None,
+    after_ticket: Callable[[], None] = lambda: None,
 ) -> list[Run]:
-    """Classify every ticket `run_count` times. Stops early (keeping what it has) if the quota is used up."""
-    runs: list[Run] = []
+    """Classify every ticket `run_count` times. Stops early (keeping what it has) if the quota is used up.
+    `runs` is an earlier part to continue: it is filled in place, and its tickets are not asked again."""
+    runs = [] if runs is None else runs
     for run_number in range(1, run_count + 1):
-        run = Run()
-        runs.append(run)
+        if len(runs) < run_number:
+            runs.append(Run())
+        run = runs[run_number - 1]
         for number, ticket in enumerate(tickets, start=1):
+            if ticket.id in run.seconds:
+                continue
             time.sleep(wait_seconds)
             place = f"run {run_number} [{number}/{len(tickets)}] {ticket.id}"
             started = time.perf_counter()
@@ -94,6 +102,7 @@ def predict_all(
                 outcome = f" ERROR {type(error).__name__}"  # its message can quote the reply
             run.seconds[ticket.id] = round(time.perf_counter() - started, 2)
             print(f"{place}{outcome}", flush=True)
+            after_ticket()
     return runs
 
 
@@ -240,6 +249,68 @@ def ollama_result_path(dataset: str, model: str) -> Path:
     return RESULTS_DIR / f"results_ollama{suffix}_{re.sub(r'[^A-Za-z0-9.-]', '_', model)}.json"
 
 
+def replace_file(path: Path, text: str) -> None:
+    """Write in one step: a crash in the middle leaves the old file, never half of the new one."""
+    temporary = path.with_name(f"{path.name}.tmp")
+    temporary.write_text(text, encoding="utf-8")
+    temporary.replace(path)
+
+
+def changed_setup(progress: dict[str, Any], setup: dict[str, Any]) -> list[str]:
+    """What differs between saved progress and this run; it is continued only if nothing does."""
+    return [key for key, value in setup.items() if progress["setup"].get(key) != value]
+
+
+def predict_local(
+    tickets: list[Ticket],
+    llm: OllamaProvider,
+    thinking: Thinking,
+    run_count: int,
+    metadata: dict[str, Any],
+    path: Path,
+) -> list[Run]:
+    """predict_all for a local model, which can take hours: the progress is saved in `path` after
+    every ticket, and the same command continues it. `metadata` then records the earlier part."""
+    details = llm.details()
+    setup = {
+        "digest": details["digest"],
+        "num_ctx": details["num_ctx"],
+        "prompt": metadata["prompts"]["classifier"],
+        "dataset": metadata["datasets"],
+        "runs": run_count,
+    }
+    runs: list[Run] = []
+    if path.exists():
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        if changed := changed_setup(saved, setup):
+            print(f"Starting over: {path.name} was made with another {', '.join(changed)}")
+        else:
+            runs = [Run(**part) for part in saved["attempts"]]
+            llm.replies_with_thinking = saved["replies_with_thinking"]
+            earlier = {k: v for k, v in saved["run"].items() if k in EARLIER_KEYS}
+            asked = sum(len(part.seconds) for part in runs)
+            metadata["continues"] = earlier | {"tickets": asked}
+            print(f"Continuing {path.name}: {asked} tickets already measured")
+
+    def save() -> None:
+        progress = {
+            "run": metadata,
+            "setup": setup,
+            "replies_with_thinking": llm.replies_with_thinking,
+            "attempts": [dataclasses.asdict(part) for part in runs],
+        }
+        replace_file(path, json.dumps(progress, ensure_ascii=False, indent=2))
+
+    try:
+        return predict_all(tickets, llm, thinking, run_count, 0, runs, save)
+    except OllamaUnusable as error:
+        if not any(part.seconds for part in runs):
+            raise
+        raise OllamaUnusable(
+            f"{error}. The answers so far are in {path.name}; run the same command again to continue"
+        ) from None
+
+
 def run(
     level: Thinking,
     dataset: str,
@@ -248,23 +319,29 @@ def run(
     provider: str = "gemini",
 ) -> None:
     tickets = load_tickets(DATASETS[dataset])
+    datasets = {dataset: DATASETS[dataset]}
     llm: LLMProvider
+    partial: Path | None = None  # only a local run saves its progress
+    RESULTS_DIR.mkdir(exist_ok=True)
     if provider == "ollama":
         if model is None:
             raise ValueError("a local run needs a model name")
         llm = local = OllamaProvider(model)
-        attempts = predict_all(tickets, llm, level, run_count, wait_seconds=0)
         path = ollama_result_path(dataset, llm.model)
-        thinking, extra = local.thinking_used(), {"ollama": local.details()}
+        partial = path.with_suffix(".partial.json")
+        metadata = run_metadata("classifier", llm.model, datasets)
+        attempts = predict_local(tickets, local, level, run_count, metadata, partial)
+        thinking, extra = local.thinking_used(level), {"ollama": local.details()}
     else:
         llm = GeminiProvider(model=model)
         attempts = predict_all(tickets, llm, level, run_count)
         path = result_path(level, dataset, model)
+        metadata = run_metadata("classifier", llm.model, datasets)
         thinking, extra = level.upper(), {}  # "HIGH" / "LOW", as in the saved results
     runs = [attempt.predictions for attempt in attempts]
     by_language = {lang: [t for t in tickets if t.language == lang] for lang in ("tr", "en")}
     results = {
-        "run": run_metadata("classifier", llm.model, {dataset: DATASETS[dataset]}),
+        "run": metadata,
         "date": datetime.now().isoformat(timespec="seconds"),
         "provider": provider,
         "model": llm.model,
@@ -280,8 +357,12 @@ def run(
         "consistency": consistency(runs[0], runs[1]) if len(runs) > 1 else None,
         "predictions": runs,
     }
-    RESULTS_DIR.mkdir(exist_ok=True)
-    path.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
+    text = json.dumps(results, ensure_ascii=False, indent=2)
+    if partial is None:
+        path.write_text(text, encoding="utf-8")
+    else:
+        replace_file(path, text)
+        partial.unlink(missing_ok=True)  # only now: everything in it is in the full result
     print_report(results)
     print_mistakes(tickets, attempts[0], dataset)
     print(f"\nSaved to {path.relative_to(RESULTS_DIR.parent)}")

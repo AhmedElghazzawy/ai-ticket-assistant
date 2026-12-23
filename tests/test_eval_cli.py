@@ -126,7 +126,7 @@ def test_an_unusable_ollama_ends_the_command_with_its_reason(
         raise OllamaUnusable("no Ollama server")
 
     monkeypatch.setattr(classifier, "run", no_server)
-    with pytest.raises(SystemExit, match="nothing saved: no Ollama server"):
+    with pytest.raises(SystemExit, match="no result saved: no Ollama server"):
         cli.main(["classifier", "--provider", "ollama", "--model", "m"])
 
 

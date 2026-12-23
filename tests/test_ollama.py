@@ -111,13 +111,13 @@ def test_thinking_is_what_the_model_supports(values: list[Any], sent: Any, recor
     llm = provider(server)
     ask(llm)
     assert server.chats[0]["think"] == sent
-    assert llm.thinking_used() == recorded
+    assert llm.thinking_used("high") == recorded
 
 
 def test_thinking_that_was_asked_for_but_never_came_is_not_claimed() -> None:
     llm = provider(FakeOllama([True]))  # the fake reply has no thinking text
     ask(llm)
-    assert llm.thinking_used() == "NONE"
+    assert llm.thinking_used("high") == "NONE"
     assert llm.details()["replies_with_thinking"] == 0
 
 

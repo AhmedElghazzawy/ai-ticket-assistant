@@ -56,7 +56,6 @@ class OllamaProvider:
             raise OllamaUnusable(f"{self.model} is a cloud model; only local models are measured")
         # trust_env=False: a proxy set in the environment must not carry tickets off this computer.
         self.client = client or httpx.Client(base_url=URL, timeout=TIMEOUT_SECONDS, trust_env=False)
-        self.think: bool | str = False
         self.replies_with_thinking = 0
         self.version = self._call("GET", "/api/version")["version"]
         self.build = self._installed_build()
@@ -119,10 +118,9 @@ class OllamaProvider:
     def generate_json(
         self, stage: str, system: str, contents: str, schema: type[Output], thinking: Thinking
     ) -> Output:
-        self.think = self._think(thinking)
         body = self._chat_body(
             [{"role": "system", "content": system}, {"role": "user", "content": contents}]
-        ) | {"format": schema.model_json_schema(), "think": self.think}
+        ) | {"format": schema.model_json_schema(), "think": self._think(thinking)}
         started = time.perf_counter()
         response = self._send("POST", "/api/chat", body)
         if response.is_client_error:  # our request is wrong, e.g. a prompt longer than the context
@@ -149,11 +147,12 @@ class OllamaProvider:
         # Outside the except block, so the pydantic error (it quotes the reply) is not attached.
         raise NoValidAnswer(f"the reply does not match the schema ({kinds})")
 
-    def thinking_used(self) -> str:
+    def thinking_used(self, wanted: Thinking) -> str:
         """What really happened, for the saved result: "HIGH" is only claimed by a model that has it."""
         if not self.replies_with_thinking:
             return "NONE"
-        return self.think.upper() if isinstance(self.think, str) else "ON"
+        level = self._think(wanted)
+        return level.upper() if isinstance(level, str) else "ON"
 
     def details(self) -> dict[str, Any]:
         """What the saved result needs to name this exact model and setup."""

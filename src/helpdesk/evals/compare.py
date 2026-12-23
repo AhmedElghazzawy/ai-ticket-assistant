@@ -89,12 +89,12 @@ def from_pipeline(path: Path) -> Measured:
 
 
 def load_all(folder: Path) -> list[Measured]:
-    found = [from_classifier(path) for path in sorted(folder.glob("results_*.json"))]
-    pipelines = [
-        from_pipeline(path)
-        for path in sorted(folder.glob("pipeline_results_dev*.json"))
-        if not path.name.endswith(".partial.json")
-    ]
+    def saved(pattern: str) -> list[Path]:
+        """The full results; a run that was cut short waits in a .partial.json file."""
+        return sorted(p for p in folder.glob(pattern) if not p.name.endswith(".partial.json"))
+
+    found = [from_classifier(path) for path in saved("results_*.json")]
+    pipelines = [from_pipeline(path) for path in saved("pipeline_results_dev*.json")]
     return [result for result in found if result is not None] + pipelines
 
 

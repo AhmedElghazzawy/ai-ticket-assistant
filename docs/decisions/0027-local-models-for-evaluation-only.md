@@ -26,6 +26,8 @@ değişebilir.
    desteklenen düzey), modelin özeti (digest), talep başına saniye, geçerli cevap vermeyen talepler.
    Sorulan her talep skora girer: geçerli cevap yoksa bütün etiketler yanlış, talep bir insan
    gerektiriyorsa kaçırılmış escalation sayılır (Gemini için de aynı kural).
+   Saatler süren yerel ölçüm her talepten sonra `.partial.json` dosyasına yazılır; model özeti,
+   bağlam, prompt, talep seti ve tekrar sayısı aynıysa aynı komut kaldığı yerden devam eder.
 6. **Kilitli setler reddedilir** (ADR 0003): bunlar keşif ölçümleri.
 7. **Karşılaştırma kayıtlı sonuçlardan yapılır** (`make compare-models`, model çağrısı yok). Kaçırılan
    escalation'lar önce gelir, cevapsız talep yanlış sayılır; eski prompt ile yapılan ölçüm ayrı

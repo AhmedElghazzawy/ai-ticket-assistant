@@ -4,7 +4,8 @@ Run: make eval SUITE=classifier|pipeline|retrieval|security [SET=dev|test|realis
      [MODEL=gemini-...] [RUNS=1|2]   (MODEL: classifier or pipeline, another model, own result file;
      LEVEL and RUNS: classifier only)
      make eval SUITE=classifier PROVIDER=ollama MODEL=qwen3:4b [RUNS=1]   (a free model on this
-     computer, ADR 0027: no quota, but minutes per ticket if the model thinks)
+     computer, ADR 0027: no quota, but minutes per ticket if the model thinks; the same
+     command continues a run that was stopped)
 (or: uv run python -m helpdesk.evals classifier --model gemini-3.6-flash --runs 1)
 
 Gemini evals use the daily quota: see .claude/skills/run-evals/SKILL.md before running one.
@@ -69,7 +70,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         try:
             classifier.run(args.level, args.dataset, args.model, args.runs, args.provider)
         except OllamaUnusable as error:
-            raise SystemExit(f"Stopped, nothing saved: {error}") from None
+            raise SystemExit(f"Stopped, no result saved: {error}") from None
     elif args.suite == "pipeline":
         pipeline.run(args.dataset, args.model)
     elif args.suite == "retrieval":
