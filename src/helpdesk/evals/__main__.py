@@ -20,7 +20,6 @@ from helpdesk.evals.ollama import OllamaUnusable
 
 SUITES = ("classifier", "pipeline", "retrieval", "security")
 PER_DATASET = ("classifier", "pipeline")  # retrieval scores every set; security has its own probes
-LOCKED = ("test", "realistic")  # ADR 0003: only for final scores
 
 
 def parse(argv: Sequence[str] | None = None) -> argparse.Namespace:
@@ -56,7 +55,7 @@ def parse(argv: Sequence[str] | None = None) -> argparse.Namespace:
             parser.error(
                 "--level does not apply to ollama; the result records how the model thought"
             )
-        if args.dataset in LOCKED:
+        if args.dataset in classifier.LOCKED:
             parser.error("local models are exploratory: the locked sets are for final scores only")
     args.dataset = args.dataset or "dev"
     args.level = args.level or THINKING

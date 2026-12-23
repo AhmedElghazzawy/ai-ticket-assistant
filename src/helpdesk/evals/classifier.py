@@ -81,7 +81,7 @@ def predict_all(
             except NoValidAnswer as error:  # its message never repeats the ticket, so it is saved
                 run.failures[ticket.id] = str(error)
                 outcome = f" ERROR {error}"
-            except errors.ClientError as error:
+            except errors.APIError as error:
                 if error.code == 429:
                     print(
                         f"Quota used up (429) in run {run_number}. Stopping; partial results are kept."
@@ -91,13 +91,14 @@ def predict_all(
                 outcome = f" ERROR {error.code}: {error.message}"
             except Exception as error:  # noqa: BLE001 - e.g. a timeout: skip this ticket instead of losing the whole run
                 run.failures[ticket.id] = type(error).__name__
-                outcome = f" ERROR {type(error).__name__}: {error}"
+                outcome = f" ERROR {type(error).__name__}"  # its message can quote the reply
             run.seconds[ticket.id] = round(time.perf_counter() - started, 2)
             print(f"{place}{outcome}", flush=True)
     return runs
 
 
 FIELDS = ("category", "priority", "escalate")
+LOCKED = ("test", "realistic")  # ADR 0003: only for final scores
 PRIORITY_ORDER = ["low", "medium", "high", "urgent"]
 
 
@@ -168,8 +169,14 @@ def consistency(first: Predictions, second: Predictions) -> dict[str, Any]:
 RESULTS_DIR = EVAL_DIR
 
 
+def shown(ids: list[str], dataset: str) -> str:
+    """The ticket ids, or for a locked set only how many: its labels are checked blind (ADR 0003)."""
+    return str(len(ids) if dataset in LOCKED else ids or "none")
+
+
 def print_report(results: dict[str, Any]) -> None:
     """Show the main numbers in the terminal."""
+    dataset = results["dataset"]
     print(
         f"\nModel {results['model']}, thinking {results['thinking_level']}, runs completed: {results['runs']}"
     )
@@ -191,27 +198,32 @@ def print_report(results: dict[str, Any]) -> None:
             + "".join(f"{v:>7.1%}" if v is not None else f"{'-':>7}" for v in row)
             + f"   {low:.0%}-{high:.0%}"
         )
-    print("missed escalations:", results["score_run1"].get("missed_escalations") or "none")
-    print("over-escalations:  ", results["score_run1"].get("over_escalations") or "none")
-    if results["consistency"]:
-        c = results["consistency"]
+    print("missed escalations:", shown(results["score_run1"]["missed_escalations"], dataset))
+    print("over-escalations:  ", shown(results["score_run1"]["over_escalations"], dataset))
+    c = results["consistency"]
+    if c and c["n"]:  # n is 0 if the quota was used up before the second run
         print(
             f"consistency (run 1 vs run 2, {c['n']} tickets): category {c['category']:.0%}, "
-            f"priority {c['priority']:.0%}, escalate {c['escalate']:.0%}; changed: {c['changed'] or 'none'}"
+            f"priority {c['priority']:.0%}, escalate {c['escalate']:.0%}; changed: {shown(c['changed'], dataset)}"
         )
 
 
-def print_mistakes(tickets: list[Ticket], predictions: Predictions) -> None:
-    """Every ticket where run 1 disagrees with my labels, with the model's reason."""
-    print("\nMistakes in run 1:")
-    for t in tickets:
-        p = predictions.get(t.id)
-        if p is None:  # the model never answered this ticket
+def print_mistakes(tickets: list[Ticket], run: Run, dataset: str) -> None:
+    """Where this run disagrees with my labels: ids and labels, never the ticket or the model's
+    reason (it can repeat the ticket). For a locked set only the count."""
+    wrong = [
+        t for t in tickets if t.id in run.seconds and not is_right(t, run.predictions, *FIELDS)
+    ]
+    print(f"\nMistakes in run 1: {len(wrong)} of {len(run.seconds)} tickets")
+    if dataset in LOCKED:
+        return
+    for t in wrong:
+        p = run.predictions.get(t.id)
+        if p is None:
+            print(f"- {t.id} | no valid answer")
             continue
-        wrong = [f for f in FIELDS if p[f] != getattr(t, f)]
-        if wrong:
-            diffs = ", ".join(f"{f}: model={p[f]} mine={getattr(t, f)}" for f in wrong)
-            print(f"- {t.id} | {diffs}\n    {t.text}\n    reason: {p['reason']}")
+        diffs = [f"{f}: model={p[f]} mine={getattr(t, f)}" for f in FIELDS if p[f] != getattr(t, f)]
+        print(f"- {t.id} | {', '.join(diffs)}")
 
 
 def result_path(level: Thinking, dataset: str, model: str | None) -> Path:
@@ -271,5 +283,5 @@ def run(
     RESULTS_DIR.mkdir(exist_ok=True)
     path.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
     print_report(results)
-    print_mistakes(tickets, runs[0])
+    print_mistakes(tickets, attempts[0], dataset)
     print(f"\nSaved to {path.relative_to(RESULTS_DIR.parent)}")

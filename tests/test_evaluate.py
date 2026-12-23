@@ -170,3 +170,86 @@ def test_a_run_that_must_stop_saves_nothing(
     with pytest.raises(OllamaUnusable):
         local_run(monkeypatch, tmp_path, ScriptedLLM(GOOD, OllamaUnusable("server gone")))
     assert list(tmp_path.iterdir()) == []
+
+
+SECRETS = [t.model_copy(update={"text": "SECRET TICKET"}) for t in TICKETS]
+
+
+def printed(dataset: str, capsys: pytest.CaptureFixture[str]) -> str:
+    """What the terminal shows for one wrong category, one over-escalation and one missing answer."""
+    run = classifier.Run(
+        predictions={
+            "a": prediction(category="other") | {"reason": "SECRET REASON"},
+            "b": prediction(escalate=True) | {"reason": "SECRET REASON"},
+        },
+        seconds={"a": 1.0, "b": 1.0, "c": 1.0},
+        failures={"c": "cut off"},
+    )
+    second = classifier.Run({"a": prediction(), "b": prediction()}, {"a": 1.0, "b": 1.0})
+    results = {
+        "model": "m",
+        "thinking_level": "NONE",
+        "dataset": dataset,
+        "runs": 2,
+        "attempts": [run.summary(), second.summary()],
+        **dict.fromkeys(
+            ("score_run1", "score_run1_tr", "score_run1_en"),
+            score(SECRETS, run.predictions, run.seconds),
+        ),
+        "consistency": classifier.consistency(run.predictions, second.predictions),
+    }
+    classifier.print_report(results)
+    classifier.print_mistakes(SECRETS, run, dataset)
+    return capsys.readouterr().out
+
+
+def test_the_terminal_shows_ids_and_labels_but_never_what_was_written(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    out = printed("dev", capsys)
+    assert "SECRET" not in out
+    assert "missed escalations: ['c']" in out
+    assert "over-escalations:   ['b']" in out
+    assert "- a | category: model=other mine=billing" in out
+    assert "- c | no valid answer" in out
+    assert "Mistakes in run 1: 3 of 3 tickets" in out
+
+
+@pytest.mark.parametrize("dataset", ["test", "realistic"])
+def test_a_locked_set_shows_only_counts(dataset: str, capsys: pytest.CaptureFixture[str]) -> None:
+    # The maintainer checks the labels of the locked sets blind (ADR 0003).
+    out = printed(dataset, capsys)
+    assert "missed escalations: 1\n" in out
+    assert "over-escalations:   1\n" in out
+    assert "changed: 2" in out
+    assert "Mistakes in run 1: 3 of 3 tickets" in out
+    assert "['" not in out and "\n- " not in out and "mine=" not in out
+
+
+def test_an_unexpected_error_is_shown_without_its_message(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    # A pydantic error quotes the model's reply, which can repeat the ticket.
+    llm = ScriptedLLM(ValueError("SECRET REPLY"), GOOD, GOOD)
+    predict_all(TICKETS, llm, "high", 1, wait_seconds=0)
+    out = capsys.readouterr().out
+    assert "a ERROR ValueError" in out
+    assert "SECRET" not in out
+
+
+def test_a_second_run_that_never_started_does_not_break_the_report(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    results = {
+        "model": "m",
+        "thinking_level": "HIGH",
+        "dataset": "dev",
+        "runs": 2,
+        "attempts": [classifier.Run(PREDICTIONS, dict.fromkeys(ALL, 1.0)).summary()],
+        **dict.fromkeys(
+            ("score_run1", "score_run1_tr", "score_run1_en"), score(TICKETS, PREDICTIONS, ALL)
+        ),
+        "consistency": classifier.consistency(PREDICTIONS, {}),
+    }
+    classifier.print_report(results)
+    assert "consistency" not in capsys.readouterr().out
