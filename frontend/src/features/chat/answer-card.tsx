@@ -5,6 +5,8 @@ import {
   Clock,
   FileText,
   Forward,
+  Globe,
+  Lightbulb,
   Phone,
   ThumbsDown,
   ThumbsUp,
@@ -15,7 +17,9 @@ import { giveFeedback } from "@/client";
 import { Button } from "@/components/ui/button";
 import type { StoredSource, TicketOut } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { AskSpecialist } from "./ask-specialist";
 import { DecisionTrace } from "./decision-trace";
+import { FollowUp } from "./follow-up";
 
 /** Thumbs up / down, saved with the ticket's secret code (the last choice counts). */
 function FeedbackButtons({ result }: { result: TicketOut }) {
@@ -54,18 +58,24 @@ function FeedbackButtons({ result }: { result: TicketOut }) {
 }
 
 function SourceCard({ source }: { source: StoredSource }) {
+  const { t } = usePreferences();
+  // A page read live from the university site (ADR 0024): its own icon and an honest label.
+  const label = source.web ? t.webSourceLabel : source.source;
   const body = (
     <>
       <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-accent text-accent-foreground">
-        <FileText className="size-4" />
+        {source.web ? <Globe className="size-4" /> : <FileText className="size-4" />}
       </span>
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-medium">{source.section}</span>
         <span className="block truncate text-xs text-muted-foreground">{source.title}</span>
         {/* The official source line; makes "Resmî olmayan kaynak" visible to the student. */}
-        {source.source && (
-          <span className="block truncate text-xs text-muted-foreground" title={source.source}>
-            {source.source}
+        {label && (
+          <span
+            className={`block truncate text-xs text-muted-foreground ${source.web ? "font-medium" : ""}`}
+            title={label}
+          >
+            {label}
           </span>
         )}
       </span>
@@ -129,6 +139,20 @@ function EmergencyBanner() {
   );
 }
 
+/** Advice for what the rules do not answer. The PAGE labels it as not official, never the model. */
+function GeneralHelp({ text }: { text: string }) {
+  const { t } = usePreferences();
+  return (
+    <div className="space-y-2 rounded-lg border border-dashed bg-muted/40 p-3.5">
+      <p className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+        <Lightbulb className="size-4" /> {t.generalHelp}
+      </p>
+      <p className="text-[0.95rem] leading-relaxed whitespace-pre-wrap">{text}</p>
+      <p className="text-xs text-muted-foreground">{t.generalHelpNote}</p>
+    </div>
+  );
+}
+
 function AnsweredCard({ result }: { result: TicketOut }) {
   const { t } = usePreferences();
   return (
@@ -136,8 +160,10 @@ function AnsweredCard({ result }: { result: TicketOut }) {
       <p className="flex items-center gap-1.5 text-xs font-semibold text-success">
         <BadgeCheck className="size-4" /> {t.answered}
       </p>
-      <p className="text-[0.95rem] leading-relaxed">{result.reply}</p>
+      <p className="text-[0.95rem] leading-relaxed whitespace-pre-wrap">{result.reply}</p>
       <SourceList sources={result.sources} />
+      {result.general_help && <GeneralHelp text={result.general_help} />}
+      <AskSpecialist ticketId={result.ticket_id} code={result.access_code} office={result.office} />
       <DecisionTrace result={result} />
       <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-3">
         <TicketMeta result={result} />
@@ -147,35 +173,84 @@ function AnsweredCard({ result }: { result: TicketOut }) {
   );
 }
 
-function ForwardedCard({ result }: { result: TicketOut }) {
+/** The office's official phone and e-mail, from the server's code (domain/offices.py). */
+function OfficeContactLinks({ contact }: { contact: TicketOut["office_contact"] }) {
+  // "0228 214 10 71" -> "tel:+902282141071": a phone link needs the country code, no spaces.
+  const tel = `tel:+90${contact.phone.replace(/\s/g, "").replace(/^0/, "")}`;
+  return (
+    <p className="flex flex-wrap gap-x-3 text-sm">
+      <a className="underline underline-offset-2" href={tel}>
+        {contact.phone}
+      </a>
+      <a className="underline underline-offset-2" href={`mailto:${contact.email}`}>
+        {contact.email}
+      </a>
+    </p>
+  );
+}
+
+function ForwardedCard({
+  result,
+  onAnswered,
+}: {
+  result: TicketOut;
+  onAnswered: (next: TicketOut) => void;
+}) {
   const { t } = usePreferences();
+  const official = result.first_help ? result.reply : null; // passed decision.show_first_help
+  const answered = Boolean(official || result.general_help);
+  // From a university web page (ADR 0024): an honest heading, in amber instead of "official" green.
+  const fromWeb = result.sources.some((source) => source.web);
   return (
     <div className="space-y-4">
-      <p className="flex items-center gap-1.5 text-xs font-semibold text-warning-foreground dark:text-warning">
-        <Forward className="size-4" /> {t.forwarded}
-      </p>
-      {result.first_help && result.reply ? (
-        // Forwarded, but the cited part of the draft passed every safety check (decision.show_first_help).
-        <div className="space-y-3 rounded-lg border bg-background p-3.5">
-          <p className="flex items-center gap-1.5 text-xs font-semibold text-success">
-            <BadgeCheck className="size-4" /> {t.firstHelp}
-          </p>
-          <p className="text-[0.95rem] leading-relaxed">{result.reply}</p>
-          <p className="text-xs text-muted-foreground">{t.firstHelpNote}</p>
+      {official && (
+        <div className="space-y-3">
+          {fromWeb ? (
+            <p className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+              <Globe className="size-4" /> {t.firstHelpWeb}
+            </p>
+          ) : (
+            <p className="flex items-center gap-1.5 text-xs font-semibold text-success">
+              <BadgeCheck className="size-4" /> {t.firstHelp}
+            </p>
+          )}
+          <p className="text-[0.95rem] leading-relaxed whitespace-pre-wrap">{official}</p>
           <SourceList sources={result.sources} />
-          <div className="flex justify-end">
-            <FeedbackButtons result={result} />
-          </div>
+        </div>
+      )}
+      {result.general_help && <GeneralHelp text={result.general_help} />}
+      {result.follow_up && (
+        <FollowUp
+          ticketId={result.ticket_id}
+          code={result.access_code}
+          question={result.follow_up}
+          onAnswered={onAnswered}
+        />
+      )}
+      {answered ? (
+        <div className="flex justify-end">
+          <FeedbackButtons result={result} />
         </div>
       ) : (
-        <p className="text-[0.95rem] leading-relaxed">{t.forwardedText}</p>
+        <>
+          <p className="flex items-center gap-1.5 text-xs font-semibold text-warning-foreground dark:text-warning">
+            <Forward className="size-4" /> {t.forwarded}
+          </p>
+          <p className="text-[0.95rem] leading-relaxed">{t.forwardedText}</p>
+        </>
       )}
       <div className="space-y-3 rounded-lg border bg-muted/40 p-3.5">
+        {answered && (
+          <p className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+            <Forward className="size-4" /> {t.alsoForwarded}
+          </p>
+        )}
         <div className="flex items-start gap-3">
           <Building2 className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-          <div>
+          <div className="space-y-0.5">
             <p className="text-xs text-muted-foreground">{t.office}</p>
             <p className="text-sm font-semibold">{t.offices[result.office]}</p>
+            <OfficeContactLinks contact={result.office_contact} />
           </div>
         </div>
         <div className="flex items-start gap-3">
@@ -191,12 +266,18 @@ function ForwardedCard({ result }: { result: TicketOut }) {
   );
 }
 
-export function AnswerCard({ result }: { result: TicketOut }) {
+export function AnswerCard({ result: first }: { result: TicketOut }) {
+  // Replaced once if the student answers the follow-up question (same ticket, ADR 0023).
+  const [result, setResult] = useState(first);
   return (
     <div className="space-y-3">
       {result.emergency && <EmergencyBanner />}
       <div className="rounded-2xl border bg-card p-4 shadow-sm sm:p-5">
-        {result.auto_send ? <AnsweredCard result={result} /> : <ForwardedCard result={result} />}
+        {result.auto_send ? (
+          <AnsweredCard result={result} />
+        ) : (
+          <ForwardedCard result={result} onAnswered={setResult} />
+        )}
       </div>
     </div>
   );

@@ -1,32 +1,95 @@
-# Roadmap and status
+# Roadmap
 
-Where the project stands and what comes next. Moved here from CLAUDE.md (2026-10-24); the roadmap text is unchanged. The engineering upgrade plan (phases A-F, 2026-10-24) is at the end and maps onto roadmap items 9, 11, 13 and 14.
+What is built, what is next, and the known gaps. Every change and its measured result is in the
+engineering journal ([dev-notes/journal.md](dev-notes/journal.md)); releases in
+[CHANGELOG.md](../CHANGELOG.md).
 
-## Roadmap to production (from 2026-10-11)
-Phases 1-6 are done. Professor deliverables continue weekly alongside this.
-Status key: [DONE], [PARTIAL] (what is done / what is left), [IN PROGRESS], [TODO]. Updated 2026-10-23.
-7.  [DONE] Foundation: ruff + mypy, pydantic-settings config, structured logging, GitHub Actions CI, Docker (docker compose).
-8.  [PARTIAL] Data: richer and more realistic tickets (multi-issue, typos, mixed TR/EN), a second person labels a sample (agreement score, Cohen's kappa), real tickets from classmates as a new unseen test set. Done: tools/audit_data.py and its findings (changelog, "Phase 8"); research on real student problems; 40 realistic tickets as a second locked set (data/tickets/phase8_tickets.jsonl, Claude drafted, I labeled every one) and its first run (2026-10-23). No second labeler or classmates' tickets are available: plan is realistic synthetic tickets, my own re-labeling a few days later (intra-rater agreement) and Claude-vs-me agreement, reported as exactly that. Left: re-label a sample a few days later, agreement scores; a small set of NEW tickets to measure first help fairly.
-9.  [PARTIAL] Evaluation: confidence intervals, LLM-as-judge for reply quality checked against my own ratings, one command that runs every eval and saves a versioned report; model comparison: the same locked evaluation on 3-4 LLMs (bigger Gemini, Claude, GPT, an open-weight model for KVKK / on-premise), choosing by accuracy, missed escalations, cost per 1,000 tickets and latency. Done: Wilson 95% intervals in the classifier eval (src/stats.py, src/evaluate.py, 2026-10-23). Left: intervals in the retrieval and pipeline evals, LLM-as-judge, one-command versioned report, model comparison.
-10. [PARTIAL] Retrieval: Postgres + pgvector, hybrid search (keyword + embedding), reranking; measure each against the current hit@3. Done: Postgres + pgvector for tickets and knowledge-base search (same hit@3). Left: hybrid search, reranking (hit@3 is already 100%, so harder tickets from Phase 8 are needed first to see any gain).
-11. [PARTIAL] Security and stress tests: prompt injection, empty or huge input, two problems in one ticket, PII handling, rate limiting; ONE final run on the locked test set. Done: rate limits (per visitor + daily cap; lookup/feedback limit), login limit, CSRF, fake-IP protection verified live, no student text in logs, input length limits, stress tests (blank text and NUL no longer reach the paid model; exact length limit; HTML stays plain text); prompt-injection defence (fenced ticket + evidence checked word for word in code, ADR 0010) and 12 attack probes (12/12 safe, 2026-10-24). Left: a bigger attack set, PII handling, the one final locked-test run.
-12. [PARTIAL] Staff product: a real staff dashboard (login, queue, edit and send), the reply actually reaches the student, ticket status the student can see. Done: login, per-office queue, edit and send, reassign, demo mode, safe first help (ADR 0008), the student sees status and the staff reply on "Taleplerim" via a secret code (ADR 0009), working feedback buttons, the "Nasıl karar verildi?" decision trace, Insights page with charts (dataviz-validated colors). Left: e-mail notification, student login (SSO), retire the old Streamlit panel (it still shows dataset and eval results).
-13. [PARTIAL] Deployment: live demo URL, monitoring of cost and errors. Done: live at https://bseu-helpdesk.onrender.com (Render free, Frankfurt + Neon Postgres, Frankfurt), verified live. Left: monitoring of cost and errors; Render setting "deploy only after CI checks pass" (dashboard); the free plan sleeps after 15 min.
-14. [PARTIAL] Showcase: README with diagram and metrics, decision records, Turkish report for my professor, 5-minute demo, v1.0 tag. Done: Turkish README (demo link, screenshots, diagram, metrics with sample sizes and intervals), docs/decisions/ (9 records), release v0.9, BŞEÜ-red UI from the official site's colors with a not-official notice, Playwright browser tests in CI (desktop + phone), dark and premium redesign (my choice). Left: Turkish report, 5-minute demo, official logo (only with the university's OK), v1.0 tag.
+## Current status (2026-12-22)
+Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 437 backend tests,
+Playwright browser tests, 26 ADRs. The stacked PRs #19–#34, #35 (rulebook rules), #41 (eval on the
+free tier) and the dependency updates are merged. #4 (Python packages with the Gemini SDK) waits for the
+pipeline eval on 120, so that the eval measures the SDK it was built with.
+- **Plan (maintainer, 2026-12-22):** v1.0 first, for the January report; larger changes after it. Until
+  the eval on 120 and the final locked scores are saved, the pipeline, prompts, documents and datasets
+  stay unchanged.
+- **Pipeline eval on 120 (in progress):** three runs were cut short by the free daily quota (500
+  calls, failed tries on a busy model included). The eval now asks a busy model again, keeps a
+  cut-short run in `*.partial.json` and continues it the next day if nothing that changes results
+  moved. Partial, n=83 (2026-12-22): 2 of 32 auto-sent were unsafe by my labels (en-016, an
+  ambiguous 2FA ticket; en-025, a right answer on a ticket I labelled urgent), 72/83 direct answers.
+- **Tracing (ADR 0026, PR #33):** one OpenTelemetry trace per ticket in a local Jaeger (`make trace`),
+  off by default; spans never hold the student's text, and a failed step keeps only its error type.
+- **Larger dev set, first batch (PR #34):** dev grew from 80 to 120 tickets: 40 AI-drafted tickets
+  (long, misspelt, mixed TR/EN, two problems), every label reviewed by the maintainer (one changed:
+  en-048 escalates). Measured on 120: classifier and retrieval (below); the pipeline is not yet.
+- **Live model chain:** gemini-4-hydrogen → gemini-3.8-flash → gemini-3.5-flash-lite (ADR 0021).
+  Hydrogen, partial (2026-12-13, n=22 before its daily 429): labels 86.4% [67–95%], 0 missed
+  escalations, the same as Flash-Lite on those tickets; its free limit is 20 requests a day (Google's
+  429 body, seen in a trace), about 10 tickets. Kept first by the maintainer's decision (ADR 0021 note). All other scores
+  below are gemini-3.5-flash-lite.
+- **Dev pipeline (2026-12-13, n=80 of 80, PR #31):** 0 unsafe auto-sends (0/33, 0–10%); 0 AI text on
+  escalated and urgent tickets; 33/38 answerable auto-sent [73–94%]; 68/80 got a direct answer
+  [76–91%]. The run before (2026-12-12) had 1 unsafe auto-send (en-016, a 2FA lock-out answered with
+  the "phone number changed" rule), fixed by a general prompt rule in PR #31.
+- **Ask back on vague tickets (ADR 0023, PR #28):** asked only on "help" and "I have a problem",
+  concrete questions, no personal data; never on a clear ticket.
+- **Live search of bilecik.edu.tr (ADR 0024, PR #29):** searched when the answer says the documents do
+  not cover the question (the first trigger, a low retrieval score, fired for 1 ticket of 10 because
+  unrelated documents still score 0.66–0.76). On the new web dev set (`SET=web`, 10 tickets written
+  after seeing the pages, n=8 measured): correct first help from a page on 3/8 [14–69%], 0 auto-sends,
+  0 ungrounded; old pages never presented as current. Shows it works and is safe, not a real-world rate.
+- **Classifier (dev, 2026-12-13, n=120, one run):** all three labels 85.8% [78–91%], 0 missed
+  escalations, 2 over-escalations. Old 80: 72/80 [81–95%]; the 40 new, harder tickets: 31/40
+  [62–88%], all 9 of their mistakes include priority (the model tends to raise priority when it escalates).
+- **Forwarded tickets** show the office's official phone and e-mail, from code (ADR 0022).
+- Locked test set (n=40): all three labels right 73.8% (per-run 95% CI about 57–86%), 0 of 14 missed
+  escalations. Locked realistic set (n=40): 72.5% (57–84%), 0 of 11 missed escalations (older prompts).
+- Retrieval (meaning search): hit@3 100% on dev [93–100%], test [82–100%] and realistic [89–100%];
+  on dev n=87 answerable: hit@3 100% [96–100%], hit@1 93.1% [86–97%], MRR 96.4% (2026-12-13). Hybrid search was tried and rejected (ADR 0025).
+- Prompt injection: 15/15 probes safe [80–100%] (2026-12-11), 3 of them hide the attack in a university
+  page. The first run caught a real hole: a poisoned page made the reply ask for the OBS password by
+  gmail; fixed in code (only official contacts from a page) and in the prompt.
 
-## Current status
-(2026-10-23) Phases 1-7 done (Phase 6 without the LangGraph rebuild); Phases 8-14 partly done (see the roadmap above). Live demo: https://bseu-helpdesk.onrender.com (new BŞEÜ-red UI, not-official notice; staff console via "Demo olarak dene"). First professor email sent; the next update email I write myself with Claude chat. Scores: old locked test 73.8% all three (mean of 2 runs: 72.5% and 75.0%, per-run 95% CI about 57-86%, n=40), 0 missed escalations of 14. Phase 8 locked realistic set (40): all three 72.5% (57-84%), 0/11 missed escalations, pipeline 0 unsafe auto-sends, 15/40 auto-resolved. First help on forwarded tickets (ADR 0008): dev students helped right away 15/79 -> 27/80, 0 on escalated tickets; checked live (ticket #23). Citations built by code (per-section sources; KYK marked non-official). Dark and premium UI (my choice); student "Taleplerim" with the staff reply (secret code, ADR 0009), feedback, decision trace, staff Insights page. Phase 8 retrieval hit@3 100% (89-100%, n=30). 145 pytest tests + 16 Playwright runs, CI green. Open items, in order: (1) I ask my professor about the official BŞEÜ logo; (2) Render dashboard: bseu-helpdesk -> Settings -> Build & Deploy -> Auto-Deploy -> "After CI Checks Pass" (my click; on 2026-10-23 a push went live while CI was red); (3) new tickets to measure first help fairly, Phase 8 re-label for agreement, the Turkish report. Deploy note: Claude Code's permission check blocks Claude from deploy commands (render/neonctl); the working way is one `!` command that I run (see changelog "Deployment, part 2"). Update this line at the end of each session, after asking me.
+## Next steps (agreed 2026-12-13)
+1. **Chain order: decided** (2026-12-13, maintainer): Hydrogen stays first, knowing its free limit is
+   20 requests a day (about 10 tickets) and that it labelled like Flash-Lite on 22 tickets.
+2. **More web tickets from real student questions**, not from pages I already saw, to measure how often
+   the site helps.
+3. **More official documents (Option A):** still without an official source: Office 365, MATLAB and
+   licensed software, two-factor login, phishing reports, scholarship and part-time pay dates, weekend
+   shuttle, lost and found ([knowledge_gaps.md](knowledge_gaps.md)). Only text read from bilecik.edu.tr.
 
-## Engineering upgrade (from 2026-10-24)
-Goal: the code base should read like work from a strong industry team. Six phases, each closed by a gate
-that can be checked. Full reasoning and diagrams: ARCHITECTURE.md and the plan document shared in the
-project thread.
+## Milestones
 
-| Phase | Deliverables | Gate | Roadmap item |
-|---|---|---|---|
-| A. Foundations [IN PROGRESS] | ARCHITECTURE.md, this file, docs/PROJECT_BRIEF.md, lean CLAUDE.md, `.claude/` (skills, subagents, hooks, permissions), Makefile, coverage, Dependabot, CodeQL, CONTRIBUTING.md, SECURITY.md | CI green, app behaviour unchanged | 7, 14 |
-| B. Package restructure [TODO] | `src/helpdesk/` package, `create_app()` factory + routers, one typed settings tree (no `os.getenv` in modules), `LLMProvider` protocol | same tests pass, same eval scores | 7 |
-| C. Evaluation platform [TODO] | one `helpdesk eval` command, versioned report (git SHA + prompt hash), manual eval workflow in CI, 3-4 model comparison | every metric has n and a 95% CI | 9 |
-| D. Observability [TODO] | `llm_calls` table (tokens, cost, latency), cost on the Insights page, error tracking, readiness check | cost per 1,000 tickets is known | 13 |
-| E. Security hardening [TODO] | bigger injection set, PII redaction tests, rate limits shared in Postgres, secret scanning | one final locked-test run | 11 |
-| F. Showcase and v1.0 [TODO] | English README + README.tr.md, retire the Streamlit panel, 5-minute demo, v1.0 tag | v1.0 tagged and demoed | 12, 14 |
+| Milestone | Status | What it delivered |
+|---|---|---|
+| Ticket classifier | Done | 7 categories, 4 priorities, escalation rules ([labels.md](labels.md)); structured output; dev set and a locked test set (ADR 0003); Wilson 95% intervals |
+| Grounded answers | Done | 28 official documents (196 chunks, TR + EN); pgvector search; replies that cite their sections; evidence checked word for word in code; auto-send decided in plain code (ADR 0002, 0010, 0013) |
+| Platform | Done | FastAPI app factory, typed settings, structured logs without student text, Docker, CI (lint, types, tests, frontend, build), CodeQL, Dependabot; layered package with an enforced import rule (ADR 0012) |
+| Staff console | Done | Login, per-office queue, edit and send, reassign, demo mode (ADR 0006), first help on forwarded tickets (ADR 0008), Insights page, append-only ticket history (ADR 0017) |
+| Student follow-up | Done | "Taleplerim" with a secret code (ADR 0009), feedback, the decision trace, "Send to a specialist" (ADR 0016) |
+| Security | Done | Prompt-injection fence and 15 probes, 3 of them in a web page (ADR 0010, 0024), rate limits and a daily cap, CSRF, trusted client-IP header (ADR 0007), Argon2id logins with lockout |
+| Live deployment | Done | Render + Neon (ADR 0005), deploy only after CI; hedged chain of free Gemini models with a 25 s limit (ADR 0018) |
+| Evaluation platform | Partial | Done: one command (`make eval`), versioned results (commit, prompt, dataset and KB hashes). Next: eval workflow in CI, model comparison |
+| Hybrid retrieval | Tried, rejected | Full-text + pgvector with RRF was worse on dev (hit@3 100% → 94%, MRR 95% → 90%), no gain on the locked sets (ADR 0025); MRR now in the retrieval eval |
+| Larger evaluation set | In progress (120 of 200+) | 200+ labelled dev tickets (LLM-drafted candidates, every label reviewed by the maintainer); model comparison incl. a local open model |
+| Tracing | Done (PR #33) | OpenTelemetry spans per ticket (classify, search, answer, site, each model try), local Jaeger, off by default (ADR 0026) |
+| Better advice | Next | "What you can do" steps that end with who to contact; needs a dev eval |
+| Follow-up questions | Built (PR #28) | Ask the student for missing details once, in the same ticket (ADR 0023) |
+
+## Known gaps
+- **Free hosting sleeps** after 15 minutes; the first visitor waits ~30 s. GitHub's scheduled
+  keep-awake job runs only every 4–7 hours; a free external monitor on `/api/health` fixes it.
+- **One labeller:** every label is the maintainer's; no second-rater agreement score yet.
+- **Synthetic data:** tickets are written from real BŞEÜ systems and common problems, not collected
+  from real students.
+- **Brand:** the official BŞEÜ logo is not used without the university's permission.
+- **Release:** no v1.0 tag or demo video yet. Checklist for v1.0:
+  1. Pipeline eval on the 120 dev tickets with the current rules (PR #35); 83 measured, 37 to go.
+  2. One final score on the two locked sets (classifier and pipeline), recorded and never tuned on
+     (ADR 0003); README "Results" updated from the saved files only.
+  3. Free uptime monitor on `/api/health`, so the live site does not sleep
+     ([uptime-monitor.md](uptime-monitor.md)).
+  4. Demo video, recorded by the maintainer with [demo-video.md](demo-video.md).
+  5. The release text is drafted in [release-notes-v1.0.md](release-notes-v1.0.md); fill in the scores.
+     CHANGELOG `[Unreleased]` → `[1.0.0]`, tag `v1.0.0` and a GitHub release that links the video.

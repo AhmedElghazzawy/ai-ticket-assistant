@@ -1,6 +1,8 @@
 # Render Blueprint: the whole app, free plan, Frankfurt (EU, the closest region to Turkey).
 # Render builds the Dockerfile from this repository. The Gemini key is entered once in Render's
 # dashboard (sync: false), never written in this file.
+# Note: the live service was created with the Render CLI, not from this Blueprint, so Render does not
+# apply changes here by itself; its dashboard values win. Anything the live site must have is in code.
 services:
   - type: web
     name: bseu-helpdesk
@@ -15,6 +17,8 @@ services:
         sync: false # secret: typed into Render's dashboard
       - key: DATABASE_URL
         sync: false # secret: Neon's connection string (free Postgres, EU), typed into Render's dashboard
+      # Evals and scripts only. The live API asks a chain of models (ADR 0018): settings.py
+      # gemini_live_models, hedged after 9 s, never more than 25 s. Override with GEMINI_LIVE_MODELS.
       - key: GEMINI_MODEL
         value: gemini-3.5-flash-lite
       - key: PORT

@@ -13,6 +13,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import type { Category } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { LoadError } from "./parts";
 
 type Insights = StaffInsightsResponse;
 type Outcome = keyof Insights["outcomes"];
@@ -237,7 +238,7 @@ export function InsightsPage() {
 
   return (
     <TooltipProvider>
-      <div className="space-y-6 p-4 lg:p-8">
+      <main className="space-y-6 p-4 lg:p-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h1 className="font-heading text-2xl font-bold tracking-tight">{texts.title}</h1>
@@ -247,7 +248,9 @@ export function InsightsPage() {
             <Table2 /> {table ? texts.hideTable : texts.showTable}
           </Button>
         </div>
-        {!data ? (
+        {insights.isError && !data ? (
+          <LoadError message={texts.loadError} onRetry={() => insights.refetch()} />
+        ) : !data ? (
           <div className="grid gap-3 sm:grid-cols-3">
             {[1, 2, 3].map((n) => (
               <Skeleton key={n} className="h-24" />
@@ -268,7 +271,11 @@ export function InsightsPage() {
               <Tile
                 label={texts.autoRate}
                 value={percent(data.outcomes.auto_sent, data.total)}
-                note={texts.sample(data.total)}
+                note={
+                  data.human_requested
+                    ? `${texts.sample(data.total)} · ${texts.sentOn(data.human_requested)}`
+                    : texts.sample(data.total)
+                }
               />
               <Tile
                 label={texts.helpedNow}
@@ -302,7 +309,7 @@ export function InsightsPage() {
             </div>
           </>
         )}
-      </div>
+      </main>
     </TooltipProvider>
   );
 }

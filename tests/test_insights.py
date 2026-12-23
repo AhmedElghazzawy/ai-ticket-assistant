@@ -3,9 +3,9 @@
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
-from decision import SimpleReason, WeakMatch
-from insights import summarize
-from store import StoredTicket
+from helpdesk.domain.decision import SimpleReason, WeakMatch
+from helpdesk.domain.records import StoredTicket
+from helpdesk.services.insights import summarize
 
 NOW = datetime(2026, 10, 23, 12, 0, tzinfo=UTC)
 
@@ -26,6 +26,7 @@ def ticket(**changes: Any) -> StoredTicket:
         "top_score": 0.8,
         "draft": "d",
         "covered": False,
+        "general_help": "",
         "sources": [],
         "status": "open",
         "final_reply": None,
@@ -38,7 +39,11 @@ def ticket(**changes: Any) -> StoredTicket:
 TICKETS = [
     ticket(id=1, status="auto_sent", auto_send=True, reasons=[], feedback="helpful"),
     ticket(id=2),  # open, first help (not_covered only)
-    ticket(id=3, reasons=[SimpleReason(code="escalation")], category="other"),  # open, no help
+    ticket(  # open, an urgent escalation: no help (docs/decisions/0020)
+        id=3,
+        reasons=[SimpleReason(code="escalation"), SimpleReason(code="urgent")],
+        category="other",
+    ),
     ticket(
         id=4,
         status="handled",
@@ -91,3 +96,11 @@ def test_first_help_counts_tickets_that_staff_answered_later_too() -> None:
     s = summarize([*TICKETS, later], NOW)
     assert s.outcomes.handled == 2
     assert s.first_help_total == 2  # tickets 2 and 5: "helped right away" must count both
+
+
+def test_counts_ai_answers_the_student_sent_on_to_a_person() -> None:
+    # How often an automatic answer was not enough: the student asked for a specialist.
+    asked = ticket(id=5, auto_send=True, reasons=[], human_requested_at=NOW)
+    s = summarize([*TICKETS, asked], NOW)
+    assert (s.human_requested, s.outcomes.auto_sent) == (1, 1)  # still counted once, as open
+    assert s.outcomes.waiting == 2

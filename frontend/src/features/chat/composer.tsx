@@ -25,7 +25,7 @@ export function Composer({ onSend, busy }: { onSend: (text: string) => void; bus
   }
 
   return (
-    <form onSubmit={submit} className="space-y-2">
+    <form onSubmit={submit} aria-label={t.placeholder} className="space-y-2">
       <div className="glow-input relative rounded-2xl border bg-card transition-shadow">
         <Textarea
           value={text}

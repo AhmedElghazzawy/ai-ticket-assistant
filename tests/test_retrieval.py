@@ -7,9 +7,10 @@ from pathlib import Path
 
 import pytest
 
-import retrieval
-from knowledge_base import load_chunks
-from store import Connection, Database
+from helpdesk.retrieval import search as retrieval
+from helpdesk.retrieval.embeddings import DIMENSIONS
+from helpdesk.retrieval.knowledge_base import load_chunks
+from helpdesk.storage.db import Connection, Database
 
 REAL_INDEX = retrieval.INDEX_PATH  # read before any test points INDEX_PATH elsewhere
 
@@ -42,7 +43,7 @@ def test_sync_copies_every_chunk_with_its_vector(db: Connection) -> None:
     row = db.execute(
         "SELECT count(*) AS n, min(vector_dims(embedding)) AS dims FROM kb_chunks"
     ).fetchone()
-    assert row == {"n": len(load_chunks()), "dims": retrieval.DIMENSIONS}
+    assert row == {"n": len(load_chunks()), "dims": DIMENSIONS}
 
 
 def test_sync_again_changes_nothing_and_removes_deleted_chunks(db: Connection) -> None:
@@ -100,11 +101,11 @@ def test_search_holds_no_connection_during_the_ai_call(
     database, events = borrow_counter(db)
     vector = retrieval.load_index()[0][1]
 
-    def fake_embed(texts: list[str]) -> list[list[float]]:
+    def fake_embed(ticket: str) -> list[float]:
         events.append("embed")  # the slow AI call: no connection may be borrowed yet
-        return [vector]
+        return vector
 
-    monkeypatch.setattr(retrieval, "embed", fake_embed)
+    monkeypatch.setattr(retrieval, "embed_query", fake_embed)
     hits = retrieval.search("ticket", database, language="tr")
     assert events == ["embed", "borrow", "return"]
     assert len(hits) == 3
@@ -114,10 +115,18 @@ def test_search_on_an_empty_knowledge_base_fails_loudly(
     db: Connection, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     database, _ = borrow_counter(db)  # never synced: kb_chunks is empty
-    monkeypatch.setattr(retrieval, "embed", lambda texts: [[0.0] * retrieval.DIMENSIONS])
+    monkeypatch.setattr(retrieval, "embed_query", lambda ticket: [0.0] * DIMENSIONS)
     with pytest.raises(RuntimeError, match="knowledge base is empty"):
         retrieval.search("ticket", database)
 
 
 def test_every_chunk_has_an_official_link() -> None:
     assert all(chunk.url.startswith("https://") for chunk in load_chunks())
+
+
+def test_every_section_exists_in_turkish_and_english() -> None:
+    # Search runs in the ticket's language: a section missing in one language cannot answer there.
+    ids = {chunk.id for chunk in load_chunks()}
+    assert {i.replace(".tr#", ".en#") for i in ids if ".tr#" in i} == {
+        i for i in ids if ".en#" in i
+    }

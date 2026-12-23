@@ -1,7 +1,11 @@
 # Shortcuts for the commands CI runs. `make help` lists them. Every target is a thin wrapper:
 # the real commands stay visible here, so nothing is hidden from a reader.
 .DEFAULT_GOAL := help
-.PHONY: help install db up down lint format typecheck test api-drift web-check check api-client context
+# The package lives in src/helpdesk. It is installed in editable mode, but on macOS the .pth file
+# that points there can get the "hidden" flag, which Python 3.12 skips; naming src/ is the fix.
+export PYTHONPATH := src
+.PHONY: help install db up down serve lint format typecheck test api-drift web-check check api-client context \
+	data index eval
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -18,6 +22,13 @@ up: ## Build and run the whole app at http://127.0.0.1:8000
 
 down: ## Stop the containers (the database volume is kept)
 	docker compose down
+
+trace: ## Start a local Jaeger for traces at http://127.0.0.1:16686 (then OTEL_ENDPOINT=http://127.0.0.1:4318 make serve)
+	docker compose --profile tracing up -d jaeger
+
+serve: ## API with auto-reload at http://127.0.0.1:8000 (frontend dev server: cd frontend && npm run dev)
+	uv run uvicorn helpdesk.api.app:create_app --factory --reload
+
 
 lint: ## ruff lint + format check
 	uv run ruff check
@@ -48,3 +59,18 @@ api-client: ## After an API change: export the schema and regenerate the TypeScr
 
 context: ## Rebuild claude_context.md (the whole project in one file, for teaching)
 	uv run python tools/make_context.py
+
+data: ## Check the dev tickets and print a summary (no AI calls)
+	uv run python -m helpdesk.domain.tickets
+
+index: ## Rebuild data/kb_index.json after a knowledge-base change (paid embedding calls)
+	uv run python -m helpdesk.retrieval.search
+
+# Evals call the paid model. SET: dev (default), web (site-only questions), test or realistic (locked: measure only, never tune).
+SUITE ?=
+SET ?=
+LEVEL ?=
+MODEL ?=
+RUNS ?=
+eval: ## One eval, versioned in eval/: make eval SUITE=classifier|pipeline|retrieval|security [SET=..] [LEVEL=..] [MODEL=..] [RUNS=..]
+	uv run python -m helpdesk.evals $(SUITE) $(if $(SET),--set $(SET)) $(if $(LEVEL),--level $(LEVEL)) $(if $(MODEL),--model $(MODEL)) $(if $(RUNS),--runs $(RUNS))

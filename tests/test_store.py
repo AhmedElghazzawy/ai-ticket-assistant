@@ -6,23 +6,27 @@ import sys
 from datetime import timedelta
 
 import psycopg
+import pytest
 
-import store
-from answer import Answer
-from classifier import Classification
-from decision import Decision, SimpleReason, WeakMatch
-from knowledge_base import Chunk
-from pipeline import TicketResult
-from store import (
-    Connection,
-    StoredSource,
+from helpdesk.domain.decision import Decision, SimpleReason, WeakMatch
+from helpdesk.domain.knowledge import Chunk
+from helpdesk.domain.outputs import Answer, Classification
+from helpdesk.domain.records import StoredSource, TicketResult
+from helpdesk.domain.tickets import Priority
+from helpdesk.storage import db as store
+from helpdesk.storage.db import Connection, token_hash
+from helpdesk.storage.staff import insert_staff
+from helpdesk.storage.tickets import (
+    add_details,
     get_ticket,
+    list_events,
     list_tickets,
     mark_handled,
     reassign,
+    request_human,
+    reset_demo_tickets,
     save_ticket,
 )
-from tickets import Priority
 
 CHUNK = Chunk(
     id="harc_ucretler.tr#5",
@@ -35,14 +39,21 @@ CHUNK = Chunk(
 )
 
 
-def result(auto_send: bool, priority: Priority = "low") -> TicketResult:
+def result(auto_send: bool, priority: Priority = "low", follow_up: str = "") -> TicketResult:
     """A hand-made pipeline result: a billing ticket that cites one retrieved rule."""
     return TicketResult(
         classification=Classification(
             reason="the model's explanation", category="billing", priority=priority, escalate=False
         ),
         hits=[(0.6497, CHUNK)],
-        answer=Answer(evidence="", covered=True, reply="a draft", sources=[CHUNK.id]),
+        answer=Answer(
+            evidence="",
+            covered=True,
+            reply="a draft",
+            sources=[CHUNK.id],
+            general_help="general advice",
+            follow_up=follow_up,
+        ),
         decision=Decision(
             auto_send=auto_send,
             reasons=[]
@@ -50,6 +61,12 @@ def result(auto_send: bool, priority: Priority = "low") -> TicketResult:
             else [SimpleReason(code="escalation"), WeakMatch(score=0.6497, min=0.65)],
         ),
     )
+
+
+@pytest.fixture
+def clerk(db: Connection) -> int:
+    """A staff member's id: every reply and move is recorded with who made it."""
+    return insert_staff(db, "ayse@bilecik.edu.tr", "Ayşe", "staff", "fees", "hash").id
 
 
 def test_save_returns_increasing_ticket_numbers(db: Connection) -> None:
@@ -70,6 +87,31 @@ def test_everything_staff_need_is_saved_and_read_back(db: Connection) -> None:
     assert (source.section, source.url) == ("Kayıt sildirince iade", CHUNK.url)
 
 
+def test_general_help_is_saved_with_the_ticket(db: Connection) -> None:
+    ticket = get_ticket(db, save_ticket(db, "Kartım çalışmıyor", "tr", result(False)))
+    assert ticket is not None and ticket.general_help == "general advice"
+
+
+def test_tickets_saved_before_general_help_still_load(
+    schema: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Live rows from before migration 4 have no general help: they must load with an empty one.
+    monkeypatch.setattr(store, "MIGRATIONS", {n: s for n, s in store.MIGRATIONS.items() if n <= 3})
+    old = store.connect(None, schema)
+    row = old.execute(
+        "INSERT INTO tickets (language, text, category, priority, escalate, ai_reason, office,"
+        " auto_send, reasons, top_score, draft, covered, sources, status)"
+        " VALUES ('tr', 'q', 'billing', 'low', false, 'r', 'fees', false, '[]', 0.7, 'd', false,"
+        " '[]', 'open') RETURNING id"
+    ).fetchone()
+    assert row is not None
+    monkeypatch.undo()
+    store.migrate(old)
+    ticket = get_ticket(old, int(row["id"]))
+    old.close()
+    assert ticket is not None and ticket.general_help == ""
+
+
 def test_unknown_ticket_number_gives_none(db: Connection) -> None:
     assert get_ticket(db, 999) is None
 
@@ -87,27 +129,57 @@ def test_queue_shows_urgent_first(db: Connection) -> None:
     assert list_tickets(db, "open")[0].text == "urgent one"
 
 
-def test_mark_handled_moves_ticket_out_of_the_queue(db: Connection) -> None:
+def test_mark_handled_moves_ticket_out_of_the_queue(db: Connection, clerk: int) -> None:
     number = save_ticket(db, "q", "tr", result(False))
-    assert mark_handled(db, number, "final answer from staff")
+    assert mark_handled(db, number, "final answer from staff", clerk)
     assert list_tickets(db, "open") == []
     handled = list_tickets(db, "handled")[0]
     assert handled.final_reply == "final answer from staff" and handled.handled_at
 
 
-def test_only_one_reply_can_close_a_ticket(db: Connection) -> None:
+def test_only_one_reply_can_close_a_ticket(db: Connection, clerk: int) -> None:
     # One atomic UPDATE ... WHERE status = 'open': if two staff members send at the same
     # moment, exactly one wins and the other is told (no lost reply, no double answer).
     number = save_ticket(db, "q", "tr", result(False))
-    assert mark_handled(db, number, "first") is True
-    assert mark_handled(db, number, "second") is False
+    assert mark_handled(db, number, "first", clerk) is True
+    assert mark_handled(db, number, "second", clerk) is False
     ticket = get_ticket(db, number)
     assert ticket is not None and ticket.final_reply == "first"
 
 
-def test_reassign_changes_the_office(db: Connection) -> None:
+CODE = "c" * 22  # a student's secret ticket code (only its hash is stored)
+
+
+def test_student_can_send_an_auto_answered_ticket_to_a_person(db: Connection) -> None:
+    number = save_ticket(db, "answered", "tr", result(True), access_hash=store.token_hash(CODE))
+    assert request_human(db, number, CODE) == "open"
+    [ticket] = list_tickets(db, "open")  # now in the office's queue
+    assert ticket.id == number and ticket.human_requested_at is not None
+    assert ticket.auto_send  # what the AI decided stays recorded: only the status moved
+
+
+def test_asking_for_a_person_needs_the_code(db: Connection) -> None:
+    number = save_ticket(db, "answered", "tr", result(True), access_hash=store.token_hash(CODE))
+    assert request_human(db, number, "x" * 22) is None
+    assert request_human(db, number + 1000, CODE) is None
+    assert list_tickets(db, "open") == []
+
+
+def test_asking_again_or_on_a_forwarded_ticket_changes_nothing(db: Connection, clerk: int) -> None:
+    # A forwarded ticket is already with a person; a handled one already has the staff reply.
+    forwarded = save_ticket(db, "f", "tr", result(False), access_hash=store.token_hash(CODE))
+    assert request_human(db, forwarded, CODE) == "open"
+    handled = save_ticket(db, "h", "tr", result(False), access_hash=store.token_hash(CODE))
+    mark_handled(db, handled, "staff reply", clerk)
+    assert request_human(db, handled, CODE) == "handled"
+    for number in (forwarded, handled):
+        ticket = get_ticket(db, number)
+        assert ticket is not None and ticket.human_requested_at is None
+
+
+def test_reassign_changes_the_office(db: Connection, clerk: int) -> None:
     number = save_ticket(db, "q", "tr", result(False))
-    reassign(db, number, "student_affairs")
+    reassign(db, number, "student_affairs", clerk)
     ticket = get_ticket(db, number)
     assert ticket is not None and ticket.office == "student_affairs"
 
@@ -130,13 +202,13 @@ def test_migrations_are_recorded_and_running_them_again_changes_nothing(db: Conn
 def test_database_address_comes_from_the_environment() -> None:
     # Production (Neon) sets DATABASE_URL as a secret; nothing is hard-coded.
     env = {**os.environ, "DATABASE_URL": "postgresql://u:p@neon.example/db", "PYTHONPATH": "src"}
-    code = "import store; print(store.DATABASE_URL)"
+    code = "from helpdesk.storage import db; print(db.database_url())"
     result_ = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, env=env)
     assert result_.stdout.strip() == "postgresql://u:p@neon.example/db"
 
 
 def test_inside_a_priority_the_ticket_that_waited_longest_comes_first(db: Connection) -> None:
-    store.reset_demo_tickets(db)  # demo tickets have back-dated arrival times
+    reset_demo_tickets(db)  # demo tickets have back-dated arrival times
     queue = list_tickets(db, "open", demo=True)
     for priority in ("urgent", "high", "medium", "low"):
         times = [t.created_at for t in queue if t.priority == priority]
@@ -152,7 +224,7 @@ def test_pool_replaces_connections_closed_by_the_server() -> None:
         pids = [c.execute("SELECT pg_backend_pid() AS pid").fetchone()["pid"] for c in held]  # type: ignore[index]
         for connection in held:
             pool.putconn(connection)
-        with psycopg.connect(store.DATABASE_URL, autocommit=True) as admin:
+        with psycopg.connect(store.database_url(), autocommit=True) as admin:
             for pid in pids:  # what Neon does when it sleeps; wait until each one is really gone
                 admin.execute("SELECT pg_terminate_backend(%s, 5000)", [pid])
         with pool.connection() as connection:
@@ -165,3 +237,80 @@ def test_sources_saved_before_the_source_field_still_load() -> None:
     # Live rows from before 2026-10-23 have no "source" key in their JSON.
     old = {"id": "harc_ucretler.tr#5", "title": "t", "section": "s", "url": "https://x"}
     assert StoredSource.model_validate(old).source == ""
+
+
+def test_the_follow_up_question_is_saved_and_no_details_yet(db: Connection) -> None:
+    number = save_ticket(db, "obs calismiyor", "tr", result(False, follow_up="Hangi sayfa?"))
+    ticket = get_ticket(db, number)
+    assert ticket is not None and ticket.follow_up == "Hangi sayfa?" and ticket.details is None
+
+
+def test_details_update_the_same_ticket_once(db: Connection) -> None:
+    # The student answers the question; the new run replaces the answer in the same ticket.
+    number = save_ticket(
+        db, "obs calismiyor", "tr", result(False, follow_up="Hangi sayfa?"), token_hash("c")
+    )
+    assert add_details(db, number, "c", "Giriş sayfası hata veriyor", result(True))
+    ticket = get_ticket(db, number)
+    assert ticket is not None and ticket.details == "Giriş sayfası hata veriyor"
+    assert ticket.text == "obs calismiyor"  # the original message is kept as it was
+    assert ticket.auto_send and ticket.status == "auto_sent"
+    assert ticket.follow_up == "Hangi sayfa?"  # staff see the question the student answered
+    assert [e.kind for e in list_events(db, number)] == ["created", "details_added"]
+    # One round only: a second answer changes nothing.
+    assert not add_details(db, number, "c", "again", result(False))
+
+
+def test_adding_details_needs_the_code(db: Connection) -> None:
+    number = save_ticket(db, "help", "tr", result(False, follow_up="?"), token_hash("c"))
+    assert not add_details(db, number, "wrong", "details", result(True))
+    ticket = get_ticket(db, number)
+    assert ticket is not None and ticket.details is None
+
+
+def test_no_details_after_staff_replied(db: Connection, clerk: int) -> None:
+    number = save_ticket(db, "help", "tr", result(False, follow_up="?"), token_hash("c"))
+    mark_handled(db, number, "staff answer", clerk)
+    assert not add_details(db, number, "c", "details", result(True))
+
+
+def test_tickets_saved_before_follow_up_questions_still_load(
+    schema: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(store, "MIGRATIONS", {n: s for n, s in store.MIGRATIONS.items() if n <= 6})
+    old = store.connect(None, schema)
+    number = save_ticket_v6(old)
+    monkeypatch.undo()
+    store.migrate(old)
+    ticket = get_ticket(old, number)
+    old.close()
+    assert ticket is not None and ticket.follow_up == "" and ticket.details is None
+
+
+def save_ticket_v6(connection: Connection) -> int:
+    """A row as migration 6 stored it, without the follow-up columns."""
+    row = connection.execute(
+        "INSERT INTO tickets (language, text, category, priority, escalate, ai_reason, office,"
+        " auto_send, reasons, top_score, draft, covered, sources, status)"
+        " VALUES ('tr', 'q', 'billing', 'low', false, 'r', 'fees', false, '[]', 0.7, 'd', false,"
+        " '[]', 'open') RETURNING id"
+    ).fetchone()
+    assert row is not None
+    return int(row["id"])
+
+
+def test_a_web_page_source_is_saved_as_one(db: Connection) -> None:
+    # The page labels it "not checked by staff" (docs/decisions/0024); documents stay unmarked.
+    page = CHUNK.model_copy(update={"id": "web#1", "doc": "web", "url": "https://bilecik.edu.tr/x"})
+    base = result(False)
+    with_page = base.model_copy(
+        update={
+            "hits": [*base.hits, (0.0, page)],
+            "answer": base.answer.model_copy(update={"sources": [CHUNK.id, "web#1"]}),
+        }
+    )
+    ticket = get_ticket(db, save_ticket(db, "Yatay geçiş?", "tr", with_page))
+    assert ticket is not None
+    assert [(s.id, s.web) for s in ticket.sources] == [(CHUNK.id, False), ("web#1", True)]
+    old = {"id": "harc_ucretler.tr#5", "title": "t", "section": "s", "url": "https://x"}
+    assert StoredSource.model_validate(old).web is False  # rows from before this change

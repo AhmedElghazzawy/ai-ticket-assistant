@@ -39,21 +39,29 @@ function buildSteps(result: TicketOut, t: ReturnType<typeof usePreferences>["t"]
       lines: classify,
     },
     {
-      state: codes.has("weak_match") ? "human" : "ok",
+      state: codes.has("weak_match") || codes.has("web_source") ? "human" : "ok",
       lines: [
-        codes.has("weak_match")
-          ? tr.weak(result.top_score, result.min_score)
-          : tr.match(result.top_score, result.min_score),
+        codes.has("web_source")
+          ? tr.webSearched
+          : codes.has("weak_match")
+            ? tr.weak(result.top_score, result.min_score)
+            : tr.match(result.top_score, result.min_score),
       ],
     },
     {
       state:
-        codes.has("not_covered") || codes.has("no_citation") || codes.has("ungrounded")
+        codes.has("not_covered") ||
+        codes.has("no_citation") ||
+        codes.has("ungrounded") ||
+        codes.has("unverified_fact") ||
+        codes.has("web_source")
           ? "human"
           : "ok",
       lines: [
         codes.has("not_covered") ? tr.notCovered : tr.covered,
         codes.has("no_citation") ? tr.notCited : codes.has("ungrounded") ? tr.notQuoted : tr.cited,
+        ...(codes.has("unverified_fact") ? [tr.unverifiedFact] : []),
+        ...(codes.has("web_source") ? [tr.webSource] : []),
       ],
     },
     {

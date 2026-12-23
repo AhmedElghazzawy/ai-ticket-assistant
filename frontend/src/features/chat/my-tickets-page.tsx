@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { loadMyTickets, type MyTicket } from "@/lib/my-tickets";
 import { cn } from "@/lib/utils";
+import { AskSpecialist } from "./ask-specialist";
 
 const STATUS_STYLE = {
   auto_sent: "text-success",
@@ -17,11 +18,16 @@ const STATUS_STYLE = {
 
 function TicketStatus({ ticket }: { ticket: MyTicket }) {
   const { t, language } = usePreferences();
+  const queryClient = useQueryClient();
   const status = useQuery({
     queryKey: ["my-ticket", ticket.id],
     queryFn: async () => {
-      const { data } = await lookupTicket({ body: { ticket_id: ticket.id, code: ticket.code } });
-      return data ?? null; // null: wrong code or removed (e.g. the demo database was reset)
+      const { data, error, response } = await lookupTicket({
+        body: { ticket_id: ticket.id, code: ticket.code },
+      });
+      if (data) return data;
+      if (response?.status === 404) return null; // wrong code or removed (e.g. a demo reset)
+      throw error; // asleep, busy or offline: the ticket still exists, so never say it is gone
     },
   });
   const date = new Date(ticket.createdAt).toLocaleString(language === "tr" ? "tr-TR" : "en-GB", {
@@ -67,9 +73,22 @@ function TicketStatus({ ticket }: { ticket: MyTicket }) {
             ) : (
               <p className="text-sm text-muted-foreground">{t.waiting}</p>
             )}
+            {status.data.human_requested && (
+              <p className="text-xs text-muted-foreground">{t.humanRequested}</p>
+            )}
+            {status.data.status === "auto_sent" && (
+              <AskSpecialist
+                ticketId={ticket.id}
+                code={ticket.code}
+                office={status.data.office}
+                onSent={() => queryClient.invalidateQueries({ queryKey: ["my-ticket", ticket.id] })}
+              />
+            )}
           </div>
         ) : (
-          <p className="text-sm text-muted-foreground">{t.ticketGone}</p>
+          <p className="text-sm text-muted-foreground">
+            {status.isError ? t.statusError : t.ticketGone}
+          </p>
         )}
       </div>
     </li>

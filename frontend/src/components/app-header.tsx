@@ -14,8 +14,7 @@ import { cn } from "@/lib/utils";
 
 const THEME_ICONS = { light: Sun, dark: Moon, system: Monitor } satisfies Record<Theme, unknown>;
 
-/** BŞEÜ mark: the initials on a red tile, NOT the official logo (that needs the university's OK;
- *  docs/changelog.md, Stage 1). */
+/** BŞEÜ mark: the initials on a red tile, NOT the official logo (that needs the university's OK). */
 export function BrandMark() {
   return (
     <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary font-heading text-[0.58rem] font-bold tracking-tight text-primary-foreground glow-soft">
@@ -81,9 +80,10 @@ export function AppHeader({ onNewChat }: { onNewChat: () => void }) {
     <header className="sticky top-0 z-10 border-b border-border/60 bg-background/70 backdrop-blur-xl">
       <div className="mx-auto flex h-14 max-w-5xl items-center gap-3 px-4">
         <BrandMark />
-        <div className="min-w-0 leading-tight">
-          <p className="font-heading text-sm font-bold">{t.title}</p>
-          {/* Phones: the BŞEÜ tile already names the university, so the title gets the room. */}
+        {/* Phones: the buttons leave about 70 px, so a short title; under 360 px only the tile. */}
+        <div className="min-w-0 leading-tight max-[359px]:hidden">
+          <p className="font-heading text-xs font-bold sm:hidden">{t.shortTitle}</p>
+          <p className="hidden font-heading text-sm font-bold sm:block">{t.title}</p>
           <p className="hidden truncate text-xs text-muted-foreground sm:block">{t.university}</p>
         </div>
         <div className="ml-auto flex items-center gap-1.5">

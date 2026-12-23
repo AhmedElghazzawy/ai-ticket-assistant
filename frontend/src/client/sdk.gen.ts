@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { CreateTicketData, CreateTicketErrors, CreateTicketResponses, DemoLogInData, DemoLogInResponses, GiveFeedbackData, GiveFeedbackErrors, GiveFeedbackResponses, HealthData, HealthResponses, LogInData, LogInErrors, LoginOptionsData, LoginOptionsResponses, LogInResponses, LogOutData, LogOutResponses, LookupTicketData, LookupTicketErrors, LookupTicketResponses, MeData, MeResponses, StaffGetData, StaffGetErrors, StaffGetResponses, StaffInsightsData, StaffInsightsResponses, StaffListData, StaffListErrors, StaffListResponses, StaffReassignData, StaffReassignErrors, StaffReassignResponses, StaffReplyData, StaffReplyErrors, StaffReplyResponses } from './types.gen';
+import type { AddDetailsData, AddDetailsErrors, AddDetailsResponses, AskForAPersonData, AskForAPersonErrors, AskForAPersonResponses, CreateTicketData, CreateTicketErrors, CreateTicketResponses, DemoLogInData, DemoLogInResponses, GiveFeedbackData, GiveFeedbackErrors, GiveFeedbackResponses, HealthData, HealthResponses, LogInData, LogInErrors, LoginOptionsData, LoginOptionsResponses, LogInResponses, LogOutData, LogOutResponses, LookupTicketData, LookupTicketErrors, LookupTicketResponses, MeData, MeResponses, StaffGetData, StaffGetErrors, StaffGetResponses, StaffHistoryData, StaffHistoryErrors, StaffHistoryResponses, StaffInsightsData, StaffInsightsResponses, StaffListData, StaffListErrors, StaffListResponses, StaffReassignData, StaffReassignErrors, StaffReassignResponses, StaffReplyData, StaffReplyErrors, StaffReplyResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -98,6 +98,13 @@ export const staffReassign = <ThrowOnError extends boolean = false>(options: Opt
 });
 
 /**
+ * Staff History
+ *
+ * The ticket's audit trail: every change, when, and which staff member made it.
+ */
+export const staffHistory = <ThrowOnError extends boolean = false>(options: Options<StaffHistoryData, ThrowOnError>): RequestResult<StaffHistoryResponses, StaffHistoryErrors, ThrowOnError> => (options.client ?? client).get<StaffHistoryResponses, StaffHistoryErrors, ThrowOnError>({ url: '/api/staff/tickets/{ticket_id}/history', ...options });
+
+/**
  * Staff Reply
  *
  * Send the staff reply and close the ticket. 409 if someone already handled it.
@@ -140,12 +147,43 @@ export const lookupTicket = <ThrowOnError extends boolean = false>(options: Opti
 });
 
 /**
+ * Add Details
+ *
+ * The student answers the assistant's question on a vague ticket, once (docs/decisions/0023).
+ * A model run, so it has the same limits as a new ticket.
+ */
+export const addDetails = <ThrowOnError extends boolean = false>(options: Options<AddDetailsData, ThrowOnError>): RequestResult<AddDetailsResponses, AddDetailsErrors, ThrowOnError> => (options.client ?? client).post<AddDetailsResponses, AddDetailsErrors, ThrowOnError>({
+    url: '/api/tickets/{ticket_id}/details',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
  * Give Feedback
  *
  * Thumbs up / down on an answer; the last choice counts.
  */
 export const giveFeedback = <ThrowOnError extends boolean = false>(options: Options<GiveFeedbackData, ThrowOnError>): RequestResult<GiveFeedbackResponses, GiveFeedbackErrors, ThrowOnError> => (options.client ?? client).post<GiveFeedbackResponses, GiveFeedbackErrors, ThrowOnError>({
     url: '/api/tickets/{ticket_id}/feedback',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Ask For A Person
+ *
+ * The student's "Still need help?" button: the automatic answer did not solve it, so a person
+ * in the ticket's office takes over (docs/decisions/0016). Asking twice, or on a forwarded ticket,
+ * changes nothing.
+ */
+export const askForAPerson = <ThrowOnError extends boolean = false>(options: Options<AskForAPersonData, ThrowOnError>): RequestResult<AskForAPersonResponses, AskForAPersonErrors, ThrowOnError> => (options.client ?? client).post<AskForAPersonResponses, AskForAPersonErrors, ThrowOnError>({
+    url: '/api/tickets/{ticket_id}/human',
     ...options,
     headers: {
         'Content-Type': 'application/json',

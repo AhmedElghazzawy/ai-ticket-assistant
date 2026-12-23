@@ -3,8 +3,8 @@
 import { type DefaultError, queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
-import { createTicket, demoLogIn, giveFeedback, health, logIn, loginOptions, logOut, lookupTicket, me, type Options, staffGet, staffInsights, staffList, staffReassign, staffReply } from '../sdk.gen';
-import type { CreateTicketData, CreateTicketError, CreateTicketResponse, DemoLogInData, DemoLogInResponse, GiveFeedbackData, GiveFeedbackError, GiveFeedbackResponse, HealthData, HealthResponse, LogInData, LogInError, LoginOptionsData, LoginOptionsResponse, LogInResponse, LogOutData, LogOutResponse, LookupTicketData, LookupTicketError, LookupTicketResponse, MeData, MeResponse, StaffGetData, StaffGetError, StaffGetResponse, StaffInsightsData, StaffInsightsResponse, StaffListData, StaffListError, StaffListResponse, StaffReassignData, StaffReassignError, StaffReassignResponse, StaffReplyData, StaffReplyError, StaffReplyResponse } from '../types.gen';
+import { addDetails, askForAPerson, createTicket, demoLogIn, giveFeedback, health, logIn, loginOptions, logOut, lookupTicket, me, type Options, staffGet, staffHistory, staffInsights, staffList, staffReassign, staffReply } from '../sdk.gen';
+import type { AddDetailsData, AddDetailsError, AddDetailsResponse, AskForAPersonData, AskForAPersonError, AskForAPersonResponse, CreateTicketData, CreateTicketError, CreateTicketResponse, DemoLogInData, DemoLogInResponse, GiveFeedbackData, GiveFeedbackError, GiveFeedbackResponse, HealthData, HealthResponse, LogInData, LogInError, LoginOptionsData, LoginOptionsResponse, LogInResponse, LogOutData, LogOutResponse, LookupTicketData, LookupTicketError, LookupTicketResponse, MeData, MeResponse, StaffGetData, StaffGetError, StaffGetResponse, StaffHistoryData, StaffHistoryError, StaffHistoryResponse, StaffInsightsData, StaffInsightsResponse, StaffListData, StaffListError, StaffListResponse, StaffReassignData, StaffReassignError, StaffReassignResponse, StaffReplyData, StaffReplyError, StaffReplyResponse } from '../types.gen';
 
 /**
  * Demo Log In
@@ -230,6 +230,26 @@ export const staffReassignMutation = (options?: Partial<Options<StaffReassignDat
     return mutationOptions;
 };
 
+export const staffHistoryQueryKey = (options: Options<StaffHistoryData>) => createQueryKey('staffHistory', options);
+
+/**
+ * Staff History
+ *
+ * The ticket's audit trail: every change, when, and which staff member made it.
+ */
+export const staffHistoryOptions = (options: Options<StaffHistoryData>) => queryOptions<StaffHistoryResponse, StaffHistoryError, StaffHistoryResponse, ReturnType<typeof staffHistoryQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await staffHistory({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: staffHistoryQueryKey(options)
+});
+
 /**
  * Staff Reply
  *
@@ -288,6 +308,26 @@ export const lookupTicketMutation = (options?: Partial<Options<LookupTicketData>
 };
 
 /**
+ * Add Details
+ *
+ * The student answers the assistant's question on a vague ticket, once (docs/decisions/0023).
+ * A model run, so it has the same limits as a new ticket.
+ */
+export const addDetailsMutation = (options?: Partial<Options<AddDetailsData>>): UseMutationOptions<AddDetailsResponse, AddDetailsError, Options<AddDetailsData>> => {
+    const mutationOptions: UseMutationOptions<AddDetailsResponse, AddDetailsError, Options<AddDetailsData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await addDetails({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
  * Give Feedback
  *
  * Thumbs up / down on an answer; the last choice counts.
@@ -296,6 +336,27 @@ export const giveFeedbackMutation = (options?: Partial<Options<GiveFeedbackData>
     const mutationOptions: UseMutationOptions<GiveFeedbackResponse, GiveFeedbackError, Options<GiveFeedbackData>> = {
         mutationFn: async (fnOptions) => {
             const { data } = await giveFeedback({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Ask For A Person
+ *
+ * The student's "Still need help?" button: the automatic answer did not solve it, so a person
+ * in the ticket's office takes over (docs/decisions/0016). Asking twice, or on a forwarded ticket,
+ * changes nothing.
+ */
+export const askForAPersonMutation = (options?: Partial<Options<AskForAPersonData>>): UseMutationOptions<AskForAPersonResponse, AskForAPersonError, Options<AskForAPersonData>> => {
+    const mutationOptions: UseMutationOptions<AskForAPersonResponse, AskForAPersonError, Options<AskForAPersonData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await askForAPerson({
                 ...options,
                 ...fnOptions,
                 throwOnError: true

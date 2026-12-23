@@ -2,7 +2,7 @@
 .env
 
 # Virtual environment: each computer creates its own
-.venv/
+.venv
 
 # Python cache: compiled files Python creates automatically
 __pycache__/
@@ -15,6 +15,7 @@ __pycache__/
 
 # Generated bundle of the whole project (rebuild with tools/make_context.py)
 claude_context.md
+CLAUDE.local.md
 
 # Student tickets (personal data): never commit
 data/helpdesk.db
@@ -22,3 +23,4 @@ data/helpdesk.db
 # Test coverage data (pytest --cov)
 .coverage
 htmlcov/
+coverage.json

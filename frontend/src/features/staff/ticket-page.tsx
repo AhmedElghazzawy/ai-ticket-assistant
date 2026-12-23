@@ -6,14 +6,21 @@ import {
   Bot,
   CircleCheck,
   FileText,
+  Globe,
   Send,
   ShieldAlert,
+  UserRound,
 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { usePreferences } from "@/app/preferences";
-import { staffReply } from "@/client";
-import { staffGetOptions, staffReassignMutation } from "@/client/@tanstack/react-query.gen";
+import { staffGet, staffReply } from "@/client";
+import {
+  meOptions,
+  staffGetQueryKey,
+  staffHistoryOptions,
+  staffReassignMutation,
+} from "@/client/@tanstack/react-query.gen";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -24,8 +31,8 @@ import {
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
-import type { OfficeId, StoredSource, StoredTicket } from "@/lib/types";
-import { PriorityBadge, ReasonList, timeAgo } from "./parts";
+import type { OfficeId, StoredSource, StoredTicket, TicketEvent } from "@/lib/types";
+import { LoadError, PriorityBadge, ReasonList, timeAgo } from "./parts";
 
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -38,29 +45,75 @@ function Panel({ title, children }: { title: string; children: React.ReactNode }
   );
 }
 
+/** Who did what, oldest first: the append-only audit trail (docs/decisions/0017). */
+function TicketHistory({ ticketId }: { ticketId: number }) {
+  const { t, language } = usePreferences();
+  const query = useQuery(staffHistoryOptions({ path: { ticket_id: ticketId } }));
+  const who = (event: TicketEvent) =>
+    event.staff_name ??
+    (event.kind === "human_requested" || event.kind === "details_added"
+      ? t.staff.byStudent
+      : t.staff.bySystem);
+  return (
+    <Panel title={t.staff.history}>
+      {query.isPending ? (
+        <Skeleton className="h-16 w-full" />
+      ) : query.isError ? (
+        <LoadError message={t.staff.historyError} onRetry={() => query.refetch()} />
+      ) : (
+        <ol className="space-y-3 border-l pl-4">
+          {query.data.map((event) => (
+            <li key={`${event.at}-${event.kind}`} className="relative text-sm">
+              <span className="absolute top-1.5 -left-[1.3rem] size-2 rounded-full bg-muted-foreground" />
+              <p className="font-medium">
+                {t.staff.historyEvents[event.kind]}
+                {event.kind === "reassigned" && event.from_office && event.to_office
+                  ? `: ${t.offices[event.from_office]} → ${t.offices[event.to_office]}`
+                  : ""}
+              </p>
+              <p className="text-xs text-muted-foreground">
+                {who(event)} · {timeAgo(event.at, language)}
+              </p>
+            </li>
+          ))}
+        </ol>
+      )}
+    </Panel>
+  );
+}
+
 function SourceItem({ source }: { source: StoredSource }) {
+  const { t } = usePreferences();
+  // A page read live from the university site (ADR 0024): staff check it before reusing the draft.
+  const label = source.web ? t.webSourceLabel : source.source;
   return (
     <li className="flex items-start gap-3 rounded-lg border bg-background p-3">
-      <FileText className="mt-0.5 size-4 shrink-0 text-accent-foreground" />
+      {source.web ? (
+        <Globe className="mt-0.5 size-4 shrink-0 text-accent-foreground" />
+      ) : (
+        <FileText className="mt-0.5 size-4 shrink-0 text-accent-foreground" />
+      )}
       <div className="min-w-0 flex-1">
         <p className="text-sm font-medium">{source.section}</p>
         <p className="truncate text-xs text-muted-foreground">{source.title}</p>
-        {source.source && (
-          <p className="truncate text-xs text-muted-foreground" title={source.source}>
-            {source.source}
+        {label && (
+          <p className="truncate text-xs text-muted-foreground" title={label}>
+            {label}
           </p>
         )}
         <p className="mt-1 font-mono text-[0.7rem] text-muted-foreground">{source.id}</p>
       </div>
-      <a
-        href={source.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={source.title}
-        className="text-muted-foreground hover:text-foreground"
-      >
-        <ArrowUpRight className="size-4" />
-      </a>
+      {source.url && (
+        <a
+          href={source.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={source.title}
+          className="text-muted-foreground hover:text-foreground"
+        >
+          <ArrowUpRight className="size-4" />
+        </a>
+      )}
     </li>
   );
 }
@@ -127,8 +180,16 @@ function ReplyEditor({ ticket }: { ticket: StoredTicket }) {
 function OfficeSelect({ ticket }: { ticket: StoredTicket }) {
   const { t } = usePreferences();
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  const { data: me } = useQuery(meOptions());
   const reassign = useMutation({
     ...staffReassignMutation(),
+    onSuccess: async (moved) => {
+      toast.success(t.staff.moved, { description: t.offices[moved.office] });
+      // Office staff can no longer open it (the server answers 404): back to their queue.
+      if (me?.office && me.office !== moved.office) await navigate({ to: "/staff" });
+    },
+    onError: () => toast.error(t.staff.moveError),
     onSettled: () => queryClient.invalidateQueries(),
   });
   const offices = Object.keys(t.offices) as OfficeId[];
@@ -158,34 +219,52 @@ function OfficeSelect({ ticket }: { ticket: StoredTicket }) {
 export function TicketPage() {
   const { language, t } = usePreferences();
   const { ticketId } = useParams({ from: "/staff/tickets/$ticketId" });
-  const query = useQuery(staffGetOptions({ path: { ticket_id: Number(ticketId) } }));
+  const path = { ticket_id: Number(ticketId) };
+  const query = useQuery({
+    queryKey: staffGetQueryKey({ path }),
+    queryFn: async () => {
+      const { data, error, response } = await staffGet({ path });
+      if (data) return data;
+      // 404: no such ticket, or another office's. 422: the address holds no number.
+      if (response?.status === 404 || response?.status === 422) return null;
+      throw error; // asleep, busy or offline: the ticket may well exist
+    },
+  });
   const ticket = query.data;
 
   if (query.isPending) {
     return (
-      <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 lg:px-8">
+      <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 lg:px-8">
         <Skeleton className="h-8 w-40" />
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Skeleton className="h-64" />
           <Skeleton className="h-64" />
         </div>
-      </div>
+      </main>
+    );
+  }
+
+  if (query.isError && !ticket) {
+    return (
+      <main>
+        <LoadError message={t.staff.ticketError} onRetry={() => query.refetch()} />
+      </main>
     );
   }
 
   if (!ticket) {
     return (
-      <div className="px-4 py-16 text-center text-sm text-muted-foreground">
+      <main className="px-4 py-16 text-center text-sm text-muted-foreground">
         #{ticketId}: {t.staff.notFound}{" "}
         <Link to="/staff" className="underline">
           {t.staff.back}
         </Link>
-      </div>
+      </main>
     );
   }
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 lg:px-8">
+    <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 lg:px-8">
       <div className="space-y-3">
         <Link
           to="/staff"
@@ -203,6 +282,11 @@ export function TicketPage() {
               <ShieldAlert className="size-3.5" /> {t.staff.escalated}
             </span>
           )}
+          {ticket.human_requested_at && (
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-warning-foreground dark:text-warning">
+              <UserRound className="size-3.5" /> {t.staff.humanRequested}
+            </span>
+          )}
           <span className="text-sm text-muted-foreground">
             {t.staff.received} {timeAgo(ticket.created_at, language)}
           </span>
@@ -213,6 +297,15 @@ export function TicketPage() {
         <div className="space-y-6">
           <Panel title={t.staff.studentMessage}>
             <p className="text-[0.95rem] leading-relaxed whitespace-pre-wrap">{ticket.text}</p>
+            {ticket.details != null && (
+              // Ask-back (ADR 0023): the draft below already uses the message and this answer.
+              <div className="space-y-1 border-l-2 pl-3">
+                <p className="text-xs text-muted-foreground">{t.staff.assistantAsked}</p>
+                <p className="text-sm italic">{ticket.follow_up}</p>
+                <p className="pt-1 text-xs text-muted-foreground">{t.staff.studentDetails}</p>
+                <p className="text-[0.95rem] whitespace-pre-wrap">{ticket.details}</p>
+              </div>
+            )}
             <p className="text-xs text-muted-foreground uppercase">{ticket.language}</p>
           </Panel>
           <Panel title={t.staff.whyForwarded}>
@@ -236,9 +329,16 @@ export function TicketPage() {
               <footer className="mt-1 text-xs not-italic">{t.staff.aiReasonNote}</footer>
             </blockquote>
           </Panel>
+          <TicketHistory ticketId={ticket.id} />
         </div>
         <div className="space-y-6">
           <ReplyEditor key={ticket.id} ticket={ticket} />
+          {ticket.general_help && (
+            <Panel title={t.staff.generalHelp}>
+              <p className="text-sm whitespace-pre-wrap">{ticket.general_help}</p>
+              <p className="text-xs text-muted-foreground">{t.staff.generalHelpNote}</p>
+            </Panel>
+          )}
           <Panel title={t.staff.sourcesUsed}>
             {ticket.sources.length > 0 ? (
               <ul className="space-y-2">
@@ -252,6 +352,6 @@ export function TicketPage() {
           </Panel>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

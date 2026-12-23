@@ -13,13 +13,22 @@ dependencies = [
     "structlog>=26.1.0",          # structured logs: one JSON line per event
     "fastapi>=0.143.0",           # the web API behind the student chat page
     "uvicorn>=0.54.0",            # the server that runs the FastAPI app
+    "httpx>=0.28.1",              # read the university site when the documents miss (ADR 0024)
+    "opentelemetry-api>=1.46.1",
+    "opentelemetry-sdk>=1.46.1",
+    "opentelemetry-exporter-otlp-proto-http>=1.46.1",
 ]
 
+[build-system]
+# uv's own build backend: the code in src/helpdesk is installed as the package `helpdesk`
+# (editable, so a code change needs no reinstall). Imports are `from helpdesk.domain import ...`.
+requires = ["uv_build>=0.12.23,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "helpdesk"
+
 [dependency-groups]
-# The old Streamlit panel (overview, dataset, evaluation): not in the production image.
-panel = [
-    "streamlit>=1.65.0",
-]
 # Tools for developers and CI only; not installed in the production image.
 dev = [
     "pytest>=9.1.1",    # automatic tests (tests/)
@@ -30,18 +39,19 @@ dev = [
 ]
 
 [tool.uv]
-default-groups = ["dev", "panel"]  # `uv sync` on a laptop or in CI installs both
+default-groups = ["dev"]  # `uv sync` on a laptop or in CI installs it
 
 [tool.pytest.ini_options]
-# Our code lives in src/, so tests can write "from decision import decide".
-pythonpath = ["src"]
 testpaths = ["tests"]
+# The package is installed (editable), but on macOS a background process can mark the .venv files
+# "hidden", and Python 3.12 then skips the .pth file that points to src/. Naming src/ here keeps
+# the tests independent of that.
+pythonpath = ["src"]
 
 [tool.coverage.run]
-source = ["src"]
-# Not measured: the old Streamlit panel (to be retired, roadmap 12) and a manual script that calls the
-# real model. Everything else counts, including the eval scripts' main() functions.
-omit = ["src/app.py", "src/try_one_ticket.py"]
+source = ["helpdesk"]
+# Everything in the package counts, including the eval scripts' main() functions; the manual script that
+# calls the real model lives outside it (tools/try_one_ticket.py).
 
 [tool.coverage.report]
 fail_under = 80  # a ratchet: raise it when coverage rises, never lower it to get green
@@ -67,7 +77,7 @@ ignore = [
 
 [tool.mypy]
 python_version = "3.12"
-mypy_path = "src"   # our modules live in src/, like pytest's pythonpath
 files = ["src", "tests", "tools", ".claude/hooks"]
+mypy_path = "src"  # same reason as pytest's pythonpath
 strict = true       # every function typed, no silent "Any"
 plugins = ["pydantic.mypy"]  # lets mypy understand pydantic models and settings

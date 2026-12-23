@@ -1,6 +1,21 @@
 {
   "components": {
     "schemas": {
+      "CodeIn": {
+        "properties": {
+          "code": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "title": "CodeIn",
+        "type": "object"
+      },
       "DayCount": {
         "properties": {
           "count": {
@@ -18,6 +33,29 @@
           "count"
         ],
         "title": "DayCount",
+        "type": "object"
+      },
+      "DetailsIn": {
+        "description": "The student's one answer to the follow-up question (with the code, so only they can).",
+        "properties": {
+          "code": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "text"
+        ],
+        "title": "DetailsIn",
         "type": "object"
       },
       "FeedbackIn": {
@@ -96,6 +134,10 @@
             "title": "Handled N",
             "type": "integer"
           },
+          "human_requested": {
+            "title": "Human Requested",
+            "type": "integer"
+          },
           "median_reply_minutes": {
             "anyOf": [
               {
@@ -119,6 +161,7 @@
           "total",
           "outcomes",
           "first_help_total",
+          "human_requested",
           "median_reply_minutes",
           "handled_n",
           "feedback_helpful",
@@ -183,6 +226,30 @@
           "code"
         ],
         "title": "LookupIn",
+        "type": "object"
+      },
+      "OfficeContact": {
+        "description": "An office's official phone and e-mail, copied from its own contact page (`source`).",
+        "properties": {
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "phone": {
+            "title": "Phone",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "phone",
+          "email",
+          "source"
+        ],
+        "title": "OfficeContact",
         "type": "object"
       },
       "OfficeIn": {
@@ -259,7 +326,9 @@
               "urgent",
               "not_covered",
               "no_citation",
-              "ungrounded"
+              "ungrounded",
+              "unverified_fact",
+              "web_source"
             ],
             "title": "Code",
             "type": "string"
@@ -349,6 +418,11 @@
           "url": {
             "title": "Url",
             "type": "string"
+          },
+          "web": {
+            "default": false,
+            "title": "Web",
+            "type": "boolean"
           }
         },
         "required": [
@@ -397,6 +471,17 @@
             "title": "Demo",
             "type": "boolean"
           },
+          "details": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Details"
+          },
           "draft": {
             "title": "Draft",
             "type": "string"
@@ -431,6 +516,15 @@
             ],
             "title": "Final Reply"
           },
+          "follow_up": {
+            "default": "",
+            "title": "Follow Up",
+            "type": "string"
+          },
+          "general_help": {
+            "title": "General Help",
+            "type": "string"
+          },
           "handled_at": {
             "anyOf": [
               {
@@ -442,6 +536,18 @@
               }
             ],
             "title": "Handled At"
+          },
+          "human_requested_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Human Requested At"
           },
           "id": {
             "title": "Id",
@@ -485,8 +591,10 @@
                   "no_citation": "#/components/schemas/SimpleReason",
                   "not_covered": "#/components/schemas/SimpleReason",
                   "ungrounded": "#/components/schemas/SimpleReason",
+                  "unverified_fact": "#/components/schemas/SimpleReason",
                   "urgent": "#/components/schemas/SimpleReason",
-                  "weak_match": "#/components/schemas/WeakMatch"
+                  "weak_match": "#/components/schemas/WeakMatch",
+                  "web_source": "#/components/schemas/SimpleReason"
                 },
                 "propertyName": "code"
               },
@@ -543,12 +651,90 @@
           "draft",
           "covered",
           "sources",
+          "general_help",
           "status",
           "final_reply",
           "handled_at",
           "demo"
         ],
         "title": "StoredTicket",
+        "type": "object"
+      },
+      "TicketEvent": {
+        "description": "One step in a ticket's history (append-only, docs/decisions/0017).",
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "from_office": {
+            "anyOf": [
+              {
+                "enum": [
+                  "it",
+                  "student_affairs",
+                  "fees",
+                  "sks",
+                  "duty"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "From Office"
+          },
+          "kind": {
+            "enum": [
+              "created",
+              "human_requested",
+              "replied",
+              "reassigned",
+              "details_added"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "staff_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Staff Name"
+          },
+          "to_office": {
+            "anyOf": [
+              {
+                "enum": [
+                  "it",
+                  "student_affairs",
+                  "fees",
+                  "sks",
+                  "duty"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "To Office"
+          }
+        },
+        "required": [
+          "at",
+          "kind",
+          "staff_name",
+          "from_office",
+          "to_office"
+        ],
+        "title": "TicketEvent",
         "type": "object"
       },
       "TicketIn": {
@@ -608,6 +794,28 @@
             "title": "First Help",
             "type": "boolean"
           },
+          "follow_up": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Follow Up"
+          },
+          "general_help": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "General Help"
+          },
           "min_score": {
             "title": "Min Score",
             "type": "number"
@@ -622,6 +830,9 @@
             ],
             "title": "Office",
             "type": "string"
+          },
+          "office_contact": {
+            "$ref": "#/components/schemas/OfficeContact"
           },
           "priority": {
             "enum": [
@@ -642,8 +853,10 @@
                   "no_citation": "#/components/schemas/SimpleReason",
                   "not_covered": "#/components/schemas/SimpleReason",
                   "ungrounded": "#/components/schemas/SimpleReason",
+                  "unverified_fact": "#/components/schemas/SimpleReason",
                   "urgent": "#/components/schemas/SimpleReason",
-                  "weak_match": "#/components/schemas/WeakMatch"
+                  "weak_match": "#/components/schemas/WeakMatch",
+                  "web_source": "#/components/schemas/SimpleReason"
                 },
                 "propertyName": "code"
               },
@@ -691,10 +904,13 @@
           "category",
           "priority",
           "office",
+          "office_contact",
           "auto_send",
           "first_help",
           "reply",
           "sources",
+          "general_help",
+          "follow_up",
           "emergency",
           "access_code",
           "reasons",
@@ -718,6 +934,10 @@
               }
             ],
             "title": "Handled At"
+          },
+          "human_requested": {
+            "title": "Human Requested",
+            "type": "boolean"
           },
           "office": {
             "enum": [
@@ -760,7 +980,8 @@
           "status",
           "office",
           "reply",
-          "handled_at"
+          "handled_at",
+          "human_requested"
         ],
         "title": "TicketStatusOut",
         "type": "object"
@@ -1162,6 +1383,53 @@
         ]
       }
     },
+    "/api/staff/tickets/{ticket_id}/history": {
+      "get": {
+        "description": "The ticket's audit trail: every change, when, and which staff member made it.",
+        "operationId": "staff_history",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ticket_id",
+            "required": true,
+            "schema": {
+              "title": "Ticket Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TicketEvent"
+                  },
+                  "title": "Response Staff History",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Staff History",
+        "tags": [
+          "staff"
+        ]
+      }
+    },
     "/api/staff/tickets/{ticket_id}/reply": {
       "post": {
         "description": "Send the staff reply and close the ticket. 409 if someone already handled it.",
@@ -1293,6 +1561,62 @@
         "summary": "Lookup Ticket"
       }
     },
+    "/api/tickets/{ticket_id}/details": {
+      "post": {
+        "description": "The student answers the assistant's question on a vague ticket, once (docs/decisions/0023).\nA model run, so it has the same limits as a new ticket.",
+        "operationId": "add_details",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ticket_id",
+            "required": true,
+            "schema": {
+              "title": "Ticket Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DetailsIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Unknown ticket or wrong code."
+          },
+          "409": {
+            "description": "The ticket takes no (more) details."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Add Details"
+      }
+    },
     "/api/tickets/{ticket_id}/feedback": {
       "post": {
         "description": "Thumbs up / down on an answer; the last choice counts.",
@@ -1334,6 +1658,59 @@
           }
         },
         "summary": "Give Feedback"
+      }
+    },
+    "/api/tickets/{ticket_id}/human": {
+      "post": {
+        "description": "The student's \"Still need help?\" button: the automatic answer did not solve it, so a person\nin the ticket's office takes over (docs/decisions/0016). Asking twice, or on a forwarded ticket,\nchanges nothing.",
+        "operationId": "ask_for_a_person",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ticket_id",
+            "required": true,
+            "schema": {
+              "title": "Ticket Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CodeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketStatusOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "409": {
+            "description": "Staff already answered this ticket."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Ask For A Person"
       }
     }
   }

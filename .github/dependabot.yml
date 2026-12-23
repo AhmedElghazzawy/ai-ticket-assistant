@@ -17,6 +17,11 @@ updates:
     groups:
       frontend:
         patterns: ["*"]
+    ignore:
+      # TypeScript 7 (the native rewrite) breaks @hey-api/openapi-ts, which generates the API client
+      # (CI: "Cannot read properties of undefined (reading 'AnyKeyword')"). Lift once it supports 7.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
@@ -30,3 +35,8 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    ignore:
+      # The project runs on Python 3.12 (pyproject, uv.lock); a newer base image has no 3.12, so the
+      # build fails. Patch updates (3.12.x) still come through.
+      - dependency-name: python
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]

@@ -5,6 +5,16 @@ export type ClientOptions = {
 };
 
 /**
+ * CodeIn
+ */
+export type CodeIn = {
+    /**
+     * Code
+     */
+    code: string;
+};
+
+/**
  * DayCount
  */
 export type DayCount = {
@@ -16,6 +26,22 @@ export type DayCount = {
      * Day
      */
     day: string;
+};
+
+/**
+ * DetailsIn
+ *
+ * The student's one answer to the follow-up question (with the code, so only they can).
+ */
+export type DetailsIn = {
+    /**
+     * Code
+     */
+    code: string;
+    /**
+     * Text
+     */
+    text: string;
 };
 
 /**
@@ -73,6 +99,10 @@ export type Insights = {
      */
     handled_n: number;
     /**
+     * Human Requested
+     */
+    human_requested: number;
+    /**
      * Median Reply Minutes
      */
     median_reply_minutes: number | null;
@@ -121,6 +151,26 @@ export type LookupIn = {
      * Ticket Id
      */
     ticket_id: number;
+};
+
+/**
+ * OfficeContact
+ *
+ * An office's official phone and e-mail, copied from its own contact page (`source`).
+ */
+export type OfficeContact = {
+    /**
+     * Email
+     */
+    email: string;
+    /**
+     * Phone
+     */
+    phone: string;
+    /**
+     * Source
+     */
+    source: string;
 };
 
 /**
@@ -176,7 +226,7 @@ export type SimpleReason = {
     /**
      * Code
      */
-    code: 'category_other' | 'escalation' | 'urgent' | 'not_covered' | 'no_citation' | 'ungrounded';
+    code: 'category_other' | 'escalation' | 'urgent' | 'not_covered' | 'no_citation' | 'ungrounded' | 'unverified_fact' | 'web_source';
 };
 
 /**
@@ -233,6 +283,10 @@ export type StoredSource = {
      * Url
      */
     url: string;
+    /**
+     * Web
+     */
+    web?: boolean;
 };
 
 /**
@@ -266,6 +320,10 @@ export type StoredTicket = {
      */
     demo: boolean;
     /**
+     * Details
+     */
+    details?: string | null;
+    /**
      * Draft
      */
     draft: string;
@@ -282,9 +340,21 @@ export type StoredTicket = {
      */
     final_reply: string | null;
     /**
+     * Follow Up
+     */
+    follow_up?: string;
+    /**
+     * General Help
+     */
+    general_help: string;
+    /**
      * Handled At
      */
     handled_at: string | null;
+    /**
+     * Human Requested At
+     */
+    human_requested_at?: string | null;
     /**
      * Id
      */
@@ -321,6 +391,34 @@ export type StoredTicket = {
      * Top Score
      */
     top_score: number;
+};
+
+/**
+ * TicketEvent
+ *
+ * One step in a ticket's history (append-only, docs/decisions/0017).
+ */
+export type TicketEvent = {
+    /**
+     * At
+     */
+    at: string;
+    /**
+     * From Office
+     */
+    from_office: 'it' | 'student_affairs' | 'fees' | 'sks' | 'duty' | null;
+    /**
+     * Kind
+     */
+    kind: 'created' | 'human_requested' | 'replied' | 'reassigned' | 'details_added';
+    /**
+     * Staff Name
+     */
+    staff_name: string | null;
+    /**
+     * To Office
+     */
+    to_office: 'it' | 'student_affairs' | 'fees' | 'sks' | 'duty' | null;
 };
 
 /**
@@ -366,6 +464,14 @@ export type TicketOut = {
      */
     first_help: boolean;
     /**
+     * Follow Up
+     */
+    follow_up: string | null;
+    /**
+     * General Help
+     */
+    general_help: string | null;
+    /**
      * Min Score
      */
     min_score: number;
@@ -373,6 +479,7 @@ export type TicketOut = {
      * Office
      */
     office: 'it' | 'student_affairs' | 'fees' | 'sks' | 'duty';
+    office_contact: OfficeContact;
     /**
      * Priority
      */
@@ -409,6 +516,10 @@ export type TicketStatusOut = {
      * Handled At
      */
     handled_at: string | null;
+    /**
+     * Human Requested
+     */
+    human_requested: boolean;
     /**
      * Office
      */
@@ -696,6 +807,38 @@ export type StaffReassignResponses = {
 
 export type StaffReassignResponse = StaffReassignResponses[keyof StaffReassignResponses];
 
+export type StaffHistoryData = {
+    body?: never;
+    path: {
+        /**
+         * Ticket Id
+         */
+        ticket_id: number;
+    };
+    query?: never;
+    url: '/api/staff/tickets/{ticket_id}/history';
+};
+
+export type StaffHistoryErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type StaffHistoryError = StaffHistoryErrors[keyof StaffHistoryErrors];
+
+export type StaffHistoryResponses = {
+    /**
+     * Response Staff History
+     *
+     * Successful Response
+     */
+    200: Array<TicketEvent>;
+};
+
+export type StaffHistoryResponse = StaffHistoryResponses[keyof StaffHistoryResponses];
+
 export type StaffReplyData = {
     body: ReplyIn;
     path: {
@@ -776,6 +919,44 @@ export type LookupTicketResponses = {
 
 export type LookupTicketResponse = LookupTicketResponses[keyof LookupTicketResponses];
 
+export type AddDetailsData = {
+    body: DetailsIn;
+    path: {
+        /**
+         * Ticket Id
+         */
+        ticket_id: number;
+    };
+    query?: never;
+    url: '/api/tickets/{ticket_id}/details';
+};
+
+export type AddDetailsErrors = {
+    /**
+     * Unknown ticket or wrong code.
+     */
+    404: unknown;
+    /**
+     * The ticket takes no (more) details.
+     */
+    409: unknown;
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type AddDetailsError = AddDetailsErrors[keyof AddDetailsErrors];
+
+export type AddDetailsResponses = {
+    /**
+     * Successful Response
+     */
+    200: TicketOut;
+};
+
+export type AddDetailsResponse = AddDetailsResponses[keyof AddDetailsResponses];
+
 export type GiveFeedbackData = {
     body: FeedbackIn;
     path: {
@@ -805,3 +986,37 @@ export type GiveFeedbackResponses = {
 };
 
 export type GiveFeedbackResponse = GiveFeedbackResponses[keyof GiveFeedbackResponses];
+
+export type AskForAPersonData = {
+    body: CodeIn;
+    path: {
+        /**
+         * Ticket Id
+         */
+        ticket_id: number;
+    };
+    query?: never;
+    url: '/api/tickets/{ticket_id}/human';
+};
+
+export type AskForAPersonErrors = {
+    /**
+     * Staff already answered this ticket.
+     */
+    409: unknown;
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type AskForAPersonError = AskForAPersonErrors[keyof AskForAPersonErrors];
+
+export type AskForAPersonResponses = {
+    /**
+     * Successful Response
+     */
+    200: TicketStatusOut;
+};
+
+export type AskForAPersonResponse = AskForAPersonResponses[keyof AskForAPersonResponses];
