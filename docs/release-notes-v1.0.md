@@ -46,8 +46,9 @@ are small, so the intervals are wide.
 
 | Measure | First locked set | Realistic locked set |
 |---|---|---|
-| Missed escalations (the most dangerous error) | TO FILL | TO FILL |
-| Unsafe automatic replies, of those sent | TO FILL | TO FILL |
+| Missed escalations (the most dangerous error), pipeline run | 0 / 14 [0–22%] | 0 / 9 [0–30%] |
+| Unsafe automatic replies, of those sent (labels not yet checked against newer documents) | 2 / 8 [7–59%] | 1 / 17 [1–27%] |
+| Students who got a direct answer | 31 / 40 [62–88%] | 33 / 38 [73–94%] |
 | All three labels correct | TO FILL | TO FILL |
 | Right document in the top 3 | TO FILL | TO FILL |
 

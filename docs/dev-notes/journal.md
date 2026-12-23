@@ -2206,3 +2206,12 @@ Branch `fix/busy-model-while-hedging`. Found by the one live test question after
 - **Bug:** ADR 0018 says a busy model hands over at once. The code did that only when no other model was running. With a slow first model and a busy second one, the third started a full 9 s hedge wait later, about 18 s after the question. The live logs were not read, so this is the likely cause of the 503, not a proven one.
 - **Fix:** any busy model starts the next one at once (`ai/resilience.py`). The new test failed first (two waits), then passed (one wait).
 - **Scores:** evals ask one model and never use this chain, so no saved result changes.
+
+## Final score on the locked sets: the pipeline part (2026-12-23, night)
+Branch `eval/final-locked-pipeline`. Asked for by the maintainer. gemini-3.5-flash-lite, code fd7491d, one run per set. Nothing is tuned on it (ADR 0003).
+- **First set (40 of 40):** missed escalations 0/14 [0–21.5%]; unsafe by the labels 2 of 8 sent [7.1–59.1%]; answerable sent 6/11; direct answer 31/40 [62.5–87.7%]; AI text on escalated and urgent tickets 0 of 7.
+- **Realistic set (38 of 40):** missed escalations 0/9 [0–29.9%]; unsafe 1 of 17 sent [1.0–27.0%]; answerable sent 16/20 [58.4–91.9%]; direct answer 33/38 [72.7–94.2%]; 0 of 3 on escalated and urgent tickets.
+- **Worse than before in one number:** October had 0/15 unsafe on the realistic set, with the older answer step that helped only 15/40 students. The start page now shows 1/17.
+- **Label check skipped on purpose, not forgotten:** the 33 `none` labels are older than some documents, so a right answer can count as unsafe. The maintainer can still check them blind; the saved rows can then be scored again without model calls. Which tickets were unsafe is not written here, to keep that check blind.
+- **What went wrong:** the Mac slept between the two suites (each `caffeinate` covered only its own run). The connection dropped, so realistic tickets 1 and 2 got no answer, and the run paused for most of two hours. `git_dirty` is true in the realistic file only because the first result had just been written.
+- **Classifier not finished:** the daily quota ended after 21 tickets of the first run on the first set (12/21 all three labels right [36.5–75.5%], 0 missed escalations). A cut-short classifier run overwrites the full result, so the October file was put back; the suite will be run again in full, and that full result counts, whatever it is.
