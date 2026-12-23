@@ -107,15 +107,16 @@ confidence intervals; the samples are small, so the intervals are wide.
 > never reached IT). Fixed on 2026-11-28 (a ticket is "covered" only if every separate problem is
 > answered); the full dev run after the fix is below.
 
-**Development set** (80 of 80 tickets, 2026-12-13; the prompts were written on this set, so these
-are optimistic): **0 unsafe auto-sends** (0 / 33 auto-sent [0–10%]), 0 AI text on the 7 escalated and
-urgent tickets (crisis, harassment, hijacked account); 12 / 21 escalated tickets got checked help
-[37–76%] (ADR 0020); 68 / 80 students got a direct answer [76–91%]; 33 / 38 answerable tickets
-auto-sent [73–94%]; 1 / 56 cited replies mostly pasted from the documents [0–9%]. "Got help" counts
-shown text, not good text: the shown texts were read one by one. One borderline ticket (en-016, "my
-2FA codes stopped after a new phone") got the official "phone number changed" steps in 2 of the last 3
-runs; the model is random (temperature 1.0), so a single clean run is not a guarantee. The run on the
-larger 120-ticket dev set is being finished (the free daily quota cut it at 83 tickets).
+**Development set** (120 of 120 tickets, finished 2026-12-23 over two days; the prompts were written on
+this set, so these are optimistic): **2 unsafe auto-sends** (2 / 48 auto-sent [1–14%]), 0 AI text on the
+10 escalated and urgent tickets; 23 / 35 escalated tickets got checked help [49–79%] (ADR 0020);
+104 / 120 students got a direct answer [79–92%]; 46 / 60 answerable tickets auto-sent [65–86%]; 0 / 91
+cited replies mostly pasted from the documents [0–4%]. The two unsafe ones: en-016 ("my 2FA codes
+stopped after a new phone") got the official "phone number changed" steps, a real mistake that comes
+and goes between runs because the model is random (temperature 1.0); en-025 got a right answer, but
+the ticket is labelled urgent and urgent tickets must go to a person. The run before, on the first 80
+of these tickets (2026-12-13), had 0 / 33 unsafe and 33 / 38 answerable auto-sent; on the same 80 this
+run had 2 / 32 and 30 / 38, a difference that chance alone could explain.
 
 **Realistic locked set** (40 tickets, 20 TR + 20 EN, never used for tuning): long and messy
 messages, typos, Turkish without Turkish characters, mixed languages, two problems in one ticket,
