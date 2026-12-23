@@ -75,6 +75,16 @@ def test_a_slow_model_is_hedged_and_the_first_answer_wins() -> None:
     assert models.asked == ["a", "b"]
 
 
+def test_a_busy_model_passes_on_at_once_while_a_slow_one_is_still_running() -> None:
+    # Seen live on 2026-12-23: the first model was slow, the second busy, and the third (healthy)
+    # started only after another 9 s, close to the deadline.
+    models = Models({"a": (3.0, None), "b": (0.0, Busy()), "c": (0.0, None)})
+    started = time.perf_counter()
+    assert run(models, hedge=0.8, deadline=3.0) == "answer from c"
+    assert time.perf_counter() - started < 1.4  # one hedge wait (0.8 s), not two (1.6 s)
+    assert models.asked == ["a", "b", "c"]
+
+
 def test_a_bad_request_is_raised_without_asking_other_models() -> None:
     models = Models({"a": (0.0, BadRequest()), "b": (0.0, None)})
     with pytest.raises(BadRequest):
