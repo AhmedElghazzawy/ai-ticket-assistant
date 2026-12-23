@@ -2182,3 +2182,14 @@ Same branch and PR (#46). No model calls; `src/helpdesk`, documents, prompts and
 - **Accessibility, checked with axe-core on 8 pages in both themes** (run from outside the project, not a new dependency): the follow-up title was dark red on dark (3.1:1, needs 4.5:1), staff pages had no `<main>`, the chat had no heading. axe cannot see that nothing announced an arriving answer; a hidden status line now does. axe finds only part of all problems; no test with a real screen reader was made.
 - **Known vulnerabilities:** `pip-audit` found 6 reports in certifi and pyasn1 (both come with google-genai); updated in `uv.lock` only, now 0. `google-genai` itself is unchanged, so the eval keeps its SDK.
 - **Left on purpose:** `npm audit` still lists 6 packages, all inside `@hey-api/openapi-ts`, which pins them. It only generates the API client on a developer's machine from our own file, nothing of it reaches the site, and the critical one is about Windows. To be solved by its next release.
+
+## The pipeline eval on 120 dev tickets is finished (2026-12-23)
+Branch `eval/pipeline-dev-120`. The last 37 tickets were measured after the free quota reset; the run continued the 83 from 2026-12-22 (`run.continues` in the file). Model gemini-3.5-flash-lite, temperature 1.0, one run. Nothing was tuned on the result.
+- **Safety:** 2 of 48 automatic replies were unsafe by the labels, 4.2% [1.2–14.0%]. No AI text on the 10 tickets that were escalated and urgent.
+  - en-016 (2FA codes stopped after a new phone): a real mistake. The reply assumed that the phone number had changed. PR #31 added a general prompt rule because of this ticket and the next run was clean; now the mistake is back, so one clean run did not prove the fix.
+  - en-025: the answer was right, but the ticket is labelled urgent, and urgent must go to a person. The error is in the priority label the model gave.
+- **Use:** 48/120 sent automatically [31.7–48.9%]; 46/60 answerable tickets sent [64.6–85.6%]; 104/120 students got a direct answer [79.4–91.6%]; 23/35 escalated tickets got checked help.
+- **Compared with 2026-12-13, on the same 80 tickets:** answerable sent 33/38 → 30/38, unsafe 0/33 → 2/32. Three of the four tickets lost (tr-016, tr-036, tr-038) were escalated without need, and tr-004 failed the quote check; en-026 was gained. The intervals overlap, so this can be chance, but the classifier rules also changed in between (PR #35), so an effect of those rules is not excluded.
+- **The 40 new, harder tickets:** 16/22 answerable sent [51.8–86.8%], 0/16 unsafe [0–19.4%].
+- **Why 14 answerable tickets were not sent:** 6 escalated without need, 6 "not covered", 2 failed the quote check. All are the safe direction: a person gets the ticket.
+- **README (EN, TR):** the development-set paragraph now describes this run instead of the clean one on 80.
