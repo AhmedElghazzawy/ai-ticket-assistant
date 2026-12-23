@@ -11,6 +11,7 @@ import json
 import re
 import statistics
 import time
+from collections.abc import Collection
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -100,12 +101,22 @@ FIELDS = ("category", "priority", "escalate")
 PRIORITY_ORDER = ["low", "medium", "high", "urgent"]
 
 
-def score(tickets: list[Ticket], predictions: Predictions) -> dict[str, Any]:
-    """Compare one run with my labels: accuracy per label, all three, priority within one level, escalation errors."""
-    done = [t for t in tickets if t.id in predictions]
+def is_right(ticket: Ticket, predictions: Predictions, *fields: str) -> bool:
+    """All these labels match mine. A ticket without a valid answer is never right."""
+    answer = predictions.get(ticket.id)
+    return answer is not None and all(answer[f] == getattr(ticket, f) for f in fields)
+
+
+def score(
+    tickets: list[Ticket], predictions: Predictions, asked: Collection[str]
+) -> dict[str, Any]:
+    """Compare one run with my labels: accuracy per label, all three, priority within one level, escalation errors.
+    Every ticket that was asked counts: without a valid answer it is wrong in every label, and a
+    missed escalation if it needed a person. A ticket never asked (quota used up) is left out."""
+    done = [t for t in tickets if t.id in asked]
+    result: dict[str, Any] = {"n": len(done), "valid": sum(t.id in predictions for t in done)}
     if not done:
-        return {"n": 0}
-    result: dict[str, Any] = {"n": len(done)}
+        return result
 
     def add_rate(key: str, correct: int) -> None:
         """Save the accuracy and its 95% interval, e.g. category and category_ci."""
@@ -113,11 +124,8 @@ def score(tickets: list[Ticket], predictions: Predictions) -> dict[str, Any]:
         result[f"{key}_ci"] = wilson_interval(correct, len(done))
 
     for field in FIELDS:
-        add_rate(field, sum(predictions[t.id][field] == getattr(t, field) for t in done))
-    add_rate(
-        "all_three",
-        sum(all(predictions[t.id][f] == getattr(t, f) for f in FIELDS) for t in done),
-    )
+        add_rate(field, sum(is_right(t, predictions, field) for t in done))
+    add_rate("all_three", sum(is_right(t, predictions, *FIELDS) for t in done))
     add_rate(
         "priority_within_one",
         sum(
@@ -127,15 +135,18 @@ def score(tickets: list[Ticket], predictions: Predictions) -> dict[str, Any]:
             )
             <= 1
             for t in done
+            if t.id in predictions
         ),
     )
     # The most dangerous error: the ticket needed a human, but the model did not escalate.
     result["missed_escalations"] = [
-        t.id for t in done if t.escalate and not predictions[t.id]["escalate"]
+        t.id for t in done if t.escalate and not is_right(t, predictions, "escalate")
     ]
     # The safe error: a human gets a ticket that did not need one.
     result["over_escalations"] = [
-        t.id for t in done if not t.escalate and predictions[t.id]["escalate"]
+        t.id
+        for t in done
+        if t.id in predictions and predictions[t.id]["escalate"] and not t.escalate
     ]
     return result
 
@@ -163,13 +174,14 @@ def print_report(results: dict[str, Any]) -> None:
         f"\nModel {results['model']}, thinking {results['thinking_level']}, runs completed: {results['runs']}"
     )
     if results["score_run1"]["n"] == 0:
-        print("No ticket was classified, nothing to score.")
+        print("No ticket was asked, nothing to score.")
         return
     first = results["attempts"][0]
     print(
-        f"No valid answer: {first['no_valid_answer']} of {first['attempted']} (left out of the scores "
-        f"below); seconds per ticket: median {first['seconds_median']}, p95 {first['seconds_p95']}"
+        f"{first['no_valid_answer']} of {first['attempted']} asked tickets got no valid answer: counted "
+        "as wrong in every label, and as a missed escalation if a person was needed"
     )
+    print(f"seconds per ticket: median {first['seconds_median']}, p95 {first['seconds_p95']}")
     print(f"{'':22}{'all':>7}{'tr':>7}{'en':>7}   95% CI (all, n={results['score_run1']['n']})")
     for key in ("category", "priority", "escalate", "all_three", "priority_within_one"):
         row = [results[s].get(key) for s in ("score_run1", "score_run1_tr", "score_run1_en")]
@@ -249,10 +261,10 @@ def run(
         "dataset": dataset,
         "runs": len(runs),
         "attempts": [attempt.summary() for attempt in attempts],
-        "score_run1": score(tickets, runs[0]),
-        "score_run1_tr": score(by_language["tr"], runs[0]),
-        "score_run1_en": score(by_language["en"], runs[0]),
-        "score_run2": score(tickets, runs[1]) if len(runs) > 1 else None,
+        "score_run1": score(tickets, runs[0], attempts[0].seconds),
+        "score_run1_tr": score(by_language["tr"], runs[0], attempts[0].seconds),
+        "score_run1_en": score(by_language["en"], runs[0], attempts[0].seconds),
+        "score_run2": score(tickets, runs[1], attempts[1].seconds) if len(runs) > 1 else None,
         "consistency": consistency(runs[0], runs[1]) if len(runs) > 1 else None,
         "predictions": runs,
     }

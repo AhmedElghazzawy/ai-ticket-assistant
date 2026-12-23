@@ -24,6 +24,8 @@ değişebilir.
    durdurur, yarıda kesilen cevap geçersiz sayılır.
 5. **Sonuç dosyası gerçekte olanı yazar:** modelin düşünüp düşünmediği (`ON`, `NONE` veya gerçekten
    desteklenen düzey), modelin özeti (digest), talep başına saniye, geçerli cevap vermeyen talepler.
+   Sorulan her talep skora girer: geçerli cevap yoksa bütün etiketler yanlış, talep bir insan
+   gerektiriyorsa kaçırılmış escalation sayılır (Gemini için de aynı kural).
 6. **Kilitli setler reddedilir** (ADR 0003): bunlar keşif ölçümleri.
 7. **Karşılaştırma kayıtlı sonuçlardan yapılır** (`make compare-models`, model çağrısı yok). Kaçırılan
    escalation'lar önce gelir, cevapsız talep yanlış sayılır; eski prompt ile yapılan ölçüm ayrı

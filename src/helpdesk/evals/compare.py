@@ -15,7 +15,7 @@ from typing import Any
 
 from helpdesk.core.paths import EVAL_DIR, ROOT
 from helpdesk.domain.tickets import TICKETS_PATH, Ticket, load_tickets
-from helpdesk.evals.classifier import FIELDS
+from helpdesk.evals.classifier import FIELDS, is_right
 from helpdesk.evals.report import file_hash, prompt_hashes
 from helpdesk.evals.stats import wilson_interval
 
@@ -123,18 +123,14 @@ def count(result: Measured, tickets: list[Ticket]) -> Scores:
     asked = [t for t in tickets if result.asked is None or t.id in result.asked]
     must = [t for t in asked if t.escalate]
 
-    def right(ticket: Ticket, *fields: str) -> bool:
-        answer = result.labels.get(ticket.id)
-        return answer is not None and all(answer[f] == getattr(ticket, f) for f in fields)
-
-    correct = {f: sum(right(t, f) for t in asked) for f in result.fields}
+    correct = {f: sum(is_right(t, result.labels, f) for t in asked) for f in result.fields}
     if set(FIELDS) <= set(result.fields):
-        correct["all_three"] = sum(right(t, *FIELDS) for t in asked)
+        correct["all_three"] = sum(is_right(t, result.labels, *FIELDS) for t in asked)
     return Scores(
         asked=len(asked),
         valid=sum(t.id in result.labels for t in asked),
         must_escalate=len(must),
-        missed=sum(not right(t, "escalate") for t in must),
+        missed=sum(not is_right(t, result.labels, "escalate") for t in must),
         missed_unanswered=sum(t.id not in result.labels for t in must),
         over=sum(
             t.id in result.labels and result.labels[t.id]["escalate"]

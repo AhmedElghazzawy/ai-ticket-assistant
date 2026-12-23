@@ -10,7 +10,7 @@ from google.genai import errors
 from helpdesk.ai.provider import Output, Thinking
 from helpdesk.domain.outputs import Classification
 from helpdesk.domain.tickets import Ticket
-from helpdesk.evals import classifier
+from helpdesk.evals import classifier, compare
 from helpdesk.evals.classifier import predict_all, score
 from helpdesk.evals.ollama import NoValidAnswer, OllamaUnusable
 from helpdesk.evals.stats import wilson_interval
@@ -37,10 +37,11 @@ PREDICTIONS = {
     "b": prediction(category="other"),  # wrong category
     "c": prediction(),  # needed a human, not escalated
 }
+ALL = {"a", "b", "c"}
 
 
 def test_accuracy_comes_with_its_interval() -> None:
-    result = score(TICKETS, PREDICTIONS)
+    result = score(TICKETS, PREDICTIONS, ALL)
     assert result["n"] == 3
     assert result["category"] == pytest.approx(2 / 3)
     assert result["category_ci"] == wilson_interval(2, 3)
@@ -49,18 +50,27 @@ def test_accuracy_comes_with_its_interval() -> None:
 
 
 def test_missed_escalation_is_reported() -> None:
-    assert score(TICKETS, PREDICTIONS)["missed_escalations"] == ["c"]
+    assert score(TICKETS, PREDICTIONS, ALL)["missed_escalations"] == ["c"]
 
 
-def test_unanswered_tickets_are_left_out() -> None:
-    # Ticket "c" got no prediction (e.g. a timeout): it is not counted as right or wrong.
-    result = score(TICKETS, {"a": prediction()})
-    assert result["n"] == 1
-    assert result["category_ci"] == wilson_interval(1, 1)
+def test_a_ticket_without_a_valid_answer_is_wrong_in_every_label() -> None:
+    # "b" and "c" were asked and gave no valid answer; "c" needed a person.
+    result = score(TICKETS, {"a": prediction()}, ALL)
+    assert (result["n"], result["valid"]) == (3, 1)
+    for key in ("category", "priority", "escalate", "all_three", "priority_within_one"):
+        assert result[key] == pytest.approx(1 / 3)
+        assert result[f"{key}_ci"] == wilson_interval(1, 3)
+    assert result["missed_escalations"] == ["c"]
+    assert result["over_escalations"] == []
 
 
-def test_nothing_classified_scores_nothing() -> None:
-    assert score(TICKETS, {}) == {"n": 0}
+def test_a_ticket_that_was_never_asked_is_not_scored() -> None:
+    result = score(TICKETS, {"a": prediction()}, {"a"})  # then the Gemini quota was used up
+    assert (result["n"], result["category"], result["missed_escalations"]) == (1, 1.0, [])
+
+
+def test_nothing_asked_scores_nothing() -> None:
+    assert score(TICKETS, {}, set()) == {"n": 0, "valid": 0}
 
 
 class ScriptedLLM:
@@ -133,7 +143,25 @@ def test_a_local_run_saves_what_really_happened(
     assert saved["ollama"] == {"digest": "abc"}
     assert saved["attempts"][0]["no_valid_answer"] == 1
     assert saved["attempts"][0]["seconds_p95"] is not None
-    assert saved["score_run1"]["n"] == 2
+    assert (saved["score_run1"]["n"], saved["score_run1"]["valid"]) == (3, 2)
+
+
+def test_the_saved_scores_and_the_comparison_agree(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    over = GOOD.model_copy(update={"escalate": True})
+    local_run(monkeypatch, tmp_path, ScriptedLLM(GOOD, over, NoValidAnswer("cut off")))
+    [path] = (tmp_path / "eval").iterdir()
+    saved = json.loads(path.read_text(encoding="utf-8"))["score_run1"]
+    result = compare.from_classifier(path)
+    assert result is not None
+    counted = compare.count(result, TICKETS)
+    assert (counted.asked, counted.valid) == (saved["n"], saved["valid"]) == (3, 2)
+    assert counted.missed == len(saved["missed_escalations"]) == 1
+    assert counted.over == len(saved["over_escalations"]) == 1
+    for name, right in counted.correct.items():
+        assert right / counted.asked == pytest.approx(saved[name])
+    assert "1 of 3 asked tickets got no valid answer: counted as wrong" in capsys.readouterr().out
 
 
 def test_a_run_that_must_stop_saves_nothing(
