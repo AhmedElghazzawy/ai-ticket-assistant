@@ -31,7 +31,7 @@ prompts and documents stay frozen until the v1.0 scores are done.
 | 2 | Portfolio writer | Claude Sonnet 5.6 | Strong at writing, half the token price of Opus | Done (PR #52) |
 | 3 | Security auditor | Claude Opus 5.6 | A missed hole costs the most | Done |
 | 4 | Eval analyst | Claude Sonnet 5.6 | Careful reading and recalculation | Done |
-| 5 | Knowledge-base reviewer | Gemini 4 Neon | Best published score for finding facts in very long text | Working |
+| 5 | Knowledge-base reviewer | Gemini 4 Neon | Best published score for finding facts in very long text | Done |
 | 6 | Frontend engineer | Claude Sonnet 5.6 | Small, well-defined interface change | Working |
 | 7 | Code reviewer | GPT-6 Luna | A different company's model, few false alarms in one published test | Planned |
 | 8 | Fact checker | Claude Haiku 5.5 | Small model for links and numbers | Working |
@@ -95,7 +95,25 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
 ### 5. Knowledge-base reviewer (started 2026-12-24 00:03)
 - **Task:** read all university documents and all decision records together; report contradictions,
   rules that go out of date, and places where the code differs from a decision. Read-only.
-- **Result:** pending.
+- **How:** read all 28 documents, all 26 decision records and every module of `src/helpdesk/`, and
+  reopened the lines behind each finding. It did not see the tickets or the saved results.
+- **Result, documents:** the Turkish and English versions agree in all 14 pairs, except one phrase. But:
+  - Three sources name three different offices for a problem with the OBS login.
+  - Meal scholarships and part-time work belong to SKS in the documents, but the rulebook sends the
+    ticket to the fees office.
+  - The internship rules are for the Engineering Faculty only. When one section is retrieved alone, the
+    warning is lost and only the source name still says so. The summer-school exception for a missed
+    final can be lost in a similar way.
+  - The part-time work page gives two application periods and two monthly limits.
+  - Ten common questions look covered but are not answered, for example the price of a new student card.
+- **Result, code against decisions:** the most important one is in the answer prompt. When the
+  follow-up questions were added (2026-12-09, `1e8b78b`), four rules for `general_help` ended up under the heading for
+  `follow_up`, so the prompt contradicts itself there. Some older decision records also do not say that
+  a later one changed them.
+- **Checked by the lead:** the findings named here, in the files. The other, smaller ones are not all
+  checked yet.
+- **What happens with them:** nothing changes before v1.0, because the final scores must measure the
+  version that is released. Findings about security are listed with their fixes.
 
 ### 6. Frontend engineer (started 2026-12-24 00:06)
 - **Task:** tell students, before they send, that their message is processed by Google Gemini; move the
