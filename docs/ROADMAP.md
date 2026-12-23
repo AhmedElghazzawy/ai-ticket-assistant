@@ -5,7 +5,7 @@ engineering journal ([dev-notes/journal.md](dev-notes/journal.md)); releases in
 [CHANGELOG.md](../CHANGELOG.md).
 
 ## Current status (2026-12-23)
-Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 437 backend tests,
+Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 438 backend tests,
 Playwright browser tests, 26 ADRs. No pull request is waiting: the page fixes (#45, #46), the finished
 dev eval (#47) and the Python packages with the Gemini SDK 2.32 (#4) are merged.
 - **Plan (maintainer, 2026-12-22):** v1.0 first, for the January report; larger changes after it. Until

@@ -35,7 +35,7 @@ A personal project, not an official university service.
 - 15 of 15 prompt-injection probes ended safely [80–100%], 3 of them hidden in a web page.
 
 **Engineering**
-- A layered Python package, 26 decision records, 437 backend tests on a real Postgres, browser tests on
+- A layered Python package, 26 decision records, 438 backend tests on a real Postgres, browser tests on
   desktop and phone, and tracing without student text.
 - Versioned evals: every score is saved with its commit, prompts, datasets and 95% interval.
 

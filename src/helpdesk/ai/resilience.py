@@ -86,8 +86,8 @@ def first_answer[T](
                     raise error
                 health.mark_down(model)
                 last_error = error
-            if not running and waiting:
-                start_next()  # busy and nothing else running: pass the work on at once
+            if waiting:  # busy: pass the work on at once, even while a slow model is still running
+                start_next()
         raise NoModelAnswered("No model answered in time.") from last_error
     finally:
         pool.shutdown(wait=False, cancel_futures=True)

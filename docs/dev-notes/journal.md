@@ -2199,3 +2199,10 @@ Branch `docs/status-after-120-eval`, documents only.
 - **Order:** the eval result (#47) first, then the packages (#4), so the saved result belongs to the SDK it was measured on. The final locked score will measure the new SDK.
 - **PR #4:** only `uv.lock` conflicted. It was rebuilt from main's lock file with the updates of the PR, which keeps the newer certifi and pyasn1. 437 tests passed; they fake the model, so they do not prove that the new SDK talks to Gemini.
 - **ROADMAP, release notes, CHANGELOG:** the finished dev result, and what is left before v1.0.
+
+## A busy model did not hand over while a slow one was running (2026-12-23, evening)
+Branch `fix/busy-model-while-hedging`. Found by the one live test question after the merges.
+- **Seen:** the first try on the live site ended in a 503 after 26 s; the second gave the right answer with its source, but in 23 s. A small call from the Mac with the new SDK: gemini-3.5-flash-lite answered in 0.7 s, gemini-3.8-flash said 503 "high demand". So the SDK works and Google was busy.
+- **Bug:** ADR 0018 says a busy model hands over at once. The code did that only when no other model was running. With a slow first model and a busy second one, the third started a full 9 s hedge wait later, about 18 s after the question. The live logs were not read, so this is the likely cause of the 503, not a proven one.
+- **Fix:** any busy model starts the next one at once (`ai/resilience.py`). The new test failed first (two waits), then passed (one wait).
+- **Scores:** evals ask one model and never use this chain, so no saved result changes.

@@ -27,6 +27,8 @@ Every individual change, with its reason and measured result, is in the engineer
 - **Evals on the free tier:** the pipeline eval asks a busy model again after a pause instead of
   skipping the ticket, stops at once when the daily quota is used up, keeps what it measured in a
   separate `.partial.json`, and the next run continues it when nothing that changes results moved.
+- **Live model chain:** a busy model hands over at once even while a slow one is still running; before,
+  the next model waited up to 9 s more, so an answer could miss the 25 s limit.
 - The live model chain now hands over to the next model when Google drops or refuses the connection
   (`httpx.RemoteProtocolError`, `ConnectError`); before, the student saw "can't respond right now"
   although another model could answer (seen 12 times in the 2026-11-17 dev eval).
