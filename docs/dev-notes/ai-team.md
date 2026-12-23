@@ -27,13 +27,13 @@ prompts and documents stay frozen until the v1.0 scores are done.
 | # | Role | Model | Why this model | Status |
 |---|---|---|---|---|
 | 0 | Lead | Claude Opus 5.6 | Planning, checking and joining the work | Active |
-| 1 | Backend engineer | Claude Opus 5.6 | Highest published coding score of the Claude models compared | Built, in review |
+| 1 | Backend engineer | Claude Opus 5.6 | Highest published coding score of the Claude models compared | Corrections after the review |
 | 2 | Portfolio writer | Claude Sonnet 5.6 | Strong at writing, half the token price of Opus | Done (PR #52) |
 | 3 | Security auditor | Claude Opus 5.6 | A missed hole costs the most | Done |
 | 4 | Eval analyst | Claude Sonnet 5.6 | Careful reading and recalculation | Done |
 | 5 | Knowledge-base reviewer | Gemini 4 Neon | Best published score for finding facts in very long text | Done |
 | 6 | Frontend engineer | Claude Sonnet 5.6 | Small, well-defined interface change | Done (PR #53) |
-| 7 | Code reviewer | GPT-6 Luna | A different company's model, few false alarms in one published test | Working |
+| 7 | Code reviewer | GPT-6 Luna | A different company's model, few false alarms in one published test | Done |
 | 8 | Fact checker | Claude Haiku 5.5 | Small model for links and numbers | Done |
 
 The model choices rest on published benchmarks, mostly second-hand. They are a guide, not a proof.
@@ -137,7 +137,15 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
 ### 7. Code reviewer (started 2026-12-24)
 - **Task:** independent review of agent 1's and agent 6's code by a model from another company.
   Read-only.
-- **Result:** pending.
+- **How:** read both changes and ran 64 tests. No model calls.
+- **Result, privacy notice (PR #53):** approved, nothing found.
+- **Result, local models (PR #54):** changes needed. The lead agreed with all four points:
+  - A ticket without an answer was left out of the saved scores, so a missed escalation could disappear.
+  - A crash of the local server would lose hours of finished answers.
+  - Two model names could share one result file.
+  - The eval printed ticket texts in the terminal, also for the locked sets.
+- **Worth noting:** the author and the first reviewer, both Claude models, had missed these. This is the
+  reason for a reviewer from another company. Agent 1 corrects them, with a test for each.
 
 ### 8. Fact checker (2026-12-24)
 - **Task:** check the case study and both READMEs against the saved results, the code and the journal,
