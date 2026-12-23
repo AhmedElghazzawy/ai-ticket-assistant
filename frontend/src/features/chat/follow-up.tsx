@@ -53,8 +53,7 @@ export function FollowUp({ ticketId, code, question, onAnswered }: Props) {
       <p id={noticeId} className="text-xs text-muted-foreground">
         {t.aiNotice}
       </p>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs text-muted-foreground">{t.followUpNote}</p>
+      <div className="flex justify-end">
         <Button size="sm" disabled={!text.trim() || state === "sending"} onClick={send}>
           <Send /> {t.followUpSend}
         </Button>

@@ -207,6 +207,10 @@ kopyalanır; böylece boş bir veritabanı API çağrısı yapmadan dolar. Hangi
   bunu bir test garanti eder.
 - **Kötüye kullanım sınırları:** herkese açık uç noktalarda rate limit, günlük talep sınırı, güvenilir
   istemci IP başlığı ([ADR 0007](docs/decisions/0007-client-ip-header.md)), SQL yalnızca yer tutucularla.
+- **Harici yapay zekâ hizmeti:** öğrencinin metni Google Gemini'ye gönderilir. Ücretsiz katmanda Google
+  bu metni ürünlerini geliştirmek için kullanabilir ve insan denetçiler okuyabilir
+  ([koşullar](https://ai.google.dev/gemini-api/terms)); bu yüzden her metin kutusu kişisel bilgi
+  yazılmamasını ister. Öğrencilerin gerçek kullanımı için ücretli katman veya yerel model gerekir.
 - **Gizli bilgiler** yalnızca ortam değişkenlerindedir; imaj root olmayan bir kullanıcıyla çalışır.
 
 Güvenlik açığı bildirmek için: [SECURITY.md](SECURITY.md).

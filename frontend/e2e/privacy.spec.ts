@@ -1,10 +1,11 @@
-// Before a student sends anything, the page says where the text goes. The API is faked.
+// Before a student sends anything, the page says where the text goes, in one plain sentence without
+// a vendor's name (the README names it, with its terms). The API is faked.
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import type { TicketOut } from "../src/lib/types";
 
 const NOTICE = {
-  tr: "Yazdıklarınız cevap hazırlamak için Google Gemini'ye gönderilir; ücretsiz sürümde Google bunları ürünlerini geliştirmek için kullanabilir ve insan denetçiler okuyabilir.",
-  en: "What you write is sent to Google Gemini to prepare the answer; on the free tier, Google may use it to improve its products and human reviewers may read it.",
+  tr: "Mesajınız harici bir yapay zekâ hizmetinde işlenir. Şifre, doğrulama kodu, kimlik numarası gibi kişisel bilgiler yazmayın.",
+  en: "Your message is processed by an external AI service. Do not write personal data such as passwords, verification codes or ID numbers.",
 };
 
 const VAGUE: TicketOut = {
@@ -71,7 +72,7 @@ async function expectReadable(page: Page, notice: Locator) {
 
 for (const language of ["tr", "en"] as const) {
   for (const colorScheme of ["light", "dark"] as const) {
-    test(`says the text goes to Google Gemini, wherever it is typed (${language}, ${colorScheme})`, async ({
+    test(`says an external AI service reads the text, wherever it is typed (${language}, ${colorScheme})`, async ({
       page,
     }) => {
       await page.emulateMedia({ colorScheme });
@@ -97,6 +98,7 @@ for (const language of ["tr", "en"] as const) {
       const notices = page.getByText(NOTICE[language]);
       await expect(notices).toHaveCount(2);
       for (const notice of await notices.all()) await expectReadable(page, notice);
+      await expect(page.locator("body")).not.toContainText(/google|gemini/i);
     });
   }
 }
