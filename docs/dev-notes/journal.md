@@ -2216,6 +2216,13 @@ Branch `eval/final-locked-pipeline`. Asked for by the maintainer. gemini-3.5-fla
 - **What went wrong:** the Mac slept between the two suites (each `caffeinate` covered only its own run). The connection dropped, so realistic tickets 1 and 2 got no answer, and the run paused for most of two hours. `git_dirty` is true in the realistic file only because the first result had just been written.
 - **Classifier not finished:** the daily quota ended after 21 tickets of the first run on the first set (12/21 all three labels right [36.5–75.5%], 0 missed escalations). A cut-short classifier run overwrites the full result, so the October file was put back; the suite will be run again in full, and that full result counts, whatever it is.
 
+## Two local models measured on the dev set (2026-12-24)
+Branch `feat/local-model-eval`. Evaluation only: production does not change. One run each, 120 dev tickets, classifier prompt `1522b3092a77`.
+- **llama3.2 (3B):** all three labels right 19/120 [10–23%], missed escalations 20/35 [41–72%], median 2.2 s per ticket.
+- **qwen3:4b, thinking on:** 82/120 = 68.3% [60–76%], missed escalations 5/35 [6–29%], median 274 s per ticket, 9 hours in all. The run was stopped every 2 hours by a time limit and continued from its saved tickets; no saved ticket was asked again.
+- **Reading it:** a small model that thinks is far better than one that does not, but it is too slow for a student who waits, and it misses escalations. Gemini missed 0/35 on the same tickets, on which its prompt was improved.
+- **Not done:** a bigger local model (`qwen3.5:9b`); the disk is nearly full.
+
 ## Portfolio case study, and an honest line about who wrote the data (2026-12-24)
 Branch `docs/portfolio-case-study`, documents only.
 - **Case study and README:** a one-page story of the project for a reader who does not know it, with the same numbers and limits as the README.

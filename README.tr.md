@@ -48,7 +48,7 @@ olmazsa ilk açılış yaklaşık 1 dakika sürer).
 - **Üretim alışkanlıkları:** katman kuralları bir testle zorunlu tutulan katmanlı kod, her talep
   değişikliğinin değiştirilemeyen geçmişi (audit trail), tipli ayarlar, mypy strict, gerçek Postgres
   üzerinde 439 test, tarayıcı testleri, CodeQL, Dependabot, Docker, öğrenci metni içermeyen
-  yapılandırılmış loglar, 26 karar kaydı (ADR).
+  yapılandırılmış loglar, 27 karar kaydı (ADR).
 
 ## Nasıl çalışır
 

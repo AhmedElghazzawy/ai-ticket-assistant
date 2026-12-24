@@ -113,7 +113,18 @@ On the 120 [development tickets](../eval/pipeline_results_dev.json), which the p
 other was a real mistake: a student locked out by two-factor codes got the steps for a changed phone
 number. After a prompt rule one run was clean, then the mistake came back.
 
-<!-- model comparison: added by the lead -->
+**Could it run without a cloud model?** I measured two free local models on my 16 GB laptop, on the same 120
+development tickets and the same classifier prompt ([full comparison](model-comparison.md)):
+
+| Classifier only | Missed escalations | All three labels correct | Seconds per ticket (median) |
+|---|---|---|---|
+| llama3.2 (3B) | 20 / 35 [41–72%] | 19 / 120 [10–23%] | 2 |
+| qwen3:4b, thinking on | 5 / 35 [6–29%] | 82 / 120 [60–76%] | 274 |
+| Gemini 3.5 Flash-Lite | 0 / 35 [0–10%] | 98 / 120 [74–88%], older prompt | not measured |
+
+The better local model comes closer than I expected, but it misses 5 tickets that need a person and takes more
+than four minutes for each one, so it cannot replace the cloud model here. The comparison favours Gemini:
+the prompt was improved while testing Gemini on these tickets. One run per model.
 
 ## Limits
 
