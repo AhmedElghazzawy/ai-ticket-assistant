@@ -1,7 +1,9 @@
 """Tests for the web API. The real pipeline is replaced by a fake one, so no Gemini calls are made."""
 
 import hashlib
+import threading
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, NoReturn
 
@@ -406,6 +408,58 @@ def test_the_whole_system_has_a_daily_cap(make_api: Callable[..., Api]) -> None:
     assert codes == [200, 200, 429]  # different visitors, same daily ceiling
 
 
+class SlowPipeline:
+    """A fake pipeline that waits in the middle of its first run, so a second request can arrive."""
+
+    def __init__(self, result: TicketResult) -> None:
+        self.result = result
+        self.calls = 0
+        self.started, self.go_on = threading.Event(), threading.Event()
+
+    def __call__(self, *args: object) -> TicketResult:
+        self.calls += 1
+        if self.calls == 1:
+            self.started.set()
+            assert self.go_on.wait(10)
+        return self.result
+
+
+def test_requests_at_the_same_moment_cannot_pass_the_daily_cap(
+    make_api: Callable[..., Api],
+) -> None:
+    # Only saved tickets counted, so every request that arrived during a run passed (2026-12-24).
+    api = make_api(daily_ticket_cap=1)
+    slow = SlowPipeline(fake_result(auto_send=False))
+    api.use_pipeline(slow)
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        first = pool.submit(api.ask, client=api.visitor("203.0.113.1"))
+        assert slow.started.wait(10)
+        second = api.ask(client=api.visitor("203.0.113.2"))
+        slow.go_on.set()
+        assert first.result().status_code == 200
+    assert second.status_code == 429 and slow.calls == 1
+
+
+def failing_pipeline(*args: object) -> NoReturn:
+    raise RuntimeError("the model is down")
+
+
+def test_a_failed_run_does_not_use_up_any_allowance(make_api: Callable[..., Api]) -> None:
+    # During an outage, five tries locked a student out for a minute, thirty for a day (2026-12-24).
+    api = make_api(daily_ticket_cap=1)
+    api.use_pipeline(failing_pipeline)
+    assert [api.ask().status_code for _ in range(7)] == [503] * 7
+    api.use_pipeline(lambda *args: fake_result(auto_send=False))
+    assert api.ask().status_code == 200  # the day's only place is still free
+
+
+def test_a_message_that_always_fails_is_not_a_free_way_to_use_the_model(api: Api) -> None:
+    api.services.refund_limiter = RateLimiter(((2, 86_400.0),))
+    api.use_pipeline(failing_pipeline)
+    codes = [api.ask().status_code for _ in range(8)]
+    assert codes == [503] * 7 + [429]  # two given back, then the normal five a minute
+
+
 def test_a_blocked_request_costs_nothing(api: Api) -> None:
     calls: list[int] = []
 
@@ -608,10 +662,27 @@ def test_a_vague_ticket_asks_back_and_the_answer_runs_in_the_same_ticket(api: Ap
     assert details(api, first).status_code == 409  # a second answer is refused
 
 
+def test_the_same_details_sent_twice_at_once_run_the_model_once(api: Api) -> None:
+    # Only one could be saved, but every copy paid for a model run (2026-12-24).
+    api.use_pipeline(lambda *args: VAGUE)
+    first = api.ask().json()
+    slow = SlowPipeline(fake_result(auto_send=True))
+    api.use_pipeline(slow)
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        winner = pool.submit(details, api, first)
+        assert slow.started.wait(10)
+        copy = details(api, first)
+        slow.go_on.set()
+        assert winner.result().status_code == 200
+    assert copy.status_code == 409 and slow.calls == 1
+
+
 def test_details_need_the_code(api: Api) -> None:
     api.use_pipeline(lambda *args: VAGUE)
     first = api.ask().json()
-    assert details(api, {**first, "access_code": "wrong-code"}).status_code == 404
+    wrong = {**first, "access_code": "wrong-code"}
+    codes = [details(api, wrong).status_code for _ in range(5)]
+    assert codes == [404] * 4 + [429]  # a wrong code uses the allowance: guessing stays limited
 
 
 def test_blank_details_are_refused_before_any_model_call(api: Api) -> None:

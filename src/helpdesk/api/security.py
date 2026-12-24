@@ -47,6 +47,12 @@ class RateLimiter:
             times.append(now)
             return True
 
+    def give_back(self, visitor: str) -> None:
+        """Take back the visitor's last count: they got nothing for it."""
+        with self.lock:
+            if self.seen[visitor]:
+                self.seen[visitor].pop()
+
 
 def client_ip(request: Request, header: str) -> str:
     """The visitor's address, for rate limits only (never stored or logged).

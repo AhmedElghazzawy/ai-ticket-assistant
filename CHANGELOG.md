@@ -39,6 +39,9 @@ Every individual change, with its reason and measured result, is in the engineer
 - **Extra details from the student no longer undo a person's work:** a ticket that staff moved stays in the
   office they chose, and an escalated ticket stays escalated, so it is never answered automatically
   and never leaves the queue.
+- **Limits on model runs:** the daily cap also counts the tickets being answered right now, so many
+  requests at one moment cannot pass it; the same extra details sent twice at once run the model once;
+  a run that failed is given back to the student (at most 10 a day) and never uses the day's cap.
 - **Security updates:** certifi and pyasn1 (6 published reports), semver in the frontend tools.
 - **Rulebook (also the classifier's prompt):** escalating a ticket no longer raises its priority
   (priority follows only the deadline table), and a scholarship or part-time pay that is overdue

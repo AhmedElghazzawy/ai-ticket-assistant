@@ -58,6 +58,13 @@ class Services:
     pool: LazyPool
     dist_dir: Path  # the built React app
     ticket_limiter: RateLimiter = field(default_factory=RateLimiter)
+    # A failed model run is given back to the visitor, but only this often: a message that always
+    # fails must not be a free way to use the model.
+    refund_limiter: RateLimiter = field(default_factory=lambda: RateLimiter(((10, 86_400.0),)))
+    # The model runs in progress: None for a new ticket, a key for extra details. In memory (the app
+    # is one process), so a crash leaves nothing behind that would count forever.
+    running: list[str | None] = field(default_factory=list)
+    running_lock: threading.Lock = field(default_factory=threading.Lock)
     # Looking up a ticket or giving feedback costs no AI call, so the limit is generous, but a
     # public endpoint is never unlimited (database load, guessing).
     lookup_limiter: RateLimiter = field(default_factory=lambda: RateLimiter(((30, 60.0),)))

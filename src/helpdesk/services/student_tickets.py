@@ -71,9 +71,11 @@ class TicketStatusOut(BaseModel):
     human_requested: bool  # the student sent the automatic answer on to a person
 
 
-def daily_cap_reached(connection: Connection, cap: int, midnight: datetime) -> bool:
-    """The whole system's daily limit of new tickets (a cost guard for the paid model)."""
-    reached = store.count_tickets_since(connection, midnight) >= cap
+def daily_cap_reached(connection: Connection, cap: int, midnight: datetime, running: int) -> bool:
+    """The whole system's daily limit of new tickets (a cost guard for the paid model): the saved
+    ones and those the assistant is working on. A failed run saves nothing, so it does not count:
+    an hour without the model must not close the assistant for the rest of the day."""
+    reached = store.count_tickets_since(connection, midnight) + running >= cap
     if reached:
         logger.warning("daily_cap_reached", cap=cap)
     return reached

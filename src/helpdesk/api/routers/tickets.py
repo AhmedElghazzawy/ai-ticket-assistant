@@ -1,16 +1,19 @@
 """The student's endpoints: HTTP only. Input checks and rate limits here; the rules are in
 services/student_tickets.py."""
 
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import UTC, datetime
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 
-from helpdesk.api.deps import ServicesDep
+from helpdesk.api.deps import Services, ServicesDep
 from helpdesk.api.security import CleanText, client_ip
 from helpdesk.core.logs import get_logger
 from helpdesk.services import student_tickets
+from helpdesk.services.errors import Conflict, NotFound
 from helpdesk.services.student_tickets import TicketOut, TicketStatusOut
 
 logger = get_logger(__name__)
@@ -46,16 +49,39 @@ class FeedbackIn(BaseModel):
     helpful: bool
 
 
-def check_ticket_limits(request: Request, services: ServicesDep) -> None:
-    """Runs BEFORE the pipeline, so a refused request never costs a Gemini call."""
+@contextmanager
+def limited_run(request: Request, services: Services, key: str | None = None) -> Iterator[None]:
+    """Around every model run. The limits are checked before it, so a refused request never costs a
+    Gemini call. `key` names the details of one ticket: the same ones never run twice at once."""
+    visitor = client_ip(request, services.settings.client_ip_header)
+    with services.running_lock:  # check and count in one step: requests arrive at the same moment
+        check_ticket_limits(services, visitor, key)
+        services.running.append(key)
+    try:
+        yield
+    except (NotFound, Conflict):
+        raise  # refused, not failed: guessing a ticket's code uses the allowance
+    except Exception:
+        if services.refund_limiter.allow(visitor):
+            services.ticket_limiter.give_back(visitor)
+        raise
+    finally:
+        with services.running_lock:
+            services.running.remove(key)
+
+
+def check_ticket_limits(services: Services, visitor: str, key: str | None) -> None:
     cap = services.settings.daily_ticket_cap
     midnight = datetime.now(UTC).replace(hour=0, minute=0, second=0, microsecond=0)
+    new_tickets = services.running.count(None)
     with services.pool.connection() as db:
-        if student_tickets.daily_cap_reached(db, cap, midnight):
+        if student_tickets.daily_cap_reached(db, cap, midnight, new_tickets):
             raise HTTPException(
                 status_code=429, detail="The assistant is busy today. Try tomorrow."
             )
-    if not services.ticket_limiter.allow(client_ip(request, services.settings.client_ip_header)):
+    if key is not None and key in services.running:
+        raise HTTPException(status_code=409, detail="These details are already being answered.")
+    if not services.ticket_limiter.allow(visitor):
         logger.info("visitor_rate_limited")  # never the address itself
         raise HTTPException(status_code=429, detail="Too many questions. Please wait a minute.")
 
@@ -69,12 +95,13 @@ def check_lookup_limits(request: Request, services: ServicesDep) -> None:
 router = APIRouter(prefix="/api/tickets")
 
 
-@router.post("", dependencies=[Depends(check_ticket_limits)])
-def create_ticket(ticket: TicketIn, services: ServicesDep) -> TicketOut:
+@router.post("")
+def create_ticket(ticket: TicketIn, request: Request, services: ServicesDep) -> TicketOut:
     """Run the whole pipeline for one student message."""
-    return student_tickets.submit_ticket(
-        ticket.text, ticket.language, services.pipeline, services.database()
-    )
+    with limited_run(request, services):
+        return student_tickets.submit_ticket(
+            ticket.text, ticket.language, services.pipeline, services.database()
+        )
 
 
 @router.post("/lookup", dependencies=[Depends(check_lookup_limits)])
@@ -99,18 +126,21 @@ def ask_for_a_person(ticket_id: int, body: CodeIn, services: ServicesDep) -> Tic
 
 @router.post(
     "/{ticket_id}/details",
-    dependencies=[Depends(check_ticket_limits)],
     responses={
         404: {"description": "Unknown ticket or wrong code."},
         409: {"description": "The ticket takes no (more) details."},
     },
 )
-def add_details(ticket_id: int, body: DetailsIn, services: ServicesDep) -> TicketOut:
+def add_details(
+    ticket_id: int, body: DetailsIn, request: Request, services: ServicesDep
+) -> TicketOut:
     """The student answers the assistant's question on a vague ticket, once (docs/decisions/0023).
     A model run, so it has the same limits as a new ticket."""
-    return student_tickets.add_details(
-        ticket_id, body.code, body.text, services.pipeline, services.database()
-    )
+    # The code is in the key, so a stranger with a wrong code cannot block the student.
+    with limited_run(request, services, key=f"{ticket_id}:{body.code}"):
+        return student_tickets.add_details(
+            ticket_id, body.code, body.text, services.pipeline, services.database()
+        )
 
 
 @router.post("/{ticket_id}/feedback", status_code=204, dependencies=[Depends(check_lookup_limits)])
