@@ -266,9 +266,13 @@ function ForwardedCard({
   );
 }
 
-export function AnswerCard({ result: first }: { result: TicketOut }) {
-  // Replaced once if the student answers the follow-up question (same ticket, ADR 0023).
-  const [result, setResult] = useState(first);
+type AnswerCardProps = {
+  result: TicketOut;
+  // Replaces the result once, if the student answers the follow-up question (ADR 0023).
+  onAnswered: (next: TicketOut) => void;
+};
+
+export function AnswerCard({ result, onAnswered }: AnswerCardProps) {
   return (
     <div className="space-y-3">
       {result.emergency && <EmergencyBanner />}
@@ -276,7 +280,7 @@ export function AnswerCard({ result: first }: { result: TicketOut }) {
         {result.auto_send ? (
           <AnsweredCard result={result} />
         ) : (
-          <ForwardedCard result={result} onAnswered={setResult} />
+          <ForwardedCard result={result} onAnswered={onAnswered} />
         )}
       </div>
     </div>
