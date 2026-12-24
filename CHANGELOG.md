@@ -49,6 +49,8 @@ Every individual change, with its reason and measured result, is in the engineer
   string, e.g. what staff search for.
 - **Visitor limits with IPv6:** a visitor is counted by their /64 network, not by one address of it, so a
   new address for every request no longer passes the limits.
+- **Request size:** a request body over 100 KB is refused (413) before it is read into memory; the longest
+  allowed text needs at most 60 KB.
 - **Security updates:** certifi and pyasn1 (6 published reports), semver in the frontend tools.
 - **Rulebook (also the classifier's prompt):** escalating a ticket no longer raises its priority
   (priority follows only the deadline table), and a scholarship or part-time pay that is overdue

@@ -1,8 +1,9 @@
 """Tests for the web API. The real pipeline is replaced by a fake one, so no Gemini calls are made."""
 
 import hashlib
+import json
 import threading
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, NoReturn
@@ -491,6 +492,31 @@ def test_an_ipv6_visitor_is_limited_as_one_network(
     assert api.ask(headers={"CF-Connecting-IP": first}).status_code == 200
     again = api.ask(headers={"CF-Connecting-IP": second}).status_code
     assert again == (429 if same else 200)
+
+
+def test_a_huge_request_body_is_refused_before_it_is_read(api: Api) -> None:
+    # A 50 MB message was read into memory and only then refused as too long.
+    calls = count_pipeline_calls(api)
+    assert api.ask("a" * 200_000).status_code == 413
+
+    def pieces() -> Iterator[bytes]:  # no Content-Length header: counted while it arrives
+        for _ in range(20):
+            yield b"a" * 10_000
+
+    refused = api.client.post("/api/tickets", content=pieces())
+    assert refused.status_code == 413 and calls == []
+    assert refused.headers["x-request-id"]  # refused requests are logged like all others
+
+
+def test_the_longest_staff_reply_fits_in_the_body_limit(api: Api) -> None:
+    number = forwarded_ticket(api)
+    longest = json.dumps({"reply": "😀" * 5000})  # 12 bytes each once escaped: the worst case
+    sent = api.staff().post(
+        f"/api/staff/tickets/{number}/reply",
+        content=longest,
+        headers={"Content-Type": "application/json"},
+    )
+    assert sent.status_code == 200
 
 
 def test_a_faked_ip_header_is_ignored_unless_a_proxy_is_configured(api: Api) -> None:

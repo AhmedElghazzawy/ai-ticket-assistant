@@ -20,6 +20,7 @@ from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from psycopg_pool import ConnectionPool
+from starlette.middleware.body_limit import RequestBodyLimitMiddleware
 
 from helpdesk.ai.gemini import GeminiProvider
 from helpdesk.api.deps import LazyPool, Services
@@ -37,6 +38,8 @@ from helpdesk.storage.db import Connection
 logger = get_logger(__name__)
 # The built React app (cd frontend && npm run build). FastAPI serves it, so one server runs everything.
 DIST_DIR = ROOT / "frontend" / "dist"
+# The longest allowed text, a staff reply of 5000 characters, needs at most 60 KB as JSON.
+MAX_BODY_BYTES = 100_000
 SAFE_REQUEST_ID = re.compile(r"[A-Za-z0-9-]{1,64}")
 
 
@@ -115,6 +118,7 @@ def create_app(
         telemetry={"tracing": False, "metrics": False, "logs": False},
     )
     app.state.services = services
+    app.add_middleware(RequestBodyLimitMiddleware, max_body_size=MAX_BODY_BYTES)
     app.middleware("http")(log_requests)
     for error_type in ERROR_STATUS:
         app.add_exception_handler(error_type, use_case_error)
