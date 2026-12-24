@@ -55,6 +55,13 @@ def test_demo_never_sees_real_tickets_and_staff_never_see_demo_tickets(demo: Api
     assert [t["id"] for t in admin.get("/api/staff/tickets").json()] == [number]
 
 
+def test_one_visitor_cannot_reset_the_demo_without_end(demo: Api) -> None:
+    # Every click rebuilds the queue in the database and empties it for other demo visitors.
+    codes = [demo.browser().post("/api/auth/demo").status_code for _ in range(6)]
+    assert codes == [200] * 5 + [429]
+    assert demo.visitor("203.0.113.9").post("/api/auth/demo").status_code == 200
+
+
 def test_the_demo_account_cannot_be_used_with_a_password(demo: Api) -> None:
     demo.browser().post("/api/auth/demo")  # creates the demo account
     with demo.database() as db:

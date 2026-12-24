@@ -26,7 +26,8 @@ export function LoginPage() {
   };
   const demo = useMutation({
     mutationFn: async () => {
-      const { data } = await demoLogIn();
+      const { data, response } = await demoLogIn();
+      if (response?.status === 429) throw new Error(t.staff.tooManyLogins);
       if (!data) throw new Error(t.staff.loginError);
       return data;
     },

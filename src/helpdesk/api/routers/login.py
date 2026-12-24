@@ -43,10 +43,13 @@ def login_options(services: ServicesDep) -> LoginOptions:
 
 
 @router.post("/demo")
-def demo_log_in(response: Response, services: ServicesDep) -> Staff:
+def demo_log_in(request: Request, response: Response, services: ServicesDep) -> Staff:
     """One click: log in as the demo staff member with a fresh queue of sample tickets."""
     if not services.settings.demo_mode:
         raise HTTPException(status_code=404, detail="Not found.")
+    if not services.demo_limiter.allow(client_ip(request, services.settings.client_ip_header)):
+        logger.info("demo_rate_limited")
+        raise HTTPException(status_code=429, detail="Too many attempts. Try again later.")
     with services.pool.connection() as db:
         staff_member = staff_desk.start_demo(db)
         token = auth.create_session(db, staff_member.id)

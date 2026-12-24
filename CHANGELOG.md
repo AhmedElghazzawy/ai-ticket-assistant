@@ -42,6 +42,9 @@ Every individual change, with its reason and measured result, is in the engineer
 - **Limits on model runs:** the daily cap also counts the tickets being answered right now, so many
   requests at one moment cannot pass it; the same extra details sent twice at once run the model once;
   a run that failed is given back to the student (at most 10 a day) and never uses the day's cap.
+- **Demo login limit:** one visitor can start the demo 5 times a minute and 30 times a day (every click
+  rebuilds the sample queue for all demo visitors); the login page says so instead of "is the server
+  running?".
 - **Security updates:** certifi and pyasn1 (6 published reports), semver in the frontend tools.
 - **Rulebook (also the classifier's prompt):** escalating a ticket no longer raises its priority
   (priority follows only the deadline table), and a scholarship or part-time pay that is overdue

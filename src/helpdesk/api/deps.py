@@ -69,6 +69,9 @@ class Services:
     # public endpoint is never unlimited (database load, guessing).
     lookup_limiter: RateLimiter = field(default_factory=lambda: RateLimiter(((30, 60.0),)))
 
+    # Every demo login rebuilds the sample queue, for all demo visitors at once.
+    demo_limiter: RateLimiter = field(default_factory=RateLimiter)
+
     def database(self) -> Database:
         return self.pool.connection
 
