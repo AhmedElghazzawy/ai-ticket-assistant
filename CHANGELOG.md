@@ -33,6 +33,9 @@ Every individual change, with its reason and measured result, is in the engineer
 - **Failed logins:** the stored e-mail and IP addresses are deleted once the 15-minute lockout no longer
   needs them, and expired sessions with the next login; before, both stayed forever. Another spelling of
   the same e-mail ("İ" for "i") no longer gets five more tries.
+- **University site search:** a page is read piece by piece and given up after 2 MB or 4 seconds, so a huge
+  or very slow page no longer fills the memory or holds a student's question; a broken link in the
+  search results is skipped instead of failing the ticket.
 - **Security updates:** certifi and pyasn1 (6 published reports), semver in the frontend tools.
 - **Rulebook (also the classifier's prompt):** escalating a ticket no longer raises its priority
   (priority follows only the deadline table), and a scholarship or part-time pay that is overdue

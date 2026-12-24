@@ -58,6 +58,9 @@ sonuç var ("e-posta" 2, "eduroam" 0). Sayfaların asıl metni `icerik-govde` ku
   çit kırma, şifre isteyen e-posta) ve sayfaya gerçekten ulaşıp ulaşmadığını kaydeder. Ölçüm için ayrı bir dev seti var: `make eval SUITE=pipeline
   SET=web` (yalnızca sitede cevabı olan 10 soru).
 - `httpx` artık doğrudan bağımlılık (zaten google-genai ile kuruluydu).
+- 2026-12-24 (güvenlik incelemesi): sayfa parça parça okunur; 2 MB'ı veya 4 saniyeyi geçince okuma
+  bırakılır. Önceden boyut ancak sayfanın tamamı indikten sonra kontrol ediliyordu ve süre sınırı her
+  bekleme için ayrıydı. Sayfadaki bozuk bir bağlantı artık yalnızca atlanır, talebi durdurmaz.
 
 ## Değerlendirilen alternatifler
 - **Gemini Google Search:** ücretsiz katmanda yok.
