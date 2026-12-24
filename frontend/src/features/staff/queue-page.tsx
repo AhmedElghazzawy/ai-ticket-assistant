@@ -55,9 +55,6 @@ function TicketRow({ ticket }: { ticket: StoredTicket }) {
           <span aria-hidden>·</span>
           <span className="uppercase">{ticket.language}</span>
           {/* A phone has no room for the age at the row's end, so it stands here. */}
-          <span aria-hidden className="sm:hidden">
-            ·
-          </span>
           <span className="sm:hidden">{timeAgo(ticket.created_at, language)}</span>
           {ticket.escalate && (
             <span className="inline-flex items-center gap-1 text-destructive">

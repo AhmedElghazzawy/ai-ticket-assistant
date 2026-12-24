@@ -102,3 +102,20 @@ for (const width of [320, 390, 1280]) {
     await expect(age).toBeInViewport({ ratio: 1 });
   });
 }
+
+for (const width of [320, 390]) {
+  test(`no dot is left hanging where a queue row wraps (${width} px)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await staff(page, "/staff");
+    const dots = page.getByRole("main").locator("span[aria-hidden]", { hasText: "·" });
+    await expect(dots.first()).toBeVisible();
+    const hanging = await dots.evaluateAll((nodes) =>
+      nodes.filter((node) => {
+        const next = node.nextElementSibling?.getBoundingClientRect();
+        const box = node.getBoundingClientRect();
+        return box.width > 0 && (!next || next.y > box.bottom - 2);
+      }),
+    );
+    expect(hanging).toHaveLength(0);
+  });
+}
