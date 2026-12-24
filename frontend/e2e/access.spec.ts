@@ -114,3 +114,42 @@ for (const width of [320, 390, 1280]) {
     }
   });
 }
+
+/** Whether the focused element, or something inside it, is what is on top at its middle. */
+function focusInSight(page: Page) {
+  return page.evaluate(() => {
+    const node = document.activeElement;
+    if (!node || node === document.body) return true;
+    const box = node.getBoundingClientRect();
+    const top = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+    return node.contains(top);
+  });
+}
+
+for (const key of ["Tab", "Shift+Tab"]) {
+  test(`${key} never lands behind the header or the input box that stays on screen`, async ({
+    page,
+  }) => {
+    const long = Array(40).fill("Bölümünüze yedi gün içinde başvurun.").join(" ");
+    await page.route("**/api/tickets", (route) =>
+      route.fulfill({
+        json: {
+          ...EMERGENCY,
+          emergency: false,
+          priority: "low",
+          general_help: long,
+          follow_up: "Hangi sistem?",
+        },
+      }),
+    );
+    await page.goto("/");
+    await ask(page, "Sistem açılmıyor.");
+    await expect(page.getByText("Talep no #42")).toBeVisible();
+    // From the end of the page that keyboard user is taken up and down through everything.
+    await page.getByRole("textbox").last().focus();
+    for (let step = 0; step < 16; step++) {
+      await page.keyboard.press(key);
+      expect(await focusInSight(page), `step ${step}`).toBe(true);
+    }
+  });
+}

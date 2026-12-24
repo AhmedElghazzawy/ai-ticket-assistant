@@ -1,5 +1,5 @@
 import { CircleAlert, RotateCcw } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { type FocusEvent, useEffect, useRef, useState } from "react";
 import { usePreferences } from "@/app/preferences";
 import { createTicket } from "@/client";
 import { AppHeader } from "@/components/app-header";
@@ -30,6 +30,7 @@ export function ChatPage() {
   // The newest result, also one that replaced an earlier card (the follow-up answer).
   const [arrived, setArrived] = useState<TicketOut>();
   const shownTurns = useRef(turns);
+  const dock = useRef<HTMLDivElement>(null);
   const busy = turns.some((turn) => !turn.result && !turn.error);
 
   // A new question shows the waiting card at the end of the page; an answer or an error is read
@@ -48,6 +49,16 @@ export function ChatPage() {
       document.getElementById(`turn-${changed.id}`)?.scrollIntoView({ behavior, block: "start" });
     }
   }, [turns]);
+
+  // The header and the input box stay on screen, and the browser does not count them when it
+  // scrolls to the focused element. Keyboard only: moving the page under a mouse loses the click.
+  function keepInSight({ target }: FocusEvent<HTMLElement>) {
+    if (!target.matches(":focus-visible")) return;
+    const { top, bottom } = target.getBoundingClientRect();
+    const covered = dock.current?.getBoundingClientRect().top ?? window.innerHeight;
+    const header = document.querySelector("header")?.offsetHeight ?? 0;
+    if (top < header || bottom > covered) target.scrollIntoView({ block: "center" });
+  }
 
   function ask(question: string) {
     setArrived(undefined);
@@ -93,7 +104,8 @@ export function ChatPage() {
         {turns.length === 0 ? (
           <EmptyState onSend={ask} busy={busy} />
         ) : (
-          <div className="space-y-6 py-8">
+          // biome-ignore lint/a11y/noStaticElementInteractions: not a control, it hears its own focus
+          <div className="space-y-6 py-8" onFocus={keepInSight}>
             <h1 className="sr-only">{t.title}</h1>
             {turns.map((turn) => (
               <div key={turn.id} id={`turn-${turn.id}`} className="scroll-mt-16 space-y-3">
@@ -131,7 +143,10 @@ export function ChatPage() {
       </main>
       {turns.length > 0 && (
         // The start screen has its own input box in the middle; this one appears once a chat starts.
-        <div className="sticky bottom-0 bg-linear-to-t from-background via-background to-background/0 pt-6 pb-4">
+        <div
+          ref={dock}
+          className="sticky bottom-0 bg-linear-to-t from-background via-background to-background/0 pt-6 pb-4"
+        >
           <div className="mx-auto max-w-3xl px-4">
             <Composer onSend={ask} busy={busy} />
           </div>
