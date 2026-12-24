@@ -28,7 +28,10 @@ const tr = {
   forwarded: "İlgili birime iletildi",
   forwardedText:
     "Bu konuda kesin bir cevabı yalnızca bir personel verebilir. Talebiniz ve yapay zekânın hazırladığı taslak, aşağıdaki birime iletildi.",
-  nextStep: "Bir personel talebinizi inceleyip size dönüş yapacak.",
+  nextStep: "Bir personel talebinizi inceleyecek.",
+  replyPlace: ["Personelin cevabı bu tarayıcıda ", " sayfasında görünür."], // around the link
+  replyNotSaved:
+    "Bu tarayıcı talebinizi kaydedemedi, bu yüzden cevap burada görünemez. Cevap için birimle doğrudan iletişime geçin.",
   firstHelp: "Resmî belgelere göre",
   firstHelpWeb: "Üniversite sitesindeki bir sayfaya göre (personel kontrol etmedi)",
   generalHelp: "Genel bilgi",
@@ -47,9 +50,8 @@ const tr = {
   needHelp: "Sorununuz çözülmedi mi?",
   askSpecialist: "Bir uzmana gönder",
   askSpecialistText: (office: string) =>
-    `Talebiniz, yapay zekânın cevabıyla birlikte ${office} birimine iletilir; bir personel inceleyip size dönüş yapar.`,
-  askSpecialistSent:
-    "Talebiniz ilgili birime iletildi. Durumunu Taleplerim sayfasından takip edebilirsiniz.",
+    `Talebiniz, yapay zekânın cevabıyla birlikte ${office} birimine iletilir; bir personel inceleyip cevaplar.`,
+  askSpecialistSent: "Talebiniz ilgili birime iletildi.",
   askSpecialistError: "Talep iletilemedi. Lütfen biraz sonra tekrar deneyin.",
   followUpTitle: "Size daha iyi yardım edebilmem için bir sorum var",
   followUpPlaceholder: "Cevabınızı buraya yazın",
@@ -296,7 +298,10 @@ const en: Texts = {
   forwarded: "Forwarded to the right office",
   forwardedText:
     "Only a staff member can give a definite answer here. Your request and the AI's draft were sent to the office below.",
-  nextStep: "A staff member will review your request and get back to you.",
+  nextStep: "A staff member will review your request.",
+  replyPlace: ["The staff reply will appear in this browser under ", "."],
+  replyNotSaved:
+    "This browser could not save your ticket, so the reply cannot appear here. Contact the office directly for an answer.",
   firstHelp: "From official documents",
   firstHelpWeb: "From a page of the university site (not checked by staff)",
   generalHelp: "General guidance",
@@ -315,9 +320,8 @@ const en: Texts = {
   needHelp: "Still need help?",
   askSpecialist: "Send to a specialist",
   askSpecialistText: (office: string) =>
-    `Your request and the AI's answer go to ${office}; a staff member will review it and get back to you.`,
-  askSpecialistSent:
-    "Your request was sent to the office. You can follow it on the My tickets page.",
+    `Your request and the AI's answer go to ${office}; a staff member will review it and reply.`,
+  askSpecialistSent: "Your request was sent to the office.",
   askSpecialistError: "The request could not be sent. Please try again in a moment.",
   followUpTitle: "One question, so I can help you better",
   followUpPlaceholder: "Write your answer here",

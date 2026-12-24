@@ -62,8 +62,8 @@ export function ChatPage() {
     try {
       const { data, response } = await createTicket({ body: { text: question, language } });
       if (data) {
-        update({ result: data });
         rememberTicket(data.ticket_id, data.access_code, question); // for "Taleplerim"
+        update({ result: data }); // after saving: the answer says whether "Taleplerim" has it
       } else update({ error: response?.status === 429 ? t.tooMany : t.error }); // 429: rate limit
     } catch {
       update({ error: t.error }); // the network itself failed
