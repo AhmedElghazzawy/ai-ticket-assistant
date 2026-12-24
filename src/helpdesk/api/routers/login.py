@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 
 from helpdesk.api.deps import COOKIE_NAME, CurrentStaff, ServicesDep
-from helpdesk.api.security import client_ip, same_origin
+from helpdesk.api.security import CleanText, client_ip, same_origin
 from helpdesk.core.logs import get_logger
 from helpdesk.domain.staff import Staff
 from helpdesk.services import auth, staff_desk
@@ -15,7 +15,7 @@ router = APIRouter(prefix="/api/auth", tags=["auth"], dependencies=[Depends(same
 
 
 class LoginIn(BaseModel):
-    email: str = Field(min_length=3, max_length=200)
+    email: CleanText = Field(min_length=3, max_length=200)
     password: str = Field(min_length=1, max_length=200)
 
 

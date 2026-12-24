@@ -48,6 +48,12 @@ def test_path_traversal_cannot_read_files_outside_the_app(built_app: Api) -> Non
         assert "secret" not in built_app.client.get(path).text
 
 
+@pytest.mark.parametrize("path", ["/%00", "/" + "a" * 5000])
+def test_an_address_no_file_can_have_gets_the_app(built_app: Api, path: str) -> None:
+    # The file system refuses a NUL character and a very long name: an unknown page, not a crash.
+    assert built_app.client.get(path).text == "<html>APP</html>"
+
+
 def test_empty_text_is_rejected(api: Api) -> None:
     assert api.ask(text="").status_code == 422
 
@@ -333,10 +339,19 @@ def test_ticket_history_follows_the_office_rule(api: Api) -> None:
     assert it_staff.get(f"/api/staff/tickets/{number}/history").status_code == 404
 
 
-def test_empty_reply_is_rejected(api: Api) -> None:
+@pytest.mark.parametrize("reply", ["", "  \n ", "Merhaba\x00"])
+def test_a_reply_without_usable_text_is_rejected(api: Api, reply: str) -> None:
+    # Only spaces closed the ticket with an empty answer; NUL cannot be stored (2026-12-24).
     number = forwarded_ticket(api)
-    response = api.staff().post(f"/api/staff/tickets/{number}/reply", json={"reply": ""})
+    browser = api.staff()
+    response = browser.post(f"/api/staff/tickets/{number}/reply", json={"reply": reply})
     assert response.status_code == 422
+    assert browser.get(f"/api/staff/tickets/{number}").json()["status"] == "open"
+
+
+def test_a_login_email_that_cannot_be_stored_is_rejected(api: Api) -> None:
+    body = {"email": "ayse\x00@bilecik.edu.tr", "password": "x"}
+    assert api.client.post("/api/auth/login", json=body).status_code == 422
 
 
 def test_reassign_accepts_only_real_offices(api: Api) -> None:

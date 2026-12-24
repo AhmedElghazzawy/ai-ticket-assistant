@@ -1,11 +1,28 @@
-"""Protection for public endpoints: per-visitor rate limits, the visitor's address, CSRF."""
+"""Protection for public endpoints: clean text, per-visitor rate limits, the visitor's address, CSRF."""
 
 import threading
 import time
 from collections import defaultdict, deque
+from typing import Annotated
 from urllib.parse import urlparse
 
 from fastapi import HTTPException, Request
+from pydantic import AfterValidator
+
+
+def clean_text(text: str) -> str:
+    """Trimmed; blank text and NUL characters (Postgres cannot store them) are refused here,
+    before any Gemini call is paid for (found by stress tests)."""
+    text = text.strip()
+    if not text:
+        raise ValueError("the message is blank")
+    if "\x00" in text:
+        raise ValueError("the message contains a NUL character")
+    return text
+
+
+# Text a person typed, cleaned the same way wherever it arrives.
+CleanText = Annotated[str, AfterValidator(clean_text)]
 
 
 class RateLimiter:

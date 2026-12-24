@@ -2,6 +2,7 @@
 
 import json
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 from fakes import fake_result
@@ -70,6 +71,15 @@ def test_each_demo_login_starts_fresh(demo: Api) -> None:
     assert len(demo_browser.get("/api/staff/tickets").json()) == DEMO_COUNT - 1
     demo.browser().post("/api/auth/demo")  # the next visitor
     assert len(demo_browser.get("/api/staff/tickets").json()) == DEMO_COUNT
+
+
+def test_first_demo_clicks_at_the_same_moment_all_work(demo: Api) -> None:
+    # Each one tried to create the one demo account: only the first succeeded (2026-12-24).
+    browsers = [demo.browser() for _ in range(4)]
+    with ThreadPoolExecutor(4) as clicks:
+        answers = list(clicks.map(lambda browser: browser.post("/api/auth/demo"), browsers))
+    assert [answer.status_code for answer in answers] == [200] * 4
+    assert len(browsers[0].get("/api/staff/tickets").json()) == DEMO_COUNT  # not filled 4 times
 
 
 def test_demo_tickets_do_not_count_toward_the_daily_cap(make_api: Callable[..., Api]) -> None:

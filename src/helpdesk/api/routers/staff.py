@@ -8,7 +8,7 @@ from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
 
 from helpdesk.api.deps import CurrentStaff, ServicesDep
-from helpdesk.api.security import same_origin
+from helpdesk.api.security import CleanText, same_origin
 from helpdesk.domain.offices import OfficeId
 from helpdesk.domain.records import Status, StoredTicket, TicketEvent
 from helpdesk.services import staff_desk
@@ -18,7 +18,7 @@ router = APIRouter(prefix="/api/staff", tags=["staff"], dependencies=[Depends(sa
 
 
 class ReplyIn(BaseModel):
-    reply: str = Field(min_length=1, max_length=5000)
+    reply: CleanText = Field(min_length=1, max_length=5000)
 
 
 class OfficeIn(BaseModel):

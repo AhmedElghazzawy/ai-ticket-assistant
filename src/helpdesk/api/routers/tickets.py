@@ -2,13 +2,13 @@
 services/student_tickets.py."""
 
 from datetime import UTC, datetime
-from typing import Annotated, Literal
+from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request
-from pydantic import AfterValidator, BaseModel, Field
+from pydantic import BaseModel, Field
 
 from helpdesk.api.deps import ServicesDep
-from helpdesk.api.security import client_ip
+from helpdesk.api.security import CleanText, client_ip
 from helpdesk.core.logs import get_logger
 from helpdesk.services import student_tickets
 from helpdesk.services.student_tickets import TicketOut, TicketStatusOut
@@ -16,25 +16,10 @@ from helpdesk.services.student_tickets import TicketOut, TicketStatusOut
 logger = get_logger(__name__)
 
 
-def clean_text(text: str) -> str:
-    """Trimmed; blank text and NUL characters (Postgres cannot store them) are refused here,
-    before any Gemini call is paid for (found by stress tests)."""
-    text = text.strip()
-    if not text:
-        raise ValueError("the message is blank")
-    if "\x00" in text:
-        raise ValueError("the message contains a NUL character")
-    return text
-
-
-# A student's text, cleaned the same way wherever it arrives.
-StudentText = Annotated[str, AfterValidator(clean_text)]
-
-
 class TicketIn(BaseModel):
     """What the page sends: the student's message and the page language."""
 
-    text: StudentText = Field(min_length=1, max_length=2000)
+    text: CleanText = Field(min_length=1, max_length=2000)
     language: Literal["tr", "en"]
 
 
@@ -53,7 +38,7 @@ class DetailsIn(BaseModel):
     """The student's one answer to the follow-up question (with the code, so only they can)."""
 
     code: str = Field(min_length=1, max_length=100)
-    text: StudentText = Field(min_length=1, max_length=1000)
+    text: CleanText = Field(min_length=1, max_length=1000)
 
 
 class FeedbackIn(BaseModel):

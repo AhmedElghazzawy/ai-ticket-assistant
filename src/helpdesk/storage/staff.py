@@ -49,6 +49,11 @@ def find_demo(connection: Connection) -> Staff | None:
     return Staff.model_validate(row) if row else None
 
 
+def lock_demo(connection: Connection) -> None:
+    """Wait until no other demo start is running; held until this transaction ends."""
+    connection.execute("SELECT pg_advisory_xact_lock(7317)")  # any fixed number: 7316 is migrate's
+
+
 def count_failures(connection: Connection, key: str, since: datetime) -> int:
     row = connection.execute(
         "SELECT count(*) AS n FROM failed_logins WHERE key = %s AND at > %s", (key, since)
