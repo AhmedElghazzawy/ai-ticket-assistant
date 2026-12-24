@@ -21,12 +21,24 @@ interface Turn {
 export function ChatPage() {
   const { language, t } = usePreferences();
   const [turns, setTurns] = useState<Turn[]>([]);
-  const bottom = useRef<HTMLDivElement>(null);
+  const shownTurns = useRef(turns);
   const busy = turns.some((turn) => !turn.result && !turn.error);
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: scroll whenever the conversation changes
+  // A new question shows the waiting card at the end of the page; an answer or an error is read
+  // from the start of its question. Scrolling never moves the keyboard focus.
   useEffect(() => {
-    bottom.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    const changed = turns.find((turn) => !shownTurns.current.includes(turn));
+    shownTurns.current = turns;
+    if (!changed) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const behavior = calm ? "instant" : "smooth";
+    const waiting = !changed.result && !changed.error;
+    if (waiting && changed === turns.at(-1)) {
+      // The page's end, not the last turn's: the input box sticks to the bottom and would cover it.
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior });
+    } else {
+      document.getElementById(`turn-${changed.id}`)?.scrollIntoView({ behavior, block: "start" });
+    }
   }, [turns]);
 
   function ask(question: string) {
@@ -41,16 +53,17 @@ export function ChatPage() {
     void send(id, question);
   }
 
+  function updateTurn(id: number, change: Partial<Turn>) {
+    setTurns((current) => current.map((turn) => (turn.id === id ? { ...turn, ...change } : turn)));
+  }
+
   async function send(id: number, question: string) {
-    const update = (change: Partial<Turn>) =>
-      setTurns((current) =>
-        current.map((turn) => (turn.id === id ? { ...turn, ...change } : turn)),
-      );
+    const update = (change: Partial<Turn>) => updateTurn(id, change);
     try {
       const { data, response } = await createTicket({ body: { text: question, language } });
       if (data) {
-        update({ result: data });
         rememberTicket(data.ticket_id, data.access_code, question); // for "Taleplerim"
+        update({ result: data }); // after saving: the answer says whether "Taleplerim" has it
       } else update({ error: response?.status === 429 ? t.tooMany : t.error }); // 429: rate limit
     } catch {
       update({ error: t.error }); // the network itself failed
@@ -72,13 +85,18 @@ export function ChatPage() {
           <div className="space-y-6 py-8">
             <h1 className="sr-only">{t.title}</h1>
             {turns.map((turn) => (
-              <div key={turn.id} className="space-y-3">
+              <div key={turn.id} id={`turn-${turn.id}`} className="scroll-mt-16 space-y-3">
                 <div className="flex justify-end">
                   <p className="max-w-[85%] rounded-2xl rounded-br-md border bg-secondary px-4 py-2.5 text-[0.95rem] whitespace-pre-wrap text-secondary-foreground">
                     {turn.question}
                   </p>
                 </div>
-                {turn.result && <AnswerCard result={turn.result} />}
+                {turn.result && (
+                  <AnswerCard
+                    result={turn.result}
+                    onAnswered={(result) => updateTurn(turn.id, { result })}
+                  />
+                )}
                 {turn.error && (
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                     <p role="alert" className="flex items-center gap-2 text-sm text-destructive">
@@ -97,7 +115,6 @@ export function ChatPage() {
                 {!turn.result && !turn.error && <Thinking />}
               </div>
             ))}
-            <div ref={bottom} />
           </div>
         )}
       </main>

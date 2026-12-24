@@ -30,7 +30,8 @@ export function LiveExample({ onAsk }: { onAsk: (question: string) => void }) {
   const example = EXAMPLES[language];
   const phase = useLoop();
   const steps = [
-    [`${t.categories[example.category]} · ${t.priorities[example.priority]}`, t.trace.noHuman],
+    // The period: the two lines are shown as one, unlike in the decision trace.
+    [`${t.categories[example.category]} · ${t.priorities[example.priority]}.`, t.trace.noHuman],
     [t.trace.match(example.topScore, example.minScore)],
     [t.trace.covered, t.trace.cited],
     [t.trace.sent],
