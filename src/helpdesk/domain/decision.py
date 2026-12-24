@@ -67,20 +67,25 @@ def decide(
         reasons.append(SimpleReason(code="escalation"))
     if result.priority == "urgent":  # blocked within 24 h or a safety risk: a person can act today
         reasons.append(SimpleReason(code="urgent"))
-    # A page from the university site (docs/decisions/0024) is never auto-sent: nobody checked it
-    # for this helpdesk. It replaces the weak match: the site was searched because the documents
-    # missed, and the page itself must still pass the quote check below.
-    if any(is_web(source) for source in answer.sources):
+    # Nobody checked the pages of the university site for this helpdesk (docs/decisions/0024). A page
+    # in the prompt may have shaped the reply even if the model does not cite it, so reading one is
+    # enough to stop auto-send. A cited page replaces the weak match: the site was searched because
+    # the documents missed, and the page itself must still pass the quote check below.
+    if any(is_web(rule_id) for rule_id in retrieved):
         reasons.append(SimpleReason(code="web_source"))
-    elif top_score < MIN_SCORE:
+    if top_score < MIN_SCORE and not any(is_web(source) for source in answer.sources):
         reasons.append(WeakMatch(score=top_score, min=MIN_SCORE))
     if not answer.covered:
         reasons.append(SimpleReason(code="not_covered"))
-    if not answer.sources or not set(answer.sources) <= retrieved.keys():
+    invented = not set(answer.sources) <= retrieved.keys()
+    if not answer.sources or invented:
         reasons.append(SimpleReason(code="no_citation"))
-    elif not is_grounded(
-        answer.evidence, list(retrieved.values())
-    ):  # e.g. a fake rule in the ticket
+    # A quote must stand in a source the answer cites. An answer that cites and quotes nothing is
+    # only uncovered; a quote without a source, or an invented source, is e.g. a rule planted in
+    # the ticket, and then no AI text may reach the student.
+    cited = [text for rule_id, text in retrieved.items() if rule_id in answer.sources]
+    quotes_or_cites = bool(answer.sources or answer.evidence.strip())
+    if invented or (quotes_or_cites and not is_grounded(answer.evidence, cited)):
         reasons.append(SimpleReason(code="ungrounded"))
     # Every AI text the student may see is checked: a wrong link or phone number in any of them.
     # From a web page only official contacts count: a poisoned page may ask for a password by an
