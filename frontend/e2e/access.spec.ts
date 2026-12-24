@@ -1,5 +1,34 @@
 // Keyboard, screen reader and touch: what a student needs besides what the page looks like.
 import { expect, type Page, test } from "@playwright/test";
+import type { TicketOut } from "../src/lib/types";
+
+const EMERGENCY: TicketOut = {
+  ticket_id: 42,
+  category: "campus_life",
+  priority: "urgent",
+  office: "sks",
+  office_contact: {
+    phone: "0228 214 10 71",
+    email: "sks@bilecik.edu.tr",
+    source: "https://bilecik.edu.tr/sks",
+  },
+  auto_send: false,
+  first_help: false,
+  reply: null,
+  sources: [],
+  general_help: null,
+  follow_up: null,
+  emergency: true,
+  access_code: "secret-code-1234567890",
+  reasons: [{ code: "urgent" }],
+  top_score: 0.7,
+  min_score: 0.65,
+};
+
+async function ask(page: Page, question: string) {
+  await page.getByRole("textbox").last().fill(question);
+  await page.getByRole("textbox").last().press("Enter");
+}
 
 /** The focus outline around the main input, and its contrast with the page behind it. */
 function focusOutline(page: Page) {
@@ -37,3 +66,31 @@ for (const theme of ["light", "dark"] as const) {
     expect((await focusOutline(page)).contrast).toBeGreaterThanOrEqual(3);
   });
 }
+
+test("a screen reader hears the 112 line when an emergency reply arrives", async ({ page }) => {
+  let emergency = true;
+  await page.route("**/api/tickets", (route) =>
+    route.fulfill({ json: { ...EMERGENCY, emergency } }),
+  );
+  await page.goto("/");
+  await ask(page, "Birinci soru");
+  const heard = page.getByRole("main").getByRole("status").first();
+  await expect(heard).toHaveText("Acil bir tehlike varsa hemen 112'yi arayın. Cevap geldi.");
+  emergency = false;
+  await ask(page, "İkinci soru");
+  await expect(heard).toHaveText("Cevap geldi.");
+});
+
+test("the 112 line is also heard when the follow-up answer is the emergency", async ({ page }) => {
+  await page.route("**/api/tickets", (route) =>
+    route.fulfill({
+      json: { ...EMERGENCY, emergency: false, priority: "low", follow_up: "Ne oldu?" },
+    }),
+  );
+  await page.route("**/api/tickets/42/details", (route) => route.fulfill({ json: EMERGENCY }));
+  await page.goto("/");
+  await ask(page, "Yardım");
+  await page.getByRole("textbox", { name: "Cevabınızı buraya yazın" }).fill("Tehlikedeyim.");
+  await page.getByRole("button", { name: "Cevabı gönder" }).click();
+  await expect(page.getByRole("main").getByRole("status").first()).toContainText("112");
+});
