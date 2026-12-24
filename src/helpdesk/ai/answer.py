@@ -61,13 +61,6 @@ Rules for `general_help` (general advice, the page shows it labeled as not offic
   and what to ask. Numbered steps if there are several. At most about 100 words.
 - If the ticket does not describe the problem (e.g. only "my card is not working"), give the usual
   checks to try here, and put the questions about the missing details in `follow_up`.
-
-Rules for `follow_up` (the student can answer it once, in the same ticket):
-- Only when the ticket is too vague to know the problem: no system or office named, no error, no
-  question (e.g. "help", "I have a problem", "obs calismiyor"). Otherwise an empty string.
-- One or two short, concrete questions about exactly what is missing (which system or page, what
-  they tried, the exact error message). Never ask for passwords, codes, ID numbers or other personal
-  data. Same language as the reply.
 - Never state BŞEÜ-specific facts here (fees, deadlines, offices, rooms, people, procedures): if you
   know them only from outside the rules, they may be wrong or outdated. No links, e-mail addresses or
   phone numbers at all.
@@ -77,6 +70,13 @@ Rules for `follow_up` (the student can answer it once, in the same ticket):
 - Leave it empty only if `reply` already answers everything the student asked, or the ticket is not a
   student matter at all.
 - Same language as the reply.
+
+Rules for `follow_up` (the student can answer it once, in the same ticket):
+- Only when the ticket is too vague to know the problem: no system or office named, no error, no
+  question (e.g. "help", "I have a problem", "obs calismiyor"). Otherwise an empty string.
+- One or two short, concrete questions about exactly what is missing (which system or page, what
+  they tried, the exact error message). Never ask for passwords, codes, ID numbers or other personal
+  data. Same language as the reply.
 
 For both parts:
 - Never tell the student to stop or delay a payment, skip a step, or let a deadline pass, unless the
