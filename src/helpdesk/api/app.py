@@ -65,6 +65,17 @@ async def log_requests(
     return response
 
 
+async def security_headers(
+    request: Request, call_next: Callable[[Request], Awaitable[Response]]
+) -> Response:
+    """Two rules for the browser: no other site may show our pages in a frame (a hidden staff page
+    under a fake button), and a file is only what its Content-Type says."""
+    response = await call_next(request)
+    response.headers["Content-Security-Policy"] = "frame-ancestors 'none'"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    return response
+
+
 # A refused use case becomes an HTTP answer here, once, in FastAPI's usual {"detail": ...} shape.
 ERROR_STATUS: dict[type[Exception], int] = {NotFound: 404, Conflict: 409, AssistantUnavailable: 503}
 
@@ -119,7 +130,8 @@ def create_app(
     )
     app.state.services = services
     app.add_middleware(RequestBodyLimitMiddleware, max_body_size=MAX_BODY_BYTES)
-    app.middleware("http")(log_requests)
+    app.middleware("http")(security_headers)
+    app.middleware("http")(log_requests)  # added last, so it is the outermost: it logs every answer
     for error_type in ERROR_STATUS:
         app.add_exception_handler(error_type, use_case_error)
     app.add_exception_handler(RequestValidationError, refused_input)

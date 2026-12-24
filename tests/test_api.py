@@ -519,6 +519,13 @@ def test_the_longest_staff_reply_fits_in_the_body_limit(api: Api) -> None:
     assert sent.status_code == 200
 
 
+@pytest.mark.parametrize("path", ["/", "/api/auth/options", "/api/staff/tickets"])
+def test_every_answer_forbids_framing_and_guessing_the_file_type(api: Api, path: str) -> None:
+    headers = api.client.get(path).headers  # also on refused requests (the staff queue: 401)
+    assert headers["x-content-type-options"] == "nosniff"
+    assert headers["content-security-policy"] == "frame-ancestors 'none'"
+
+
 def test_a_faked_ip_header_is_ignored_unless_a_proxy_is_configured(api: Api) -> None:
     # Without CLIENT_IP_HEADER, a bot sending a new fake address each time must still be limited.
     cheap(api)
