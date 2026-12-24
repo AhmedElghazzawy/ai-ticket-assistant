@@ -92,3 +92,13 @@ test("an edited reply survives turning a tablet from wide to narrow", async ({ p
   await page.setViewportSize({ width: 820, height: 1180 });
   await expect(page.getByRole("textbox", { name: REPLY })).toHaveValue("Düzeltilmiş cevap.");
 });
+
+for (const width of [320, 390, 1280]) {
+  test(`the queue shows each ticket's age once at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await staff(page, "/staff");
+    const age = page.getByRole("main").getByText("3 saat önce").filter({ visible: true });
+    await expect(age).toHaveCount(1);
+    await expect(age).toBeInViewport({ ratio: 1 });
+  });
+}
