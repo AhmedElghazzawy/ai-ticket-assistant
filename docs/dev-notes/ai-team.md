@@ -32,7 +32,7 @@ prompts and documents stay frozen until the v1.0 scores are done.
 | 3 | Security auditor | Claude Opus 5.6 | A missed hole costs the most | Audit done, second task running |
 | 4 | Eval analyst | Claude Sonnet 5.6 | Careful reading and recalculation | Done |
 | 5 | Knowledge-base reviewer | Gemini 4 Neon | Best published score for finding facts in very long text | Done |
-| 6 | Frontend engineer | Claude Sonnet 5.6 | Small, well-defined interface change | PR #53 and #55 merged, fourth task running |
+| 6 | Frontend engineer | Claude Sonnet 5.6 | Small, well-defined interface change | PR #53 and #55 merged, #56 open |
 | 7 | Code reviewer | GPT-6 Luna | A different company's model, few false alarms in one published test | Done |
 | 8 | Fact checker | Claude Haiku 5.5 | Small model for links and numbers | Done |
 | 9 | Answer judge A | Gemini Helium | Another company's view of the answers | Done |
@@ -178,6 +178,11 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
 - **Checked by the lead:** these points in the code, and some of the screenshots.
 - **Third task (2026-12-24):** fix the six points. Branch `fix/frontend-review`, PR #55, merged. 148
   browser tests passed. The lead read the changes and made two corrections of its own.
+- **Fourth task (2026-12-24):** the staff pages on a phone, and use by keyboard and screen reader. Branch
+  `fix/staff-phone-and-access`, PR #56. 182 browser tests passed. It found one real fault itself: the
+  Tab key could land on a link hidden behind the message box.
+- **Checked by the lead:** the code and the screenshots. Not checked by anyone: a real phone, Safari, a real
+  screen reader.
 
 ### 7. Code reviewer (started 2026-12-24)
 - **Task:** independent review of agent 1's and agent 6's code by a model from another company.
