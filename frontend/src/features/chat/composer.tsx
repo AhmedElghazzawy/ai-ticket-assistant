@@ -1,5 +1,5 @@
 import { ArrowUp } from "lucide-react";
-import { type FormEvent, type KeyboardEvent, useState } from "react";
+import { type FormEvent, type KeyboardEvent, useId, useState } from "react";
 import { usePreferences } from "@/app/preferences";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -10,6 +10,7 @@ export function Composer({ onSend, busy }: { onSend: (text: string) => void; bus
   const { t } = usePreferences();
   const [text, setText] = useState("");
   const ready = text.trim().length > 0 && !busy;
+  const noticeId = useId();
 
   function submit(event?: FormEvent) {
     event?.preventDefault();
@@ -35,6 +36,7 @@ export function Composer({ onSend, busy }: { onSend: (text: string) => void; bus
           maxLength={MAX_LENGTH}
           rows={1}
           aria-label={t.placeholder}
+          aria-describedby={noticeId}
           className="max-h-48 min-h-14 resize-none border-0 bg-transparent py-4 pr-14 pl-4 text-[0.95rem] shadow-none focus-visible:ring-0 dark:bg-transparent"
         />
         <Button
@@ -54,6 +56,9 @@ export function Composer({ onSend, busy }: { onSend: (text: string) => void; bus
             {text.length}/{MAX_LENGTH}
           </span>
         )}
+      </p>
+      <p id={noticeId} className="px-1 text-xs text-muted-foreground">
+        {t.aiNotice}
       </p>
     </form>
   );

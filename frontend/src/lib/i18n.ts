@@ -53,7 +53,6 @@ const tr = {
   askSpecialistError: "Talep iletilemedi. Lütfen biraz sonra tekrar deneyin.",
   followUpTitle: "Size daha iyi yardım edebilmem için bir sorum var",
   followUpPlaceholder: "Cevabınızı buraya yazın",
-  followUpNote: "Şifre, doğrulama kodu veya kimlik numarası yazmayın.",
   followUpSend: "Cevabı gönder",
   followUpError: "Cevabınız gönderilemedi. Lütfen biraz sonra tekrar deneyin.",
   humanRequested: "Bir uzmana gönderdiniz",
@@ -115,8 +114,11 @@ const tr = {
   error: "Şu anda cevap veremiyoruz. Lütfen biraz sonra tekrar deneyin.",
   tryAgain: "Tekrar dene",
   tooMany: "Kısa sürede çok fazla soru gönderdiniz. Lütfen bir dakika bekleyin.",
-  notice:
-    "Kişisel bir projedir, resmî bir BŞEÜ hizmeti değildir. TC kimlik no, şifre gibi kişisel bilgilerinizi yazmayın.",
+  notice: "Kişisel bir projedir, resmî bir BŞEÜ hizmeti değildir.",
+  // Shown at every box whose text goes to the model. Which service, and what its free tier may do
+  // with the text, is in the README (Security and privacy).
+  aiNotice:
+    "Mesajınız harici bir yapay zekâ hizmetinde işlenir. Şifre, doğrulama kodu, kimlik numarası gibi kişisel bilgiler yazmayın.",
   howTitle: "Nasıl çalışır?",
   howSteps: [
     { title: "Sorunuzu yazın", text: "Türkçe veya İngilizce, kendi cümlelerinizle." },
@@ -319,7 +321,6 @@ const en: Texts = {
   askSpecialistError: "The request could not be sent. Please try again in a moment.",
   followUpTitle: "One question, so I can help you better",
   followUpPlaceholder: "Write your answer here",
-  followUpNote: "Do not write passwords, verification codes or ID numbers.",
   followUpSend: "Send answer",
   followUpError: "Your answer could not be sent. Please try again in a moment.",
   humanRequested: "You sent this to a specialist",
@@ -376,8 +377,9 @@ const en: Texts = {
   error: "We can't answer right now. Please try again in a moment.",
   tryAgain: "Try again",
   tooMany: "You sent many questions in a short time. Please wait a minute.",
-  notice:
-    "A personal project, not an official BŞEÜ service. Do not write personal data such as your ID number or passwords.",
+  notice: "A personal project, not an official BŞEÜ service.",
+  aiNotice:
+    "Your message is processed by an external AI service. Do not write personal data such as passwords, verification codes or ID numbers.",
   howTitle: "How it works",
   howSteps: [
     { title: "Write your question", text: "In Turkish or English, in your own words." },
