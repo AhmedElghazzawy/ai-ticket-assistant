@@ -29,6 +29,10 @@ kopyaydı. Eksik olan adımlar, seçenekler, öncelik ve sıcak, doğrudan bir s
    bilgide geçen her bağlantı, e-posta adresi ve telefon numarası, bulunan kurallarda da geçmelidir.
    Geçmiyorsa cevap otomatik gönderilmez, ön bilgi ve genel bilgi de gösterilmez. Telefonlar rakamlarıyla,
    e-postalar tam adres olarak, bağlantılar `https://` ve `www.` olmadan karşılaştırılır.
+   **Değişiklik (2026-12-24, güvenlik incelemesi):** önceden yalnızca on alan adı uzantısı bağlantı sayılıyordu;
+   `https://ornek.xyz`, kısa bağlantılar ve IP adresleri kontrol edilmeden geçiyordu. Artık `://` ile veya
+   bir yolla yazılan her adres ve daha uzun bir uzantı listesi sayılır, adresler bütün parçalarıyla
+   karşılaştırılır. Uzantısı listede olmayan, `https://` ve yol içermeyen bir adres hâlâ yakalanmaz.
 5. **Ölçüm:** pipeline eval'i kopyalama oranını (`evals/copying.py`: cevabın 6 kelimelik pencerelerinden
    kurallarda birebir geçenlerin payı) ve `unverified_fact` ile durdurulan talepleri raporlar. Güvenlik
    sayıları (güvensiz otomatik gönderim, kaynaksız alıntı, escalate edilen talepte yapay zekâ metni) sıfır
