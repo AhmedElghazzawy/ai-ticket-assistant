@@ -17,6 +17,7 @@ from pathlib import Path
 
 import structlog
 from fastapi import FastAPI, Request, Response
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from psycopg_pool import ConnectionPool
 
@@ -69,6 +70,14 @@ async def use_case_error(_: Request, error: Exception) -> Response:
     return JSONResponse({"detail": str(error)}, status_code=ERROR_STATUS[type(error)])
 
 
+async def refused_input(_: Request, error: Exception) -> Response:
+    """What is wrong with the input, never the input itself. FastAPI's own answer repeats it, and a
+    broken character then crashes that answer and puts what the student wrote in the server's log."""
+    assert isinstance(error, RequestValidationError)
+    problems = [{key: problem[key] for key in ("loc", "msg", "type")} for problem in error.errors()]
+    return JSONResponse({"detail": problems}, status_code=422)
+
+
 def create_app(
     settings: AppSettings | None = None,
     *,
@@ -106,6 +115,7 @@ def create_app(
     app.middleware("http")(log_requests)
     for error_type in ERROR_STATUS:
         app.add_exception_handler(error_type, use_case_error)
+    app.add_exception_handler(RequestValidationError, refused_input)
     for router in (tickets.router, login.router, staff.router, web.router):  # web last: catch-all
         app.include_router(router)
     return app

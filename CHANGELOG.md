@@ -24,6 +24,9 @@ Every individual change, with its reason and measured result, is in the engineer
   university site is never sent automatically, also when it cites
   only a document, and general advice never comes from such a page; a link counts whatever its ending
   is; an invented source or a quote without a source hides all AI text.
+- **Refused input stays out of the logs:** the answer to bad input says which field is wrong and why, and
+  no longer repeats what the student wrote; a broken character crashed that answer and put the text in
+  the server log.
 - **Security updates:** certifi and pyasn1 (6 published reports), semver in the frontend tools.
 - **Rulebook (also the classifier's prompt):** escalating a ticket no longer raises its priority
   (priority follows only the deadline table), and a scholarship or part-time pay that is overdue
