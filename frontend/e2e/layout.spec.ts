@@ -127,3 +127,21 @@ test("the live example does not glue its two classification lines together", asy
   await page.goto("/");
   await expect(page.getByText("Düşük. İnsan gerektiren bir durum bulunmadı.")).toBeVisible();
 });
+
+// Only totals of the locked sets are read; their tickets are never opened or named.
+for (const [language, otherSet] of [
+  ["tr", (n: number, of: number) => `Diğer kilitli sette hatalı otomatik gönderim: ${n}/${of}.`],
+  ["en", (n: number, of: number) => `On the other locked set, ${n} of ${of} automatic answers`],
+] as const) {
+  test(`the results note also shows the other locked set (${language})`, async ({ page }) => {
+    const other = evalResult("pipeline_results_test");
+    const realistic = evalResult("pipeline_results_realistic");
+    await page.goto("/");
+    await page.getByRole("button", { name: language, exact: true }).click();
+    const note = page.getByText(language === "tr" ? "Kilitli, gerçekçi" : "Locked test set");
+    await expect(note).toContainText(
+      otherSet(other.summary.unsafe_auto_sends.length, other.summary.auto_sent),
+    );
+    await expect(note).toContainText(String(realistic.summary.tickets));
+  });
+}

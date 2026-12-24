@@ -2,6 +2,7 @@
 // TypeScript fail the build if a key exists in one language but not the other.
 
 import { decimal } from "@/lib/format";
+import type { RESULTS } from "@/lib/showcase";
 import type { Category, Language, OfficeId, Priority } from "@/lib/types";
 
 const tr = {
@@ -88,7 +89,8 @@ const tr = {
     top3: "doğru belge ilk 3 sonuçta",
     unsafe: "hatalı otomatik gönderim",
     documents: "resmî belge (TR + EN)",
-    note: "Kilitli, gerçekçi 40 talepten oluşan test seti; son çalıştırmada 38 talep ölçüldü, 17'si otomatik cevaplandı. Ayrıntılar ve güven aralıkları README'de.",
+    note: (r: typeof RESULTS) =>
+      `Kilitli, gerçekçi 40 talepten oluşan test seti (son çalıştırma: ${r.measuredTickets} talep, ${r.unsafeAutoSends.of} otomatik cevap). Diğer kilitli sette hatalı otomatik gönderim: ${r.otherSetUnsafeAutoSends.unsafe}/${r.otherSetUnsafeAutoSends.of}. Tarihler ve güven aralıkları README'de.`,
   },
   trace: {
     title: "Nasıl karar verildi?",
@@ -354,7 +356,8 @@ const en: Texts = {
     top3: "right document in the top 3",
     unsafe: "wrong automatic answers",
     documents: "official documents (TR + EN)",
-    note: "Locked test set of 40 realistic tickets; the last run measured 38 and answered 17 automatically. Details and confidence intervals in the README.",
+    note: (r: typeof RESULTS) =>
+      `Locked test set of 40 realistic tickets (last run: ${r.measuredTickets} tickets, ${r.unsafeAutoSends.of} answered automatically). On the other locked set, ${r.otherSetUnsafeAutoSends.unsafe} of ${r.otherSetUnsafeAutoSends.of} automatic answers were wrong. Dates and confidence intervals in the README.`,
   },
   trace: {
     title: "How was this decided?",
