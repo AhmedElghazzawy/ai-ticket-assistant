@@ -88,7 +88,7 @@ test("staff see that a source is a university web page, not a checked document",
   await page.route("**/api/staff/tickets/42/history", (route) => route.fulfill({ json: HISTORY }));
   await page.goto("/staff/tickets/42");
   await expect(page.getByText("Üniversite web sayfası · personel kontrol etmedi")).toBeVisible();
-  await expect(page.getByText(/sitesindeki bir sayfaya dayanıyor/)).toBeVisible(); // the reason
+  await expect(page.getByText(/sitesinde de arandı/)).toBeVisible(); // the reason
 });
 
 for (const [language, send, note] of [

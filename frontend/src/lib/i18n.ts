@@ -377,7 +377,8 @@ const en: Texts = {
     notQuoted: "The quote was not found word for word in the document.",
     unverifiedFact: "A link, e-mail address or phone number in the answer is not in the documents.",
     webSearched: "The documents did not cover this question; the university site was searched.",
-    webSource: "The university site was searched too: such a request is never answered automatically.",
+    webSource:
+      "The university site was searched too: such a request is never answered automatically.",
     sent: "Every check passed: the answer was sent automatically.",
     firstHelp: "The cited part was shown as first help; the ticket went to the office.",
     forwarded: "The ticket was sent to the right office to answer.",

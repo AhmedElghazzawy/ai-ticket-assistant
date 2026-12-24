@@ -2220,3 +2220,11 @@ Branch `eval/final-locked-pipeline`. Asked for by the maintainer. gemini-3.5-fla
 Branch `docs/portfolio-case-study`, documents only.
 - **Case study and README:** a one-page story of the project for a reader who does not know it, with the same numbers and limits as the README.
 - **Wording corrected before the merge:** the README said every ticket label was mine, and the case study called the documents my summaries. This journal shows that Claude drafted most tickets with suggested labels and helped write the summaries; I reviewed the labels and kept Claude's suggestion on some close calls. README (EN, TR), case study, project brief, ROADMAP and release notes now say so.
+
+## Fixes from the security audit (2026-12-24)
+Branch `fix/security-hardening`. An AI agent audited the whole app: 0 critical, 0 high, 2 medium, 8 low findings.
+- **Answers (medium):** once a page of the university site was read, nothing is sent automatically, also when the answer does not cite the page. The quote must be in a rule the answer cites, and an invented rule number blocks the answer. The link check now knows every web ending, not a short list. Text written after reading a page can no longer appear as general help without the "not checked by staff" label; a reviewer from another company's model found that one.
+- **App (low):** error answers never repeat the input; old failed logins and expired sessions are deleted; the site reader stops at 2 MB or 4 seconds; staff's choice of office and an escalation survive the student's extra details; runs in progress count toward the daily cap and failed runs do not.
+- **Hardening:** limits on demo logins and request size, one visitor per IPv6 network, two browser security headers, no request traces from FastAPI.
+- **Checked:** every fix has a test that failed first. A replay of the saved development answers: one ticket loses its automatic answer, the known mistake en-016.
+- **Not done:** a full Content-Security-Policy, because the page has an inline script and `/docs` uses another site. The development eval must run again before a release.
