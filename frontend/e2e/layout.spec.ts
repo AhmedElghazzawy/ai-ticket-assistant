@@ -111,3 +111,13 @@ test("staff pages have one main region, so screen readers can jump past the menu
   await expect(page.getByRole("main").getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.getByRole("main")).toHaveCount(1);
 });
+
+test("the Turkish start page has no English jargon and writes decimals with a comma", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.getByText("En iyi belge eşleşmesi 0,81 (eşik 0,65).")).toBeVisible();
+  await expect(page.getByText("personele gitmesi gerekirken kaçırılan").last()).toBeVisible();
+  await expect(page.getByRole("main")).not.toContainText(/escalat|yükseltme/i);
+});

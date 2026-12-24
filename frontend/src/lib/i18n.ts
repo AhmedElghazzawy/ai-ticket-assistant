@@ -1,6 +1,7 @@
 // Every text the student sees, in Turkish and English. The `satisfies` check makes
 // TypeScript fail the build if a key exists in one language but not the other.
 
+import { decimal } from "@/lib/format";
 import type { Category, Language, OfficeId, Priority } from "@/lib/types";
 
 const tr = {
@@ -83,7 +84,7 @@ const tr = {
   },
   results: {
     title: "Ölçülen sonuçlar",
-    missed: "kaçırılan escalation",
+    missed: "personele gitmesi gerekirken kaçırılan",
     top3: "doğru belge ilk 3 sonuçta",
     unsafe: "hatalı otomatik gönderim",
     documents: "resmî belge (TR + EN)",
@@ -93,13 +94,13 @@ const tr = {
     title: "Nasıl karar verildi?",
     steps: ["Sınıflandırma", "Belge arama", "Cevap kontrolü", "Karar"],
     noHuman: "İnsan gerektiren bir durum bulunmadı.",
-    needsHuman: "Bu konuda karar bir personele ait (yükseltme kuralı).",
+    needsHuman: "Bu konuda karar bir personele ait (insan incelemesi kuralı).",
     urgent: "Acil: bugün bir personel ilgilenmeli.",
     other: "Konu 7 kategoriden birine net olarak girmiyor.",
     match: (score: number, min: number) =>
-      `En iyi belge eşleşmesi ${score.toFixed(2)} (eşik ${min.toFixed(2)}).`,
+      `En iyi belge eşleşmesi ${decimal(score, "tr", 2)} (eşik ${decimal(min, "tr", 2)}).`,
     weak: (score: number, min: number) =>
-      `Güçlü bir belge bulunamadı: ${score.toFixed(2)} < ${min.toFixed(2)}.`,
+      `Güçlü bir belge bulunamadı: ${decimal(score, "tr", 2)} < ${decimal(min, "tr", 2)}.`,
     covered: "Belgeler soruyu cevaplıyor.",
     notCovered: "Belgeler sorunun tamamını cevaplamıyor.",
     cited: "Cevap, bulunan resmî bir belgeye dayanıyor.",
@@ -148,7 +149,7 @@ const tr = {
       helpfulRate: "Faydalı bulundu",
       sample: (n: number) => `n = ${n}`, // the sample size behind a number
       noData: "henüz veri yok",
-      minutes: (m: number) => (m < 60 ? `${Math.round(m)} dk` : `${(m / 60).toFixed(1)} sa`),
+      minutes: (m: number) => (m < 60 ? `${Math.round(m)} dk` : `${decimal(m / 60, "tr", 1)} sa`),
       outcomesTitle: "Talepler nasıl sonuçlandı",
       outcomes: {
         auto_sent: "Otomatik cevap",
@@ -202,7 +203,7 @@ const tr = {
     noSources: "Bu talep için güçlü bir belge eşleşmesi bulunamadı.",
     generalHelp: "Yapay zekânın genel tavsiyesi",
     generalHelpNote:
-      'Resmî belgelerden değil. Talep escalate edilmediyse öğrenciye "Genel bilgi" etiketiyle gösterildi.',
+      'Resmî belgelerden değil. İnsan incelemesi kuralı geçerli değilse öğrenciye "Genel bilgi" etiketiyle gösterildi.',
     send: "Cevabı gönder",
     sent: "Cevap gönderildi",
     sentNote:
@@ -236,10 +237,10 @@ const tr = {
     handled: "Yanıtlandı",
     reasons: {
       category_other: "Kategori 'Diğer': hangi birimin sorumlu olduğu belli değil.",
-      escalation: "Bir yükseltme kuralı geçerli: bu talebi bir insan yanıtlamalı.",
+      escalation: "İnsan incelemesi kuralı geçerli: bu talebi bir personel yanıtlamalı.",
       urgent: "Acil: bugün bir personelin ilgilenmesi gerekiyor.",
       weak_match: (score: number, min: number) =>
-        `Belge eşleşmesi zayıf (${score.toFixed(3)} < ${min.toFixed(3)}).`,
+        `Belge eşleşmesi zayıf (${decimal(score, "tr", 3)} < ${decimal(min, "tr", 3)}).`,
       not_covered: "Belgeler talebi yanıtlamıyor.",
       no_citation: "Taslak, bulunan bir belgeye kaynak göstermiyor.",
       ungrounded: "Taslaktaki alıntı, bulunan belgelerde birebir geçmiyor.",
@@ -363,9 +364,9 @@ const en: Texts = {
     urgent: "Urgent: staff should act today.",
     other: "The topic does not clearly fit one of the 7 categories.",
     match: (score: number, min: number) =>
-      `Best document match ${score.toFixed(2)} (threshold ${min.toFixed(2)}).`,
+      `Best document match ${decimal(score, "en", 2)} (threshold ${decimal(min, "en", 2)}).`,
     weak: (score: number, min: number) =>
-      `No strong document found: ${score.toFixed(2)} < ${min.toFixed(2)}.`,
+      `No strong document found: ${decimal(score, "en", 2)} < ${decimal(min, "en", 2)}.`,
     covered: "The documents answer the question.",
     notCovered: "The documents do not answer all of the question.",
     cited: "The answer is based on a retrieved official document.",
@@ -416,7 +417,7 @@ const en: Texts = {
       helpfulRate: "Found helpful",
       sample: (n: number) => `n = ${n}`, // the sample size behind a number
       noData: "no data yet",
-      minutes: (m: number) => (m < 60 ? `${Math.round(m)} min` : `${(m / 60).toFixed(1)} h`),
+      minutes: (m: number) => (m < 60 ? `${Math.round(m)} min` : `${decimal(m / 60, "en", 1)} h`),
       outcomesTitle: "How tickets ended",
       outcomes: {
         auto_sent: "Automatic answer",
@@ -506,7 +507,7 @@ const en: Texts = {
       escalation: "An escalation rule applies: a human must answer.",
       urgent: "Urgent: a staff member must act today.",
       weak_match: (score: number, min: number) =>
-        `Weak document match (${score.toFixed(3)} < ${min.toFixed(3)}).`,
+        `Weak document match (${decimal(score, "en", 3)} < ${decimal(min, "en", 3)}).`,
       not_covered: "The documents do not answer the ticket.",
       no_citation: "The draft does not cite a retrieved document.",
       ungrounded: "The quote in the draft is not found word for word in the retrieved documents.",

@@ -41,11 +41,28 @@ test("insights show every number with its sample size, and a table view", async 
   await page.route("**/api/staff/insights", (route) => route.fulfill({ json: INSIGHTS }));
   await page.goto("/staff/insights");
   await expect(page.getByRole("heading", { name: "İstatistikler" })).toBeVisible();
-  await expect(page.getByText("70%")).toBeVisible(); // helped right away: (4 + 3) / 10
-  await expect(page.getByText("1.6 sa")).toBeVisible(); // median reply time, 95 minutes
-  await expect(page.getByText("75%")).toBeVisible(); // found helpful: 3 of 4
+  await expect(page.getByText("%70")).toBeVisible(); // helped right away: (4 + 3) / 10
+  await expect(page.getByText("1,6 sa")).toBeVisible(); // median reply time, 95 minutes
+  await expect(page.getByText("%75")).toBeVisible(); // found helpful: 3 of 4
   await expect(page.getByText("n = 4")).toBeVisible();
   await expect(page.getByRole("button", { name: "Ders Kaydı: 3" })).toBeVisible(); // each mark is labeled
   await page.getByRole("button", { name: "Tablo olarak göster" }).click();
   await expect(page.getByRole("table")).toHaveCount(3);
 });
+
+for (const [language, helped, minutes, helpful, share] of [
+  ["tr", "%70", "1,6 sa", "%75", "%40"],
+  ["en", "70%", "1.6 h", "75%", "40%"],
+] as const) {
+  test(`insights write percentages and decimals the ${language} way`, async ({ page }) => {
+    await page.addInitScript((value) => localStorage.setItem("language", value), language);
+    await page.route("**/api/auth/me", (route) => route.fulfill({ json: ADMIN }));
+    await page.route("**/api/staff/tickets*", (route) => route.fulfill({ json: [] }));
+    await page.route("**/api/staff/insights", (route) => route.fulfill({ json: INSIGHTS }));
+    await page.goto("/staff/insights");
+    for (const value of [helped, minutes, helpful]) {
+      await expect(page.getByText(value, { exact: true })).toBeVisible();
+    }
+    await expect(page.getByText(share, { exact: true }).first()).toBeVisible(); // 4 of 10
+  });
+}

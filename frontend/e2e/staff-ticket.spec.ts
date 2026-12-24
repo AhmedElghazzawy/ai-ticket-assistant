@@ -120,3 +120,21 @@ for (const [language, send, note] of [
     await expect(page.getByText(note)).toBeVisible();
   });
 }
+
+test("the Turkish staff ticket page has Turkish words and decimals", async ({ page }) => {
+  const ticket: StoredTicket = {
+    ...TICKET,
+    reasons: [{ code: "escalation" }, { code: "weak_match", score: 0.61, min: 0.65 }],
+    general_help: "Dekontunuzu saklayın.",
+  };
+  await page.route("**/api/auth/me", (route) => route.fulfill({ json: ADMIN }));
+  await page.route("**/api/staff/tickets?*", (route) => route.fulfill({ json: [ticket] }));
+  await page.route("**/api/staff/tickets/42", (route) => route.fulfill({ json: ticket }));
+  await page.route("**/api/staff/tickets/42/history", (route) => route.fulfill({ json: HISTORY }));
+  await page.goto("/staff/tickets/42");
+  await expect(page.getByText("Belge eşleşmesi zayıf (0,610 < 0,650).")).toBeVisible();
+  await expect(
+    page.getByText("İnsan incelemesi kuralı geçerli: bu talebi bir personel yanıtlamalı."),
+  ).toBeVisible();
+  await expect(page.getByRole("main")).not.toContainText(/escalat|yükseltme/i);
+});
