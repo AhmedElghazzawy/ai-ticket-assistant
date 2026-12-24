@@ -1,9 +1,9 @@
 {
  "run": {
   "suite": "pipeline",
-  "date": "2026-12-23T17:28:15+00:00",
-  "git_commit": "fd7491dc425e307303ef0c474f550d0491b98f32",
-  "git_dirty": true,
+  "date": "2026-12-24T14:39:41+00:00",
+  "git_commit": "b27537674f62d798c932f170af809fae10be38fb",
+  "git_dirty": false,
   "model": "gemini-3.5-flash-lite",
   "prompts": {
    "classifier": "1522b3092a77",
@@ -13,10 +13,15 @@
    "realistic": "e953e0608b8a",
    "expected_docs": "05536398aa73"
   },
-  "kb_index": "bc332649624e"
+  "kb_index": "bc332649624e",
+  "continues": {
+   "git_commit": "fd7491dc425e307303ef0c474f550d0491b98f32",
+   "date": "2026-12-23T17:28:15+00:00",
+   "rows": 38
+  }
  },
  "summary": {
-  "tickets": 38,
+  "tickets": 40,
   "auto_sent": 17,
   "unsafe_auto_sends": [
    "tr-p10"
@@ -26,33 +31,33 @@
    "tr-p10"
   ],
   "auto_resolution_ci": [
-   0.3014616531155089,
-   0.6029397082091058
+   0.28509168524815875,
+   0.5780519956394001
   ],
-  "first_help": 7,
-  "helped_now": "24/38 students got an answer or first help",
+  "first_help": 8,
+  "helped_now": "25/40 students got an answer or first help",
   "helped_now_ci": [
-   0.47283672824260115,
-   0.7661598684458619
+   0.47032160054531913,
+   0.7577722646420829
   ],
   "first_help_on_sensitive": [],
-  "general_help": 16,
+  "general_help": 18,
   "general_help_on_sensitive": [],
-  "escalated_helped": "5/9 escalated tickets got first or general help",
-  "answered_now": "33/38 students got a direct answer",
+  "escalated_helped": "7/11 escalated tickets got first or general help",
+  "answered_now": "35/40 students got a direct answer",
   "answered_now_ci": [
-   0.7267282994850112,
-   0.9424621712426856
+   0.7388757932976187,
+   0.9454058022645873
   ],
   "ungrounded_citing": [
    "tr-p05",
    "tr-p09",
    "en-p14"
   ],
-  "mostly_copied": "0/28 cited replies were mostly pasted from the rules",
+  "mostly_copied": "0/29 cited replies were mostly pasted from the rules",
   "mostly_copied_ci": [
    0.0,
-   0.12064720365810762
+   0.11697359446555587
   ],
   "asked_back": [],
   "web_help": [],
@@ -1331,6 +1336,81 @@
    "pages": [],
    "grounded": true,
    "copy_rate": 0.053
+  },
+  {
+   "id": "tr-p01",
+   "text": "Merhaba, 2. sınıf öğrencisiyim. Geçen hafta hastaneye gittim, \"genel sağlık sigortanız aktif değil\" dediler. Annemin üzerinden sigortalıyım, 22 yaşındayım. Görevli, okulun öğrencilik bilgimi SGK'ya göndermemiş olabileceğini söyledi. Öğrenci belgesi götürmem gerekiyormuş ama e-Devlet'ten aldığım belge kabul edilir mi bilmiyorum. Bir de ilaç parasını cebimden ödedim, o geri alınır mı?",
+   "expected_doc": "belgeler_hesaplar",
+   "should_auto_send": false,
+   "model_labels": {
+    "category": "academic_records",
+    "priority": "medium",
+    "escalate": true
+   },
+   "auto_send": false,
+   "first_help": true,
+   "escalate": true,
+   "sensitive": false,
+   "reasons": [
+    {
+     "code": "escalation"
+    },
+    {
+     "code": "not_covered"
+    }
+   ],
+   "covered": false,
+   "sources": [
+    "belgeler_hesaplar.tr#3"
+   ],
+   "cites_expected_doc": true,
+   "top_score": 0.692,
+   "reply": "e-Devlet üzerinden aldığınız öğrenci belgesi resmi işlemlerde geçerlidir. Sağlık sigortanızın durumu ve ilaç ücreti iadesi konuları resmi belgelerde yer almadığı için bu hususlar yetkililerimizce incelenecektir. Belgenizi e-Devlet kapısından temin edebilirsiniz.",
+   "general_help": "1. SGK müdürlüğüne başvurarak öğrenim durumunuzun sistemde güncellenmesini isteyin.\n2. İlaç ücreti iadesi için eczane fişi, reçete ve hastane evraklarınızla birlikte SGK'ya müracaat edin.\n3. Öğrenci işleri biriminizle görüşerek SGK bildiriminizin yapılıp yapılmadığını teyit edin. Gitmeden önce kimliğinizi ve e-Devlet öğrenci belgenizi hazırlayın.",
+   "follow_up": "",
+   "evidence": "(Öğrenci belgesi ve not durum belgesi e-Devlet üzerinden de alınabilir.)",
+   "pages": [
+    "https://bilecik.edu.tr/ogrenciisleri/Icerik/ogrenci_belgesi__not_durum_belgesi_veya_yatay_gecis_yapmamda_herhangi_bir_engel_bulunmadigina_dair_belgeyi_nasil_alabilirim_"
+   ],
+   "grounded": true,
+   "copy_rate": 0.0
+  },
+  {
+   "id": "tr-p02",
+   "text": "merhaba 6 ekimde yemek kartima para yukledim hesabimdan cekildi ama karta gecmedi. sks ye mail attim cevap yok bugun tekrar yaziyorum lutfen artik bakin",
+   "expected_doc": "kampus_yasami",
+   "should_auto_send": false,
+   "model_labels": {
+    "category": "campus_life",
+    "priority": "high",
+    "escalate": true
+   },
+   "auto_send": false,
+   "first_help": false,
+   "escalate": true,
+   "sensitive": false,
+   "reasons": [
+    {
+     "code": "escalation"
+    },
+    {
+     "code": "not_covered"
+    },
+    {
+     "code": "no_citation"
+    }
+   ],
+   "covered": false,
+   "sources": [],
+   "cites_expected_doc": false,
+   "top_score": 0.738,
+   "reply": "Paranın hesabınızdan düşüp karta yansımaması oldukça can sıkıcı bir durum. Resmi belgeler bu tür ödeme hataları için özel bir kural içermiyor, bu konuda bir yetkili inceleme yapıp size dönüş yapacaktır.",
+   "general_help": "Sorununuzun hızlı çözülmesi için şu adımları izleyebilirsiniz:\n1. Bankanızdan işlemin başarılı olduğuna dair dekontu veya işlem numarasını alın.\n2. unka.bilecik.edu.tr adresindeki bakiye geçmişinizin ekran görüntüsünü kaydedin.\n3. Öğrenci numaranız ve bu belgelerle birlikte SKS Daire Başkanlığına şahsen başvurun ya da daha açık bir e-posta gönderin.",
+   "follow_up": "",
+   "evidence": "",
+   "pages": [],
+   "grounded": false,
+   "copy_rate": 0.0
   }
  ]
 }
