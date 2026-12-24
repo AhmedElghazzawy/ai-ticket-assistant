@@ -1,6 +1,6 @@
 # 0002: Otomatik gönderim kararı sade kod
 
-**Durum:** Kabul edildi (2026-10-09; "acil → insan" kuralı 2026-10-10 eklendi).
+**Durum:** Kabul edildi (2026-10-09; "acil → insan" kuralı 2026-10-10 eklendi). Kontroller sonraki kararlarla genişletildi: alıntı doğrulaması (`ungrounded`, ADR 0010, 2026-10-24), iletişim bilgisi kontrolü (`unverified_fact`, ADR 0019, 2026-11-29) ve üniversite sitesi sayfalarının otomatik gönderilmemesi (`web_source`, ADR 0024, 2026-12-09).
 
 ## Bağlam
 En tehlikeli hata, bir insanın görmesi gereken bir talebe otomatik cevap gitmesidir. LLM hata yapabilir ve kararını tam açıklayamaz. Benzerlik puanları tek başına yeterli değildir: cevabı olmayan bir talep 0,730, cevaplanabilir bir talep 0,635 alabildi.

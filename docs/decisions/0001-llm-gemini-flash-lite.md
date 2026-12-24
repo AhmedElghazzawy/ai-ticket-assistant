@@ -1,6 +1,6 @@
 # 0001: LLM olarak Gemini Flash-Lite
 
-**Durum:** Kabul edildi (2026-10-06). Model karşılaştırmasında yeniden değerlendirilecek. Canlı model seçimi: ADR 0018.
+**Durum:** Kabul edildi (2026-10-06). Model karşılaştırmasında yeniden değerlendirilecek. Canlı model seçimi ADR 0018 (2026-11-14) ve ADR 0021 (2026-12-07) ile değiştirildi: canlı API bir model zinciri kullanır; "her yerde aynı model" kuralı yalnızca eval'ler için geçerlidir.
 
 ## Bağlam
 Sistem iki yerde LLM kullanır: talebi sınıflandırmak ve kaynaklı cevap yazmak. Gereksinimler: iyi Türkçe, JSON şemasına uyan çıktı (structured output), aynı sağlayıcıdan embedding, öğrenci projesi için ücretsiz katman. İlk seçilen `gemini-3.8-flash`, ücretsiz katmanda günde yaklaşık 20 istekle sınırlıydı; 80 talebi iki kez değerlendirmek mümkün değildi.
