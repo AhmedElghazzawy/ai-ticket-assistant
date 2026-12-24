@@ -473,6 +473,26 @@ def test_a_blocked_request_costs_nothing(api: Api) -> None:
     assert len(calls) == 5  # the pipeline (Gemini) never ran for the refused requests
 
 
+@pytest.mark.parametrize(
+    ("first", "second", "same"),
+    [
+        ("2001:db8:1:2::1", "2001:db8:1:2:ffff::9", True),  # one home: it owns the whole /64
+        ("2001:db8:1:2::1", "2001:db8:1:3::1", False),
+        ("::ffff:203.0.113.1", "203.0.113.1", True),  # the same IPv4 address, written as IPv6
+        ("::ffff:203.0.113.1", "::ffff:203.0.113.2", False),
+        ("203.0.113.1", "203.0.113.2", False),
+    ],
+)
+def test_an_ipv6_visitor_is_limited_as_one_network(
+    make_api: Callable[..., Api], first: str, second: str, same: bool
+) -> None:
+    api = cheap(make_api(client_ip_header="cf-connecting-ip"))
+    api.services.ticket_limiter = RateLimiter(((1, 60.0),))
+    assert api.ask(headers={"CF-Connecting-IP": first}).status_code == 200
+    again = api.ask(headers={"CF-Connecting-IP": second}).status_code
+    assert again == (429 if same else 200)
+
+
 def test_a_faked_ip_header_is_ignored_unless_a_proxy_is_configured(api: Api) -> None:
     # Without CLIENT_IP_HEADER, a bot sending a new fake address each time must still be limited.
     cheap(api)

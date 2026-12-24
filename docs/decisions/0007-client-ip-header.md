@@ -10,6 +10,8 @@ Adres tek bir yerde okunur (`client_ip()`). Hangi başlığa güvenileceği bir 
 
 **Düzeltme (2026-12-24, güvenlik incelemesi):** bu cümle talep sınırları için doğru, hatalı girişler için değildi. Hatalı bir girişin e-postası ve IP adresi, 15 dakikalık bekleme için veritabanına (`failed_logins`) yazılır; sunucu yeniden başlasa da sınır sürsün diye. Bu satırlar hiç silinmiyordu. Artık her giriş denemesi 15 dakikadan eski satırları siler; hiç giriş denenmezse son satırlar bir sonraki denemeye kadar kalır. Loglara yine yazılmaz.
 
+**Ek (2026-12-24):** bir IPv6 bağlantısı bütün bir /64 ağına sahiptir; ziyaretçi her istekte yeni bir adres kullanabilir. Bu yüzden IPv6'da adres değil /64 ağı sayılır (`one_visitor()`), hem talep sınırlarında hem hatalı girişlerde. Aynı ağdaki kişiler (ör. bir yurt) IPv4'te olduğu gibi sınırı paylaşabilir.
+
 ## Sonuçlar
 Canlı test (2026-10-17):
 - Kendi `CF-Connecting-IP` başlığını gönderen istek Cloudflare tarafından reddedildi ("error code: 1000"): bu başlık taklit edilemez.

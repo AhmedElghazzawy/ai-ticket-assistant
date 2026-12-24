@@ -3,6 +3,7 @@
 import threading
 import time
 from collections import defaultdict, deque
+from ipaddress import IPv4Address, IPv6Network, ip_address
 from typing import Annotated
 from urllib.parse import urlparse
 
@@ -63,8 +64,22 @@ def client_ip(request: Request, header: str) -> str:
     its left-most address is written by the visitor, so a bot could invent a new address every time.
     """
     if header and (forwarded := request.headers.get(header)):
-        return forwarded.strip()
-    return request.client.host if request.client else "unknown"
+        return one_visitor(forwarded.strip())
+    return one_visitor(request.client.host) if request.client else "unknown"
+
+
+def one_visitor(address: str) -> str:
+    """An IPv6 connection owns a whole /64 network, so its visitor could use a new address for every
+    request: the network counts, not the address."""
+    try:
+        ip = ip_address(address)
+    except ValueError:  # not an address, e.g. the test client's name
+        return address
+    if isinstance(ip, IPv4Address):
+        return str(ip)
+    if ip.ipv4_mapped:  # an IPv4 address written as IPv6: all of them share one /64
+        return str(ip.ipv4_mapped)
+    return str(IPv6Network((int(ip), 64), strict=False))
 
 
 def same_origin(request: Request) -> None:

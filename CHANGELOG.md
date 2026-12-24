@@ -47,6 +47,8 @@ Every individual change, with its reason and measured result, is in the engineer
   running?".
 - **Tracing** (off on the live site): FastAPI no longer adds its own spans, which held the whole query
   string, e.g. what staff search for.
+- **Visitor limits with IPv6:** a visitor is counted by their /64 network, not by one address of it, so a
+  new address for every request no longer passes the limits.
 - **Security updates:** certifi and pyasn1 (6 published reports), semver in the frontend tools.
 - **Rulebook (also the classifier's prompt):** escalating a ticket no longer raises its priority
   (priority follows only the deadline table), and a scholarship or part-time pay that is overdue
