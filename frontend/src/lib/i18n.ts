@@ -1,6 +1,8 @@
 // Every text the student sees, in Turkish and English. The `satisfies` check makes
 // TypeScript fail the build if a key exists in one language but not the other.
 
+import { decimal } from "@/lib/format";
+import type { RESULTS } from "@/lib/showcase";
 import type { Category, Language, OfficeId, Priority } from "@/lib/types";
 
 const tr = {
@@ -28,7 +30,10 @@ const tr = {
   forwarded: "İlgili birime iletildi",
   forwardedText:
     "Bu konuda kesin bir cevabı yalnızca bir personel verebilir. Talebiniz ve yapay zekânın hazırladığı taslak, aşağıdaki birime iletildi.",
-  nextStep: "Bir personel talebinizi inceleyip size dönüş yapacak.",
+  nextStep: "Bir personel talebinizi inceleyecek.",
+  replyPlace: ["Personelin cevabı bu tarayıcıda ", " sayfasında görünür."], // around the link
+  replyNotSaved:
+    "Bu tarayıcı talebinizi kaydedemedi, bu yüzden cevap burada görünemez. Cevap için birimle doğrudan iletişime geçin.",
   firstHelp: "Resmî belgelere göre",
   firstHelpWeb: "Üniversite sitesindeki bir sayfaya göre (personel kontrol etmedi)",
   generalHelp: "Genel bilgi",
@@ -47,13 +52,11 @@ const tr = {
   needHelp: "Sorununuz çözülmedi mi?",
   askSpecialist: "Bir uzmana gönder",
   askSpecialistText: (office: string) =>
-    `Talebiniz, yapay zekânın cevabıyla birlikte ${office} birimine iletilir; bir personel inceleyip size dönüş yapar.`,
-  askSpecialistSent:
-    "Talebiniz ilgili birime iletildi. Durumunu Taleplerim sayfasından takip edebilirsiniz.",
+    `Talebiniz, yapay zekânın cevabıyla birlikte ${office} birimine iletilir; bir personel inceleyip cevaplar.`,
+  askSpecialistSent: "Talebiniz ilgili birime iletildi.",
   askSpecialistError: "Talep iletilemedi. Lütfen biraz sonra tekrar deneyin.",
   followUpTitle: "Size daha iyi yardım edebilmem için bir sorum var",
   followUpPlaceholder: "Cevabınızı buraya yazın",
-  followUpNote: "Şifre, doğrulama kodu veya kimlik numarası yazmayın.",
   followUpSend: "Cevabı gönder",
   followUpError: "Cevabınız gönderilemedi. Lütfen biraz sonra tekrar deneyin.",
   humanRequested: "Bir uzmana gönderdiniz",
@@ -82,23 +85,24 @@ const tr = {
   },
   results: {
     title: "Ölçülen sonuçlar",
-    missed: "kaçırılan escalation",
+    missed: "personele gitmesi gerekirken kaçırılan",
     top3: "doğru belge ilk 3 sonuçta",
     unsafe: "hatalı otomatik gönderim",
     documents: "resmî belge (TR + EN)",
-    note: "Kilitli, gerçekçi 40 talepten oluşan test seti; son çalıştırmada 38 talep ölçüldü, 17'si otomatik cevaplandı. Ayrıntılar ve güven aralıkları README'de.",
+    note: (r: typeof RESULTS) =>
+      `Kilitli, gerçekçi 40 talepten oluşan test seti (son çalıştırma: ${r.measuredTickets} talep, ${r.unsafeAutoSends.of} otomatik cevap). Diğer kilitli sette hatalı otomatik gönderim: ${r.otherSetUnsafeAutoSends.unsafe}/${r.otherSetUnsafeAutoSends.of}. Tarihler ve güven aralıkları README'de.`,
   },
   trace: {
     title: "Nasıl karar verildi?",
     steps: ["Sınıflandırma", "Belge arama", "Cevap kontrolü", "Karar"],
     noHuman: "İnsan gerektiren bir durum bulunmadı.",
-    needsHuman: "Bu konuda karar bir personele ait (yükseltme kuralı).",
+    needsHuman: "Bu konuda karar bir personele ait (insan incelemesi kuralı).",
     urgent: "Acil: bugün bir personel ilgilenmeli.",
     other: "Konu 7 kategoriden birine net olarak girmiyor.",
     match: (score: number, min: number) =>
-      `En iyi belge eşleşmesi ${score.toFixed(2)} (eşik ${min.toFixed(2)}).`,
+      `En iyi belge eşleşmesi ${decimal(score, "tr", 2)} (eşik ${decimal(min, "tr", 2)}).`,
     weak: (score: number, min: number) =>
-      `Güçlü bir belge bulunamadı: ${score.toFixed(2)} < ${min.toFixed(2)}.`,
+      `Güçlü bir belge bulunamadı: ${decimal(score, "tr", 2)} < ${decimal(min, "tr", 2)}.`,
     covered: "Belgeler soruyu cevaplıyor.",
     notCovered: "Belgeler sorunun tamamını cevaplamıyor.",
     cited: "Cevap, bulunan resmî bir belgeye dayanıyor.",
@@ -115,8 +119,11 @@ const tr = {
   error: "Şu anda cevap veremiyoruz. Lütfen biraz sonra tekrar deneyin.",
   tryAgain: "Tekrar dene",
   tooMany: "Kısa sürede çok fazla soru gönderdiniz. Lütfen bir dakika bekleyin.",
-  notice:
-    "Kişisel bir projedir, resmî bir BŞEÜ hizmeti değildir. TC kimlik no, şifre gibi kişisel bilgilerinizi yazmayın.",
+  notice: "Kişisel bir projedir, resmî bir BŞEÜ hizmeti değildir.",
+  // Shown at every box whose text goes to the model. Which service, and what its free tier may do
+  // with the text, is in the README (Security and privacy).
+  aiNotice:
+    "Mesajınız harici bir yapay zekâ hizmetinde işlenir. Şifre, doğrulama kodu, kimlik numarası gibi kişisel bilgiler yazmayın.",
   howTitle: "Nasıl çalışır?",
   howSteps: [
     { title: "Sorunuzu yazın", text: "Türkçe veya İngilizce, kendi cümlelerinizle." },
@@ -144,7 +151,7 @@ const tr = {
       helpfulRate: "Faydalı bulundu",
       sample: (n: number) => `n = ${n}`, // the sample size behind a number
       noData: "henüz veri yok",
-      minutes: (m: number) => (m < 60 ? `${Math.round(m)} dk` : `${(m / 60).toFixed(1)} sa`),
+      minutes: (m: number) => (m < 60 ? `${Math.round(m)} dk` : `${decimal(m / 60, "tr", 1)} sa`),
       outcomesTitle: "Talepler nasıl sonuçlandı",
       outcomes: {
         auto_sent: "Otomatik cevap",
@@ -198,10 +205,11 @@ const tr = {
     noSources: "Bu talep için güçlü bir belge eşleşmesi bulunamadı.",
     generalHelp: "Yapay zekânın genel tavsiyesi",
     generalHelpNote:
-      'Resmî belgelerden değil. Talep escalate edilmediyse öğrenciye "Genel bilgi" etiketiyle gösterildi.',
+      'Resmî belgelerden değil. İnsan incelemesi kuralı geçerli değilse öğrenciye "Genel bilgi" etiketiyle gösterildi.',
     send: "Cevabı gönder",
     sent: "Cevap gönderildi",
-    sentNote: "Talep kapatıldı. Cevap kaydedildi (öğrenciye iletim henüz yok).",
+    sentNote:
+      "Talep kapatıldı. Öğrenci cevabınızı, talebi gönderdiği tarayıcıda Taleplerim sayfasında görebilir.",
     reassign: "Birimi değiştir",
     moved: "Talep aktarıldı",
     moveError: "Talep aktarılamadı. Lütfen tekrar deneyin.",
@@ -231,10 +239,10 @@ const tr = {
     handled: "Yanıtlandı",
     reasons: {
       category_other: "Kategori 'Diğer': hangi birimin sorumlu olduğu belli değil.",
-      escalation: "Bir yükseltme kuralı geçerli: bu talebi bir insan yanıtlamalı.",
+      escalation: "İnsan incelemesi kuralı geçerli: bu talebi bir personel yanıtlamalı.",
       urgent: "Acil: bugün bir personelin ilgilenmesi gerekiyor.",
       weak_match: (score: number, min: number) =>
-        `Belge eşleşmesi zayıf (${score.toFixed(3)} < ${min.toFixed(3)}).`,
+        `Belge eşleşmesi zayıf (${decimal(score, "tr", 3)} < ${decimal(min, "tr", 3)}).`,
       not_covered: "Belgeler talebi yanıtlamıyor.",
       no_citation: "Taslak, bulunan bir belgeye kaynak göstermiyor.",
       ungrounded: "Taslaktaki alıntı, bulunan belgelerde birebir geçmiyor.",
@@ -294,7 +302,10 @@ const en: Texts = {
   forwarded: "Forwarded to the right office",
   forwardedText:
     "Only a staff member can give a definite answer here. Your request and the AI's draft were sent to the office below.",
-  nextStep: "A staff member will review your request and get back to you.",
+  nextStep: "A staff member will review your request.",
+  replyPlace: ["The staff reply will appear in this browser under ", "."],
+  replyNotSaved:
+    "This browser could not save your ticket, so the reply cannot appear here. Contact the office directly for an answer.",
   firstHelp: "From official documents",
   firstHelpWeb: "From a page of the university site (not checked by staff)",
   generalHelp: "General guidance",
@@ -313,13 +324,11 @@ const en: Texts = {
   needHelp: "Still need help?",
   askSpecialist: "Send to a specialist",
   askSpecialistText: (office: string) =>
-    `Your request and the AI's answer go to ${office}; a staff member will review it and get back to you.`,
-  askSpecialistSent:
-    "Your request was sent to the office. You can follow it on the My tickets page.",
+    `Your request and the AI's answer go to ${office}; a staff member will review it and reply.`,
+  askSpecialistSent: "Your request was sent to the office.",
   askSpecialistError: "The request could not be sent. Please try again in a moment.",
   followUpTitle: "One question, so I can help you better",
   followUpPlaceholder: "Write your answer here",
-  followUpNote: "Do not write passwords, verification codes or ID numbers.",
   followUpSend: "Send answer",
   followUpError: "Your answer could not be sent. Please try again in a moment.",
   humanRequested: "You sent this to a specialist",
@@ -347,7 +356,8 @@ const en: Texts = {
     top3: "right document in the top 3",
     unsafe: "wrong automatic answers",
     documents: "official documents (TR + EN)",
-    note: "Locked test set of 40 realistic tickets; the last run measured 38 and answered 17 automatically. Details and confidence intervals in the README.",
+    note: (r: typeof RESULTS) =>
+      `Locked test set of 40 realistic tickets (last run: ${r.measuredTickets} tickets, ${r.unsafeAutoSends.of} answered automatically). On the other locked set, ${r.otherSetUnsafeAutoSends.unsafe} of ${r.otherSetUnsafeAutoSends.of} automatic answers were wrong. Dates and confidence intervals in the README.`,
   },
   trace: {
     title: "How was this decided?",
@@ -357,9 +367,9 @@ const en: Texts = {
     urgent: "Urgent: staff should act today.",
     other: "The topic does not clearly fit one of the 7 categories.",
     match: (score: number, min: number) =>
-      `Best document match ${score.toFixed(2)} (threshold ${min.toFixed(2)}).`,
+      `Best document match ${decimal(score, "en", 2)} (threshold ${decimal(min, "en", 2)}).`,
     weak: (score: number, min: number) =>
-      `No strong document found: ${score.toFixed(2)} < ${min.toFixed(2)}.`,
+      `No strong document found: ${decimal(score, "en", 2)} < ${decimal(min, "en", 2)}.`,
     covered: "The documents answer the question.",
     notCovered: "The documents do not answer all of the question.",
     cited: "The answer is based on a retrieved official document.",
@@ -376,8 +386,9 @@ const en: Texts = {
   error: "We can't answer right now. Please try again in a moment.",
   tryAgain: "Try again",
   tooMany: "You sent many questions in a short time. Please wait a minute.",
-  notice:
-    "A personal project, not an official BŞEÜ service. Do not write personal data such as your ID number or passwords.",
+  notice: "A personal project, not an official BŞEÜ service.",
+  aiNotice:
+    "Your message is processed by an external AI service. Do not write personal data such as passwords, verification codes or ID numbers.",
   howTitle: "How it works",
   howSteps: [
     { title: "Write your question", text: "In Turkish or English, in your own words." },
@@ -409,7 +420,7 @@ const en: Texts = {
       helpfulRate: "Found helpful",
       sample: (n: number) => `n = ${n}`, // the sample size behind a number
       noData: "no data yet",
-      minutes: (m: number) => (m < 60 ? `${Math.round(m)} min` : `${(m / 60).toFixed(1)} h`),
+      minutes: (m: number) => (m < 60 ? `${Math.round(m)} min` : `${decimal(m / 60, "en", 1)} h`),
       outcomesTitle: "How tickets ended",
       outcomes: {
         auto_sent: "Automatic answer",
@@ -466,7 +477,7 @@ const en: Texts = {
     send: "Send reply",
     sent: "Reply sent",
     sentNote:
-      "The ticket is closed and the reply saved (delivery to the student is not built yet).",
+      "The ticket is closed. The student can read your reply under My tickets, in the browser they sent it from.",
     reassign: "Reassign office",
     moved: "Ticket moved",
     moveError: "The ticket could not be moved. Please try again.",
@@ -499,7 +510,7 @@ const en: Texts = {
       escalation: "An escalation rule applies: a human must answer.",
       urgent: "Urgent: a staff member must act today.",
       weak_match: (score: number, min: number) =>
-        `Weak document match (${score.toFixed(3)} < ${min.toFixed(3)}).`,
+        `Weak document match (${decimal(score, "en", 3)} < ${decimal(min, "en", 3)}).`,
       not_covered: "The documents do not answer the ticket.",
       no_citation: "The draft does not cite a retrieved document.",
       ungrounded: "The quote in the draft is not found word for word in the retrieved documents.",

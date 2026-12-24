@@ -48,4 +48,7 @@ export const RESULTS = {
   rightDocumentTop3: { hits: 30, of: 30 }, // realistic set, retrieval hit@3
   unsafeAutoSends: { unsafe: 1, of: 17 }, // realistic set, pipeline: of the answers SENT, not of all 38
   documents: 28, // data/knowledge_base: 14 topics x TR + EN
+  // For the note under the numbers: the size of the last run, and the other locked set.
+  measuredTickets: 38, // realistic set, pipeline: of 40, two got no answer (connection dropped)
+  otherSetUnsafeAutoSends: { unsafe: 2, of: 8 }, // eval/pipeline_results_test.json
 };

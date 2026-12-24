@@ -6,11 +6,15 @@ pool and search index and hand them to the use cases, so they may import any lay
 """
 
 import ast
+import re
 from pathlib import Path
 
 import pytest
 
-PACKAGE = Path(__file__).parent.parent / "src" / "helpdesk"
+from helpdesk.storage.db import SCHEMA_VERSION
+
+ROOT = Path(__file__).parent.parent
+PACKAGE = ROOT / "src" / "helpdesk"
 
 ALLOWED: dict[str, set[str]] = {
     "core": set(),
@@ -57,3 +61,11 @@ def test_a_layer_imports_only_the_layers_below_it(path: Path) -> None:
         return
     wrong = layer_imports(path) - ALLOWED[layer] - {layer}
     assert not wrong, f"{relative} ({layer}) must not import {sorted(wrong)}"
+
+
+def test_architecture_md_states_the_current_schema_version_and_adr_count() -> None:
+    text = (ROOT / "ARCHITECTURE.md").read_text(encoding="utf-8")
+    stated = re.search(r"database schema version (\d+), (\d+) ADRs", text)
+    assert stated, "ARCHITECTURE.md must say: database schema version N, M ADRs"
+    adrs = len(list((ROOT / "docs" / "decisions").glob("[0-9]*.md")))
+    assert (int(stated[1]), int(stated[2])) == (SCHEMA_VERSION, adrs)

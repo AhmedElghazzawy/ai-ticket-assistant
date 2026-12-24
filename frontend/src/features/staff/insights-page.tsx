@@ -11,7 +11,8 @@ import type { StaffInsightsResponse } from "@/client/types.gen";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import type { Category } from "@/lib/types";
+import { percent } from "@/lib/format";
+import type { Category, Language } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { LoadError } from "./parts";
 
@@ -26,8 +27,8 @@ const OUTCOME_COLOR: Record<Outcome, string> = {
 };
 const OUTCOME_ORDER: Outcome[] = ["auto_sent", "first_help_waiting", "waiting", "handled"];
 
-const percent = (part: number, whole: number) =>
-  whole === 0 ? "–" : `${Math.round((100 * part) / whole)}%`;
+const share = (part: number, whole: number, language: Language) =>
+  whole === 0 ? "–" : percent(part / whole, language);
 
 function Tile({ label, value, note }: { label: string; value: string; note: string }) {
   return (
@@ -107,7 +108,7 @@ function Card({ title, children }: { title: string; children: ReactNode }) {
 }
 
 function OutcomesBar({ data, table }: { data: Insights; table: boolean }) {
-  const { t } = usePreferences();
+  const { t, language } = usePreferences();
   const texts = t.staff.insightsPage;
   const shown = OUTCOME_ORDER.filter((key) => data.outcomes[key] > 0);
   return (
@@ -117,7 +118,7 @@ function OutcomesBar({ data, table }: { data: Insights; table: boolean }) {
         {shown.map((key) => (
           <Mark
             key={key}
-            value={`${data.outcomes[key]} · ${percent(data.outcomes[key], data.total)}`}
+            value={`${data.outcomes[key]} · ${share(data.outcomes[key], data.total, language)}`}
             label={texts.outcomes[key]}
             style={{ flexGrow: data.outcomes[key] }}
             className={cn("h-6 basis-0", OUTCOME_COLOR[key])}
@@ -133,7 +134,7 @@ function OutcomesBar({ data, table }: { data: Insights; table: boolean }) {
             <span className="ml-auto font-semibold tabular-nums">
               {data.outcomes[key]}
               <span className="ml-1.5 font-normal text-muted-foreground">
-                {percent(data.outcomes[key], data.total)}
+                {share(data.outcomes[key], data.total, language)}
               </span>
             </span>
           </li>
@@ -145,7 +146,7 @@ function OutcomesBar({ data, table }: { data: Insights; table: boolean }) {
           rows={OUTCOME_ORDER.map((key) => [
             texts.outcomes[key],
             String(data.outcomes[key]),
-            percent(data.outcomes[key], data.total),
+            share(data.outcomes[key], data.total, language),
           ])}
         />
       )}
@@ -230,7 +231,7 @@ function DayColumns({ data, table }: { data: Insights; table: boolean }) {
 }
 
 export function InsightsPage() {
-  const { t } = usePreferences();
+  const { t, language } = usePreferences();
   const texts = t.staff.insightsPage;
   const insights = useQuery(staffInsightsOptions());
   const [table, setTable] = useState(false);
@@ -270,7 +271,7 @@ export function InsightsPage() {
               />
               <Tile
                 label={texts.autoRate}
-                value={percent(data.outcomes.auto_sent, data.total)}
+                value={share(data.outcomes.auto_sent, data.total, language)}
                 note={
                   data.human_requested
                     ? `${texts.sample(data.total)} · ${texts.sentOn(data.human_requested)}`
@@ -279,7 +280,7 @@ export function InsightsPage() {
               />
               <Tile
                 label={texts.helpedNow}
-                value={percent(data.outcomes.auto_sent + data.first_help_total, data.total)}
+                value={share(data.outcomes.auto_sent + data.first_help_total, data.total, language)}
                 note={texts.helpedNowNote}
               />
               <Tile
@@ -298,7 +299,7 @@ export function InsightsPage() {
               />
               <Tile
                 label={texts.helpfulRate}
-                value={percent(data.feedback_helpful, data.feedback_n)}
+                value={share(data.feedback_helpful, data.feedback_n, language)}
                 note={data.feedback_n ? texts.sample(data.feedback_n) : texts.noData}
               />
             </div>
