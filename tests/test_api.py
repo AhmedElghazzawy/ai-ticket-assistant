@@ -622,6 +622,41 @@ def test_blank_details_are_refused_before_any_model_call(api: Api) -> None:
     assert calls == []
 
 
+def test_details_never_take_an_escalated_ticket_away_from_a_person(api: Api) -> None:
+    # A late refund (escalated, not urgent) asks back; the second run no longer saw the escalation
+    # and sent an automatic answer, so the ticket left the queue (2026-12-24).
+    first_run = fake_result(
+        False,
+        escalate=True,
+        forward_reason=SimpleReason(code="escalation"),
+        follow_up="Hangi dönem?",
+    )
+    second_run = fake_result(auto_send=True)
+    second_run.answer.evidence = CHUNK.text  # a quote the real check accepts
+    runs = iter([first_run, second_run])
+    api.use_pipeline(lambda *args: next(runs))
+    first = api.ask().json()
+    body = details(api, first, text="Güz dönemi").json()
+    assert body["auto_send"] is False
+    assert [reason["code"] for reason in body["reasons"]] == ["escalation"]
+    # The checked answer still helps meanwhile, as on every escalated ticket that is not urgent.
+    assert body["first_help"] is True and body["emergency"] is False
+    [ticket] = api.staff().get("/api/staff/tickets?status=open").json()
+    assert ticket["escalate"] is True and ticket["details"] == "Güz dönemi"
+
+
+def test_an_escalated_ticket_that_becomes_urgent_shows_no_ai_text(api: Api) -> None:
+    first_run = fake_result(
+        False, escalate=True, forward_reason=SimpleReason(code="escalation"), follow_up="Ne oldu?"
+    )
+    urgent = fake_result(False, priority="urgent", forward_reason=SimpleReason(code="urgent"))
+    runs = iter([first_run, urgent])
+    api.use_pipeline(lambda *args: next(runs))
+    body = details(api, api.ask().json()).json()
+    assert body["emergency"] is True
+    assert body["reply"] is None and body["general_help"] is None
+
+
 def test_an_urgent_escalation_never_asks_back(api: Api) -> None:
     # Crisis, harassment, a hijacked account: only a person talks to the student (ADR 0020).
     urgent = fake_result(False, escalate=True, priority="urgent", follow_up="Ne oldu?")

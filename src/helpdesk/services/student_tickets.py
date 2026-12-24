@@ -16,11 +16,12 @@ from helpdesk.domain.decision import (
     Decision,
     Reason,
     can_add_details,
+    decide,
     show_first_help,
     show_general_help,
 )
 from helpdesk.domain.offices import OFFICE_CONTACTS, OfficeContact, OfficeId
-from helpdesk.domain.records import Feedback, Status, StoredSource, StoredTicket
+from helpdesk.domain.records import Feedback, Status, StoredSource, StoredTicket, TicketResult
 from helpdesk.domain.tickets import Category, Language, Priority
 from helpdesk.services.errors import AssistantUnavailable, Conflict, NotFound
 from helpdesk.services.pipeline import Pipeline
@@ -118,6 +119,21 @@ def may_add_details(ticket: StoredTicket) -> bool:
     return allowed and ticket.status == "open"
 
 
+def keep_escalation(before: StoredTicket, result: TicketResult) -> TicketResult:
+    """An escalated ticket needs a person, and nothing the student adds changes that: if the second
+    run does not see it any more, the same checks decide again with the escalation (ADR 0023)."""
+    labels = result.classification
+    if not before.escalate or labels.escalate:
+        return result
+    # Staff read why it was escalated too, not only the second run's reason.
+    labels = labels.model_copy(
+        update={"escalate": True, "reason": f"{before.ai_reason} {labels.reason}"}
+    )
+    texts = {chunk.id: chunk.text for _, chunk in result.hits}
+    decision = decide(labels, result.top_score, result.answer, texts)
+    return result.model_copy(update={"classification": labels, "decision": decision})
+
+
 def add_details(
     ticket_id: int, code: str, details: str, run: Pipeline, database: Database
 ) -> TicketOut:
@@ -135,6 +151,7 @@ def add_details(
     except Exception as error:
         logger.error("pipeline_failed", error_type=type(error).__name__)  # never the text
         raise AssistantUnavailable("The assistant is not available right now.") from error
+    result = keep_escalation(found, result)
     with database() as db:
         # False also when two answers arrive at the same moment: the first one won.
         if not store.add_details(db, ticket_id, code, details, result):

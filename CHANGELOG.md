@@ -36,6 +36,9 @@ Every individual change, with its reason and measured result, is in the engineer
 - **University site search:** a page is read piece by piece and given up after 2 MB or 4 seconds, so a huge
   or very slow page no longer fills the memory or holds a student's question; a broken link in the
   search results is skipped instead of failing the ticket.
+- **Extra details from the student no longer undo a person's work:** a ticket that staff moved stays in the
+  office they chose, and an escalated ticket stays escalated, so it is never answered automatically
+  and never leaves the queue.
 - **Security updates:** certifi and pyasn1 (6 published reports), semver in the frontend tools.
 - **Rulebook (also the classifier's prompt):** escalating a ticket no longer raises its priority
   (priority follows only the deadline table), and a scholarship or part-time pay that is overdue
