@@ -8,6 +8,8 @@ Her talep yaklaşık 3 Gemini çağrısıdır; bir bot ücretsiz kotayı bitireb
 ## Karar
 Adres tek bir yerde okunur (`client_ip()`). Hangi başlığa güvenileceği bir ayardır (`CLIENT_IP_HEADER`): varsayılan boş, yani hiçbir başlığa güvenilmez. Render'da Cloudflare'in koyduğu `CF-Connecting-IP` kullanılır. IP adresi kişisel veridir: yalnızca bellekte tutulur, diske veya loglara yazılmaz.
 
+**Düzeltme (2026-12-24, güvenlik incelemesi):** bu cümle talep sınırları için doğru, hatalı girişler için değildi. Hatalı bir girişin e-postası ve IP adresi, 15 dakikalık bekleme için veritabanına (`failed_logins`) yazılır; sunucu yeniden başlasa da sınır sürsün diye. Bu satırlar hiç silinmiyordu. Artık her giriş denemesi 15 dakikadan eski satırları siler; hiç giriş denenmezse son satırlar bir sonraki denemeye kadar kalır. Loglara yine yazılmaz.
+
 ## Sonuçlar
 Canlı test (2026-10-17):
 - Kendi `CF-Connecting-IP` başlığını gönderen istek Cloudflare tarafından reddedildi ("error code: 1000"): bu başlık taklit edilemez.
