@@ -36,7 +36,11 @@ sonuç var ("e-posta" 2, "eduroam" 0). Sayfaların asıl metni `icerik-govde` ku
    edilmiş ve acil taleplerde site hiç aranmaz (ADR 0020).
    **Değişiklik (2026-12-24, güvenlik incelemesi):** kaynak gösterilmese bile istemde sayfa varsa cevap
    otomatik gönderilmez; sayfanın metni cevabı etkilemiş olabilir. Sayfa kaynak gösterilmemişse zayıf
-   eşleşme nedeni de yazılır. Alıntı yalnızca **kaynak gösterilen** metinlerde aranır.
+   eşleşme nedeni de yazılır. Alıntı yalnızca **kaynak gösterilen** metinlerde aranır. İkinci cevap
+   sayfayı kaynak göstermiyorsa hiç kullanılmaz, sayfalardan önce yazılan ilk cevap kalır; gösteriyorsa
+   da genel bilgi ve soru ilk cevaptan alınır, çünkü yalnızca kaynaklı cevap "kontrol edilmedi" etiketi
+   taşır (`without_unlabeled_page_text`). Kayıtlı dev ve web ölçümlerinde sayfa okunan 16 talebin
+   4'ünde sayfa kaynak gösterildi.
 6. **Dürüst etiket:** öğrenci sayfasında başlık "Üniversite sitesindeki bir sayfaya göre (personel
    kontrol etmedi)", kaynak kartında dünya simgesi ve bağlantı; "Resmî belgelere göre" asla.
    `StoredSource.web` bunu saklar (eski satırlarda `false`).

@@ -21,8 +21,9 @@ Every individual change, with its reason and measured result, is in the engineer
 - **Accessibility:** a screen reader hears when an answer arrives; staff pages have a main region; the
   follow-up question's title is readable in dark mode. axe finds no problem on the pages.
 - **Three gaps in the checks on AI text** (security review): an answer written after reading a page of the
-  university site is never sent automatically, also when it cites only a document; a link counts whatever
-  its ending is; an invented source or a quote without a source hides all AI text.
+  university site is never sent automatically, also when it cites
+  only a document, and general advice never comes from such a page; a link counts whatever its ending
+  is; an invented source or a quote without a source hides all AI text.
 - **Security updates:** certifi and pyasn1 (6 published reports), semver in the frontend tools.
 - **Rulebook (also the classifier's prompt):** escalating a ticket no longer raises its priority
   (priority follows only the deadline table), and a scholarship or part-time pay that is overdue

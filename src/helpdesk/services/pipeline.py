@@ -11,7 +11,7 @@ from helpdesk.core.tracing import span
 from helpdesk.domain.decision import decide
 from helpdesk.domain.knowledge import Chunk, is_web
 from helpdesk.domain.offices import OFFICE_OF, OfficeId
-from helpdesk.domain.outputs import Classification
+from helpdesk.domain.outputs import Answer, Classification
 from helpdesk.domain.records import TicketResult, top_score
 from helpdesk.retrieval.search import search
 from helpdesk.storage.db import Database
@@ -53,7 +53,8 @@ def process_ticket(
         if site is not None and not answer.covered and (pages := site_pages(classification, site)):
             hits = hits + pages
             with span("answer_with_pages"):
-                answer = draft_answer(ticket, [chunk for _, chunk in hits], language, llm)
+                second = draft_answer(ticket, [chunk for _, chunk in hits], language, llm)
+            answer = without_unlabeled_page_text(answer, second)
         decision = decide(
             classification, top_score(hits), answer, {chunk.id: chunk.text for _, chunk in hits}
         )
@@ -72,6 +73,17 @@ def process_ticket(
             }
         )
     return result
+
+
+def without_unlabeled_page_text(first: Answer, second: Answer) -> Answer:
+    """Nobody checked the pages, and the student sees that warning only on a reply that cites one. So
+    the second answer counts only if it cites a page, and the general advice and the question, which
+    carry no such label, stay those written before any page was read (docs/decisions/0024)."""
+    if not any(is_web(source) for source in second.sources):
+        return first
+    return second.model_copy(
+        update={"general_help": first.general_help, "follow_up": first.follow_up}
+    )
 
 
 def traced_classify(ticket: str, llm: LLMProvider) -> Classification:
