@@ -205,7 +205,8 @@ const tr = {
       'Resmî belgelerden değil. Talep escalate edilmediyse öğrenciye "Genel bilgi" etiketiyle gösterildi.',
     send: "Cevabı gönder",
     sent: "Cevap gönderildi",
-    sentNote: "Talep kapatıldı. Cevap kaydedildi (öğrenciye iletim henüz yok).",
+    sentNote:
+      "Talep kapatıldı. Öğrenci cevabınızı, talebi gönderdiği tarayıcıda Taleplerim sayfasında görebilir.",
     reassign: "Birimi değiştir",
     moved: "Talep aktarıldı",
     moveError: "Talep aktarılamadı. Lütfen tekrar deneyin.",
@@ -472,7 +473,7 @@ const en: Texts = {
     send: "Send reply",
     sent: "Reply sent",
     sentNote:
-      "The ticket is closed and the reply saved (delivery to the student is not built yet).",
+      "The ticket is closed. The student can read your reply under My tickets, in the browser they sent it from.",
     reassign: "Reassign office",
     moved: "Ticket moved",
     moveError: "The ticket could not be moved. Please try again.",

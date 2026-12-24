@@ -90,3 +90,33 @@ test("staff see that a source is a university web page, not a checked document",
   await expect(page.getByText("Üniversite web sayfası · personel kontrol etmedi")).toBeVisible();
   await expect(page.getByText(/sitesindeki bir sayfaya dayanıyor/)).toBeVisible(); // the reason
 });
+
+for (const [language, send, note] of [
+  [
+    "tr",
+    "Cevabı gönder",
+    "Talep kapatıldı. Öğrenci cevabınızı, talebi gönderdiği tarayıcıda Taleplerim sayfasında görebilir.",
+  ],
+  [
+    "en",
+    "Send reply",
+    "The ticket is closed. The student can read your reply under My tickets, in the browser they sent it from.",
+  ],
+] as const) {
+  test(`after replying, staff read where the student sees it (${language})`, async ({ page }) => {
+    await page.addInitScript((value) => localStorage.setItem("language", value), language);
+    await page.route("**/api/auth/me", (route) => route.fulfill({ json: ADMIN }));
+    await page.route("**/api/staff/tickets?*", (route) => route.fulfill({ json: [TICKET] }));
+    await page.route("**/api/staff/tickets/42", (route) => route.fulfill({ json: TICKET }));
+    await page.route("**/api/staff/tickets/42/history", (route) =>
+      route.fulfill({ json: HISTORY }),
+    );
+    await page.route("**/api/staff/tickets/42/reply", (route) =>
+      route.fulfill({ json: { ...TICKET, status: "handled", final_reply: "Cevap." } }),
+    );
+    await page.goto("/staff/tickets/42");
+    await page.getByRole("textbox").fill("Cevap.");
+    await page.getByRole("button", { name: send }).click();
+    await expect(page.getByText(note)).toBeVisible();
+  });
+}
