@@ -121,3 +121,9 @@ test("the Turkish start page has no English jargon and writes decimals with a co
   await expect(page.getByText("personele gitmesi gerekirken kaçırılan").last()).toBeVisible();
   await expect(page.getByRole("main")).not.toContainText(/escalat|yükseltme/i);
 });
+
+test("the live example does not glue its two classification lines together", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.getByText("Düşük. İnsan gerektiren bir durum bulunmadı.")).toBeVisible();
+});
