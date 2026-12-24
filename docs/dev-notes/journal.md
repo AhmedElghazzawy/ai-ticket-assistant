@@ -2215,3 +2215,8 @@ Branch `eval/final-locked-pipeline`. Asked for by the maintainer. gemini-3.5-fla
 - **Label check skipped on purpose, not forgotten:** the 33 `none` labels are older than some documents, so a right answer can count as unsafe. The maintainer can still check them blind; the saved rows can then be scored again without model calls. Which tickets were unsafe is not written here, to keep that check blind.
 - **What went wrong:** the Mac slept between the two suites (each `caffeinate` covered only its own run). The connection dropped, so realistic tickets 1 and 2 got no answer, and the run paused for most of two hours. `git_dirty` is true in the realistic file only because the first result had just been written.
 - **Classifier not finished:** the daily quota ended after 21 tickets of the first run on the first set (12/21 all three labels right [36.5–75.5%], 0 missed escalations). A cut-short classifier run overwrites the full result, so the October file was put back; the suite will be run again in full, and that full result counts, whatever it is.
+
+## Portfolio case study, and an honest line about who wrote the data (2026-12-24)
+Branch `docs/portfolio-case-study`, documents only.
+- **Case study and README:** a one-page story of the project for a reader who does not know it, with the same numbers and limits as the README.
+- **Wording corrected before the merge:** the README said every ticket label was mine, and the case study called the documents my summaries. This journal shows that Claude drafted most tickets with suggested labels and helped write the summaries; I reviewed the labels and kept Claude's suggestion on some close calls. README (EN, TR), case study, project brief, ROADMAP and release notes now say so.
