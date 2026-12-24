@@ -45,6 +45,8 @@ Every individual change, with its reason and measured result, is in the engineer
 - **Demo login limit:** one visitor can start the demo 5 times a minute and 30 times a day (every click
   rebuilds the sample queue for all demo visitors); the login page says so instead of "is the server
   running?".
+- **Tracing** (off on the live site): FastAPI no longer adds its own spans, which held the whole query
+  string, e.g. what staff search for.
 - **Security updates:** certifi and pyasn1 (6 published reports), semver in the frontend tools.
 - **Rulebook (also the classifier's prompt):** escalating a ticket no longer raises its priority
   (priority follows only the deadline table), and a scholarship or part-time pay that is overdue

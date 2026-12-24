@@ -110,6 +110,9 @@ def create_app(
         # Short operation IDs ("staff_list", not "staff_list_api_staff_tickets_get"), so the
         # generated frontend functions get clean names (FastAPI's advice for client generation).
         generate_unique_id_function=lambda route: route.name,
+        # Only our own spans, which never hold what a person typed: FastAPI's hold the whole query,
+        # e.g. what staff search for (ADR 0026).
+        telemetry={"tracing": False, "metrics": False, "logs": False},
     )
     app.state.services = services
     app.middleware("http")(log_requests)
