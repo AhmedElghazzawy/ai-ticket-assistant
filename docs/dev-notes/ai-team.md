@@ -9,8 +9,8 @@ whether it is sent (ADR 0002). The agents below only help to build and check the
 
 ## How the team works
 
-1. **The maintainer** (Ahmed Elghazzawy) sets the goals and limits, decides every label, and approves
-   every merge, release and run that calls Gemini.
+1. **The maintainer** (Ahmed Elghazzawy) sets the goals and limits, has the last word on labels, and
+   approves every merge, release and run that calls Gemini.
 2. **The lead agent** splits the work, writes one brief per agent, checks the results against the code
    and the saved files, and opens the pull requests.
 3. **Each agent** gets a written brief: goal, known facts, limits, how to verify, what to report. It
@@ -27,14 +27,16 @@ prompts and documents stay frozen until the v1.0 scores are done.
 | # | Role | Model | Why this model | Status |
 |---|---|---|---|---|
 | 0 | Lead | Claude Opus 5.6 | Planning, checking and joining the work | Active |
-| 1 | Backend engineer | Claude Opus 5.6 | Highest published coding score of the Claude models compared | Done (PR #54), scores running |
-| 2 | Portfolio writer | Claude Sonnet 5.6 | Strong at writing, half the token price of Opus | Done (PR #52) |
-| 3 | Security auditor | Claude Opus 5.6 | A missed hole costs the most | Done |
+| 1 | Backend engineer | Claude Opus 5.6 | Highest published coding score of the Claude models compared | Done (PR #54, open), second model running |
+| 2 | Portfolio writer | Claude Sonnet 5.6 | Strong at writing, half the token price of Opus | Done (PR #52, merged) |
+| 3 | Security auditor | Claude Opus 5.6 | A missed hole costs the most | Audit done, second task running |
 | 4 | Eval analyst | Claude Sonnet 5.6 | Careful reading and recalculation | Done |
 | 5 | Knowledge-base reviewer | Gemini 4 Neon | Best published score for finding facts in very long text | Done |
-| 6 | Frontend engineer | Claude Sonnet 5.6 | Small, well-defined interface change | Done (PR #53) |
+| 6 | Frontend engineer | Claude Sonnet 5.6 | Small, well-defined interface change | PR #53 and #55 merged, fourth task running |
 | 7 | Code reviewer | GPT-6 Luna | A different company's model, few false alarms in one published test | Done |
 | 8 | Fact checker | Claude Haiku 5.5 | Small model for links and numbers | Done |
+| 9 | Answer judge A | Gemini Helium | Another company's view of the answers | Done |
+| 10 | Answer judge B | GPT-6 Luna | A second view, independent of judge A | Done |
 
 The model choices rest on published benchmarks, mostly second-hand. They are a guide, not a proof.
 
@@ -46,6 +48,8 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
   chose `qwen3.5:9b` as a stronger local model for a 16 GB Mac.
 - **Mistake, corrected:** the first brief said the saved dev pipeline run holds Gemini's labels for all
   120 tickets. Only 37 rows have them. Agent 4 found it, and agent 1 was corrected while working.
+- **Merged on 2026-12-24 with the maintainer's OK:** #53 (privacy notice), #55 (interface fixes) and #52
+  (case study).
 - **Incident (2026-12-24, 00:08):** the agents' program restarted during work, and git stopped answering.
   The project folder is on the Desktop, which iCloud syncs; with the disk nearly full, iCloud had moved
   676 git files off the Mac. The lead's 6.6 GB model download probably helped to trigger it. This log
@@ -83,6 +87,12 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
   (2026-10-23). Both are now disclosed in the README.
 - **Corrected by the lead:** the text promised more about web pages than the code does, and the first-help
   score was measured under an older rule.
+- **Second task (2026-12-24):** collect the material for the final course report (outline, tables, figure
+  list, questions for the defence, statement on the use of AI). Kept private, outside this repository.
+- **Found on the way:** the README said that every ticket label is the maintainer's own work, but the
+  journal shows that Claude drafted most tickets with suggested labels, which the maintainer reviewed.
+  The lead checked the journal and corrected README, case study and the other documents before #52
+  was merged (`b0c27b6`).
 
 ### 3. Security auditor (2026-12-23 23:59 to 2026-12-24 00:07)
 - **Task:** read-only audit of the whole app: prompt injection, personal data, staff access, limits,
@@ -129,6 +139,12 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
   checked yet.
 - **What happens with them:** nothing changes before v1.0, because the final scores must measure the
   version that is released. Findings about security are listed with their fixes.
+- **Second task (2026-12-24):** write the corrections as a proposal, on a local branch. 12 commits, one
+  topic each: section limits and official contradictions added to the documents in both languages, the
+  misplaced prompt rules moved back, notes in older decision records. It reopened the official pages
+  on the same day and withdrew one of its own findings.
+- **Still to prove:** the search index must be rebuilt and the development eval run again. After v1.0;
+  dropped if the scores are not better.
 
 ### 6. Frontend engineer (started 2026-12-24 00:06)
 - **Task:** tell students, before they send, that their message is processed by Google Gemini; move the
@@ -147,7 +163,7 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
   It also replaces two older texts that said the same thing. All 96 browser tests passed.
 - **Second task, asked by the maintainer:** "is this the best front end this project can have?" Read-only,
   judged from screenshots of the student and staff pages with invented data. **Answer:** 8 out of 10; small fixes,
-  no redesign. Waiting for the maintainer's decision, all before v1.0:
+  no redesign. All six are fixed in PR #55 (below):
   1. On a phone the page scrolls to the end of an answer, not its start (`chat-page.tsx:29`).
   2. A forwarded student is not told that the reply appears under "My tickets" in the same browser
      (`i18n.ts:31`, `:299`).
@@ -160,6 +176,8 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
   After v1.0: on a phone, staff scroll far to reach the reply box, and the queue hides the ticket's age.
   Not checked: a real phone, a screen reader.
 - **Checked by the lead:** these points in the code, and some of the screenshots.
+- **Third task (2026-12-24):** fix the six points. Branch `fix/frontend-review`, PR #55, merged. 148
+  browser tests passed. The lead read the changes and made two corrections of its own.
 
 ### 7. Code reviewer (started 2026-12-24)
 - **Task:** independent review of agent 1's and agent 6's code by a model from another company.
@@ -182,6 +200,17 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
 - **One finding was wrong:** it reported that the label scores 65.0% and 76.3% have no source. The lead
   recomputed both from the saved labels (26/40 and 29/38), and they are right. The text did not say how
   they were computed; now it does.
+
+### 9 and 10. Answer judges (2026-12-24)
+- **Task:** the first check of whether the answers are correct, the weakest point named by agent 4. Each
+  judge read 77 saved answers on the development set next to the official documents and marked each one
+  right or wrong, with a quote as the reason.
+- **How:** both had the same packet, did not see each other's marks, and were not told which answers had
+  been sent automatically. No locked ticket was used. No model of the project was called.
+- **Result:** the judges often disagreed, so neither is enough alone. The lead read the disputed cases.
+  The maintainer decides them, and only then is a number published here.
+- **Mistake found:** judge B supported one mark with a sentence that is not in the documents. The lead
+  checked the quotes; the conclusion was still right.
 
 ## Before the team
 Until 2026-12-23 one assistant at a time worked with the maintainer, mostly Claude Code with Claude
