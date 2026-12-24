@@ -94,3 +94,23 @@ test("the 112 line is also heard when the follow-up answer is the emergency", as
   await page.getByRole("button", { name: "Cevabı gönder" }).click();
   await expect(page.getByRole("main").getByRole("status").first()).toContainText("112");
 });
+
+for (const width of [320, 390, 1280]) {
+  test(`the language buttons are easy to tap without a taller header (${width} px)`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto("/");
+    expect((await page.getByRole("banner").boundingBox())?.height).toBeLessThanOrEqual(57);
+    for (const name of ["tr", "en"]) {
+      const button = page.getByRole("button", { name, exact: true });
+      const reached = await button.evaluate((node) => {
+        const box = node.getBoundingClientRect();
+        const x = box.x + box.width / 2;
+        const y = box.y + box.height / 2;
+        return [y - 20, y, y + 20].every((at) => document.elementFromPoint(x, at) === node);
+      });
+      expect(reached).toBe(true);
+    }
+  });
+}

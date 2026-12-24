@@ -35,7 +35,8 @@ export function LanguageSwitch() {
           aria-pressed={language === option}
           onClick={() => setLanguage(option)}
           className={cn(
-            "rounded-md px-2.5 py-1 uppercase transition-colors",
+            // The ::after reaches above and below: a taller target without a taller header.
+            "relative rounded-md px-2.5 py-1 uppercase transition-colors after:absolute after:inset-x-0 after:-inset-y-2.5",
             language === option
               ? "bg-background text-foreground shadow-sm"
               : "text-muted-foreground hover:text-foreground",
