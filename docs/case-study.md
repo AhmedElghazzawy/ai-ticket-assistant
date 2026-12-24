@@ -2,7 +2,7 @@
 
 A Turkish and English helpdesk assistant for students of Bilecik Şeyh Edebali University (BŞEÜ). My
 personal project, built with Claude Code. **Not an official university service**; the tickets are
-synthetic and I am the only labeller.
+synthetic and I am the only person who checked the labels.
 
 [Live demo](https://bseu-helpdesk.onrender.com) · [README](../README.md) ·
 [Architecture](../ARCHITECTURE.md) · [Decision records](decisions/) (Turkish)
@@ -60,8 +60,8 @@ covered, 2 failed the quote check).
 **Quotes are compared word for word** ([ADR 0010](decisions/0010-prompt-injection-defence.md),
 [`grounding.py`](../src/helpdesk/domain/grounding.py)), not by similarity or by asking another model, so
 a fake rule typed into a ticket fails the check. The cost: one miscopied word rejects a good answer. The
-limit: only the quote is checked, not every sentence of the reply, and the documents are my summaries of
-official sources (the English ones in translation).
+limit: only the quote is checked, not every sentence of the reply, and the documents are summaries of
+official sources, drafted with Claude (the English ones in translation).
 
 **The live site uses a chain of free models** ([ADR 0018](decisions/0018-live-model-chain.md),
 [0021](decisions/0021-strongest-free-models-first.md)). A busy model hands over at once, a slow one is
@@ -109,7 +109,7 @@ compares the labels saved in each run with mine. In October, with older prompts,
 the first set and 72.5% and 77.5% on the realistic one (two runs each); the intervals overlap.
 
 On the 120 [development tickets](../eval/pipeline_results_dev.json), which the prompts were written on,
-2 of 48 automatic replies were unsafe [1–14%]. One was a right answer on a ticket I labelled urgent. The
+2 of 48 automatic replies were unsafe [1–14%]. One was a right answer on a ticket labelled urgent. The
 other was a real mistake: a student locked out by two-factor codes got the steps for a changed phone
 number. After a prompt rule one run was clean, then the mistake came back.
 

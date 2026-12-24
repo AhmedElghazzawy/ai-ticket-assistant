@@ -57,7 +57,8 @@ replies were unsafe [1–14%], one a real mistake and one a right answer on an u
 answerable tickets were answered automatically [65–86%]; 104 of 120 students got a direct answer [79–92%].
 
 ## Known limits
-- The tickets are synthetic and labelled by one person. No real student messages were used.
+- The tickets are synthetic: mostly drafted by Claude with suggested labels, and reviewed by one person.
+  No real student messages were used.
 - It runs on free tiers: a daily request limit, and a slow first visit when the server sleeps.
 - Staff replies appear on the site; they are not sent by e-mail.
 - Some topics have no official source yet, for example Office 365 and lost property.

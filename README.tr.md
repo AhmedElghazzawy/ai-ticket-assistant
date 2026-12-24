@@ -167,9 +167,10 @@ escalation taleplerinde de gösterilebilir).
 - Gönderilen cevabın doğru olup olmadığı. Bunu ölçen bir ölçüt yok: "güvensiz" yalnızca gönderme
   kararını etiketlerimle karşılaştırır; alıntının belgede bulunması da cevabın tamamının doğru olduğunu
   göstermez.
-- Talepler sentetiktir: hepsini ben yazdım veya etiketledim (gerçekçi seti, gerçek öğrenci sorunları
-  üzerine yapılan araştırmadan Claude taslak olarak yazdı; etiketlerin hepsi benim). Gerçek talepler daha
-  dağınıktır.
+- Talepler sentetiktir. Çoğunu, önerilen etiketleriyle birlikte Claude taslak olarak yazdı; gerçekçi set
+  gerçek öğrenci sorunları üzerine yapılan araştırmaya dayanır. Ben gözden geçirdim, sınırda kalan bazı
+  kararlarda Claude'un önerisini bıraktım. Etiketleri ikinci bir kişi kontrol etmedi. Gerçek talepler
+  daha dağınıktır.
 - 0 / 11 kaçırılan escalation, gerçek oranın sıfır olduğunu kanıtlamaz: üst sınır yaklaşık %26'dır.
 - Prompt'lar dev setiyle yazıldı, bu yüzden dev skorları iyimserdir (ilk çalıştırmada kilitli setten
   yaklaşık 10 puan yüksek).

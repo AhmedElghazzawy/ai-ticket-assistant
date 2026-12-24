@@ -163,8 +163,9 @@ non-urgent escalated ticket can get it too).
 
 - Whether a sent answer is correct. No metric measures that: "unsafe" only compares the decision to
   send with my labels, and a quote found in a document does not show that the whole reply is right.
-- The tickets are synthetic: I wrote or labelled every one (the realistic set was drafted by Claude
-  from research on real student problems, and every label is mine). Real tickets are messier.
+- The tickets are synthetic. Claude drafted most of them with suggested labels, the realistic set from
+  research on real student problems. I reviewed them, and on some close calls I kept Claude's
+  suggestion. No second person has checked the labels. Real tickets are messier.
 - 0 / 11 missed escalations does not prove the true rate is zero: the upper bound is about 26%.
 - The development set was used to write the prompts, so its scores are optimistic (about 10 points
   higher than the locked set on the first run).
