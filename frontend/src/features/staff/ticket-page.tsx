@@ -202,8 +202,12 @@ function OfficeSelect({ ticket }: { ticket: StoredTicket }) {
       }}
       items={t.offices}
     >
-      <SelectTrigger className="w-full min-w-0" aria-label={t.staff.reassign}>
-        <SelectValue className="truncate" />
+      <SelectTrigger
+        // Wraps instead of cutting the name off on a narrow screen.
+        className="w-full min-w-0 whitespace-normal *:data-[slot=select-value]:line-clamp-none data-[size=default]:h-auto data-[size=default]:min-h-8"
+        aria-label={t.staff.reassign}
+      >
+        <SelectValue />
       </SelectTrigger>
       <SelectContent>
         {offices.map((name) => (
@@ -317,7 +321,8 @@ export function TicketPage() {
                 <dt className="text-xs text-muted-foreground">{t.staff.category}</dt>
                 <dd className="font-medium">{t.categories[ticket.category]}</dd>
               </div>
-              <div>
+              {/* its own row: office names are long */}
+              <div className="col-span-2">
                 <dt className="text-xs text-muted-foreground">{t.staff.reassign}</dt>
                 <dd className="pt-1">
                   <OfficeSelect ticket={ticket} />

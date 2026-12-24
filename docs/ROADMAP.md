@@ -84,7 +84,8 @@ dev eval (#47) and the Python packages with the Gemini SDK 2.32 (#4) are merged.
 ## Known gaps
 - **Free hosting sleeps** after 15 minutes; the first visitor waits ~30 s. GitHub's scheduled
   keep-awake job runs only every 4–7 hours; a free external monitor on `/api/health` fixes it.
-- **One labeller:** every label is the maintainer's; no second-rater agreement score yet.
+- **One labeller:** labels were mostly suggested by Claude and reviewed by the maintainer alone; no
+  second-rater agreement score yet.
 - **Synthetic data:** tickets are written from real BŞEÜ systems and common problems, not collected
   from real students.
 - **Brand:** the official BŞEÜ logo is not used without the university's permission.

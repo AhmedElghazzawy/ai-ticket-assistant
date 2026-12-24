@@ -4,6 +4,7 @@ import { usePreferences } from "@/app/preferences";
 import { askForAPerson } from "@/client";
 import { Button } from "@/components/ui/button";
 import type { OfficeId } from "@/lib/types";
+import { ReplyPlace } from "./reply-place";
 
 type Props = {
   ticketId: number;
@@ -28,7 +29,10 @@ export function AskSpecialist({ ticketId, code, office, onSent }: Props) {
   if (state === "sent") {
     return (
       <p role="status" className="flex items-start gap-1.5 text-sm font-medium text-success">
-        <CircleCheck className="mt-0.5 size-4 shrink-0" /> {t.askSpecialistSent}
+        <CircleCheck className="mt-0.5 size-4 shrink-0" />
+        <span>
+          {t.askSpecialistSent} <ReplyPlace ticketId={ticketId} />
+        </span>
       </p>
     );
   }

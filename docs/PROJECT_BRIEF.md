@@ -49,7 +49,8 @@ e-mail), @ogrenci.bilecik.edu.tr, UZEM at ders.bilecik.edu.tr, Akıllı Kart (st
 Only if every check passes (`src/helpdesk/domain/decision.py`, tested in `tests/test_decision.py`):
 the category is not `other`; the model did not escalate; the priority is not `urgent`; retrieval found
 a strong match; the documents answer the main question; the reply cites a retrieved section; and its
-quoted evidence really appears in that section. Otherwise the ticket goes to the office with the draft.
+quoted evidence really appears in that section; every link, e-mail address and phone number in the AI
+text is in the retrieved sections; and no university web page is cited. Otherwise the ticket goes to the office with the draft.
 
 ## Data rules
 - **Bilingual:** the student picks Turkish or English, and everything they see is in that language.
@@ -60,8 +61,8 @@ quoted evidence really appears in that section. Otherwise the ticket goes to the
   - `test_tickets.jsonl`: 40 tickets, **locked** (ADR 0003): only final scores, never prompt tuning.
   - `realistic_tickets.jsonl`: 40 realistic tickets (typos, mixed languages, several issues), **locked**.
   - `expected_docs.jsonl`: for every ticket, the document that answers it, or none (retrieval eval).
-- **Labels are human decisions:** an LLM may draft candidate tickets; the maintainer labels every one.
+- **Labels are human decisions:** an LLM may draft tickets and suggest labels; the maintainer decides.
   The datasets are synthetic, written from real BŞEÜ systems and common student problems, and
-  labelled by one person; scores are reported with that limit.
+  checked by one person only; scores are reported with that limit.
 - **Privacy:** student messages are personal data. Ticket text and e-mail addresses never go into
   logs, and real tickets are never committed.
