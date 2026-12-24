@@ -27,7 +27,7 @@ prompts and documents stay frozen until the v1.0 scores are done.
 | # | Role | Model | Why this model | Status |
 |---|---|---|---|---|
 | 0 | Lead | Claude Opus 5.6 | Planning, checking and joining the work | Active |
-| 1 | Backend engineer | Claude Opus 5.6 | Highest published coding score of the Claude models compared | Done (PR #54, open), second model running |
+| 1 | Backend engineer | Claude Opus 5.6 | Highest published coding score of the Claude models compared | Done (PR #54, open) |
 | 2 | Portfolio writer | Claude Sonnet 5.6 | Strong at writing, half the token price of Opus | Done (PR #52, merged) |
 | 3 | Security auditor | Claude Opus 5.6 | A missed hole costs the most | Audit done, second task running |
 | 4 | Eval analyst | Claude Sonnet 5.6 | Careful reading and recalculation | Done |
@@ -50,6 +50,8 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
   120 tickets. Only 37 rows have them. Agent 4 found it, and agent 1 was corrected while working.
 - **Merged on 2026-12-24 with the maintainer's OK:** #53 (privacy notice), #55 (interface fixes) and #52
   (case study).
+- **Final locked score (2026-12-24, 17:05, asked for by the maintainer):** PR #57. No escalation missed; the label
+  score on the first set is lower than in October, and the README says so.
 - **Incident (2026-12-24, 00:08):** the agents' program restarted during work, and git stopped answering.
   The project folder is on the Desktop, which iCloud syncs; with the disk nearly full, iCloud had moved
   676 git files off the Mac. The lead's 6.6 GB model download probably helped to trigger it. This log
@@ -73,7 +75,9 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
 - **First score (2026-12-24, one run on the 120 dev tickets):** `llama3.2` got all three labels right on
   19/120 = 15.8% [10–23%] and missed 20 of 35 escalations, at about 2 seconds per ticket. Gemini missed
   0 of 35 on the same tickets and prompt, but the prompt was improved while testing Gemini on them.
-  `qwen3:4b` is not measured yet: it needs about 4 hours on wall power.
+- **Second score (2026-12-24, 12:05 to 21:30, run by the lead):** `qwen3:4b` got 82/120 = 68.3% [60–76%] and missed
+  5 of 35 escalations [6–29%], at a median of 274 seconds per ticket. Better than `llama3.2`, but too slow
+  and not safe enough to replace Gemini here.
 
 ### 2. Portfolio writer (started 2026-12-23 23:59)
 - **Task:** `docs/case-study.md`, documents brought in line with the code, and the corrections to the
