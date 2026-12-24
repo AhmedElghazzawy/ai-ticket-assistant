@@ -46,7 +46,7 @@ async function ask(page: Page, answer: Partial<TicketOut>, language: "tr" | "en"
   await page.route("**/api/tickets", (route) =>
     route.fulfill({ json: { ...FORWARDED, ...answer } }),
   );
-  await page.route("**/api/tickets/lookup", (route) => route.fulfill({ json: OPEN }));
+  await page.context().route("**/api/tickets/lookup", (route) => route.fulfill({ json: OPEN }));
   await page.goto("/");
   await page.getByRole("button", { name: language, exact: true }).click();
   await page.getByRole("textbox").fill("Yurtla ilgili bir sorunum var.");
@@ -62,9 +62,13 @@ for (const language of ["tr", "en"] as const) {
     const link = page.getByRole("main").getByRole("link", {
       name: language === "tr" ? "Taleplerim" : "My tickets",
     });
+    const opened = page.waitForEvent("popup", { timeout: 5000 });
     await link.click();
-    await expect(page).toHaveURL(/\/my-tickets$/);
-    await expect(page.getByText("#42")).toBeVisible();
+    const myTickets = await opened;
+    await expect(myTickets).toHaveURL(/\/my-tickets$/);
+    await expect(myTickets.getByText("#42")).toBeVisible();
+    // The chat stays open: "My tickets" does not repeat the help it shows.
+    await expect(page.getByText(PLACE[language])).toBeVisible();
   });
 }
 
