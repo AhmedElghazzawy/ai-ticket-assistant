@@ -6,7 +6,7 @@
 - Note: This is an English summary of the Turkish presentation; the Turkish text is binding.
 
 ## What SOFRA is and how to log in
-The student e-mail account is created through the SOFRA system (https://sofra.bilecik.edu.tr/). To access SOFRA, use the same login details as for ÖBS (https://obs.bilecik.edu.tr/). If you have problems logging in to the student information system, ask Student Affairs. After logging in to SOFRA, the e-mail and phone details under Kimlik Bilgilerim > Hesabım and Güvenlik in the left menu must be up to date.
+The student e-mail account is created through the SOFRA system (https://sofra.bilecik.edu.tr/). To access SOFRA, use the same login details as for ÖBS (https://obs.bilecik.edu.tr/). If you have problems logging in to the student information system, ask Student Affairs. After logging in to SOFRA, the e-mail and phone details under Kimlik Bilgilerim > Hesabım and Güvenlik in the left menu must be up to date. Note: Student Affairs' own FAQ instead directs students to their faculty or vocational school student affairs office for OBS password problems; Student Affairs or your faculty/vocational school student affairs office can confirm which office handles your case.
 
 ## Creating the student e-mail account
 E-mail accounts are created with the "Hesabımı Oluştur" (Create My Account) button on the Öğrenci E-posta (Student E-mail) tab in SOFRA. You then log in to the mail system at https://ogrenci.bilecik.edu.tr/ with your new @ogrenci.bilecik.edu.tr address and the password you use in the student information system (ÖBS).

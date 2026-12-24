@@ -6,7 +6,7 @@
 - Not: Tırnak içindeki cümleler sunumdan aynen alınmıştır.
 
 ## SOFRA nedir ve nasıl giriş yapılır
-"Öğrenci e-posta hesabı oluşturma işlemi, SOFRA (https://sofra.bilecik.edu.tr/) sistemi üzerinden yapılmaktadır." "Sofra sistemine erişim için ÖBS (https://obs.bilecik.edu.tr/) sistemine girişlerdeki bilgiler kullanılacaktır. Öğrenci bilgi sistemine girişlerde sorun yaşanıyorsa Öğrenci İşleri Daire Başkanlığı’ndan bilgi alınabilir." SOFRA'ya giriş yapıldığında, soldaki menüde Kimlik Bilgilerim sekmesi altında Hesabım ve Güvenlik alanlarındaki e-posta ve telefon bilgilerinin güncel olması gerekir.
+"Öğrenci e-posta hesabı oluşturma işlemi, SOFRA (https://sofra.bilecik.edu.tr/) sistemi üzerinden yapılmaktadır." "Sofra sistemine erişim için ÖBS (https://obs.bilecik.edu.tr/) sistemine girişlerdeki bilgiler kullanılacaktır. Öğrenci bilgi sistemine girişlerde sorun yaşanıyorsa Öğrenci İşleri Daire Başkanlığı’ndan bilgi alınabilir." SOFRA'ya giriş yapıldığında, soldaki menüde Kimlik Bilgilerim sekmesi altında Hesabım ve Güvenlik alanlarındaki e-posta ve telefon bilgilerinin güncel olması gerekir. Not: Öğrenci İşleri SSS sayfası ise OBS şifre sorunları için öğrencinin kayıtlı olduğu Fakülte/MYO öğrenci işlerini belirtir; hangi birimin ilgileneceğini Öğrenci İşleri Daire Başkanlığı veya Fakülte/MYO öğrenci işleri doğrulayabilir.
 
 ## Öğrenci e-posta hesabı oluşturma
 "E-posta hesapları, SOFRA sisteminin Öğrenci E-posta sekmesinde bulunan Hesabımı Oluştur düğmesi ile oluşturulmaktadır." Oluşturulan @ogrenci.bilecik.edu.tr adresi ve öğrenci bilgi sisteminde (ÖBS) kullanılan parola ile https://ogrenci.bilecik.edu.tr/ adresinden posta sistemine giriş yapılır.
