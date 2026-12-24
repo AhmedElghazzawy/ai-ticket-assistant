@@ -54,36 +54,42 @@ def limited_run(request: Request, services: Services, key: str | None = None) ->
     """Around every model run. The limits are checked before it, so a refused request never costs a
     Gemini call. `key` names the details of one ticket: the same ones never run twice at once."""
     visitor = client_ip(request, services.settings.client_ip_header)
-    with services.running_lock:  # check and count in one step: requests arrive at the same moment
-        check_ticket_limits(services, visitor, key)
+    # Take the place first, then check. The lock is held only for a moment, never while waiting for
+    # the database; of two requests for the last place, at least one sees the other.
+    with services.running_lock:
+        if key is not None and key in services.running:
+            raise HTTPException(status_code=409, detail="These details are already being answered.")
+        others = services.running.count(None)
         services.running.append(key)
     try:
-        yield
-    except (NotFound, Conflict):
-        raise  # refused, not failed: guessing a ticket's code uses the allowance
-    except Exception:
-        if services.refund_limiter.allow(visitor):
-            services.ticket_limiter.give_back(visitor)
-        raise
+        counted_at = check_ticket_limits(services, visitor, others)
+        try:
+            yield
+        except (NotFound, Conflict):
+            raise  # refused, not failed: guessing a ticket's code uses the allowance
+        except Exception:
+            if services.refund_limiter.allow(visitor):
+                services.ticket_limiter.give_back(visitor, counted_at)
+            raise
     finally:
         with services.running_lock:
             services.running.remove(key)
 
 
-def check_ticket_limits(services: Services, visitor: str, key: str | None) -> None:
+def check_ticket_limits(services: Services, visitor: str, others: int) -> float:
+    """Refuses the request, or returns when it was counted. `others`: the new tickets in progress."""
     cap = services.settings.daily_ticket_cap
     midnight = datetime.now(UTC).replace(hour=0, minute=0, second=0, microsecond=0)
-    new_tickets = services.running.count(None)
     with services.pool.connection() as db:
-        if student_tickets.daily_cap_reached(db, cap, midnight, new_tickets):
+        if student_tickets.daily_cap_reached(db, cap, midnight, others):
             raise HTTPException(
                 status_code=429, detail="The assistant is busy today. Try tomorrow."
             )
-    if key is not None and key in services.running:
-        raise HTTPException(status_code=409, detail="These details are already being answered.")
-    if not services.ticket_limiter.allow(visitor):
+    counted_at = services.ticket_limiter.admit(visitor)
+    if counted_at is None:
         logger.info("visitor_rate_limited")  # never the address itself
         raise HTTPException(status_code=429, detail="Too many questions. Please wait a minute.")
+    return counted_at
 
 
 def check_lookup_limits(request: Request, services: ServicesDep) -> None:

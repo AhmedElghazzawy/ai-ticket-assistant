@@ -18,6 +18,7 @@ from helpdesk.api.security import RateLimiter
 from helpdesk.core import tracing
 from helpdesk.domain.decision import MIN_SCORE, SimpleReason, WeakMatch
 from helpdesk.domain.records import TicketResult
+from helpdesk.services import student_tickets
 
 
 @pytest.fixture
@@ -439,6 +440,33 @@ def test_requests_at_the_same_moment_cannot_pass_the_daily_cap(
         slow.go_on.set()
         assert first.result().status_code == 200
     assert second.status_code == 429 and slow.calls == 1
+
+
+def test_a_slow_database_does_not_hold_up_every_other_request(
+    api: Api, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # The lock was held while a request waited for a connection, so all others queued behind it.
+    held: list[bool] = []
+
+    def spy(*args: object) -> bool:
+        held.append(api.services.running_lock.locked())
+        return False
+
+    monkeypatch.setattr(student_tickets, "daily_cap_reached", spy)
+    api.use_pipeline(lambda *args: fake_result(auto_send=False))
+    assert api.ask().status_code == 200
+    assert held == [False]
+
+
+def test_a_failed_run_gives_back_its_own_count(monkeypatch: pytest.MonkeyPatch) -> None:
+    # It took back the newest one: the count of another question, asked while this one was running.
+    clock = iter([0.0, 50.0, 70.0])
+    monkeypatch.setattr("helpdesk.api.security.time.monotonic", lambda: next(clock))
+    limiter = RateLimiter(((1, 30.0), (9, 1000.0)))
+    failed = limiter.admit("visitor")
+    assert failed is not None and limiter.allow("visitor")  # at 0 s and at 50 s
+    limiter.give_back("visitor", failed)
+    assert not limiter.allow("visitor")  # at 70 s the question of 50 s still counts
 
 
 def failing_pipeline(*args: object) -> NoReturn:

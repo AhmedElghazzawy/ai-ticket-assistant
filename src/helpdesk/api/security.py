@@ -37,6 +37,11 @@ class RateLimiter:
         self.lock = threading.Lock()  # requests run on several threads at once
 
     def allow(self, visitor: str) -> bool:
+        return self.admit(visitor) is not None
+
+    def admit(self, visitor: str) -> float | None:
+        """Like allow, but returns when the visitor was counted, so exactly this count can be given
+        back later. None: over a limit."""
         now = time.monotonic()
         longest = max(window for _, window in self.limits)
         with self.lock:
@@ -44,15 +49,15 @@ class RateLimiter:
             while times and now - times[0] > longest:  # forget what is too old to matter
                 times.popleft()
             if any(sum(now - t < window for t in times) >= most for most, window in self.limits):
-                return False
+                return None
             times.append(now)
-            return True
+            return now
 
-    def give_back(self, visitor: str) -> None:
-        """Take back the visitor's last count: they got nothing for it."""
+    def give_back(self, visitor: str, counted_at: float) -> None:
+        """Take back one count: the visitor got nothing for it."""
         with self.lock:
-            if self.seen[visitor]:
-                self.seen[visitor].pop()
+            if counted_at in self.seen[visitor]:  # it may be forgotten already
+                self.seen[visitor].remove(counted_at)
 
 
 def client_ip(request: Request, header: str) -> str:
