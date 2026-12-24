@@ -15,10 +15,10 @@ E-mail accounts are created with the "Hesabımı Oluştur" (Create My Account) b
 You can access the student information system at https://obs.bilecik.edu.tr/login.aspx and log in with the password you created through SOFRA, or through e-Devlet.
 
 ## Distance education system (UZEM)
-Atatürk Principles and History of Revolutions, Basic Information Technology, English and Turkish Language courses are run on UZEM. You log in at https://ders.bilecik.edu.tr/ with the username and password provided by the university. For your password to become active, you must log in once to the Student Information System at http://obs.bilecik.edu.tr/.
+Atatürk Principles and History of Revolutions, Basic Information Technology, English and Turkish Language courses are run on UZEM. You log in at https://ders.bilecik.edu.tr/ with the username and password provided by the university. For your password to become active, you must log in once to the Student Information System at http://obs.bilecik.edu.tr/. According to the UZEM FAQ, courses and the account become active one day after course registration or the first OBS login, and the wireless (eduroam) account must also be active.
 
 ## Wireless internet (eduroam)
-To use the wireless internet, after your e-mail account is opened, log in at portal.bilecik.edu.tr with your username and password and click the "Yeni Kullanıcı Bilgilerimi Oluştur" (Create My New User Details) button. You can connect directly to the eduroam wireless network with your Student Information System (OBS) username and password.
+To use the wireless internet, after your e-mail account is opened, log in at portal.bilecik.edu.tr with your username and password and click the "Yeni Kullanıcı Bilgilerimi Oluştur" (Create My New User Details) button. You can connect directly to the eduroam wireless network with your Student Information System (OBS) username and password. Note: Windows devices must also install the BŞEÜ Security Certificate from http://sertifika.bilecik.edu.tr/ (IT Department, Student Support Services); official sources give two different addresses for wireless account activation (portal.bilecik.edu.tr in the orientation presentation and IT page, sofra.bilecik.edu.tr in the UZEM FAQ), so the IT Department (Bilgi İşlem Daire Başkanlığı) can confirm the current address.
 
 ## If you cannot log in to UZEM
 - Source: BŞEÜ Open and Distance Learning Center (UZEM), Frequently Asked Questions
@@ -28,7 +28,7 @@ Course registration must be completed first: your courses and user account becom
 ## UZEM password and phone verification
 - Source: BŞEÜ Open and Distance Learning Center (UZEM), Frequently Asked Questions
 - Link: https://bilecik.edu.tr/ue/Icerik/Sıkça_Sorulan_Sorular_(SSS)_952bf
-If you get a "wrong password" warning, create a new password at https://sofra.bilecik.edu.tr/YeniParolaOlustur. The password must contain at least one lowercase letter, one uppercase letter and one digit, and be 8 to 14 characters long. A confirmation code is sent by SMS. Do not change your password at https://ders.bilecik.edu.tr/: a password change made there is not valid. If your phone number or e-mail changed, go to giris.bilecik.edu.tr, enter your contact phone number and current e-mail address in the "Hesabım" (My Account) menu, and verify them. To change the registered e-mail address, contact your academic unit.
+If you get a "wrong password" warning, create a new password at https://sofra.bilecik.edu.tr/YeniParolaOlustur. The password must contain at least one lowercase letter, one uppercase letter and one digit, and be 8 to 14 characters long. A confirmation code is sent by SMS. Do not change your password at https://ders.bilecik.edu.tr/: a password change made there is not valid. If your phone number or e-mail changed, go to giris.bilecik.edu.tr, enter your contact phone number and current e-mail address in the "Hesabım" (My Account) menu, and verify them. To change the registered e-mail address, contact your academic unit. Note: official sources name both sofra.bilecik.edu.tr / giris.bilecik.edu.tr and the student's academic unit for updating contact e-mail and phone details; if self-service does not work, the IT Department or your academic unit can confirm.
 
 ## UZEM live classes, recorded classes and technical support
 - Source: BŞEÜ Open and Distance Learning Center (UZEM), Frequently Asked Questions
