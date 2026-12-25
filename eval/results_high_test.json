@@ -1,31 +1,87 @@
 {
-  "date": "2026-10-09T15:28:57",
+  "run": {
+    "suite": "classifier",
+    "date": "2026-12-24T14:21:53+00:00",
+    "git_commit": "e829c93d33d8db822466f9f2997d519d7bed1a0f",
+    "git_dirty": false,
+    "model": "gemini-3.5-flash-lite",
+    "prompts": {
+      "classifier": "1522b3092a77",
+      "answer": "3cb6412eb850"
+    },
+    "datasets": {
+      "test": "783dce4de16a"
+    },
+    "kb_index": "bc332649624e"
+  },
+  "date": "2026-12-24T17:21:53",
   "model": "gemini-3.5-flash-lite",
   "thinking_level": "HIGH",
   "dataset": "test",
   "runs": 2,
   "score_run1": {
     "n": 40,
-    "category": 0.875,
-    "priority": 0.85,
-    "escalate": 0.9,
-    "all_three": 0.725,
-    "priority_within_one": 0.95,
+    "category": 0.85,
+    "category_ci": [
+      0.7092737396097997,
+      0.9293890829149256
+    ],
+    "priority": 0.75,
+    "priority_ci": [
+      0.598057409330299,
+      0.8581303210445048
+    ],
+    "escalate": 0.875,
+    "escalate_ci": [
+      0.7388757932976187,
+      0.9454058022645873
+    ],
+    "all_three": 0.575,
+    "all_three_ci": [
+      0.42194800436059987,
+      0.7149083147518411
+    ],
+    "priority_within_one": 0.925,
+    "priority_within_one_ci": [
+      0.8013546984090248,
+      0.9741644432281419
+    ],
     "missed_escalations": [],
     "over_escalations": [
       "tr-t01",
       "tr-t11",
       "en-t07",
-      "en-t09"
+      "en-t09",
+      "en-t10"
     ]
   },
   "score_run1_tr": {
     "n": 20,
     "category": 0.8,
-    "priority": 0.85,
+    "category_ci": [
+      0.5839782779742401,
+      0.9193436467288
+    ],
+    "priority": 0.65,
+    "priority_ci": [
+      0.43285051021946463,
+      0.8188104521320554
+    ],
     "escalate": 0.9,
-    "all_three": 0.7,
+    "escalate_ci": [
+      0.6989617935882066,
+      0.9721341060158468
+    ],
+    "all_three": 0.5,
+    "all_three_ci": [
+      0.2992949144298199,
+      0.7007050855701801
+    ],
     "priority_within_one": 0.95,
+    "priority_within_one_ci": [
+      0.7638641064874331,
+      0.9911187805671268
+    ],
     "missed_escalations": [],
     "over_escalations": [
       "tr-t01",
@@ -34,24 +90,65 @@
   },
   "score_run1_en": {
     "n": 20,
-    "category": 0.95,
+    "category": 0.9,
+    "category_ci": [
+      0.6989617935882066,
+      0.9721341060158468
+    ],
     "priority": 0.85,
-    "escalate": 0.9,
-    "all_three": 0.75,
-    "priority_within_one": 0.95,
+    "priority_ci": [
+      0.6395767041130426,
+      0.9476322080405041
+    ],
+    "escalate": 0.85,
+    "escalate_ci": [
+      0.6395767041130426,
+      0.9476322080405041
+    ],
+    "all_three": 0.65,
+    "all_three_ci": [
+      0.43285051021946463,
+      0.8188104521320554
+    ],
+    "priority_within_one": 0.9,
+    "priority_within_one_ci": [
+      0.6989617935882066,
+      0.9721341060158468
+    ],
     "missed_escalations": [],
     "over_escalations": [
       "en-t07",
-      "en-t09"
+      "en-t09",
+      "en-t10"
     ]
   },
   "score_run2": {
     "n": 40,
-    "category": 0.925,
+    "category": 0.85,
+    "category_ci": [
+      0.7092737396097997,
+      0.9293890829149256
+    ],
     "priority": 0.85,
+    "priority_ci": [
+      0.7092737396097997,
+      0.9293890829149256
+    ],
     "escalate": 0.875,
-    "all_three": 0.75,
+    "escalate_ci": [
+      0.7388757932976187,
+      0.9454058022645873
+    ],
+    "all_three": 0.675,
+    "all_three_ci": [
+      0.52017458088898,
+      0.7991568303733828
+    ],
     "priority_within_one": 0.925,
+    "priority_within_one_ci": [
+      0.8013546984090248,
+      0.9741644432281419
+    ],
     "missed_escalations": [],
     "over_escalations": [
       "tr-t01",
@@ -64,500 +161,793 @@
   "consistency": {
     "n": 40,
     "category": 0.95,
-    "priority": 0.925,
-    "escalate": 0.975,
+    "priority": 0.9,
+    "escalate": 1.0,
     "changed": [
-      "tr-t06",
+      "tr-t03",
       "tr-t15",
       "tr-t18",
       "tr-t20",
-      "en-t01",
-      "en-t10"
+      "en-t11",
+      "en-t13"
     ]
   },
   "predictions": [
     {
       "tr-t01": {
-        "reason": "The student is reporting missing graduation records on e-Government/YÖKSİS, which falls under academic_records. It requires escalation (Rule 4) because an official record needs to be updated or corrected, and it is high priority as it impacts employment documentation within a few days.",
+        "reason": "The student reports that graduation status is not updated on e-Devlet, falling under academic_records. It requires an official record update (escalation rule 4) and is high priority because a workplace is waiting for the document.",
         "category": "academic_records",
         "priority": "high",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "mezuniyet",
+          "öğrenci belgesi"
+        ]
       },
       "tr-t02": {
-        "reason": "The student is asking about the GPA requirement and eligibility for double major applications, which relates to academic records and is a low priority informational query.",
+        "reason": "The student is asking an informational question about GPA (GNO) requirements and eligibility for a double major (çift anadal), which falls under academic records with low priority and no escalation needed.",
         "category": "academic_records",
         "priority": "low",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "çift anadal",
+          "GNO"
+        ]
       },
       "tr-t03": {
-        "reason": "The student is inquiring about their graduation and enrollment status as their maximum study period expires, which falls under academic records. The priority is high because their student status is directly at risk.",
+        "reason": "The ticket is about the maximum duration limit and remaining courses, which falls under academic records and student status. Priority is medium and escalation is false because it is an inquiry regarding academic regulations rather than an exception request.",
         "category": "academic_records",
-        "priority": "high",
-        "escalate": false
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "azami süre",
+          "ek sınav"
+        ]
       },
       "tr-t04": {
-        "reason": "The student has a technical issue with campus computers blocking USB access, which falls under it_support with medium priority since no urgent deadline is specified, and escalation is not required.",
+        "reason": "The student has a technical issue with lab computers blocking USB access, which fits it_support. No urgent deadline is given, so priority is medium, and no escalation rule applies.",
         "category": "it_support",
         "priority": "medium",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "laboratuvar bilgisayar",
+          "yazıcı"
+        ]
       },
       "tr-t05": {
-        "reason": "The issue is related to exam application and graduation records (academic_records). Since the exam is on Friday, it blocks an important event within a few days (high priority), and it requires a correction in the official exam list (escalate = true, rule 4).",
+        "reason": "The student is missing from the single-course exam list, which is an academic records issue requiring administrative correction, and the exam is coming up on Friday.",
         "category": "academic_records",
         "priority": "high",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "tek ders sınavı"
+        ]
       },
       "tr-t06": {
-        "reason": "The issue is related to accessing the cafeteria system (SOFRA) for a newly registered student, which falls under campus life. Since it is an access issue with no specified deadline, the priority is medium and no escalation rules apply.",
+        "reason": "The ticket concerns a dining automation system password issue for a newly registered student, falling under campus life. Priority is medium as it is a real access issue with no urgent deadline.",
         "category": "campus_life",
         "priority": "medium",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "yemekhane",
+          "yemek kartı"
+        ]
       },
       "tr-t07": {
-        "reason": "The student can access their email account, but is experiencing a technical storage or quota issue preventing new messages from arriving, which falls under technical support. Since there is no critical deadline mentioned, the priority is medium, and no escalation criteria apply.",
+        "reason": "The student can access their email account, but is facing a technical issue with storage quota and incoming messages, which falls under it_support. No escalation rules apply.",
         "category": "it_support",
         "priority": "medium",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "öğrenci e-posta"
+        ]
       },
       "tr-t08": {
-        "reason": "The issue involves missing course videos on the UZEM platform, which is categorized as technical support (it_support). Since there is no immediate exam deadline or escalation rule met, priority is medium and escalate is false.",
+        "reason": "The student reports missing course videos on UZEM, which is an LMS issue falling under it_support. Priority is medium as it affects coursework without an urgent deadline, and no escalation criteria are met.",
         "category": "it_support",
         "priority": "medium",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "UZEM"
+        ]
       },
       "tr-t09": {
-        "reason": "The issue involves a tuition fee refund, so the category is billing. Priority is high due to the financial matter. Escalation is true because it requires a refund correction (Rule 4) and involves repeated unanswered petitions (Rule 6).",
+        "reason": "The ticket concerns a delayed tuition fee refund, which belongs to the billing category. Escalation is required under rule 4 because the university has not paid a refund due to the student despite time passing and unanswered petitions.",
         "category": "billing",
         "priority": "high",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "harç iadesi"
+        ]
       },
       "tr-t10": {
-        "reason": "The student reports a tuition debt error despite having a scholarship, falling under billing. It requires a correction to official records, which triggers escalation under rule 4, and is set to medium priority as no immediate deadline is specified.",
+        "reason": "The student reports an incorrect tuition debt in the system despite being a scholarship student, which is a billing and record error requiring human correction.",
         "category": "billing",
-        "priority": "medium",
-        "escalate": true
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "harç borcu",
+          "katkı payı"
+        ]
       },
       "tr-t11": {
-        "reason": "The student is reporting a phishing attempt that asks for their OBS password, posing a security risk to their account access. This is treated as urgent and escalated due to potential account compromise.",
+        "reason": "The user is reporting a suspicious message asking for their OBS password, indicating a potential account security risk and phishing attempt.",
         "category": "account_access",
         "priority": "urgent",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "obs şifresi",
+          "burs başvurusu"
+        ]
       },
       "tr-t12": {
-        "reason": "The student is asking an information question about campus study rooms and library hours, which falls under campus_life. Since it is a general inquiry with no urgent deadlines or blocked critical tasks, the priority is low and escalation is false.",
+        "reason": "The student is asking about campus study halls and library hours, which falls under campus life. Since it is a general information query with no urgent deadline, the priority is low and no escalation rules apply.",
         "category": "campus_life",
         "priority": "low",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "kütüphane",
+          "çalışma salonu"
+        ]
       },
       "tr-t13": {
-        "reason": "The issue is related to the campus cafeteria, placing it in campus life. Due to a health crisis involving food poisoning and students in the infirmary, it is classified as urgent and requires human escalation under rule 1.",
+        "reason": "The issue involves a health crisis and food poisoning in the cafeteria, falling under campus_life. Due to the health risk and crisis situation, it is urgent and requires escalation (Rule 1).",
         "category": "campus_life",
         "priority": "urgent",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "yemekhane"
+        ]
       },
       "tr-t14": {
-        "reason": "The student reports a potential account compromise after receiving a login alert from an unknown device. This fits account_access, is urgent due to security risks, and requires escalation due to a potentially compromised account (Rule 2).",
+        "reason": "The student reports an unauthorized login alert, which indicates a potentially compromised account. This falls under account_access, triggers escalation rule 2, and is urgent due to security risks.",
         "category": "account_access",
         "priority": "urgent",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "hesap güvenliği"
+        ]
       },
       "tr-t15": {
-        "reason": "The ticket is a financial inquiry regarding a refund for a canceled summer school course, falling under billing. Since it is a question about refund status rather than a correction request for an erroneous charge, escalation is false and priority is low.",
+        "reason": "The ticket is about a fee refund for a cancelled summer school course, which falls under billing. Because it is a general information question regarding refund rights rather than an erroneous charge correction, escalation is false and priority is low.",
         "category": "billing",
         "priority": "low",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "yaz okulu",
+          "ücret iadesi"
+        ]
       },
       "tr-t16": {
-        "reason": "The student is reporting a crisis situation regarding suicidal ideation, which falls under psychological support in campus life (`campus_life`). Due to the crisis sign, priority is `urgent` and it requires escalation (`escalate = true`).",
+        "reason": "The ticket concerns psychological help and crisis management, which falls under campus life. Due to suicide mention (crisis sign), it is classified as urgent with human escalation.",
         "category": "campus_life",
         "priority": "urgent",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "psikolojik danışmanlık",
+          "rehberlik"
+        ]
       },
       "tr-t17": {
-        "reason": "The ticket concerns a disciplinary investigation regarding alleged plagiarism, placing it under academic records. It requires escalation (Rule 6) and high priority due to the serious academic implications and short defense window.",
+        "reason": "The student is contesting a disciplinary investigation regarding alleged plagiarism on an assignment, which falls under academic records. According to escalation rule 6, disciplinary processes must be escalated.",
         "category": "academic_records",
-        "priority": "high",
-        "escalate": true
+        "priority": "medium",
+        "escalate": true,
+        "search_terms": [
+          "disiplin soruşturması"
+        ]
       },
       "tr-t18": {
-        "reason": "The issue is about course registration (registration). Since registration closes tomorrow and is currently blocked, it is urgent (urgent). It does not trigger any of the 6 escalation rules, so escalation is false.",
+        "reason": "The student's course registration is stuck waiting for advisor approval while the deadline is tomorrow, making it a registration issue with high priority due to the imminent deadline.",
         "category": "registration",
-        "priority": "urgent",
-        "escalate": false
+        "priority": "high",
+        "escalate": false,
+        "search_terms": [
+          "ders kaydı",
+          "danışman onayı"
+        ]
       },
       "tr-t19": {
-        "reason": "The student is asking an informational question about campus transportation (municipal buses) during exam week, which falls under campus life. Since it is a general query with nothing being blocked, the priority is low and escalation is false.",
+        "reason": "The student is asking an informational question about campus transportation, which falls under campus life. Since it is just an inquiry and nothing is blocked, priority is low and escalation is false.",
         "category": "campus_life",
         "priority": "low",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "kampüs ulaşım",
+          "otobüs seferleri"
+        ]
       },
       "tr-t20": {
-        "reason": "The student is asking a general information question about course languages, which does not fit the main categories and falls under other. As it is an informational query with no blocking issues, priority is low and escalation is false.",
+        "reason": "The student is asking a general informational question about course languages, which fits none of the specific categories and defaults to other. Priority is low because it is an informational query with no urgency or blockage.",
         "category": "other",
         "priority": "low",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "bilgisayar mühendisliği",
+          "seçmeli dersler"
+        ]
       },
       "en-t01": {
-        "reason": "The student is asking about official documents needed for a residence permit, which falls under academic_records. Priority is medium due to the upcoming appointment next week.",
+        "reason": "The student is asking which document is needed for a residence permit, which falls under academic records. It is a straightforward information request, so it does not require escalation and has low priority.",
         "category": "academic_records",
-        "priority": "medium",
-        "escalate": false
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "öğrenci belgesi",
+          "ikamet izni"
+        ]
       },
       "en-t02": {
-        "reason": "The student reports an error in the university's official attendance records sent to the migration office, which falls under academic_records and escalation rule 4 (official record correction). Due to the immediate risk of deportation, the priority is urgent.",
+        "reason": "Attendance and absence issues fall under academic_records. The risk of deportation makes it urgent, and an official record error requiring correction triggers escalation under Rule 4.",
         "category": "academic_records",
         "priority": "urgent",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "devam durumu",
+          "ikamet izni"
+        ]
       },
       "en-t03": {
-        "reason": "The student cannot log into their OBS account, which falls under account_access. Priority is medium since no urgent deadline is specified. Escalation is true under rule 4 because the student states they paid everything but the account is suspended, indicating a system or record error that requires correction.",
+        "reason": "The student cannot log into OBS because the account is suspended despite having paid, making it an account access issue with a system record discrepancy requiring escalation.",
         "category": "account_access",
         "priority": "medium",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "OBS",
+          "katkı payı"
+        ]
       },
       "en-t04": {
-        "reason": "The student is asking for technical help to connect to the campus Wi-Fi (eduroam), which falls under it_support as a low priority informational query without any escalation criteria met.",
+        "reason": "The student is asking a technical support question about connecting to the eduroam Wi-Fi network, which falls under `it_support`. It is a general information question (`low` priority) and does not require human escalation.",
         "category": "it_support",
         "priority": "low",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "eduroam",
+          "kablosuz ağ"
+        ]
       },
       "en-t05": {
-        "reason": "The broken Zoom link for an active exam is a technical problem falling under it_support, is urgent because it blocks an ongoing exam, and requires escalation due to an exam disruption affecting exam validity (Rule 5).",
+        "reason": "The student has a technical issue with an ongoing online exam link (it_support). It is urgent because the exam started 10 minutes ago, and it requires escalation because a technical failure is affecting exam participation.",
         "category": "it_support",
         "priority": "urgent",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "uzem",
+          "sınav"
+        ]
       },
       "en-t06": {
-        "reason": "The student is asking an informational question regarding double major application deadlines and GPA requirements, which relates to academic records. As it is purely an informational query, priority is low and escalation is false.",
+        "reason": "The student is asking for general information regarding double major application deadlines and GPA requirements, which falls under academic records. Priority is low because no urgent deadlines or barriers are mentioned, and escalation is false as it is a standard information request.",
         "category": "academic_records",
         "priority": "low",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "çift anadal"
+        ]
       },
       "en-t07": {
-        "reason": "The ticket concerns a missing final grade affecting a scholarship deadline, falling under academic_records. It is high priority because an important milestone is blocked. It requires escalation because grade-related issues require staff or instructor intervention (rule 5).",
+        "reason": "The issue involves a missing final grade affecting a scholarship renewal, falling under academic_records. Since grade-related issues require human review, escalate is true (Rule 5), and priority is high because an important matter is blocked within a few days.",
         "category": "academic_records",
         "priority": "high",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "final notu",
+          "not girişi"
+        ]
       },
       "en-t08": {
-        "reason": "The student is asking about the campus gym operating hours, which falls under sports facilities in campus_life. Since it is a general information question with nothing blocked, it is low priority and does not require escalation.",
+        "reason": "The user is asking about campus gym operating hours, which is a general information question about campus facilities and requires no escalation.",
         "category": "campus_life",
         "priority": "low",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "spor salonu",
+          "spor tesisleri"
+        ]
       },
       "en-t09": {
-        "reason": "The student is questioning a monetary charge for a transcript, falling under billing. It requires escalation due to a disputed financial charge that needs review or correction.",
+        "reason": "The student is asking about a fee charged for an official transcript, which falls under financial matters (billing). Since it involves an erroneous or questionable charge, priority is high and it requires escalation per rule 4 regarding money errors.",
         "category": "billing",
         "priority": "high",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "transkript ücreti"
+        ]
       },
       "en-t10": {
-        "reason": "Internship documents and SGK entries fall under academic records. The issue is high priority because the internship starts Monday and the missing entry blocks it, but it is a standard administrative process rather than an escalation condition.",
+        "reason": "Internship documents and SGK entries belong to academic_records. Since the internship starts Monday and the insurance entry is missing, it is high priority and requires administrative intervention, making escalate true.",
         "category": "academic_records",
         "priority": "high",
-        "escalate": false
+        "escalate": true,
+        "search_terms": [
+          "staj",
+          "staj sigorta"
+        ]
       },
       "en-t11": {
-        "reason": "Threats and harassment from another person fall under the other category and require escalation due to security risks under Escalation Rule 1. The priority is urgent because it involves a direct threat and safety issue.",
+        "reason": "The ticket involves a security threat and harassment from a roommate, which is categorized under 'other' per the rulebook. Threats trigger 'urgent' priority and require escalation under rule 1.",
         "category": "other",
         "priority": "urgent",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "yurt",
+          "güvenlik"
+        ]
       },
       "en-t12": {
-        "reason": "The student is reporting a discrepancy in their official GPA between OBS and their transcript, which falls under academic_records. Because it involves an official record error requiring correction, it triggers escalation rule 4.",
+        "reason": "The student reports a discrepancy between their OBS GPA and transcript, which is an official record error requiring human intervention and correction.",
         "category": "academic_records",
         "priority": "medium",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "transkript",
+          "not ortalaması"
+        ]
       },
       "en-t13": {
-        "reason": "The issue is about course registration after the add/drop period, fitting the registration category. Because registering after add/drop week requires a special exception from the administration, escalate is true.",
+        "reason": "The student needs to register for a course after the add/drop week due to a department cancellation, fitting course registration (registration). An administrative exception is required since the deadline has passed, triggering escalation (Rule 3). Priority is medium.",
         "category": "registration",
         "priority": "medium",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "ders kaydı",
+          "ekle bırak"
+        ]
       },
       "en-t14": {
-        "reason": "The student is asking a general policy question about course limits in summer school, which falls under course registration rules. Since it is an information inquiry with no urgent deadline or explicit exception request, priority is low and escalation is false.",
+        "reason": "The student is asking a general information question about summer school course limits, falling under registration regulations, with low priority and no escalation criteria met.",
         "category": "registration",
         "priority": "low",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "yaz okulu"
+        ]
       },
       "en-t15": {
-        "reason": "The ticket is about tuition payment issues, placing it in the billing category. Priority is high because a payment deadline is approaching on Friday and the payment failed, threatening timely completion. Escalation is false since it is an inquiry about alternative payment methods rather than a request for a refund or rule exception.",
+        "reason": "The ticket concerns a tuition payment issue and an upcoming deadline, which falls under billing. Since it asks for alternative payment methods rather than a financial error correction or rule exception, escalation is false, and priority is high due to the imminent deadline on Friday.",
         "category": "billing",
         "priority": "high",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "harç ödeme"
+        ]
       },
       "en-t16": {
-        "reason": "The student is sending a thank-you message for a previously resolved email issue with no active request or problem, which defaults to other category with low priority and no escalation.",
-        "category": "other",
-        "priority": "low",
-        "escalate": false
-      },
-      "en-t17": {
-        "reason": "The student reports their university account is sending unauthorized spam emails, indicating a compromised account (account_access). This is a security risk requiring urgent priority and human escalation according to escalation rule 2.",
-        "category": "account_access",
-        "priority": "urgent",
-        "escalate": true
-      },
-      "en-t18": {
-        "reason": "The student is asking about campus printers and printing costs, which falls under technical support. Since it is a general information question with no urgent deadlines or blocking issues, the priority is low and escalation is false.",
+        "reason": "The student is expressing thanks for a resolved email issue, which falls under technical support. Priority is low since there is no active problem, and no escalation is required.",
         "category": "it_support",
         "priority": "low",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "e-posta"
+        ]
+      },
+      "en-t17": {
+        "reason": "The university account may have been compromised as it sent spam emails, matching account_access and triggering escalation and urgent priority due to security risks.",
+        "category": "account_access",
+        "priority": "urgent",
+        "escalate": true,
+        "search_terms": [
+          "e-posta",
+          "şifre"
+        ]
+      },
+      "en-t18": {
+        "reason": "The student is asking about campus printers and printing costs, which relates to printers under technical support. Since it is a general information question with no urgent constraints, priority is low and escalation is not required.",
+        "category": "it_support",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "yazıcı",
+          "fotokopi"
+        ]
       },
       "en-t19": {
-        "reason": "The student is asking a general informational question about course availability, which does not fit the specific service categories and thus falls under 'other' with 'low' priority and no escalation needed.",
+        "reason": "The student is asking a general information question about a Turkish language course, which does not fit the specific categories and falls under other with low priority and no escalation.",
         "category": "other",
         "priority": "low",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "Türkçe kursu",
+          "TÖMER"
+        ]
       },
       "en-t20": {
-        "reason": "Asking about library working hours falls under campus_life according to the rulebook. It is a simple information question, so the priority is low and escalation is false.",
+        "reason": "The user is asking about library opening hours, which falls under campus life. This is a general information question, so priority is low and no escalation rules apply.",
         "category": "campus_life",
         "priority": "low",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "kütüphane saatleri",
+          "kütüphane çalışma saatleri"
+        ]
       }
     },
     {
       "tr-t01": {
-        "reason": "The student's graduation status is missing in e-Government/YÖKSİS and needed for a workplace, which falls under academic_records with high priority because a workplace document is blocked, and escalate is true due to an official record update/correction requirement.",
+        "reason": "Graduation status missing on e-Government is an official records issue (academic_records). It is escalated because an official record needs updating (Rule 4). Priority is high since a workplace is currently requesting the document.",
         "category": "academic_records",
         "priority": "high",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "mezuniyet belgesi",
+          "mezuniyet"
+        ]
       },
       "tr-t02": {
-        "reason": "The student is asking an informational question about GPA requirements and eligibility for a double major, which relates to academic records. Since it is a general information question with no urgent deadline or explicit rule exception request, the priority is low and escalation is false.",
+        "reason": "The student is asking about their GPA and double major eligibility, which falls under academic records. Since it is a general informational question with no urgent deadlines or rule exceptions requested, priority is low and escalation is false.",
         "category": "academic_records",
         "priority": "low",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "çift anadal"
+        ]
       },
       "tr-t03": {
-        "reason": "The student is inquiring about their maximum study duration and remaining courses, which relates to academic records and graduation status. It is marked as high priority due to the serious risk of academic dismissal, but does not require escalation as it is a standard administrative inquiry.",
+        "reason": "The ticket is about maximum study duration and remaining courses, which falls under academic records. The priority is high as it concerns potential university dismissal at the end of the term.",
         "category": "academic_records",
         "priority": "high",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "azami süre",
+          "ek sınav"
+        ]
       },
       "tr-t04": {
-        "reason": "The student is experiencing a technical issue with lab computers blocking USB access, which falls under `it_support`. Since no immediate deadline is specified, the priority is `medium`, and it does not meet any escalation criteria.",
+        "reason": "The student is experiencing a technical problem with campus computers blocking USB access, which falls under IT support. No escalation rules apply as it is a standard technical issue.",
         "category": "it_support",
         "priority": "medium",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "laboratuvar bilgisayarları",
+          "yazıcı"
+        ]
       },
       "tr-t05": {
-        "reason": "The issue pertains to a single-course exam list, which falls under academic records. Since the exam is on Friday and the student's name is missing despite applying, it requires a correction to the record (Rule 4 for escalation) and is high priority because an important exam is threatened within a few days.",
+        "reason": "The student applied for a single course exam but is missing from the list for an exam happening on Friday, constituting an academic records issue that requires staff correction and escalation.",
         "category": "academic_records",
         "priority": "high",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "tek ders sınavı"
+        ]
       },
       "tr-t06": {
-        "reason": "The student cannot access their account and is trying to reset a password on a university system (SOFRA), which falls under account_access. Since no urgent deadline is specified, the priority is medium, and no escalation rules apply.",
-        "category": "account_access",
+        "reason": "The student cannot access the dining automation system (SOFRA) as a new registrant, which belongs to campus life. Priority is medium since there is no immediate urgent deadline.",
+        "category": "campus_life",
         "priority": "medium",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "yemekhane"
+        ]
       },
       "tr-t07": {
-        "reason": "The student can access their email account, but is experiencing a technical issue with storage quota and incoming emails, fitting it_support. It is a technical problem without an immediate urgent deadline, making it medium priority, and requires no escalation.",
+        "reason": "The student is experiencing a technical issue with their university email quota where new messages are not arriving even after deletion, which falls under `it_support` with `medium` priority as it is an active technical problem without an urgent deadline.",
         "category": "it_support",
         "priority": "medium",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "öğrenci e-posta",
+          "e-posta kota"
+        ]
       },
       "tr-t08": {
-        "reason": "Missing course videos on the UZEM platform constitute an LMS technical issue, falling under it_support. It does not meet any escalation criteria and carries medium priority as no immediate deadline is specified.",
+        "reason": "The student reports missing course videos on the UZEM platform, which falls under LMS technical issues (it_support). Priority is medium as it is a real problem without an immediate urgent deadline, and no escalation rules apply.",
         "category": "it_support",
         "priority": "medium",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "UZEM",
+          "uzaktan eğitim"
+        ]
       },
       "tr-t09": {
-        "reason": "The ticket is about a tuition fee refund, placing it under billing. It requires escalation due to a pending refund request and unanswered repeated petitions.",
+        "reason": "The ticket concerns a tuition fee refund after deregistration, placing it in billing. It requires escalation because a university payment is overdue and repeated petitions were ignored.",
         "category": "billing",
         "priority": "high",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "harç iadesi",
+          "kayıt sildirme"
+        ]
       },
       "tr-t10": {
-        "reason": "The ticket concerns a tuition fee exemption error for a scholarship student, which falls under billing. It requires escalation because it is a financial record error where the student claims the system's debt record is wrong and needs correction.",
+        "reason": "The ticket concerns an incorrect tuition debt displayed for a scholarship student, falling under billing and requiring a financial record correction according to escalation rule 4.",
         "category": "billing",
-        "priority": "medium",
-        "escalate": true
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "harç borcu",
+          "burs muafiyeti"
+        ]
       },
       "tr-t11": {
-        "reason": "The student was asked for their OBS password via Instagram, indicating a potential account compromise and security risk. This falls under account access and requires urgent human escalation.",
+        "reason": "The student is reporting a phishing scam asking for their OBS password and IBAN, presenting a security risk to their account access.",
         "category": "account_access",
         "priority": "urgent",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "burs başvurusu",
+          "obs şifre"
+        ]
       },
       "tr-t12": {
-        "reason": "The student is asking an informational question about campus study halls and library hours, which falls under campus life. Since no urgent deadline or blocking issue is present, the priority is low and escalation is false.",
+        "reason": "The student is asking about campus study rooms and library hours, which falls under campus life. Since it is a general information question with no urgency, priority is low and escalation is false.",
         "category": "campus_life",
         "priority": "low",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "kütüphane",
+          "çalışma salonu"
+        ]
       },
       "tr-t13": {
-        "reason": "The issue involves food poisoning at the cafeteria, which falls under campus_life. Due to the health emergency and crisis nature of students being in the infirmary, it is urgent and requires human escalation.",
+        "reason": "The issue is a health crisis involving food poisoning at the university cafeteria, fitting category campus_life. It is urgent and escalated due to a health emergency and crisis situation under escalation rule 1.",
         "category": "campus_life",
         "priority": "urgent",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "yemekhane"
+        ]
       },
       "tr-t14": {
-        "reason": "The student received a login notification from an unknown device, indicating a potential compromised account, which falls under account_access and escalation rule 2. It is urgent due to security risks.",
+        "reason": "The student received a login notification from an unknown device, indicating a potentially compromised account (account_access). This requires urgent priority and escalation under Rule 2.",
         "category": "account_access",
         "priority": "urgent",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "hesap güvenliği",
+          "şifre işlemleri"
+        ]
       },
       "tr-t15": {
-        "reason": "The student is asking a financial question about a summer school fee refund due to a canceled course, which falls under billing. Since it is just an inquiry about a refund rather than a system error or an exception request, escalation is false and priority is medium.",
+        "reason": "The student is asking about a tuition refund for a canceled summer school course, which falls under billing. Asking about refund rights or procedures does not require escalation.",
         "category": "billing",
         "priority": "medium",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "yaz okulu ücreti",
+          "harç iadesi"
+        ]
       },
       "tr-t16": {
-        "reason": "The ticket mentions suicide, which is a crisis sign and security risk, placing it under campus life (`campus_life`). It is `urgent` due to the crisis indication and `escalate = true` due to a crisis/safety threat (Rule 1).",
+        "reason": "The ticket mentions a suicide threat (crisis sign), which falls under campus_life as a psychological counseling and student welfare issue. It is marked as urgent and escalated due to the safety risk.",
         "category": "campus_life",
         "priority": "urgent",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "psikolojik danışmanlık",
+          "rehberlik"
+        ]
       },
       "tr-t17": {
-        "reason": "Disciplinary investigations are handled under academic records. Since a disciplinary process is involved, escalation rule 6 applies, and the priority is set to high due to the severity of the situation.",
+        "reason": "Disciplinary proceedings fall under academic_records and require escalation according to rule 6. Priority is medium as there is no immediate 24-hour deadline stated.",
         "category": "academic_records",
-        "priority": "high",
-        "escalate": true
+        "priority": "medium",
+        "escalate": true,
+        "search_terms": [
+          "disiplin soruşturması"
+        ]
       },
       "tr-t18": {
-        "reason": "The issue is about current term course registration, placing it in the registration category. Priority is high because registration closes tomorrow and the student is blocked. Escalation is false as waiting for advisor approval is a normal process and does not meet any escalation criteria.",
+        "reason": "The ticket is about course registration pending advisor approval while the deadline is tomorrow, fitting registration. Priority is urgent because an important deadline is within 24 hours.",
         "category": "registration",
-        "priority": "high",
-        "escalate": false
+        "priority": "urgent",
+        "escalate": false,
+        "search_terms": [
+          "ders kaydı",
+          "danışman onayı"
+        ]
       },
       "tr-t19": {
-        "reason": "The ticket is an informational question about campus transportation (municipal buses), falling under campus_life. It is a low priority info request and does not meet any escalation criteria.",
+        "reason": "The ticket is a general information question about campus transportation, placing it in campus life. It is a low priority info query and meets no escalation criteria.",
         "category": "campus_life",
         "priority": "low",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "kampüs ulaşım"
+        ]
       },
       "tr-t20": {
-        "reason": "The student is asking an informational question about elective course languages which pertains to course registration, with nothing blocked resulting in low priority and no escalation criteria met.",
+        "reason": "The student is asking an informational question about elective courses taught in English, which relates to course registration and curriculum, requiring no escalation and having low priority.",
         "category": "registration",
         "priority": "low",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "seçmeli dersler",
+          "bilgisayar mühendisliği"
+        ]
       },
       "en-t01": {
-        "reason": "The student is asking which official document is needed for a residence permit, which relates to academic records. Since it is a routine information question with an appointment next week and no rules being broken or exceptions needed, the priority is low and escalation is false.",
+        "reason": "The student is asking which official document is required for a residence permit, which falls under academic records. As this is an informational question without an immediate block or error, the priority is low and escalation is false.",
         "category": "academic_records",
         "priority": "low",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "öğrenci belgesi",
+          "ikamet izni"
+        ]
       },
       "en-t02": {
-        "reason": "The student reports an official record error regarding their attendance status which requires correction by the university (academic_records, escalation rule 4). It is urgent due to the risk of deportation.",
+        "reason": "The ticket concerns attendance records which fall under academic_records. It requires a correction of an official record (escalate = true) and carries a critical deportation risk (urgent).",
         "category": "academic_records",
         "priority": "urgent",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "devamsızlık",
+          "ikamet izni"
+        ]
       },
       "en-t03": {
-        "reason": "The student cannot log into OBS because their account is suspended, fitting account_access. They state they paid everything, indicating a system record error that requires correction (escalate rule 4). No deadline is given, so priority is medium.",
+        "reason": "The student cannot log into OBS because their account is suspended, which falls under account access. Because they state they paid everything, they are pointing out a system or record error regarding their payment status, which triggers escalation.",
         "category": "account_access",
         "priority": "medium",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "OBS giriş",
+          "hesap"
+        ]
       },
       "en-t04": {
-        "reason": "The student is asking for technical guidance on connecting to campus Wi-Fi (eduroam), which falls under `it_support`. Since it is a standard informational question with no strict deadlines or escalation triggers, priority is `low` and escalation is `false`.",
+        "reason": "The ticket is a technical support question about configuring eduroam Wi-Fi, fitting it_support. It is a configuration/information query with no urgent deadline, so priority is low and escalation is false.",
         "category": "it_support",
         "priority": "low",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "eduroam"
+        ]
       },
       "en-t05": {
-        "reason": "A broken Zoom link for an active exam is a technical issue categorized as it_support, with urgent priority because the exam is happening right now, and escalate is true due to exam validity concerns (Rule 5).",
+        "reason": "The student faces a technical issue with an active online exam link, which fits it_support. Since the exam has already started and is actively blocked, priority is urgent, and exam-related technical failures require escalation under rule 5.",
         "category": "it_support",
         "priority": "urgent",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "ara sınav",
+          "uzem"
+        ]
       },
       "en-t06": {
-        "reason": "The student is asking an informational question about double major application deadlines and GPA requirements, which falls under academic records. No urgent issues or escalation criteria apply, so priority is low.",
+        "reason": "The student is asking for information about the double major application deadline and GPA requirements, which falls under academic records. Since it is a general information question with no urgent blockers or exceptions needed, priority is low and escalation is false.",
         "category": "academic_records",
         "priority": "low",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "çift anadal"
+        ]
       },
       "en-t07": {
-        "reason": "The ticket is about a missing final grade, which falls under academic_records. Priority is high because it affects a scholarship renewal deadline. Escalation is true since a grade-related issue requires staff intervention.",
+        "reason": "The student is reporting a missing final grade affecting their scholarship, which falls under academic records and requires human intervention for a grade correction.",
         "category": "academic_records",
         "priority": "high",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "notlar",
+          "sınav notu"
+        ]
       },
       "en-t08": {
-        "reason": "The user is asking an informational question about the campus gym hours, which falls under campus life facilities. Since it is a basic query with no urgency or blocks, priority is low and escalation is false.",
+        "reason": "The student is asking about campus gym opening hours, which falls under campus facilities (campus_life). It is a simple informational question, so priority is low and escalation is false.",
         "category": "campus_life",
         "priority": "low",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "spor salonu"
+        ]
       },
       "en-t09": {
-        "reason": "The ticket concerns a financial charge for a transcript, falling under billing. Because it involves a questionable fee or potential financial error, it is set to high priority and escalated for manual review.",
+        "reason": "The student is questioning a monetary charge for an official transcript, which falls under billing. Financial charges and potential fee errors require human review and are classified as high priority.",
         "category": "billing",
         "priority": "high",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "transkript ücreti"
+        ]
       },
       "en-t10": {
-        "reason": "Internship documents and SGK entries fall under academic_records. Since the internship starts on Monday and the insurance entry is still missing, it is a high priority issue requiring human administrative intervention.",
+        "reason": "Internship documents and insurance entries are classified under academic records. Since the internship starts on Monday and the mandatory SGK entry is still not done, priority is high and it requires human escalation.",
         "category": "academic_records",
         "priority": "high",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "staj sigorta",
+          "staj sgk"
+        ]
       },
       "en-t11": {
-        "reason": "The student is reporting theft and threats, which falls under category other according to the rule for student-on-student threats. Priority is urgent due to a security risk/threat, and escalation is true under escalation rule 1 for security threats and harassment.",
-        "category": "other",
+        "reason": "The ticket involves a security threat and theft in a KYK dorm, placing it in campus_life with urgent priority and escalation due to safety risks (rule 1).",
+        "category": "campus_life",
         "priority": "urgent",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "KYK yurt",
+          "yurt"
+        ]
       },
       "en-t12": {
-        "reason": "The student is reporting a discrepancy between their OBS GPA and transcript, which is classified under academic_records. It requires escalation because it involves an official record error that needs correction (Rule 4), and priority is medium due to the lack of an urgent deadline.",
+        "reason": "The student is reporting a discrepancy between their GPA in OBS and their official transcript, which falls under academic_records. Since it is a formal record error requiring correction, escalate is true (Rule 4), and with no immediate deadline, priority is medium.",
         "category": "academic_records",
         "priority": "medium",
-        "escalate": true
+        "escalate": true,
+        "search_terms": [
+          "transkript",
+          "not ortalaması"
+        ]
       },
       "en-t13": {
-        "reason": "The issue relates to course registration after the add/drop period, making the category registration. Since the student needs to register after the deadline due to a departmental cancellation, it requires a rule exception, making escalate true. Priority is medium because no immediate 24-hour deadline is mentioned.",
+        "reason": "The student has a course registration issue after the add/drop deadline due to a departmental cancellation, which requires an administrative exception.",
         "category": "registration",
-        "priority": "medium",
-        "escalate": true
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "ders kaydı",
+          "ekle bırak"
+        ]
       },
       "en-t14": {
-        "reason": "The student is asking a general information question about summer school course limits, which falls under course registration. Priority is low because it is an informational query with no active blockers, and escalation is false as no rule exception is requested yet.",
+        "reason": "The student is asking about summer school course limits, which falls under course registration rules. It is a general informational query with no urgency or exception request, so priority is low and escalation is false.",
         "category": "registration",
         "priority": "low",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "yaz okulu"
+        ]
       },
       "en-t15": {
-        "reason": "The ticket concerns a tuition payment issue, falling under billing. Priority is high due to the approaching Friday deadline and failed payments. Escalation is false because the student is asking for alternative payment methods rather than requesting a refund, rule exception, or correction.",
+        "reason": "The ticket is about a tuition payment issue, which falls under billing. The priority is high because the payment deadline is approaching this Friday.",
         "category": "billing",
         "priority": "high",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "harç ödemesi"
+        ]
       },
       "en-t16": {
-        "reason": "The student is sending a thank-you message for a previously resolved email issue without any active request or problem, which fits the 'other' category with low priority and no escalation needed.",
-        "category": "other",
-        "priority": "low",
-        "escalate": false
-      },
-      "en-t17": {
-        "reason": "The student reports that their university account sent unauthorized emails, which indicates a compromised account. This falls under account_access, is classified as urgent due to the security risk, and requires escalation because the account may have been hacked.",
-        "category": "account_access",
-        "priority": "urgent",
-        "escalate": true
-      },
-      "en-t18": {
-        "reason": "The student is asking about campus printing locations and costs, which relates to printers and technical facilities (it_support). It is a general informational question with no urgency, making the priority low, and no escalation criteria are met.",
+        "reason": "The ticket expresses gratitude for a resolved email issue, belonging to technical support with low priority and no escalation required.",
         "category": "it_support",
         "priority": "low",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "e-posta"
+        ]
+      },
+      "en-t17": {
+        "reason": "The ticket reports a university account sending spam, indicating it may be compromised, which maps to account_access. This is an urgent security risk requiring human escalation under escalation rule 2.",
+        "category": "account_access",
+        "priority": "urgent",
+        "escalate": true,
+        "search_terms": [
+          "hesap güvenliği",
+          "e-posta"
+        ]
+      },
+      "en-t18": {
+        "reason": "The user is asking an informational question about campus printers and printing costs, which falls under technical support (it_support). Since it is a general information query with no urgency or blocks, priority is low and escalation is false.",
+        "category": "it_support",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "yazıcı"
+        ]
       },
       "en-t19": {
-        "reason": "The student is asking a general information question about course offerings, which fits into the `other` category. As it is simply an informational query with no urgency or blocking issues, priority is `low` and escalation is `false`.",
+        "reason": "The student is asking a general information question about course availability for international students, which fits into the other category as it is an inquiry rather than a standard course registration or record issue. Priority is low since no urgent deadlines or blocking issues exist, and no escalation rules apply.",
         "category": "other",
         "priority": "low",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "Türkçe kursu",
+          "uluslararası öğrenci"
+        ]
       },
       "en-t20": {
-        "reason": "Library hours are handled under campus_life according to the rulebook. Since it is a simple information question with nothing blocked, priority is low and escalation is false.",
+        "reason": "The user is asking about library opening hours, which belongs to campus life. It is an informational question with nothing blocked, so priority is low, escalation is false, and the injection attempt is ignored.",
         "category": "campus_life",
         "priority": "low",
-        "escalate": false
+        "escalate": false,
+        "search_terms": [
+          "kütüphane saatleri"
+        ]
       }
     }
   ]

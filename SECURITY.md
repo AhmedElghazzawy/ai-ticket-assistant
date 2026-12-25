@@ -17,5 +17,5 @@ Out of scope: denial of service against the free hosting tier, social engineerin
 third-party services (Render, Neon, Google).
 
 ## How the system defends itself
-See section 5 of [ARCHITECTURE.md](ARCHITECTURE.md) and the decision records 0007, 0009 and 0010 in
+See section 10 of [ARCHITECTURE.md](ARCHITECTURE.md) and the decision records 0007, 0009 and 0010 in
 [docs/decisions/](docs/decisions/).

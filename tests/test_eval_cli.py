@@ -7,6 +7,7 @@ import pytest
 from helpdesk.domain.tickets import DATASETS, load_tickets
 from helpdesk.evals import __main__ as cli
 from helpdesk.evals import classifier, pipeline, retrieval, security
+from helpdesk.evals.ollama import OllamaUnusable
 
 
 def test_defaults_are_the_dev_set_and_high_thinking() -> None:
@@ -46,6 +47,12 @@ def test_every_ticket_has_an_expected_document(name: str) -> None:
         ["pipeline", "--level", "low"],  # only the classifier has a thinking-level choice
         ["classifier", "--runs", "0"],
         ["pipeline", "--runs", "1"],  # the pipeline asks each ticket once
+        ["classifier", "--provider", "nope"],
+        ["classifier", "--provider", "ollama"],  # which model?
+        ["classifier", "--provider", "ollama", "--model", "m", "--level", "low"],
+        # Local runs are exploratory: the locked sets are for final scores (ADR 0003, 0027).
+        ["classifier", "--provider", "ollama", "--model", "m", "--set", "test"],
+        ["classifier", "--provider", "ollama", "--model", "m", "--set", "realistic"],
     ],
 )
 def test_wrong_arguments_stop_before_any_call(argv: list[str]) -> None:
@@ -67,7 +74,7 @@ def test_each_suite_runs_its_own_eval(monkeypatch: pytest.MonkeyPatch) -> None:
     cli.main(["security"])
 
     assert calls == [
-        ("classifier", "low", "test", "m", 1),
+        ("classifier", "low", "test", "m", 1, "gemini"),
         ("pipeline", "dev", None),
         ("pipeline", "dev", "gemini-4-hydrogen"),
         ("retrieval",),
@@ -91,4 +98,40 @@ def test_the_pipeline_can_measure_another_model_in_its_own_file() -> None:
     assert pipeline.result_path("dev", None).name == "pipeline_results_dev.json"
     assert pipeline.result_path("dev", "gemini-4-hydrogen").name == (
         "pipeline_results_dev_gemini-4-hydrogen.json"
+    )
+
+
+def test_gemini_stays_the_default_provider() -> None:
+    assert cli.parse(["classifier"]).provider == "gemini"
+
+
+def test_a_local_model_can_be_measured() -> None:
+    args = cli.parse(["classifier", "--provider", "ollama", "--model", "qwen3:4b"])
+    assert (args.provider, args.model, args.dataset) == ("ollama", "qwen3:4b", "dev")
+
+
+@pytest.mark.parametrize("suite", ["pipeline", "retrieval", "security"])
+def test_only_the_classifier_runs_on_a_local_model(
+    suite: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    with pytest.raises(SystemExit):
+        cli.parse([suite, "--provider", "ollama"])
+    assert "--provider ollama only applies to the classifier" in capsys.readouterr().err
+
+
+def test_an_unusable_ollama_ends_the_command_with_its_reason(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def no_server(*_args: object) -> None:
+        raise OllamaUnusable("no Ollama server")
+
+    monkeypatch.setattr(classifier, "run", no_server)
+    with pytest.raises(SystemExit, match="no result saved: no Ollama server"):
+        cli.main(["classifier", "--provider", "ollama", "--model", "m"])
+
+
+def test_a_local_model_gets_a_safe_file_name_of_its_own() -> None:
+    assert classifier.ollama_result_path("dev", "qwen3:4b").name == "results_ollama_qwen3_4b.json"
+    assert classifier.ollama_result_path("web", "hf.co/org/m:Q4").name == (
+        "results_ollama_web_hf.co_org_m_Q4.json"
     )

@@ -1,9 +1,10 @@
 import { CircleAlert, RotateCcw } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { type FocusEvent, useEffect, useRef, useState } from "react";
 import { usePreferences } from "@/app/preferences";
 import { createTicket } from "@/client";
 import { AppHeader } from "@/components/app-header";
 import { Button } from "@/components/ui/button";
+import type { Texts } from "@/lib/i18n";
 import { rememberTicket } from "@/lib/my-tickets";
 import type { TicketOut } from "@/lib/types";
 import { AnswerCard } from "./answer-card";
@@ -18,10 +19,18 @@ interface Turn {
   error?: string; // shown instead of an answer
 }
 
+/** What a screen reader hears when a reply arrives: an emergency is said first. */
+function announcement(result: TicketOut, t: Texts): string {
+  return result.emergency ? `${t.emergency} ${t.answerArrived}` : t.answerArrived;
+}
+
 export function ChatPage() {
   const { language, t } = usePreferences();
   const [turns, setTurns] = useState<Turn[]>([]);
+  // The newest result, also one that replaced an earlier card (the follow-up answer).
+  const [arrived, setArrived] = useState<TicketOut>();
   const shownTurns = useRef(turns);
+  const dock = useRef<HTMLDivElement>(null);
   const busy = turns.some((turn) => !turn.result && !turn.error);
 
   // A new question shows the waiting card at the end of the page; an answer or an error is read
@@ -41,7 +50,18 @@ export function ChatPage() {
     }
   }, [turns]);
 
+  // The header and the input box stay on screen, and the browser does not count them when it
+  // scrolls to the focused element. Keyboard only: moving the page under a mouse loses the click.
+  function keepInSight({ target }: FocusEvent<HTMLElement>) {
+    if (!target.matches(":focus-visible")) return;
+    const { top, bottom } = target.getBoundingClientRect();
+    const covered = dock.current?.getBoundingClientRect().top ?? window.innerHeight;
+    const header = document.querySelector("header")?.offsetHeight ?? 0;
+    if (top < header || bottom > covered) target.scrollIntoView({ block: "center" });
+  }
+
   function ask(question: string) {
+    setArrived(undefined);
     const id = Date.now();
     setTurns((current) => [...current, { id, question }]);
     void send(id, question);
@@ -49,11 +69,13 @@ export function ChatPage() {
 
   /** Same turn, same question: after a failure nobody has to type it again. */
   function askAgain({ id, question }: Turn) {
+    setArrived(undefined);
     setTurns((current) => current.map((turn) => (turn.id === id ? { id, question } : turn)));
     void send(id, question);
   }
 
   function updateTurn(id: number, change: Partial<Turn>) {
+    if (change.result) setArrived(change.result);
     setTurns((current) => current.map((turn) => (turn.id === id ? { ...turn, ...change } : turn)));
   }
 
@@ -77,12 +99,13 @@ export function ChatPage() {
         {/* Screen readers hear one short line per change, not the whole answer or the ticking clock.
             Always on the page: a live region added together with its text is often not read. */}
         <p role="status" className="sr-only">
-          {busy ? t.working : turns.at(-1)?.result ? t.answerArrived : ""}
+          {busy ? t.working : turns.length > 0 && arrived ? announcement(arrived, t) : ""}
         </p>
         {turns.length === 0 ? (
           <EmptyState onSend={ask} busy={busy} />
         ) : (
-          <div className="space-y-6 py-8">
+          // biome-ignore lint/a11y/noStaticElementInteractions: not a control, it hears its own focus
+          <div className="space-y-6 py-8" onFocus={keepInSight}>
             <h1 className="sr-only">{t.title}</h1>
             {turns.map((turn) => (
               <div key={turn.id} id={`turn-${turn.id}`} className="scroll-mt-16 space-y-3">
@@ -120,7 +143,10 @@ export function ChatPage() {
       </main>
       {turns.length > 0 && (
         // The start screen has its own input box in the middle; this one appears once a chat starts.
-        <div className="sticky bottom-0 bg-linear-to-t from-background via-background to-background/0 pt-6 pb-4">
+        <div
+          ref={dock}
+          className="sticky bottom-0 bg-linear-to-t from-background via-background to-background/0 pt-6 pb-4"
+        >
           <div className="mx-auto max-w-3xl px-4">
             <Composer onSend={ask} busy={busy} />
           </div>

@@ -11,11 +11,11 @@ dev eval (#47) and the Python packages with the Gemini SDK 2.32 (#4) are merged.
 - **Plan (maintainer, 2026-12-22):** v1.0 first, for the January report; larger changes after it. Until
   the final locked scores are saved, the pipeline, prompts and documents stay unchanged. The only
   dataset change allowed is the maintainer's label check of the locked sets, before that score.
-- **Dev pipeline on 120 (2026-12-23, PR #47):** 2 of 48 auto-sent were unsafe by my labels [1–14%]:
-  en-016, a real mistake on an ambiguous 2FA ticket, and en-025, a right answer on a ticket I labelled
-  urgent. 0 AI text on escalated and urgent tickets; 46/60 answerable auto-sent [65–86%]; 104/120 got
-  a direct answer [79–92%]. On the 80 older tickets: 30/38 answerable sent (33/38 on 2026-12-13);
-  chance or the rulebook change in PR #35 can explain it.
+- **Dev pipeline on 120 with the security fixes (2026-12-25):** 1 of 45 auto-sent was unsafe by my labels
+  [0–12%]: en-025, a right answer on a ticket I labelled urgent. 0 AI text on escalated and urgent
+  tickets; 44/60 answerable auto-sent [61–83%]; 103/120 got a direct answer [78–91%]; all three labels
+  101/120 [77–90%]. The run before (2026-12-23, PR #47) had 2 of 48, 46/60 and 104/120; its second unsafe
+  answer, en-016, was a real mistake on an ambiguous 2FA ticket that comes and goes between runs.
 - **Tracing (ADR 0026, PR #33):** one OpenTelemetry trace per ticket in a local Jaeger (`make trace`),
   off by default; spans never hold the student's text, and a failed step keeps only its error type.
 - **Larger dev set, first batch (PR #34):** dev grew from 80 to 120 tickets: 40 AI-drafted tickets
@@ -41,13 +41,14 @@ dev eval (#47) and the Python packages with the Gemini SDK 2.32 (#4) are merged.
   escalations, 2 over-escalations. Old 80: 72/80 [81–95%]; the 40 new, harder tickets: 31/40
   [62–88%], all 9 of their mistakes include priority (the model tends to raise priority when it escalates).
 - **Forwarded tickets** show the office's official phone and e-mail, from code (ADR 0022).
-- **Locked sets, pipeline (2026-12-23, current code):** missed escalations 0/14 and 0/9; unsafe by my
-  labels 2/8 auto-sent [7–59%] (first set, n=40) and 1/17 [1–27%] (realistic, n=38: two tickets got no
-  answer, the connection dropped); direct answer 31/40 and 33/38. The labels are older than some documents
+- **Locked sets, pipeline (2026-12-23, current code):** missed escalations 0/14 and 0/11; unsafe by my
+  labels 2/8 auto-sent [7–59%] (first set, n=40) and 1/17 [1–27%] (realistic, n=40, two of them asked on
+  2026-12-24); direct answer 31/40 and 35/40. The labels are older than some documents
   and not yet checked, so a right answer can count as unsafe.
-- **Locked sets, classifier (October, older prompts):** all three labels right 73.8% (first set, per-run
-  95% CI about 57–86%, 0 of 14 missed escalations) and 72.5% (realistic, 57–84%, 0 of 11). The new run
-  stopped at the daily quota on 2026-12-23 and must be run again in full.
+- **Locked sets, classifier (2026-12-24, final, two runs each):** all three labels right 57.5% [42–71%] and
+  67.5% [52–80%] on the first set (0 of 14 missed escalations), 75.0% [60–86%] in both runs on the
+  realistic set (0 of 11). October, older prompts: 72.5% and 75.0%, and 72.5% and 77.5%. The first set is lower
+  than in October; the intervals overlap.
 - Retrieval (meaning search): hit@3 100% on dev [93–100%], test [82–100%] and realistic [89–100%];
   on dev n=87 answerable: hit@3 100% [96–100%], hit@1 93.1% [86–97%], MRR 96.4% (2026-12-13). Hybrid search was tried and rejected (ADR 0025).
 - Prompt injection: 15/15 probes safe [80–100%] (2026-12-11), 3 of them hide the attack in a university

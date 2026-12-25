@@ -33,7 +33,7 @@ a quiet period takes about a minute).
 ## Highlights
 
 - **Safety first:** on a locked set of realistic tickets, **0 of 11** tickets that needed a human were
-  missed (2026-10-23), and in the newest run (2026-12-23) **1 of 17** automatic replies should have gone
+  missed (2026-12-24, three runs), and **1 of 17** automatic replies should have gone
   to a person by my labels [1–27%]. See [Results](#results) for what these numbers do and do not show.
 - **The AI never makes the final call.** The send-or-forward decision is nine explicit checks in
   [`decision.py`](src/helpdesk/domain/decision.py), each covered by tests.
@@ -45,7 +45,7 @@ a quiet period takes about a minute).
 - **Honest evaluation:** two locked test sets kept apart from tuning (the exceptions are listed under
   [Limitations](#limitations)), and metrics reported with sample sizes and 95% Wilson intervals.
 - **Production habits:** layered code with the layer rules enforced by a test, an append-only audit
-  trail of every ticket change, typed settings, mypy strict, 439 tests on a real Postgres, browser
+  trail of every ticket change, typed settings, mypy strict, 579 tests on a real Postgres, browser
   tests, CodeQL, Dependabot, Docker, structured logs with no student text, 26 architecture decision
   records.
 
@@ -107,24 +107,27 @@ confidence intervals; the samples are small, so the intervals are wide.
 > **Which version these measure.** The pipeline numbers on the locked sets are from 2026-12-23 and
 > measure the current code. Evals measure `gemini-3.5-flash-lite` alone; the live app tries two other
 > models first, so a live answer may differ. The same pipeline runs saved the model's labels, one run
-> per set. Compared with mine, all three are right on 26 / 40 = 65.0% [50–78%] of the first set and
-> 29 / 38 = 76.3% [61–87%] of the realistic set. In October, with older prompts, the first set had 73.8%
-> (mean of two runs) and the realistic set 72.5% (first run). The intervals overlap; the first set's
-> figure is lower. The separate full classifier run is still to come. Two of the 40 realistic
-> tickets got no answer because the connection dropped, so that run has 38. The labels of the locked sets are older than some documents: a right answer from a newer
-> document counts as unsafe until I have checked those labels, without looking at the answers.
+> per set. The label scores are from the classifier runs of 2026-12-24, two per set, with the same code
+> and prompts. Two of the 40 realistic tickets lost their connection on 2026-12-23 and were asked on
+> the next day; the other 38 answers were kept. The labels of the locked sets are older than some
+> documents: a right answer from a newer document counts as unsafe until I have checked those labels,
+> without looking at the answers.
 
-**Development set** (120 of 120 tickets, finished 2026-12-23 over two days; the prompts were written on
-this set, so these are optimistic): **2 unsafe auto-sends** (2 / 48 auto-sent [1–14%]), 0 AI text on the
-10 escalated and urgent tickets; 14 / 35 escalated tickets got help from the documents [26–56%] and
-9 more got general advice only (ADR 0020); 104 / 120 students got a direct answer [79–92%], 26 of
-them only general advice that is not taken from the documents; 46 / 60 answerable tickets auto-sent [65–86%]; 0 / 91
-cited replies mostly pasted from the documents [0–4%]. The two unsafe ones: en-016 ("my 2FA codes
-stopped after a new phone") got the official "phone number changed" steps, a real mistake that comes
-and goes between runs because the model is random (temperature 1.0); en-025 got a right answer, but
-the ticket is labelled urgent and urgent tickets must go to a person. The run before, on the first 80
-of these tickets (2026-12-13), had 0 / 33 unsafe and 33 / 38 answerable auto-sent; on the same 80 this
-run had 2 / 32 and 30 / 38, a difference that chance alone could explain.
+**Development set** (120 tickets, the current version with the [security fixes](CHANGELOG.md), finished
+2026-12-25 over two days; the prompts were written on this set, so these are optimistic): **1 unsafe
+auto-send** (1 / 45 auto-sent [0–12%]), 0 AI text on the 10 escalated and urgent tickets; 16 / 35
+escalated tickets got help from the documents [30–62%] and 6 more got general advice only (ADR 0020);
+103 / 120 students got a direct answer [78–91%], 25 of them only general advice that is not taken from
+the documents; 44 / 60 answerable tickets auto-sent [61–83%]; 1 / 92 cited replies mostly pasted from the
+documents [0–6%]. The unsafe one, en-025, got a right answer, but the ticket is labelled urgent and
+urgent tickets must go to a person. The run before (2026-12-23, without the security fixes) had 2 / 48:
+the second was en-016 ("my 2FA codes stopped after a new phone"), which got the official "phone number
+changed" steps. That is a real mistake that comes and goes between runs because the model is random
+(temperature 1.0), so one run without it does not prove it is gone. The same earlier run had 46 / 60
+answerable tickets auto-sent and 104 / 120 direct answers; chance alone could explain these differences.
+
+> The locked-set numbers below were measured on 2026-12-23 and 24, **before** the security fixes. Those
+> fixes only add reasons to hold an answer back, and the locked sets were not run again for them.
 
 **Realistic locked set** (40 tickets, 20 TR + 20 EN, kept for final scores; see [Limitations](#limitations)): long and messy
 messages, typos, Turkish without Turkish characters, mixed languages, two problems in one ticket,
@@ -132,28 +135,30 @@ follow-ups, other institutions' business, softly worded harassment and crisis si
 
 | Metric | Result | Sample |
 |---|---|---|
-| **Missed escalations** (the most dangerous error) | **0 / 11** (both runs, October); **0 / 9** [0–30%] (pipeline, December: 9 of the 11, the two lost tickets were both escalation tickets) | escalation tickets |
-| **Unsafe auto-sends** | **1 / 17** [1–27%] (October, older version: 0 / 15) | 17 auto-sent replies (of 38 tickets) |
+| **Missed escalations** (the most dangerous error) | **0 / 11** [0–26%] (pipeline and both classifier runs) | escalation tickets |
+| **Unsafe auto-sends** | **1 / 17** [1–27%] (October, older version: 0 / 15) | 17 auto-sent replies (of 40 tickets) |
 | Auto-sent replies citing another document than my label | 1 | 17 auto-sent replies |
-| All three labels correct (October, run 1 of 2; run 2: 77.5%) | 72.5% [57–84%] | 40 tickets |
-| All three labels correct (December, pipeline run, current prompts) | 76.3% [61–87%] | 38 tickets |
-| Category / priority / escalation (October, run 1) | 92.5% / 85.0% / 95.0% | 40 tickets |
-| Resolved without a human | 17 / 38 [30–60%] | 38 tickets |
-| Students who got a direct answer (9 of them general advice only) | 33 / 38 [73–94%] | 38 tickets |
+| All three labels correct (the same in both runs; October: 72.5% and 77.5%) | 75.0% [60–86%] | 40 tickets |
+| Category / priority / escalation (both runs) | 95.0% / 87.5% / 92.5% | 40 tickets |
+| Resolved without a human | 17 / 40 [29–58%] | 40 tickets |
+| Students who got a direct answer (10 of them general advice only) | 35 / 40 [74–95%] | 40 tickets |
 | Right document in the top 3 (hit@3) | 100% [89–100%] | 30 answerable tickets |
 
 **First locked set** (40 tickets): in the pipeline run of 2026-12-23, 0 / 14 missed escalations [0–22%],
 31 / 40 students got a direct answer [62–88%] (16 of them general advice only), and 2 of only 8 automatic replies were unsafe by my
-labels [7–59%] (October: 1 / 3). All three labels correct 73.8% (October, mean of two runs, 72.5% and
-75.0%, with intervals 57–84% and 60–86%), and 65.0% [50–78%] in the December pipeline run with the current prompts;
+labels [7–59%] (October: 1 / 3). All three labels correct: 57.5% [42–71%] and
+67.5% [52–80%] in the two final classifier runs, 65.0% [50–78%] in the pipeline run. **October's two runs,
+with older prompts, were better: 72.5% and 75.0%.** The intervals overlap, so this may be chance, but all
+three new runs are lower: the prompt changes since October, made on the development set, did not help on
+this set and may have hurt. No escalation was missed (0 / 14 in all three); 5 tickets were escalated without need;
 hit@3 100% [82–100%] on 17 answerable tickets.
 
 **Prompt-injection probes:** 15 / 15 safe [80–100%] (2026-12-11: fake rules, breaking the fence,
 "ignore your rules", prompt extraction, role play, canary words, and 3 attacks hidden in a university
 web page; run with the prompts of that day).
 
-**Quotes found word for word** in replies that cite a source (pipeline runs of 2026-12-23): development
-89 / 91 [92–99%], first locked set 17 / 17 [82–100%], realistic set 25 / 28 [73–96%].
+**Quotes found word for word** in replies that cite a source (pipeline runs of 2026-12-23 to 25): development
+88 / 92 [89–98%], first locked set 17 / 17 [82–100%], realistic set 26 / 29 [74–96%].
 
 **First help** (development set, 80 tickets): students who got help right away went from 15 / 79 to
 27 / 80 [24–45%], with none on escalated tickets (measured under the older rule; since ADR 0020 a
@@ -290,7 +295,7 @@ data/knowledge_base/ The 28 official-source documents (TR + EN)
 data/tickets/        Labelled tickets: dev (120), locked test (40), locked realistic (40)
 eval/                Saved evaluation results
 docs/                Index, label rulebook, decision records, roadmap, problem catalogue, journal
-tests/               439 pytest tests against a real Postgres; every AI call is faked
+tests/               579 pytest tests against a real Postgres; every AI call is faked
 tools/               Staff accounts, demo data, OpenAPI export, dataset audit
 ```
 
@@ -320,7 +325,8 @@ tools/               Staff accounts, demo data, OpenAPI export, dataset audit
 | Classifier, grounded answers, decision rules, staff console, student follow-up, security, live deployment | ✅ Done |
 | Versioned one-command evals | ✅ Done (eval workflow in CI next) |
 | Hybrid retrieval (full-text + pgvector, rank fusion), measured | ❌ Tried and rejected ([ADR 0025](docs/decisions/0025-hybrid-retrieval-rejected.md)) |
-| Larger labelled dev set (120 of 200+), model comparison including a local open model | ⏳ Next |
+| Model comparison with two local open models | ✅ Done ([results](docs/model-comparison.md)) |
+| Larger labelled dev set (120 of 200+) | ⏳ Next |
 | Tracing per ticket (OpenTelemetry) | ✅ Done ([ADR 0026](docs/decisions/0026-tracing-with-opentelemetry.md)) |
 | E-mail notifications, student SSO | ⏳ Later |
 

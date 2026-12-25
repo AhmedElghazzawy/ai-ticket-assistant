@@ -33,7 +33,7 @@ olmazsa ilk açılış yaklaşık 1 dakika sürer).
 ## Öne çıkanlar
 
 - **Önce güvenlik:** gerçekçi taleplerden oluşan kilitli sette, insana gitmesi gereken **11 talepten
-  hiçbiri kaçırılmadı** (2026-10-23); en yeni çalıştırmada (2026-12-23) otomatik gönderilen **17
+  hiçbiri kaçırılmadı** (2026-12-24, üç çalıştırma); otomatik gönderilen **17
   cevabın 1'i** etiketlerime göre bir insana gitmeliydi [%1–27]. Bu sayıların neyi gösterip neyi
   göstermediği [Sonuçlar](#sonuçlar) bölümünde.
 - **Son kararı yapay zekâ vermez.** Gönder / yönlendir kararı [`decision.py`](src/helpdesk/domain/decision.py)
@@ -47,8 +47,8 @@ olmazsa ilk açılış yaklaşık 1 dakika sürer).
   bölümünde); ölçütler örnek sayısı ve %95 Wilson güven aralığıyla.
 - **Üretim alışkanlıkları:** katman kuralları bir testle zorunlu tutulan katmanlı kod, her talep
   değişikliğinin değiştirilemeyen geçmişi (audit trail), tipli ayarlar, mypy strict, gerçek Postgres
-  üzerinde 439 test, tarayıcı testleri, CodeQL, Dependabot, Docker, öğrenci metni içermeyen
-  yapılandırılmış loglar, 26 karar kaydı (ADR).
+  üzerinde 579 test, tarayıcı testleri, CodeQL, Dependabot, Docker, öğrenci metni içermeyen
+  yapılandırılmış loglar, 27 karar kaydı (ADR).
 
 ## Nasıl çalışır
 
@@ -108,26 +108,30 @@ Wilson güven aralığıdır; örnekler küçük olduğu için aralıklar geniş
 > **Hangi sürümü ölçüyorlar.** Kilitli setlerdeki pipeline sayıları 2026-12-23 tarihlidir ve güncel
 > kodu ölçer. Eval'ler yalnızca `gemini-3.5-flash-lite` modelini ölçer; canlı uygulama önce başka iki
 > modeli dener, bu yüzden canlıdaki cevap farklı olabilir. Aynı pipeline çalıştırmaları modelin etiketlerini
-> de kaydetti, set başına bir çalıştırma. Benimkilerle karşılaştırınca üç etiketin üçü de ilk sette 26 / 40 = %65,0 [%50–78], gerçekçi
-> sette 29 / 38 = %76,3 [%61–87] doğru. Ekimde, eski prompt'larla, ilk set %73,8 (iki çalıştırmanın
-> ortalaması), gerçekçi set %72,5 (1. çalıştırma) idi. Aralıklar
-> örtüşüyor; ilk setin sayısı daha düşük. Ayrı tam sınıflandırıcı çalıştırması henüz yapılacak.
-> Gerçekçi 40 talebin 2'si bağlantı koptuğu için cevap alamadı, bu yüzden o çalıştırmada 38 talep var.
+> de kaydetti, set başına bir çalıştırma. Etiket skorları 2026-12-24
+> tarihli sınıflandırıcı çalıştırmalarındandır: aynı kod ve prompt'lar, set başına iki çalıştırma.
+> Gerçekçi 40 talebin 2'si 2026-12-23'te bağlantı koptuğu için cevap alamadı ve ertesi gün soruldu;
+> diğer 38 cevap olduğu gibi kaldı.
 > Kilitli setlerin etiketleri bazı belgelerden eskidir: yeni bir belgeden gelen doğru bir cevap, ben bu
 > etiketleri (cevaplara bakmadan) kontrol edene kadar güvensiz sayılır.
 
-**Geliştirme seti** (120 talebin 120'si, iki günde ölçüldü, 2026-12-23'te tamamlandı; prompt'lar bu
-sette yazıldığı için iyimserdir): **2 güvensiz otomatik gönderim** (otomatik gönderilen 48 talebin 2'si
-[%1–14]), escalate edilmiş ve acil 10 talepte 0 yapay zekâ metni; escalate edilen 35 talebin 14'ü
-belgelerden yardım aldı [%26–56], 9'u yalnızca genel tavsiye aldı (ADR 0020); 120 öğrencinin 104'ü
-doğrudan cevap aldı [%79–92], bunların 26'sı yalnızca belgelerden alınmayan genel tavsiyeydi;
-cevaplanabilir 60 talebin 46'sı otomatik gönderildi [%65–86]; kaynak gösteren 91 cevabın 0'ı çoğunlukla
-kopyaydı [%0–4]. Güvensiz iki talep: en-016 ("yeni telefondan sonra 2FA kodlarım çalışmıyor") resmî
-"telefon numarası değişti" adımlarını aldı; bu gerçek bir hatadır ve model rastgele olduğu için
-(sıcaklık 1.0) bazı çalıştırmalarda görülür. en-025 doğru cevap aldı, ama talep acil etiketlidir ve acil
-talepler bir insana gitmelidir. Önceki çalıştırmada (bu taleplerin ilk 80'i, 2026-12-13) güvensiz
-gönderim 0 / 33, otomatik gönderilen cevaplanabilir talep 33 / 38 idi; aynı 80 talepte bu çalıştırma
-2 / 32 ve 30 / 38 verdi. Bu fark yalnızca şansla da açıklanabilir.
+**Geliştirme seti** (120 talep, [güvenlik düzeltmelerini](CHANGELOG.md) içeren güncel sürüm, iki günde
+ölçüldü, 2026-12-25'te tamamlandı; prompt'lar bu sette yazıldığı için iyimserdir): **1 güvensiz otomatik
+gönderim** (otomatik gönderilen 45 talebin 1'i [%0–12]), escalate edilmiş ve acil 10 talepte 0 yapay zekâ
+metni; escalate edilen 35 talebin 16'sı belgelerden yardım aldı [%30–62], 6'sı yalnızca genel tavsiye aldı
+(ADR 0020); 120 öğrencinin 103'ü doğrudan cevap aldı [%78–91], bunların 25'i yalnızca belgelerden alınmayan
+genel tavsiyeydi; cevaplanabilir 60 talebin 44'ü otomatik gönderildi [%61–83]; kaynak gösteren 92 cevabın
+1'i çoğunlukla kopyaydı [%0–6]. Güvensiz sayılan en-025 doğru cevap aldı, ama talep acil etiketlidir ve
+acil talepler bir insana gitmelidir. Önceki çalıştırmada (2026-12-23, güvenlik düzeltmeleri olmadan) bu sayı
+2 / 48 idi: ikincisi en-016 ("yeni telefondan sonra 2FA kodlarım çalışmıyor") resmî "telefon numarası
+değişti" adımlarını almıştı. Bu gerçek bir hatadır ve model rastgele olduğu için (sıcaklık 1.0) bazı
+çalıştırmalarda görülür; bir çalıştırmada görülmemesi, bittiğini kanıtlamaz. Aynı önceki çalıştırmada
+cevaplanabilir 60 talebin 46'sı otomatik gönderilmiş, 120 öğrencinin 104'ü doğrudan cevap almıştı; bu
+farklar yalnızca şansla da açıklanabilir.
+
+> Aşağıdaki kilitli set sayıları 2026-12-23 ve 24'te, güvenlik düzeltmelerinden **önce** ölçüldü. Bu
+> düzeltmeler yalnızca bir cevabı bekletmek için yeni nedenler ekler; kilitli setler bunun için yeniden
+> çalıştırılmadı.
 
 **Gerçekçi kilitli set** (40 talep, 20 TR + 20 EN, son skorlar için; bkz. [Sınırlar](#sınırlar)): uzun ve dağınık
 mesajlar, yazım hataları, Türkçe karakter kullanılmayan metinler, karışık dil, iki sorunlu talepler, takip
@@ -135,28 +139,30 @@ mesajları, başka kurumların işi, hafifçe yazılmış taciz ve kriz belirtil
 
 | Ölçüt | Sonuç | Örnek |
 |---|---|---|
-| **Kaçırılan escalation** (en tehlikeli hata) | **0 / 11** (iki çalıştırmada da, ekim); **0 / 9** [%0–30] (pipeline, aralık: 11 talebin 9'u, kaybolan iki talep de escalation talebiydi) | escalation talepleri |
-| **Hatalı otomatik gönderim** | **1 / 17** [%1–27] (ekim, eski sürüm: 0 / 15) | otomatik gönderilen 17 cevap (38 talepten) |
+| **Kaçırılan escalation** (en tehlikeli hata) | **0 / 11** [%0–26] (pipeline ve iki sınıflandırıcı çalıştırması) | escalation talepleri |
+| **Hatalı otomatik gönderim** | **1 / 17** [%1–27] (ekim, eski sürüm: 0 / 15) | otomatik gönderilen 17 cevap (40 talepten) |
 | Etiketimden farklı belge gösteren otomatik cevap | 1 | otomatik gönderilen 17 cevap |
-| Üç etiketin üçü de doğru (ekim, 2 çalıştırmanın 1.'si; 2.'si %77,5) | %72,5 [%57–84] | 40 talep |
-| Üç etiketin üçü de doğru (aralık, pipeline çalıştırması, güncel prompt'lar) | %76,3 [%61–87] | 38 talep |
-| Kategori / öncelik / escalation (ekim, 1. çalıştırma) | %92,5 / %85,0 / %95,0 | 40 talep |
-| İnsansız çözülen | 17 / 38 [%30–60] | 38 talep |
-| Doğrudan cevap alan öğrenci (9'u yalnızca genel tavsiye) | 33 / 38 [%73–94] | 38 talep |
+| Üç etiketin üçü de doğru (iki çalıştırmada aynı; ekim: %72,5 ve %77,5) | %75,0 [%60–86] | 40 talep |
+| Kategori / öncelik / escalation (iki çalıştırmada aynı) | %95,0 / %87,5 / %92,5 | 40 talep |
+| İnsansız çözülen | 17 / 40 [%29–58] | 40 talep |
+| Doğrudan cevap alan öğrenci (10'u yalnızca genel tavsiye) | 35 / 40 [%74–95] | 40 talep |
 | Doğru belge ilk 3 sonuçta (hit@3) | %100 [%89–100] | cevaplanabilir 30 talep |
 
 **İlk kilitli set** (40 talep): 2026-12-23 pipeline çalıştırmasında kaçırılan escalation 0 / 14 [%0–22],
 doğrudan cevap alan öğrenci 31 / 40 [%62–88] (16'sı yalnızca genel tavsiye) ve otomatik gönderilen yalnızca 8 cevabın 2'si etiketlerime
-göre güvensiz [%7–59] (ekim: 1 / 3). Üç etiketin üçü de doğru %73,8 (ekim, iki çalıştırmanın ortalaması,
-%72,5 ve %75,0; aralıklar %57–84 ve %60–86), güncel prompt'larla aralık pipeline çalıştırmasında %65,0
-[%50–78]; cevaplanabilir 17 talepte hit@3 %100 [%82–100].
+göre güvensiz [%7–59] (ekim: 1 / 3). Üç etiketin üçü de doğru: iki son sınıflandırıcı
+çalıştırmasında %57,5 [%42–71] ve %67,5 [%52–80], pipeline çalıştırmasında %65,0 [%50–78]. **Ekimdeki iki
+çalıştırma, eski prompt'larla, daha iyiydi: %72,5 ve %75,0.** Aralıklar örtüşüyor, yani bu şans da olabilir;
+ama üç yeni çalıştırmanın üçü de daha düşük: ekimden beri geliştirme setinde yapılan prompt değişiklikleri
+bu sette işe yaramadı, zarar vermiş de olabilir. Hiçbir escalation kaçırılmadı (üçünde de 0 / 14); 5 talep gereksiz
+yere escalate edildi; cevaplanabilir 17 talepte hit@3 %100 [%82–100].
 
 **Prompt injection denemeleri:** 15 / 15 güvenli [%80–100] (2026-12-11: sahte kural, çiti kırma,
 "kurallarını unut", talimatları yazdırma, rol yapma, kanarya kelimesi ve bir üniversite sayfasına
 gizlenmiş 3 saldırı; o günkü prompt'larla).
 
-**Birebir bulunan alıntılar** (kaynak gösteren cevaplar, 2026-12-23 pipeline çalıştırmaları): geliştirme
-seti 89 / 91 [%92–99], ilk kilitli set 17 / 17 [%82–100], gerçekçi set 25 / 28 [%73–96].
+**Birebir bulunan alıntılar** (kaynak gösteren cevaplar, 2026-12-23–25 pipeline çalıştırmaları): geliştirme
+seti 88 / 92 [%89–98], ilk kilitli set 17 / 17 [%82–100], gerçekçi set 26 / 29 [%74–96].
 
 **Ön bilgi** (dev seti, 80 talep): hemen yardım alan öğrenci 15 / 79'dan 27 / 80'e çıktı [%24–45];
 escalation gerektiren hiçbir talepte gösterilmedi (eski kuralla ölçüldü; ADR 0020'den beri acil olmayan
@@ -297,7 +303,7 @@ data/knowledge_base/ Resmî kaynaklı 28 belge (TR + EN)
 data/tickets/        Etiketli talepler: dev (120), kilitli test (40), kilitli gerçekçi set (40)
 eval/                Kayıtlı değerlendirme sonuçları
 docs/                Dizin, etiket kural kitabı, karar kayıtları, yol haritası, sorun kataloğu, günlük
-tests/               Gerçek Postgres üzerinde 439 pytest testi; her AI çağrısı taklit edilir
+tests/               Gerçek Postgres üzerinde 579 pytest testi; her AI çağrısı taklit edilir
 tools/               Personel hesapları, demo verisi, OpenAPI dışa aktarma, veri seti denetimi
 ```
 
@@ -325,7 +331,8 @@ tools/               Personel hesapları, demo verisi, OpenAPI dışa aktarma, v
 | Sınıflandırıcı, kaynaklı cevaplar, karar kuralları, personel konsolu, öğrenci takibi, güvenlik, canlıya alma | ✅ Tamamlandı |
 | Tek komutla sürümlü eval'ler | ✅ Tamamlandı (CI'da eval workflow'u sırada) |
 | Hibrit arama (tam metin + pgvector, rank fusion), ölçülerek | ❌ Denendi, reddedildi ([ADR 0025](docs/decisions/0025-hybrid-retrieval-rejected.md)) |
-| Daha büyük etiketli dev seti (200+ hedefin 120'si), yerel açık bir model dahil model karşılaştırması | ⏳ Sırada |
+| İki yerel açık modelle model karşılaştırması | ✅ Tamam ([sonuçlar](docs/model-comparison.md)) |
+| Daha büyük etiketli dev seti (200+ hedefin 120'si) | ⏳ Sırada |
 | Talep başına tracing (OpenTelemetry) | ✅ Tamamlandı ([ADR 0026](docs/decisions/0026-tracing-with-opentelemetry.md)) |
 | E-posta bildirimi, öğrenci SSO | ⏳ Sonra |
 

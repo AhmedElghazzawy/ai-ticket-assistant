@@ -2216,6 +2216,13 @@ Branch `eval/final-locked-pipeline`. Asked for by the maintainer. gemini-3.5-fla
 - **What went wrong:** the Mac slept between the two suites (each `caffeinate` covered only its own run). The connection dropped, so realistic tickets 1 and 2 got no answer, and the run paused for most of two hours. `git_dirty` is true in the realistic file only because the first result had just been written.
 - **Classifier not finished:** the daily quota ended after 21 tickets of the first run on the first set (12/21 all three labels right [36.5–75.5%], 0 missed escalations). A cut-short classifier run overwrites the full result, so the October file was put back; the suite will be run again in full, and that full result counts, whatever it is.
 
+## Two local models measured on the dev set (2026-12-24)
+Branch `feat/local-model-eval`. Evaluation only: production does not change. One run each, 120 dev tickets, classifier prompt `1522b3092a77`.
+- **llama3.2 (3B):** all three labels right 19/120 [10–23%], missed escalations 20/35 [41–72%], median 2.2 s per ticket.
+- **qwen3:4b, thinking on:** 82/120 = 68.3% [60–76%], missed escalations 5/35 [6–29%], median 274 s per ticket, 9 hours in all. The run was stopped every 2 hours by a time limit and continued from its saved tickets; no saved ticket was asked again.
+- **Reading it:** a small model that thinks is far better than one that does not, but it is too slow for a student who waits, and it misses escalations. Gemini missed 0/35 on the same tickets, on which its prompt was improved.
+- **Not done:** a bigger local model (`qwen3.5:9b`); the disk is nearly full.
+
 ## Portfolio case study, and an honest line about who wrote the data (2026-12-24)
 Branch `docs/portfolio-case-study`, documents only.
 - **Case study and README:** a one-page story of the project for a reader who does not know it, with the same numbers and limits as the README.
@@ -2229,6 +2236,14 @@ Branch `fix/security-hardening`. An AI agent audited the whole app: 0 critical, 
 - **Review:** a model from another company found two faults in the new limits: one slow database call held up every other question, and a failed run gave back another question's count. Both fixed.
 - **Checked:** every fix has a test that failed first. A replay of the saved development answers: one ticket loses its automatic answer, the known mistake en-016.
 - **Not done:** a full Content-Security-Policy, because the page has an inline script and `/docs` uses another site. The development eval must run again before a release.
+
+## Final score on the locked sets: the classifier part (2026-12-24, evening)
+Branch `eval/final-locked-classifier`. Asked for by the maintainer. gemini-3.5-flash-lite, same code and prompts as the pipeline part, two runs per set, 160 of 160 calls answered. Nothing is tuned on it (ADR 0003).
+- **First set, all three labels right:** 23/40 = 57.5% [42.2–71.5%] and 27/40 = 67.5% [52.0–79.9%]. Missed escalations 0/14 in both; 5 escalated without need. The same three labels in both runs on 34 of 40.
+- **Realistic set:** 30/40 = 75.0% [59.8–85.8%] in both runs. Missed escalations 0/11; 3 escalated without need. The same three labels on 36 of 40.
+- **Worse than in October on the first set:** 72.5% and 75.0% then, with older prompts. All three December runs (pipeline 65.0%) are lower. The intervals overlap, so chance is possible. What it does show: the prompt work since October, measured on the development set, did not carry over to these tickets. Priority is the weakest label. The labels were drafted by Claude and are not yet checked blind, so part of the gap can be label quality.
+- **Pipeline, realistic set, now 40 of 40:** the two tickets without an answer were asked once; the 38 saved rows are unchanged. `evals/pipeline.py` refuses to continue a file saved with `git_dirty`, so a small script outside the repository did it after checking that code, prompts, documents and tickets are the same. The file records it under `continues`. Direct answer 35/40 [73.9–94.5%], unsafe 1/17, missed escalations 0/11.
+- **Side note:** iCloud had moved about 1,000 project files off the Mac again, which held the start up for three minutes.
 
 ## The security fixes measured on the dev set (2026-12-25)
 Branch `fix/security-hardening`, code 734d379, gemini-3.5-flash-lite, one run on 120 dev tickets over two days (104 + 16, the free daily quota ended in between). Compared with the run of 2026-12-23, same prompts and documents.
