@@ -1,7 +1,10 @@
 """Tests for the web API. The real pipeline is replaced by a fake one, so no Gemini calls are made."""
 
 import hashlib
-from collections.abc import Callable
+import json
+import threading
+from collections.abc import Callable, Iterator
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, NoReturn
 
@@ -15,6 +18,7 @@ from helpdesk.api.security import RateLimiter
 from helpdesk.core import tracing
 from helpdesk.domain.decision import MIN_SCORE, SimpleReason, WeakMatch
 from helpdesk.domain.records import TicketResult
+from helpdesk.services import student_tickets
 
 
 @pytest.fixture
@@ -46,6 +50,12 @@ def test_unknown_api_address_is_a_404_not_the_app(built_app: Api) -> None:
 def test_path_traversal_cannot_read_files_outside_the_app(built_app: Api) -> None:
     for path in ("/../.env", "/%2e%2e/.env", "/assets/../../.env"):
         assert "secret" not in built_app.client.get(path).text
+
+
+@pytest.mark.parametrize("path", ["/%00", "/" + "a" * 5000])
+def test_an_address_no_file_can_have_gets_the_app(built_app: Api, path: str) -> None:
+    # The file system refuses a NUL character and a very long name: an unknown page, not a crash.
+    assert built_app.client.get(path).text == "<html>APP</html>"
 
 
 def test_empty_text_is_rejected(api: Api) -> None:
@@ -333,10 +343,19 @@ def test_ticket_history_follows_the_office_rule(api: Api) -> None:
     assert it_staff.get(f"/api/staff/tickets/{number}/history").status_code == 404
 
 
-def test_empty_reply_is_rejected(api: Api) -> None:
+@pytest.mark.parametrize("reply", ["", "  \n ", "Merhaba\x00"])
+def test_a_reply_without_usable_text_is_rejected(api: Api, reply: str) -> None:
+    # Only spaces closed the ticket with an empty answer; NUL cannot be stored (2026-12-24).
     number = forwarded_ticket(api)
-    response = api.staff().post(f"/api/staff/tickets/{number}/reply", json={"reply": ""})
+    browser = api.staff()
+    response = browser.post(f"/api/staff/tickets/{number}/reply", json={"reply": reply})
     assert response.status_code == 422
+    assert browser.get(f"/api/staff/tickets/{number}").json()["status"] == "open"
+
+
+def test_a_login_email_that_cannot_be_stored_is_rejected(api: Api) -> None:
+    body = {"email": "ayse\x00@bilecik.edu.tr", "password": "x"}
+    assert api.client.post("/api/auth/login", json=body).status_code == 422
 
 
 def test_reassign_accepts_only_real_offices(api: Api) -> None:
@@ -391,6 +410,85 @@ def test_the_whole_system_has_a_daily_cap(make_api: Callable[..., Api]) -> None:
     assert codes == [200, 200, 429]  # different visitors, same daily ceiling
 
 
+class SlowPipeline:
+    """A fake pipeline that waits in the middle of its first run, so a second request can arrive."""
+
+    def __init__(self, result: TicketResult) -> None:
+        self.result = result
+        self.calls = 0
+        self.started, self.go_on = threading.Event(), threading.Event()
+
+    def __call__(self, *args: object) -> TicketResult:
+        self.calls += 1
+        if self.calls == 1:
+            self.started.set()
+            assert self.go_on.wait(10)
+        return self.result
+
+
+def test_requests_at_the_same_moment_cannot_pass_the_daily_cap(
+    make_api: Callable[..., Api],
+) -> None:
+    # Only saved tickets counted, so every request that arrived during a run passed (2026-12-24).
+    api = make_api(daily_ticket_cap=1)
+    slow = SlowPipeline(fake_result(auto_send=False))
+    api.use_pipeline(slow)
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        first = pool.submit(api.ask, client=api.visitor("203.0.113.1"))
+        assert slow.started.wait(10)
+        second = api.ask(client=api.visitor("203.0.113.2"))
+        slow.go_on.set()
+        assert first.result().status_code == 200
+    assert second.status_code == 429 and slow.calls == 1
+
+
+def test_a_slow_database_does_not_hold_up_every_other_request(
+    api: Api, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # The lock was held while a request waited for a connection, so all others queued behind it.
+    held: list[bool] = []
+
+    def spy(*args: object) -> bool:
+        held.append(api.services.running_lock.locked())
+        return False
+
+    monkeypatch.setattr(student_tickets, "daily_cap_reached", spy)
+    api.use_pipeline(lambda *args: fake_result(auto_send=False))
+    assert api.ask().status_code == 200
+    assert held == [False]
+
+
+def test_a_failed_run_gives_back_its_own_count(monkeypatch: pytest.MonkeyPatch) -> None:
+    # It took back the newest one: the count of another question, asked while this one was running.
+    clock = iter([0.0, 50.0, 70.0])
+    monkeypatch.setattr("helpdesk.api.security.time.monotonic", lambda: next(clock))
+    limiter = RateLimiter(((1, 30.0), (9, 1000.0)))
+    failed = limiter.admit("visitor")
+    assert failed is not None and limiter.allow("visitor")  # at 0 s and at 50 s
+    limiter.give_back("visitor", failed)
+    assert not limiter.allow("visitor")  # at 70 s the question of 50 s still counts
+
+
+def failing_pipeline(*args: object) -> NoReturn:
+    raise RuntimeError("the model is down")
+
+
+def test_a_failed_run_does_not_use_up_any_allowance(make_api: Callable[..., Api]) -> None:
+    # During an outage, five tries locked a student out for a minute, thirty for a day (2026-12-24).
+    api = make_api(daily_ticket_cap=1)
+    api.use_pipeline(failing_pipeline)
+    assert [api.ask().status_code for _ in range(7)] == [503] * 7
+    api.use_pipeline(lambda *args: fake_result(auto_send=False))
+    assert api.ask().status_code == 200  # the day's only place is still free
+
+
+def test_a_message_that_always_fails_is_not_a_free_way_to_use_the_model(api: Api) -> None:
+    api.services.refund_limiter = RateLimiter(((2, 86_400.0),))
+    api.use_pipeline(failing_pipeline)
+    codes = [api.ask().status_code for _ in range(8)]
+    assert codes == [503] * 7 + [429]  # two given back, then the normal five a minute
+
+
 def test_a_blocked_request_costs_nothing(api: Api) -> None:
     calls: list[int] = []
 
@@ -402,6 +500,58 @@ def test_a_blocked_request_costs_nothing(api: Api) -> None:
     for _ in range(7):
         api.ask()
     assert len(calls) == 5  # the pipeline (Gemini) never ran for the refused requests
+
+
+@pytest.mark.parametrize(
+    ("first", "second", "same"),
+    [
+        ("2001:db8:1:2::1", "2001:db8:1:2:ffff::9", True),  # one home: it owns the whole /64
+        ("2001:db8:1:2::1", "2001:db8:1:3::1", False),
+        ("::ffff:203.0.113.1", "203.0.113.1", True),  # the same IPv4 address, written as IPv6
+        ("::ffff:203.0.113.1", "::ffff:203.0.113.2", False),
+        ("203.0.113.1", "203.0.113.2", False),
+    ],
+)
+def test_an_ipv6_visitor_is_limited_as_one_network(
+    make_api: Callable[..., Api], first: str, second: str, same: bool
+) -> None:
+    api = cheap(make_api(client_ip_header="cf-connecting-ip"))
+    api.services.ticket_limiter = RateLimiter(((1, 60.0),))
+    assert api.ask(headers={"CF-Connecting-IP": first}).status_code == 200
+    again = api.ask(headers={"CF-Connecting-IP": second}).status_code
+    assert again == (429 if same else 200)
+
+
+def test_a_huge_request_body_is_refused_before_it_is_read(api: Api) -> None:
+    # A 50 MB message was read into memory and only then refused as too long.
+    calls = count_pipeline_calls(api)
+    assert api.ask("a" * 200_000).status_code == 413
+
+    def pieces() -> Iterator[bytes]:  # no Content-Length header: counted while it arrives
+        for _ in range(20):
+            yield b"a" * 10_000
+
+    refused = api.client.post("/api/tickets", content=pieces())
+    assert refused.status_code == 413 and calls == []
+    assert refused.headers["x-request-id"]  # refused requests are logged like all others
+
+
+def test_the_longest_staff_reply_fits_in_the_body_limit(api: Api) -> None:
+    number = forwarded_ticket(api)
+    longest = json.dumps({"reply": "😀" * 5000})  # 12 bytes each once escaped: the worst case
+    sent = api.staff().post(
+        f"/api/staff/tickets/{number}/reply",
+        content=longest,
+        headers={"Content-Type": "application/json"},
+    )
+    assert sent.status_code == 200
+
+
+@pytest.mark.parametrize("path", ["/", "/api/auth/options", "/api/staff/tickets"])
+def test_every_answer_forbids_framing_and_guessing_the_file_type(api: Api, path: str) -> None:
+    headers = api.client.get(path).headers  # also on refused requests (the staff queue: 401)
+    assert headers["x-content-type-options"] == "nosniff"
+    assert headers["content-security-policy"] == "frame-ancestors 'none'"
 
 
 def test_a_faked_ip_header_is_ignored_unless_a_proxy_is_configured(api: Api) -> None:
@@ -593,10 +743,27 @@ def test_a_vague_ticket_asks_back_and_the_answer_runs_in_the_same_ticket(api: Ap
     assert details(api, first).status_code == 409  # a second answer is refused
 
 
+def test_the_same_details_sent_twice_at_once_run_the_model_once(api: Api) -> None:
+    # Only one could be saved, but every copy paid for a model run (2026-12-24).
+    api.use_pipeline(lambda *args: VAGUE)
+    first = api.ask().json()
+    slow = SlowPipeline(fake_result(auto_send=True))
+    api.use_pipeline(slow)
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        winner = pool.submit(details, api, first)
+        assert slow.started.wait(10)
+        copy = details(api, first)
+        slow.go_on.set()
+        assert winner.result().status_code == 200
+    assert copy.status_code == 409 and slow.calls == 1
+
+
 def test_details_need_the_code(api: Api) -> None:
     api.use_pipeline(lambda *args: VAGUE)
     first = api.ask().json()
-    assert details(api, {**first, "access_code": "wrong-code"}).status_code == 404
+    wrong = {**first, "access_code": "wrong-code"}
+    codes = [details(api, wrong).status_code for _ in range(5)]
+    assert codes == [404] * 4 + [429]  # a wrong code uses the allowance: guessing stays limited
 
 
 def test_blank_details_are_refused_before_any_model_call(api: Api) -> None:
@@ -605,6 +772,41 @@ def test_blank_details_are_refused_before_any_model_call(api: Api) -> None:
     calls = count_pipeline_calls(api)
     assert details(api, first, text="   ").status_code == 422
     assert calls == []
+
+
+def test_details_never_take_an_escalated_ticket_away_from_a_person(api: Api) -> None:
+    # A late refund (escalated, not urgent) asks back; the second run no longer saw the escalation
+    # and sent an automatic answer, so the ticket left the queue (2026-12-24).
+    first_run = fake_result(
+        False,
+        escalate=True,
+        forward_reason=SimpleReason(code="escalation"),
+        follow_up="Hangi dönem?",
+    )
+    second_run = fake_result(auto_send=True)
+    second_run.answer.evidence = CHUNK.text  # a quote the real check accepts
+    runs = iter([first_run, second_run])
+    api.use_pipeline(lambda *args: next(runs))
+    first = api.ask().json()
+    body = details(api, first, text="Güz dönemi").json()
+    assert body["auto_send"] is False
+    assert [reason["code"] for reason in body["reasons"]] == ["escalation"]
+    # The checked answer still helps meanwhile, as on every escalated ticket that is not urgent.
+    assert body["first_help"] is True and body["emergency"] is False
+    [ticket] = api.staff().get("/api/staff/tickets?status=open").json()
+    assert ticket["escalate"] is True and ticket["details"] == "Güz dönemi"
+
+
+def test_an_escalated_ticket_that_becomes_urgent_shows_no_ai_text(api: Api) -> None:
+    first_run = fake_result(
+        False, escalate=True, forward_reason=SimpleReason(code="escalation"), follow_up="Ne oldu?"
+    )
+    urgent = fake_result(False, priority="urgent", forward_reason=SimpleReason(code="urgent"))
+    runs = iter([first_run, urgent])
+    api.use_pipeline(lambda *args: next(runs))
+    body = details(api, api.ask().json()).json()
+    assert body["emergency"] is True
+    assert body["reply"] is None and body["general_help"] is None
 
 
 def test_an_urgent_escalation_never_asks_back(api: Api) -> None:

@@ -26,8 +26,11 @@ def web_app(path: str, services: ServicesDep) -> FileResponse:
         raise HTTPException(
             status_code=404, detail="Frontend not built: cd frontend && npm run build"
         )
-    file = (dist / path).resolve()
-    # Path traversal guard: "/../.env" must never leave the dist folder.
-    if path and file.is_file() and file.is_relative_to(dist.resolve()):
-        return FileResponse(file)
+    try:
+        file = (dist / path).resolve()
+        # Path traversal guard: "/../.env" must never leave the dist folder.
+        if path and file.is_file() and file.is_relative_to(dist.resolve()):
+            return FileResponse(file)
+    except (ValueError, OSError):  # a NUL character or a too long name: no file can have it
+        pass
     return FileResponse(index)

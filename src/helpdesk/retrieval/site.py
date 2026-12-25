@@ -35,6 +35,7 @@ MAX_PAGE_CHARS = 3000  # a page's text in the prompt; long pages are mostly list
 MAX_BYTES = 2_000_000  # a bigger response is not a normal page: skipped
 # The whole site step must fit inside the answer's time budget (ADR 0018): about 2 x 4 s at most.
 TIMEOUT = httpx.Timeout(4.0)
+BODY_SECONDS = 4.0  # TIMEOUT is per wait; a page that arrives byte by byte would never reach it
 SECOND_TERM_BEFORE = 4.0  # seconds: after a slower first search, the second word is not tried
 SOURCE = "bilecik.edu.tr (web page, not checked by helpdesk staff)"
 
@@ -187,15 +188,29 @@ class SiteSearch:
     def _get(self, method: str, url: str) -> str | None:
         try:
             # The site's search answers 411 to a POST without a length: send an empty body.
-            response = self.client.request(method, url, content=b"" if method == "POST" else None)
-            response.raise_for_status()
-        except httpx.HTTPError as error:
+            body = b"" if method == "POST" else None
+            with self.client.stream(method, url, content=body) as response:
+                response.raise_for_status()
+                return self._text(response)
+        # InvalidURL: a broken link on a page, e.g. with a line break in it (not an HTTPError).
+        except (httpx.HTTPError, httpx.InvalidURL) as error:
             logger.warning("site_request_failed", error_type=type(error).__name__)
             return None
-        if len(response.content) > MAX_BYTES:
-            logger.warning("site_page_too_big", size=len(response.content))
-            return None
-        return response.text
+
+    def _text(self, response: httpx.Response) -> str | None:
+        """The page, or None as soon as it is too big or too slow: read piece by piece, so the rest
+        of such a page is never waited for or held in memory."""
+        content = bytearray()
+        start = self.clock()
+        for piece in response.iter_bytes():
+            content += piece
+            if len(content) > MAX_BYTES:
+                logger.warning("site_page_too_big", size=len(content))
+                return None
+            if self.clock() - start > BODY_SECONDS:
+                logger.warning("site_page_too_slow", size=len(content))
+                return None
+        return content.decode(response.encoding or "utf-8", errors="replace")
 
     def _search(self, subsite: str, term: str) -> list[tuple[str, str]]:
         html = self._get("POST", f"/{subsite}/icerikara/{quote(term)}")

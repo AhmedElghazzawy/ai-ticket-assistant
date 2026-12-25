@@ -25,6 +25,39 @@ Every individual change, with its reason and measured result, is in the engineer
   loading); the queue shows a dash, not "0 open", while the number is unknown.
 - **Accessibility:** a screen reader hears when an answer arrives; staff pages have a main region; the
   follow-up question's title is readable in dark mode. axe finds no problem on the pages.
+- **Three gaps in the checks on AI text** (security review): an answer written after reading a page of the
+  university site is never sent automatically, also when it cites
+  only a document, and general advice never comes from such a page; a link counts whatever its ending
+  is; an invented source or a quote without a source hides all AI text.
+- **Refused input stays out of the logs:** the answer to bad input says which field is wrong and why, and
+  no longer repeats what the student wrote; a broken character crashed that answer and put the text in
+  the server log.
+- **Odd input is refused instead of crashing:** a staff reply of only spaces no longer closes a ticket with
+  an empty answer; a NUL character in a reply or a login e-mail, an impossible page address, and
+  several first demo visitors at the same moment no longer give a server error.
+- **Failed logins:** the stored e-mail and IP addresses are deleted once the 15-minute lockout no longer
+  needs them, and expired sessions with the next login; before, both stayed forever. Another spelling of
+  the same e-mail ("İ" for "i") no longer gets five more tries.
+- **University site search:** a page is read piece by piece and given up after 2 MB or 4 seconds, so a huge
+  or very slow page no longer fills the memory or holds a student's question; a broken link in the
+  search results is skipped instead of failing the ticket.
+- **Extra details from the student no longer undo a person's work:** a ticket that staff moved stays in the
+  office they chose, and an escalated ticket stays escalated, so it is never answered automatically
+  and never leaves the queue.
+- **Limits on model runs:** the daily cap also counts the tickets being answered right now, so many
+  requests at one moment cannot pass it; the same extra details sent twice at once run the model once;
+  a run that failed is given back to the student (at most 10 a day) and never uses the day's cap.
+- **Demo login limit:** one visitor can start the demo 5 times a minute and 30 times a day (every click
+  rebuilds the sample queue for all demo visitors); the login page says so instead of "is the server
+  running?".
+- **Tracing** (off on the live site): FastAPI no longer adds its own spans, which held the whole query
+  string, e.g. what staff search for.
+- **Visitor limits with IPv6:** a visitor is counted by their /64 network, not by one address of it, so a
+  new address for every request no longer passes the limits.
+- **Request size:** a request body over 100 KB is refused (413) before it is read into memory; the longest
+  allowed text needs at most 60 KB.
+- **Browser protection:** no other website can show the pages inside a frame, and a browser no longer
+  guesses a file's type.
 - **Security updates:** certifi and pyasn1 (6 published reports), semver in the frontend tools.
 - **Rulebook (also the classifier's prompt):** escalating a ticket no longer raises its priority
   (priority follows only the deadline table), and a scholarship or part-time pay that is overdue

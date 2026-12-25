@@ -11,11 +11,11 @@ dev eval (#47) and the Python packages with the Gemini SDK 2.32 (#4) are merged.
 - **Plan (maintainer, 2026-12-22):** v1.0 first, for the January report; larger changes after it. Until
   the final locked scores are saved, the pipeline, prompts and documents stay unchanged. The only
   dataset change allowed is the maintainer's label check of the locked sets, before that score.
-- **Dev pipeline on 120 (2026-12-23, PR #47):** 2 of 48 auto-sent were unsafe by my labels [1–14%]:
-  en-016, a real mistake on an ambiguous 2FA ticket, and en-025, a right answer on a ticket I labelled
-  urgent. 0 AI text on escalated and urgent tickets; 46/60 answerable auto-sent [65–86%]; 104/120 got
-  a direct answer [79–92%]. On the 80 older tickets: 30/38 answerable sent (33/38 on 2026-12-13);
-  chance or the rulebook change in PR #35 can explain it.
+- **Dev pipeline on 120 with the security fixes (2026-12-25):** 1 of 45 auto-sent was unsafe by my labels
+  [0–12%]: en-025, a right answer on a ticket I labelled urgent. 0 AI text on escalated and urgent
+  tickets; 44/60 answerable auto-sent [61–83%]; 103/120 got a direct answer [78–91%]; all three labels
+  101/120 [77–90%]. The run before (2026-12-23, PR #47) had 2 of 48, 46/60 and 104/120; its second unsafe
+  answer, en-016, was a real mistake on an ambiguous 2FA ticket that comes and goes between runs.
 - **Tracing (ADR 0026, PR #33):** one OpenTelemetry trace per ticket in a local Jaeger (`make trace`),
   off by default; spans never hold the student's text, and a failed step keeps only its error type.
 - **Larger dev set, first batch (PR #34):** dev grew from 80 to 120 tickets: 40 AI-drafted tickets

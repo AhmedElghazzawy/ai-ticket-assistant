@@ -3,6 +3,8 @@
 import os
 import subprocess
 import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 
 import psycopg
@@ -12,7 +14,7 @@ from helpdesk.domain.decision import Decision, SimpleReason, WeakMatch
 from helpdesk.domain.knowledge import Chunk
 from helpdesk.domain.outputs import Answer, Classification
 from helpdesk.domain.records import StoredSource, TicketResult
-from helpdesk.domain.tickets import Priority
+from helpdesk.domain.tickets import Category, Priority
 from helpdesk.storage import db as store
 from helpdesk.storage.db import Connection, token_hash
 from helpdesk.storage.staff import insert_staff
@@ -272,6 +274,65 @@ def test_no_details_after_staff_replied(db: Connection, clerk: int) -> None:
     number = save_ticket(db, "help", "tr", result(False, follow_up="?"), token_hash("c"))
     mark_handled(db, number, "staff answer", clerk)
     assert not add_details(db, number, "c", "details", result(True))
+
+
+def vague_ticket(db: Connection) -> int:
+    """A billing ticket (office "fees") with a question the student can answer (code "c")."""
+    return save_ticket(db, "help", "tr", result(False, follow_up="?"), token_hash("c"))
+
+
+def about(category: Category) -> TicketResult:
+    """The second run's result, with another category than the first one."""
+    again = result(False)
+    labels = again.classification.model_copy(update={"category": category})
+    return again.model_copy(update={"classification": labels})
+
+
+def test_details_move_the_ticket_to_the_office_of_the_new_category(db: Connection) -> None:
+    number = vague_ticket(db)
+    assert add_details(db, number, "c", "OBS açılmıyor", about("account_access"))
+    ticket = get_ticket(db, number)
+    assert ticket is not None and ticket.office == "it"
+
+
+def test_details_never_undo_a_move_by_staff(db: Connection, clerk: int) -> None:
+    # The second run sent the ticket back out of the office a person had chosen (2026-12-24).
+    number = vague_ticket(db)
+    reassign(db, number, "sks", clerk)
+    assert add_details(db, number, "c", "OBS açılmıyor", about("account_access"))
+    ticket = get_ticket(db, number)
+    assert ticket is not None and ticket.office == "sks"
+    assert ticket.details == "OBS açılmıyor" and ticket.category == "account_access"
+    last = list_events(db, number)[-1]
+    assert (last.kind, last.from_office, last.to_office) == (
+        "details_added",
+        "sks",
+        "sks",
+    )
+
+
+def test_a_move_at_the_same_moment_as_the_details_wins(
+    db: Connection, schema: str, clerk: int
+) -> None:
+    number = vague_ticket(db)
+    student = store.connect(None, schema)
+    waiting = "SELECT wait_event_type = 'Lock' AS yes FROM pg_stat_activity WHERE pid = %s"
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        with db.transaction():
+            reassign(db, number, "sks", clerk)
+            added = pool.submit(add_details, student, number, "c", "OBS", about("account_access"))
+            with psycopg.connect(store.database_url(), autocommit=True) as watcher:
+                for _ in range(200):  # until the student's update waits for the staff member's
+                    row = watcher.execute(waiting, [student.info.backend_pid]).fetchone()
+                    if row and row[0]:
+                        break
+                    time.sleep(0.02)
+                else:
+                    pytest.fail("the update never waited")
+        assert added.result(timeout=5)
+    student.close()
+    ticket = get_ticket(db, number)
+    assert ticket is not None and ticket.office == "sks"
 
 
 def test_tickets_saved_before_follow_up_questions_still_load(

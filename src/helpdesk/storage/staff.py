@@ -49,21 +49,37 @@ def find_demo(connection: Connection) -> Staff | None:
     return Staff.model_validate(row) if row else None
 
 
+def lock_demo(connection: Connection) -> None:
+    """Wait until no other demo start is running; held until this transaction ends."""
+    connection.execute("SELECT pg_advisory_xact_lock(7317)")  # any fixed number: 7316 is migrate's
+
+
 def count_failures(connection: Connection, key: str, since: datetime) -> int:
+    """Postgres writes the key in lower case, as in find_by_email: Python's lower() differs for "İ",
+    so one account had several counters."""
     row = connection.execute(
-        "SELECT count(*) AS n FROM failed_logins WHERE key = %s AND at > %s", (key, since)
+        "SELECT count(*) AS n FROM failed_logins WHERE key = lower(%s) AND at > %s", (key, since)
     ).fetchone()
     return int(row["n"]) if row else 0
 
 
+def forget_failures(connection: Connection, until: datetime) -> None:
+    """E-mail and IP addresses are personal data: gone once the lockout no longer needs them."""
+    connection.execute("DELETE FROM failed_logins WHERE at <= %s", (until,))
+
+
 def record_failures(connection: Connection, keys: list[str]) -> None:
     with connection.cursor() as cursor:
-        cursor.executemany("INSERT INTO failed_logins (key) VALUES (%s)", [(k,) for k in keys])
+        cursor.executemany(
+            "INSERT INTO failed_logins (key) VALUES (lower(%s))", [(k,) for k in keys]
+        )
 
 
 def insert_session(
     connection: Connection, token_hash: str, staff_id: int, expires_at: datetime
 ) -> None:
+    """Expired sessions are removed at the same time, so the table does not grow without end."""
+    connection.execute("DELETE FROM sessions WHERE expires_at <= now()")
     connection.execute(
         "INSERT INTO sessions (token_hash, staff_id, expires_at) VALUES (%s, %s, %s)",
         (token_hash, staff_id, expires_at),

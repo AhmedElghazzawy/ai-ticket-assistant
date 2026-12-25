@@ -112,9 +112,11 @@ set and 72.5% and 77.5% on the realistic one. On the first set the newer prompts
 no sign that two months of prompt work on the development set improved the labels on new tickets.
 
 On the 120 [development tickets](../eval/pipeline_results_dev.json), which the prompts were written on,
-2 of 48 automatic replies were unsafe [1–14%]. One was a right answer on a ticket labelled urgent. The
-other was a real mistake: a student locked out by two-factor codes got the steps for a changed phone
-number. After a prompt rule one run was clean, then the mistake came back.
+1 of 45 automatic replies was unsafe [0–12%]: a right answer on a ticket labelled urgent. This is the
+version with the security fixes (2026-12-25); the locked sets were measured just before them. The run
+before had 2 of 48, and the second was a real mistake: a student locked out by two-factor codes got the
+steps for a changed phone number. It was gone after a prompt rule, came back, and is gone again, so I do
+not count it as solved.
 
 **Could it run without a cloud model?** I measured two free local models on my 16 GB laptop, on the same 120
 development tickets and the same classifier prompt ([full comparison](model-comparison.md)):
@@ -123,7 +125,7 @@ development tickets and the same classifier prompt ([full comparison](model-comp
 |---|---|---|---|
 | llama3.2 (3B) | 20 / 35 [41–72%] | 19 / 120 [10–23%] | 2 |
 | qwen3:4b, thinking on | 5 / 35 [6–29%] | 82 / 120 [60–76%] | 274 |
-| Gemini 3.5 Flash-Lite | 0 / 35 [0–10%] | 98 / 120 [74–88%], older prompt | not measured |
+| Gemini 3.5 Flash-Lite | 0 / 35 [0–10%] | 101 / 120 [77–90%] | not measured |
 
 The better local model comes closer than I expected, but it misses 5 tickets that need a person and takes more
 than four minutes for each one, so it cannot replace the cloud model here. The comparison favours Gemini:
@@ -141,5 +143,5 @@ the prompt was improved while testing Gemini on these tickets. One run per model
 
 ## What comes next
 
-A full classifier run on the locked sets, the two missing tickets, and a blind recheck of their labels;
-then a larger development set and a model comparison. See the [roadmap](ROADMAP.md).
+A blind recheck of the locked labels and a measurement of whether sent answers are correct; then a larger
+development set, more official documents and a second person for the labels. See the [roadmap](ROADMAP.md).

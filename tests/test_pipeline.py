@@ -186,3 +186,31 @@ def test_the_best_score_among_the_hits_decides_weak_match(monkeypatch: pytest.Mo
     result = pipeline.process_ticket("Harç?", "tr", no_database, FakeLLM(LABELS, ANSWER))
     assert result.top_score == 0.80
     assert "weak_match" not in [reason.code for reason in result.decision.reasons]
+
+
+def test_a_page_that_is_not_cited_leaves_no_trace_in_what_the_student_sees() -> None:
+    # The page is unchecked text: an answer that read it but does not say so is not used at all.
+    tainted = UNCOVERED.model_copy(
+        update={"reply": "from the page", "general_help": "from the page", "follow_up": "the page?"}
+    )
+    first = UNCOVERED.model_copy(update={"general_help": "Ask the office.", "follow_up": "Which?"})
+    for second in (tainted, tainted.model_copy(update={"covered": True, "sources": [CHUNK.id]})):
+        llm = TwoAnswersLLM(SEARCHING, first, second)
+        result = pipeline.process_ticket(
+            "Yatay geçiş?", "tr", no_database, llm, FakeSite([PAGE_CHUNK])
+        )
+        assert result.answer == first
+        assert not result.decision.auto_send
+        assert "web#1" in [chunk.id for _, chunk in result.hits]  # staff and evals see it was read
+
+
+def test_beside_an_answer_from_a_page_the_advice_is_from_before_the_page() -> None:
+    # Only the cited reply is labeled as unchecked; the advice and the question are not.
+    first = UNCOVERED.model_copy(update={"general_help": "Ask the office.", "follow_up": "Which?"})
+    second = FROM_PAGE.model_copy(
+        update={"general_help": "from the page", "follow_up": "from the page?"}
+    )
+    llm = TwoAnswersLLM(SEARCHING, first, second)
+    result = pipeline.process_ticket("Yatay geçiş?", "tr", no_database, llm, FakeSite([PAGE_CHUNK]))
+    assert result.answer.reply == FROM_PAGE.reply
+    assert (result.answer.general_help, result.answer.follow_up) == ("Ask the office.", "Which?")

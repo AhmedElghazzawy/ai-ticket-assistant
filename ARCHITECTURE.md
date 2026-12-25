@@ -176,8 +176,10 @@ classifier's `search_terms` search the office's own pages on bilecik.edu.tr (ADR
 `web#1`, `web#2`, fenced in `<page>` tags, and the answer is written once more with them (one extra
 model call, for those tickets only). Not the retrieval score: unrelated documents still score 0.66-0.76,
 so a low score almost never happens. Never for an escalated and urgent ticket; a failing site only
-means no pages. An answer citing a page is never auto-sent (`web_source`) and is shown, if its quotes
-pass, under the heading "from a page of the university site (not checked by staff)".
+means no pages. Once a page was read, nothing is auto-sent (`web_source`). The second answer counts only
+if it cites a page; it is then shown, if its quotes pass, under the heading "from a page of the
+university site (not checked by staff)". General help and the follow-up question carry no such heading,
+so they always stay those written before any page was read.
 
 Each ticket is one OpenTelemetry trace (ADR 0026, `core/tracing.py`): `ticket` → `classify`, `search`,
 `answer`, `site_search`, `answer_with_pages`, and a `gemini_call` per model try (model, stage, tokens).
@@ -222,11 +224,11 @@ they are right.
 | category is not `other` | `category_other` |
 | the model did not ask to escalate | `escalation` |
 | priority is not `urgent` | `urgent` |
-| no university web page is cited | `web_source` (ADR 0024) |
+| no university web page was read, cited or not | `web_source` (ADR 0024) |
 | best retrieval score ≥ `MIN_SCORE` (0.65), checked when no page is cited | `weak_match` |
 | the documents answer the main question | `not_covered` |
 | the reply cites only retrieved rules (at least one) | `no_citation` |
-| the quoted evidence appears in a retrieved rule | `ungrounded` (ADR 0010) |
+| the quoted evidence appears in a cited rule, and no cited rule is invented | `ungrounded` (ADR 0010) |
 | every link, e-mail address and phone number in the AI text is in the retrieved text; from a web page only official ones count | `unverified_fact` (ADR 0019) |
 
 What a forwarded ticket may still show the student:
@@ -347,10 +349,11 @@ erDiagram
 
 | Threat | Defence | Where |
 |---|---|---|
-| Prompt injection in the ticket | ticket fenced as data; evidence must appear in retrieved text | `ai/fence.py`, `domain/grounding.py`, ADR 0010 |
-| Prompt injection in a university web page | page text fenced in `<page>`, an answer citing a page not auto-sent, quotes checked word for word, only `/<office>/Icerik/` links on bilecik.edu.tr, no redirects, size and time limits | `retrieval/site.py`, `ai/fence.py`, ADR 0024 |
+| Prompt injection in the ticket | ticket fenced as data; evidence must appear in a cited rule | `ai/fence.py`, `domain/grounding.py`, ADR 0010 |
+| Prompt injection in a university web page | page text fenced in `<page>`, no auto-send once a page was read, quotes checked word for word, only `/<office>/Icerik/` links on bilecik.edu.tr, no redirects, size and time limits | `retrieval/site.py`, `ai/fence.py`, ADR 0024 |
 | Wrong or planted link, e-mail or phone number | every one in the AI text must be in the retrieved text; from a web page only official ones count | `domain/facts.py`, ADR 0019, 0024 |
-| Abuse of the model quota | per-visitor limits and a daily cap on new tickets, checked before any model call | `api/security.py`, `routers/tickets.py`, `student_tickets.daily_cap_reached` |
+| Abuse of the model quota | per-visitor limits (an IPv6 /64 counts as one visitor) and a daily cap that also counts runs in progress, checked before any model call | `api/security.py`, `routers/tickets.py::limited_run`, `student_tickets.daily_cap_reached` |
+| Huge request, or our page inside another site's frame | body limit of 100 KB; `frame-ancestors 'none'` and `nosniff` headers | `api/app.py` |
 | Spoofed client IP | only the trusted proxy header is read | ADR 0007 |
 | Staff account takeover | Argon2id, lockout per account and per address, one message for every failure, HttpOnly + Secure + SameSite cookie | `services/auth.py` |
 | CSRF | same-origin check on the login and staff routes, the ones that use a cookie; student routes use none | `api/security.py::same_origin` |

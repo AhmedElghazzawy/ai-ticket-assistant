@@ -1,5 +1,7 @@
 """Tests for reading the university site (docs/decisions/0024): a fake site, never the real one."""
 
+from collections.abc import Callable, Iterator
+
 import httpx
 import pytest
 from structlog.testing import capture_logs
@@ -139,6 +141,61 @@ def test_a_page_that_fails_is_skipped_and_the_other_is_kept() -> None:
     chunks = fake_site(httpx.MockTransport(handle))(["yatay"], "student_affairs")
     assert [c.url.rsplit("/", 1)[1] for c in chunks] == ["Yatay_Gecis_Basvuru"]
     assert [c.id for c in chunks] == ["web#1"]
+
+
+class Body(httpx.SyncByteStream):
+    """A response body that arrives in pieces; `sent` counts the pieces that were really read."""
+
+    def __init__(self, piece: bytes, pieces: int, on_piece: Callable[[], None] = lambda: None):
+        self.piece, self.pieces, self.on_piece = piece, pieces, on_piece
+        self.sent = 0
+
+    def __iter__(self) -> Iterator[bytes]:
+        for _ in range(self.pieces):
+            self.on_piece()
+            self.sent += 1
+            yield self.piece
+
+
+def test_a_too_big_page_is_not_read_to_its_end() -> None:
+    # The size was checked after the download: 200 MB were already in memory (2026-12-24).
+    body = Body(b"a" * 500_000, pieces=100)
+    transport = httpx.MockTransport(lambda _: httpx.Response(200, stream=body))
+    assert fake_site(transport)(["yatay"], "student_affairs") == []
+    assert body.sent * len(body.piece) <= site.MAX_BYTES + len(body.piece)
+
+
+def test_a_page_that_arrives_too_slowly_is_given_up() -> None:
+    # The 4 s limit is per wait: a server that sends one byte every 2 s never reached it.
+    now = [0.0]
+
+    def two_seconds() -> None:
+        now[0] += 2.0
+
+    body = Body(b"x", pieces=100, on_piece=two_seconds)
+    transport = httpx.MockTransport(lambda _: httpx.Response(200, stream=body))
+    client = httpx.Client(transport=transport, base_url=site.BASE_URL)
+    assert SiteSearch(client, clock=lambda: now[0])(["yatay"], "student_affairs") == []
+    assert now[0] <= site.BODY_SECONDS + 2.0
+
+
+def test_a_broken_link_in_the_results_is_skipped() -> None:
+    # An address with a line break in it raised an error that failed the student's whole ticket.
+    broken = '<a href="/ogrenciisleri/Icerik/a\nb">Bozuk</a>' + RESULTS
+    transport, _ = serving(results=broken)
+    chunks = fake_site(transport)(["yatay"], "student_affairs")
+    assert [c.title for c in chunks] == ["Yatay geçiş ile kayıt silme"]
+
+
+@pytest.mark.parametrize("charset", ["utf-8", "iso-8859-9"])
+def test_a_page_is_read_in_its_own_character_set(charset: str) -> None:
+    def handle(request: httpx.Request) -> httpx.Response:
+        html = RESULTS if "icerikara" in request.url.path else PAGE
+        headers = {"Content-Type": f"text/html; charset={charset}"}
+        return httpx.Response(200, content=html.encode(charset, "ignore"), headers=headers)
+
+    chunks = fake_site(httpx.MockTransport(handle))(["yatay"], "student_affairs")
+    assert "Kayıt silme işlemleriniz başlatılacaktır." in chunks[0].text
 
 
 def test_long_pages_are_cut() -> None:

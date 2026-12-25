@@ -2228,6 +2228,15 @@ Branch `docs/portfolio-case-study`, documents only.
 - **Case study and README:** a one-page story of the project for a reader who does not know it, with the same numbers and limits as the README.
 - **Wording corrected before the merge:** the README said every ticket label was mine, and the case study called the documents my summaries. This journal shows that Claude drafted most tickets with suggested labels and helped write the summaries; I reviewed the labels and kept Claude's suggestion on some close calls. README (EN, TR), case study, project brief, ROADMAP and release notes now say so.
 
+## Fixes from the security audit (2026-12-24)
+Branch `fix/security-hardening`. An AI agent audited the whole app: 0 critical, 0 high, 2 medium, 8 low findings.
+- **Answers (medium):** once a page of the university site was read, nothing is sent automatically, also when the answer does not cite the page. The quote must be in a rule the answer cites, and an invented rule number blocks the answer. The link check now knows every web ending, not a short list. Text written after reading a page can no longer appear as general help without the "not checked by staff" label; a reviewer from another company's model found that one.
+- **App (low):** error answers never repeat the input; old failed logins and expired sessions are deleted; the site reader stops at 2 MB or 4 seconds; staff's choice of office and an escalation survive the student's extra details; runs in progress count toward the daily cap and failed runs do not.
+- **Hardening:** limits on demo logins and request size, one visitor per IPv6 network, two browser security headers, no request traces from FastAPI.
+- **Review:** a model from another company found two faults in the new limits: one slow database call held up every other question, and a failed run gave back another question's count. Both fixed.
+- **Checked:** every fix has a test that failed first. A replay of the saved development answers: one ticket loses its automatic answer, the known mistake en-016.
+- **Not done:** a full Content-Security-Policy, because the page has an inline script and `/docs` uses another site. The development eval must run again before a release.
+
 ## Final score on the locked sets: the classifier part (2026-12-24, evening)
 Branch `eval/final-locked-classifier`. Asked for by the maintainer. gemini-3.5-flash-lite, same code and prompts as the pipeline part, two runs per set, 160 of 160 calls answered. Nothing is tuned on it (ADR 0003).
 - **First set, all three labels right:** 23/40 = 57.5% [42.2–71.5%] and 27/40 = 67.5% [52.0–79.9%]. Missed escalations 0/14 in both; 5 escalated without need. The same three labels in both runs on 34 of 40.
@@ -2235,3 +2244,11 @@ Branch `eval/final-locked-classifier`. Asked for by the maintainer. gemini-3.5-f
 - **Worse than in October on the first set:** 72.5% and 75.0% then, with older prompts. All three December runs (pipeline 65.0%) are lower. The intervals overlap, so chance is possible. What it does show: the prompt work since October, measured on the development set, did not carry over to these tickets. Priority is the weakest label. The labels were drafted by Claude and are not yet checked blind, so part of the gap can be label quality.
 - **Pipeline, realistic set, now 40 of 40:** the two tickets without an answer were asked once; the 38 saved rows are unchanged. `evals/pipeline.py` refuses to continue a file saved with `git_dirty`, so a small script outside the repository did it after checking that code, prompts, documents and tickets are the same. The file records it under `continues`. Direct answer 35/40 [73.9–94.5%], unsafe 1/17, missed escalations 0/11.
 - **Side note:** iCloud had moved about 1,000 project files off the Mac again, which held the start up for three minutes.
+
+## The security fixes measured on the dev set (2026-12-25)
+Branch `fix/security-hardening`, code 734d379, gemini-3.5-flash-lite, one run on 120 dev tickets over two days (104 + 16, the free daily quota ended in between). Compared with the run of 2026-12-23, same prompts and documents.
+- **Unsafe by the labels:** 1 of 45 sent [0–12%], before 2 of 48. en-016, the known mistake, was not sent; en-025 is a right answer on a ticket labelled urgent.
+- **Help did not get visibly worse:** answerable sent 44/60 [61–83%], before 46/60; direct answer 103/120 [78–91%], before 104/120. No ticket was held back only by a new rule: the three stopped by the quote check have quotes that are in no document, which the old check also refuses. The differences are the model's randomness.
+- **Safety:** missed escalations 0/35 [0–10%]; AI text on escalated and urgent tickets 0 of 10.
+- **Labels, current prompt, now saved for all 120:** all three right 101/120 = 84.2% [77–90%]. The first locked set got 57.5% and 67.5%: the dev score is far too optimistic, so only the locked scores should be quoted as the quality of the labels.
+- **No separate classifier run:** it was planned for the current prompt, but this run already saved the same labels.

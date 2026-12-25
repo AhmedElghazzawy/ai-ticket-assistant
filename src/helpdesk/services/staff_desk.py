@@ -16,6 +16,7 @@ from helpdesk.services.errors import Conflict, NotFound
 from helpdesk.services.insights import Insights, summarize
 from helpdesk.storage import tickets as store
 from helpdesk.storage.db import Connection
+from helpdesk.storage.staff import lock_demo
 
 logger = get_logger(__name__)
 
@@ -88,7 +89,10 @@ def reassign(
 
 
 def start_demo(connection: Connection) -> Staff:
-    """The demo staff member with a fresh queue of sample tickets (real tickets are never touched)."""
-    staff_member = auth.demo_account(connection)
-    store.reset_demo_tickets(connection)
+    """The demo staff member with a fresh queue of sample tickets (real tickets are never touched).
+    One start at a time: two at once would create the account twice or fill the queue twice."""
+    with connection.transaction():
+        lock_demo(connection)
+        staff_member = auth.demo_account(connection)
+        store.reset_demo_tickets(connection)
     return staff_member
