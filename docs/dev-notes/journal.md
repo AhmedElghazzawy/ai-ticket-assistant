@@ -2216,6 +2216,13 @@ Branch `eval/final-locked-pipeline`. Asked for by the maintainer. gemini-3.5-fla
 - **What went wrong:** the Mac slept between the two suites (each `caffeinate` covered only its own run). The connection dropped, so realistic tickets 1 and 2 got no answer, and the run paused for most of two hours. `git_dirty` is true in the realistic file only because the first result had just been written.
 - **Classifier not finished:** the daily quota ended after 21 tickets of the first run on the first set (12/21 all three labels right [36.5–75.5%], 0 missed escalations). A cut-short classifier run overwrites the full result, so the October file was put back; the suite will be run again in full, and that full result counts, whatever it is.
 
+## A team of AI agents, with a log (2026-12-24, night)
+Branch `docs/ai-team-log`. Asked for by the maintainer: several agents with different models, and a record of who did what, for the final report.
+- **`docs/dev-notes/ai-team.md`:** every agent with its model, task, method, result and how the result was checked. Updated when a task ends.
+- **Reason for the setup:** separate worktrees, so agents cannot overwrite each other; written briefs with limits; a reviewer from another company's model, because a model shares its own blind spots.
+- **No pipeline, prompt, document or dataset change**, so the locked eval can still be finished.
+- **Left out on purpose:** details of security findings that are not fixed yet, because the repository is public.
+
 ## Two local models measured on the dev set (2026-12-24)
 Branch `feat/local-model-eval`. Evaluation only: production does not change. One run each, 120 dev tickets, classifier prompt `1522b3092a77`.
 - **llama3.2 (3B):** all three labels right 19/120 [10–23%], missed escalations 20/35 [41–72%], median 2.2 s per ticket.
