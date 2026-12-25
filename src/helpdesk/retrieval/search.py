@@ -1,6 +1,6 @@
 """Find the knowledge-base chunks that best match a ticket, using embeddings.
 
-Build the index once: uv run python -m helpdesk.retrieval.search
+Build the index after a document change: uv run python -m helpdesk.retrieval.search
 """
 
 import json
@@ -18,10 +18,27 @@ Index = list[tuple[Chunk, list[float]]]  # every chunk with its vector
 INDEX_PATH = DATA_DIR / "kb_index.json"
 
 
+def saved_vectors() -> dict[str, list[float]]:
+    """The vectors of the last build, by the exact text that was embedded; none if there is no index
+    or it was made with another model or size."""
+    if not INDEX_PATH.exists():
+        return {}
+    saved = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
+    if (saved["model"], saved["dimensions"]) != (EMBED_MODEL, DIMENSIONS):
+        return {}
+    return {document_text(row["title"], row["text"]): row["vector"] for row in saved["chunks"]}
+
+
 def build_index() -> None:
-    """Embed every chunk once and save the vectors, so searching later needs only one API call."""
+    """Embed the new and changed chunks and save all vectors, so searching later needs only one API
+    call. Unchanged chunks keep their vector: the model gives the same text a slightly different one
+    each time, which would move search results nobody touched."""
     chunks = load_chunks()
-    vectors = embed([document_text(c.title, c.text) for c in chunks])
+    texts = [document_text(c.title, c.text) for c in chunks]
+    known = saved_vectors()
+    missing = [text for text in texts if text not in known]
+    known |= dict(zip(missing, embed(missing), strict=True))
+    vectors = [known[text] for text in texts]
     rows = [
         c.model_dump() | {"vector": [round(x, 6) for x in v]}
         for c, v in zip(chunks, vectors, strict=True)
@@ -32,7 +49,7 @@ def build_index() -> None:
         ),
         encoding="utf-8",
     )
-    print(f"Saved {len(rows)} chunk vectors to {INDEX_PATH.name}")
+    print(f"Saved {len(rows)} chunk vectors to {INDEX_PATH.name}, {len(missing)} of them new")
 
 
 def load_index() -> Index:

@@ -63,7 +63,7 @@ context: ## Rebuild claude_context.md (the whole project in one file, for teachi
 data: ## Check the dev tickets and print a summary (no AI calls)
 	uv run python -m helpdesk.domain.tickets
 
-index: ## Rebuild data/kb_index.json after a knowledge-base change (paid embedding calls)
+index: ## Rebuild data/kb_index.json after a knowledge-base change (embedding calls, free tier)
 	uv run python -m helpdesk.retrieval.search
 
 # Evals call the Gemini model (daily quota), or with PROVIDER=ollama a free model on this computer:
