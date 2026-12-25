@@ -2229,3 +2229,11 @@ Branch `fix/security-hardening`. An AI agent audited the whole app: 0 critical, 
 - **Review:** a model from another company found two faults in the new limits: one slow database call held up every other question, and a failed run gave back another question's count. Both fixed.
 - **Checked:** every fix has a test that failed first. A replay of the saved development answers: one ticket loses its automatic answer, the known mistake en-016.
 - **Not done:** a full Content-Security-Policy, because the page has an inline script and `/docs` uses another site. The development eval must run again before a release.
+
+## The security fixes measured on the dev set (2026-12-25)
+Branch `fix/security-hardening`, code 734d379, gemini-3.5-flash-lite, one run on 120 dev tickets over two days (104 + 16, the free daily quota ended in between). Compared with the run of 2026-12-23, same prompts and documents.
+- **Unsafe by the labels:** 1 of 45 sent [0–12%], before 2 of 48. en-016, the known mistake, was not sent; en-025 is a right answer on a ticket labelled urgent.
+- **Help did not get visibly worse:** answerable sent 44/60 [61–83%], before 46/60; direct answer 103/120 [78–91%], before 104/120. No ticket was held back only by a new rule: the three stopped by the quote check have quotes that are in no document, which the old check also refuses. The differences are the model's randomness.
+- **Safety:** missed escalations 0/35 [0–10%]; AI text on escalated and urgent tickets 0 of 10.
+- **Labels, current prompt, now saved for all 120:** all three right 101/120 = 84.2% [77–90%]. The first locked set got 57.5% and 67.5%: the dev score is far too optimistic, so only the locked scores should be quoted as the quality of the labels.
+- **No separate classifier run:** it was planned for the current prompt, but this run already saved the same labels.
