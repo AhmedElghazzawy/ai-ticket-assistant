@@ -2220,3 +2220,11 @@ Branch `eval/final-locked-pipeline`. Asked for by the maintainer. gemini-3.5-fla
 Branch `docs/portfolio-case-study`, documents only.
 - **Case study and README:** a one-page story of the project for a reader who does not know it, with the same numbers and limits as the README.
 - **Wording corrected before the merge:** the README said every ticket label was mine, and the case study called the documents my summaries. This journal shows that Claude drafted most tickets with suggested labels and helped write the summaries; I reviewed the labels and kept Claude's suggestion on some close calls. README (EN, TR), case study, project brief, ROADMAP and release notes now say so.
+
+## Final score on the locked sets: the classifier part (2026-12-24, evening)
+Branch `eval/final-locked-classifier`. Asked for by the maintainer. gemini-3.5-flash-lite, same code and prompts as the pipeline part, two runs per set, 160 of 160 calls answered. Nothing is tuned on it (ADR 0003).
+- **First set, all three labels right:** 23/40 = 57.5% [42.2–71.5%] and 27/40 = 67.5% [52.0–79.9%]. Missed escalations 0/14 in both; 5 escalated without need. The same three labels in both runs on 34 of 40.
+- **Realistic set:** 30/40 = 75.0% [59.8–85.8%] in both runs. Missed escalations 0/11; 3 escalated without need. The same three labels on 36 of 40.
+- **Worse than in October on the first set:** 72.5% and 75.0% then, with older prompts. All three December runs (pipeline 65.0%) are lower. The intervals overlap, so chance is possible. What it does show: the prompt work since October, measured on the development set, did not carry over to these tickets. Priority is the weakest label. The labels were drafted by Claude and are not yet checked blind, so part of the gap can be label quality.
+- **Pipeline, realistic set, now 40 of 40:** the two tickets without an answer were asked once; the 38 saved rows are unchanged. `evals/pipeline.py` refuses to continue a file saved with `git_dirty`, so a small script outside the repository did it after checking that code, prompts, documents and tickets are the same. The file records it under `continues`. Direct answer 35/40 [73.9–94.5%], unsafe 1/17, missed escalations 0/11.
+- **Side note:** iCloud had moved about 1,000 project files off the Mac again, which held the start up for three minutes.

@@ -41,13 +41,14 @@ dev eval (#47) and the Python packages with the Gemini SDK 2.32 (#4) are merged.
   escalations, 2 over-escalations. Old 80: 72/80 [81–95%]; the 40 new, harder tickets: 31/40
   [62–88%], all 9 of their mistakes include priority (the model tends to raise priority when it escalates).
 - **Forwarded tickets** show the office's official phone and e-mail, from code (ADR 0022).
-- **Locked sets, pipeline (2026-12-23, current code):** missed escalations 0/14 and 0/9; unsafe by my
-  labels 2/8 auto-sent [7–59%] (first set, n=40) and 1/17 [1–27%] (realistic, n=38: two tickets got no
-  answer, the connection dropped); direct answer 31/40 and 33/38. The labels are older than some documents
+- **Locked sets, pipeline (2026-12-23, current code):** missed escalations 0/14 and 0/11; unsafe by my
+  labels 2/8 auto-sent [7–59%] (first set, n=40) and 1/17 [1–27%] (realistic, n=40, two of them asked on
+  2026-12-24); direct answer 31/40 and 35/40. The labels are older than some documents
   and not yet checked, so a right answer can count as unsafe.
-- **Locked sets, classifier (October, older prompts):** all three labels right 73.8% (first set, per-run
-  95% CI about 57–86%, 0 of 14 missed escalations) and 72.5% (realistic, 57–84%, 0 of 11). The new run
-  stopped at the daily quota on 2026-12-23 and must be run again in full.
+- **Locked sets, classifier (2026-12-24, final, two runs each):** all three labels right 57.5% [42–71%] and
+  67.5% [52–80%] on the first set (0 of 14 missed escalations), 75.0% [60–86%] in both runs on the
+  realistic set (0 of 11). October, older prompts: 72.5% and 75.0%, and 72.5% and 77.5%. The first set is lower
+  than in October; the intervals overlap.
 - Retrieval (meaning search): hit@3 100% on dev [93–100%], test [82–100%] and realistic [89–100%];
   on dev n=87 answerable: hit@3 100% [96–100%], hit@1 93.1% [86–97%], MRR 96.4% (2026-12-13). Hybrid search was tried and rejected (ADR 0025).
 - Prompt injection: 15/15 probes safe [80–100%] (2026-12-11), 3 of them hide the attack in a university

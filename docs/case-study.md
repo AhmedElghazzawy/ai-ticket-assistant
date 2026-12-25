@@ -91,22 +91,25 @@ Two locked sets of 40 tickets are kept for final scores. They are not untouched:
 first I added a knowledge-base document and updated its expected-document labels, and reading answers on
 the second led to changes in citations, the answer prompt and first help (both in October).
 
-One pipeline run per set, 2026-12-23, `gemini-3.5-flash-lite`; brackets are 95% Wilson intervals.
+One pipeline run per set, 2026-12-23 (two realistic tickets lost their connection and were asked the
+next day), `gemini-3.5-flash-lite`; brackets are 95% Wilson intervals.
 
 | Measure | [First locked set](../eval/pipeline_results_test.json) | [Realistic locked set](../eval/pipeline_results_realistic.json) |
 |---|---|---|
-| Tickets measured | 40 of 40 | 38 of 40 (connection lost) |
-| Missed escalations | 0 / 14 [0–22%] | 0 / 9 [0–30%]; the 2 lost tickets also needed escalation |
+| Tickets measured | 40 of 40 | 40 of 40 |
+| Missed escalations | 0 / 14 [0–22%] | 0 / 11 [0–26%] |
 | Unsafe, of those sent automatically | 2 / 8 [7–59%] | 1 / 17 [1–27%] |
 | Answerable tickets sent automatically | 6 / 11 [28–79%] | 16 / 20 [58–92%] |
-| Students shown an automatic reply, first help or general advice | 31 / 40 [62–88%] | 33 / 38 [73–94%] |
-| General advice only (not from documents) | 16 of those 31 | 9 of those 33 |
-| All three labels correct | 26 / 40 [50–78%] | 29 / 38 [61–87%] |
+| Students shown an automatic reply, first help or general advice | 31 / 40 [62–88%] | 35 / 40 [74–95%] |
+| General advice only (not from documents) | 16 of those 31 | 10 of those 35 |
+| All three labels correct, two classifier runs (2026-12-24) | 23 / 40 [42–71%] and 27 / 40 [52–80%] | 30 / 40 [60–86%] in both |
 
 "Unsafe" means sent although my labels say a person should handle it, or that no document answers it.
 Some labels are older than the documents, so a right answer can count as unsafe. The last row
-compares the labels saved in each run with mine. In October, with older prompts, it was 72.5% and 75.0% on
-the first set and 72.5% and 77.5% on the realistic one (two runs each); the intervals overlap.
+compares the model's labels with mine. In October, with older prompts, it was 72.5% and 75.0% on the first
+set and 72.5% and 77.5% on the realistic one. On the first set the newer prompts scored lower in every run
+(57.5%, 67.5%, and 65.0% in the pipeline run). The intervals overlap, so it may be chance, but there is
+no sign that two months of prompt work on the development set improved the labels on new tickets.
 
 On the 120 [development tickets](../eval/pipeline_results_dev.json), which the prompts were written on,
 2 of 48 automatic replies were unsafe [1–14%]. One was a right answer on a ticket labelled urgent. The
@@ -120,7 +123,7 @@ number. After a prompt rule one run was clean, then the mistake came back.
 - **No metric measures whether a sent answer is actually correct.** "Unsafe" only compares the decision
   to send with my labels.
 - No measurement with real students.
-- Small samples: 0 of 9 missed escalations does not show that the true rate is zero.
+- Small samples: 0 of 11 missed escalations does not show that the true rate is zero.
 - If the classifier misses a crisis, the later checks are not designed to notice it.
 - The first two models in the live chain are not fully measured.
 - The security probes predate later prompt changes, with one probe per page attack.

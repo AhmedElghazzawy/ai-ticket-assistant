@@ -7,8 +7,8 @@ Every individual change, with its reason and measured result, is in the engineer
 ## [Unreleased]
 
 ### Fixed
-- **Published numbers and documents:** the label scores of the newest locked runs are shown (65.0% on the
-  first set, one run; October's two runs had a mean of 73.8%), general advice is counted apart from answers from documents,
+- **Published numbers and documents:** the final label scores on the locked sets are shown (first set 57.5%
+  and 67.5%, lower than October's 72.5% and 75.0%; realistic set 75.0% twice), general advice is counted apart from answers from documents,
   and two changes made after reading locked-set results are disclosed. ARCHITECTURE.md matches the code
   again, and a test compares its schema version and number of decision records with the code.
   New: a [case study](docs/case-study.md).

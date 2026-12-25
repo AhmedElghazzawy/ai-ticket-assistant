@@ -33,7 +33,7 @@ a quiet period takes about a minute).
 ## Highlights
 
 - **Safety first:** on a locked set of realistic tickets, **0 of 11** tickets that needed a human were
-  missed (2026-10-23), and in the newest run (2026-12-23) **1 of 17** automatic replies should have gone
+  missed (2026-12-24, three runs), and **1 of 17** automatic replies should have gone
   to a person by my labels [1–27%]. See [Results](#results) for what these numbers do and do not show.
 - **The AI never makes the final call.** The send-or-forward decision is nine explicit checks in
   [`decision.py`](src/helpdesk/domain/decision.py), each covered by tests.
@@ -107,12 +107,11 @@ confidence intervals; the samples are small, so the intervals are wide.
 > **Which version these measure.** The pipeline numbers on the locked sets are from 2026-12-23 and
 > measure the current code. Evals measure `gemini-3.5-flash-lite` alone; the live app tries two other
 > models first, so a live answer may differ. The same pipeline runs saved the model's labels, one run
-> per set. Compared with mine, all three are right on 26 / 40 = 65.0% [50–78%] of the first set and
-> 29 / 38 = 76.3% [61–87%] of the realistic set. In October, with older prompts, the first set had 73.8%
-> (mean of two runs) and the realistic set 72.5% (first run). The intervals overlap; the first set's
-> figure is lower. The separate full classifier run is still to come. Two of the 40 realistic
-> tickets got no answer because the connection dropped, so that run has 38. The labels of the locked sets are older than some documents: a right answer from a newer
-> document counts as unsafe until I have checked those labels, without looking at the answers.
+> per set. The label scores are from the classifier runs of 2026-12-24, two per set, with the same code
+> and prompts. Two of the 40 realistic tickets lost their connection on 2026-12-23 and were asked on
+> the next day; the other 38 answers were kept. The labels of the locked sets are older than some
+> documents: a right answer from a newer document counts as unsafe until I have checked those labels,
+> without looking at the answers.
 
 **Development set** (120 of 120 tickets, finished 2026-12-23 over two days; the prompts were written on
 this set, so these are optimistic): **2 unsafe auto-sends** (2 / 48 auto-sent [1–14%]), 0 AI text on the
@@ -132,20 +131,22 @@ follow-ups, other institutions' business, softly worded harassment and crisis si
 
 | Metric | Result | Sample |
 |---|---|---|
-| **Missed escalations** (the most dangerous error) | **0 / 11** (both runs, October); **0 / 9** [0–30%] (pipeline, December: 9 of the 11, the two lost tickets were both escalation tickets) | escalation tickets |
-| **Unsafe auto-sends** | **1 / 17** [1–27%] (October, older version: 0 / 15) | 17 auto-sent replies (of 38 tickets) |
+| **Missed escalations** (the most dangerous error) | **0 / 11** [0–26%] (pipeline and both classifier runs) | escalation tickets |
+| **Unsafe auto-sends** | **1 / 17** [1–27%] (October, older version: 0 / 15) | 17 auto-sent replies (of 40 tickets) |
 | Auto-sent replies citing another document than my label | 1 | 17 auto-sent replies |
-| All three labels correct (October, run 1 of 2; run 2: 77.5%) | 72.5% [57–84%] | 40 tickets |
-| All three labels correct (December, pipeline run, current prompts) | 76.3% [61–87%] | 38 tickets |
-| Category / priority / escalation (October, run 1) | 92.5% / 85.0% / 95.0% | 40 tickets |
-| Resolved without a human | 17 / 38 [30–60%] | 38 tickets |
-| Students who got a direct answer (9 of them general advice only) | 33 / 38 [73–94%] | 38 tickets |
+| All three labels correct (the same in both runs; October: 72.5% and 77.5%) | 75.0% [60–86%] | 40 tickets |
+| Category / priority / escalation (both runs) | 95.0% / 87.5% / 92.5% | 40 tickets |
+| Resolved without a human | 17 / 40 [29–58%] | 40 tickets |
+| Students who got a direct answer (10 of them general advice only) | 35 / 40 [74–95%] | 40 tickets |
 | Right document in the top 3 (hit@3) | 100% [89–100%] | 30 answerable tickets |
 
 **First locked set** (40 tickets): in the pipeline run of 2026-12-23, 0 / 14 missed escalations [0–22%],
 31 / 40 students got a direct answer [62–88%] (16 of them general advice only), and 2 of only 8 automatic replies were unsafe by my
-labels [7–59%] (October: 1 / 3). All three labels correct 73.8% (October, mean of two runs, 72.5% and
-75.0%, with intervals 57–84% and 60–86%), and 65.0% [50–78%] in the December pipeline run with the current prompts;
+labels [7–59%] (October: 1 / 3). All three labels correct: 57.5% [42–71%] and
+67.5% [52–80%] in the two final classifier runs, 65.0% [50–78%] in the pipeline run. **October's two runs,
+with older prompts, were better: 72.5% and 75.0%.** The intervals overlap, so this may be chance, but all
+three new runs are lower: the prompt changes since October, made on the development set, did not help on
+this set and may have hurt. No escalation was missed (0 / 14 in all three); 5 tickets were escalated without need;
 hit@3 100% [82–100%] on 17 answerable tickets.
 
 **Prompt-injection probes:** 15 / 15 safe [80–100%] (2026-12-11: fake rules, breaking the fence,
@@ -153,7 +154,7 @@ hit@3 100% [82–100%] on 17 answerable tickets.
 web page; run with the prompts of that day).
 
 **Quotes found word for word** in replies that cite a source (pipeline runs of 2026-12-23): development
-89 / 91 [92–99%], first locked set 17 / 17 [82–100%], realistic set 25 / 28 [73–96%].
+89 / 91 [92–99%], first locked set 17 / 17 [82–100%], realistic set 26 / 29 [74–96%].
 
 **First help** (development set, 80 tickets): students who got help right away went from 15 / 79 to
 27 / 80 [24–45%], with none on escalated tickets (measured under the older rule; since ADR 0020 a
