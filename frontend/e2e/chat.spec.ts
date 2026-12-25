@@ -225,9 +225,9 @@ test("the decision trace explains a forwarded ticket", async ({ page }) => {
   await expect(trace).toHaveAttribute("aria-expanded", "false");
   await trace.click();
   await expect(
-    page.getByText("Bu konuda karar bir personele ait (yükseltme kuralı)."),
+    page.getByText("Bu konuda karar bir personele ait (insan incelemesi kuralı)."),
   ).toBeVisible();
-  await expect(page.getByText("En iyi belge eşleşmesi 0.81 (eşik 0.65).")).toBeVisible();
+  await expect(page.getByText("En iyi belge eşleşmesi 0,81 (eşik 0,65).")).toBeVisible();
   await expect(page.getByText("Talep, cevaplaması için ilgili birime iletildi.")).toBeVisible();
 });
 

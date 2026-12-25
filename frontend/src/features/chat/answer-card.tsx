@@ -20,6 +20,7 @@ import { cn } from "@/lib/utils";
 import { AskSpecialist } from "./ask-specialist";
 import { DecisionTrace } from "./decision-trace";
 import { FollowUp } from "./follow-up";
+import { ReplyPlace } from "./reply-place";
 
 /** Thumbs up / down, saved with the ticket's secret code (the last choice counts). */
 function FeedbackButtons({ result }: { result: TicketOut }) {
@@ -255,7 +256,9 @@ function ForwardedCard({
         </div>
         <div className="flex items-start gap-3">
           <Clock className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-          <p className="text-sm">{t.nextStep}</p>
+          <p className="text-sm">
+            {t.nextStep} <ReplyPlace ticketId={result.ticket_id} />
+          </p>
         </div>
       </div>
       <DecisionTrace result={result} />
@@ -266,9 +269,13 @@ function ForwardedCard({
   );
 }
 
-export function AnswerCard({ result: first }: { result: TicketOut }) {
-  // Replaced once if the student answers the follow-up question (same ticket, ADR 0023).
-  const [result, setResult] = useState(first);
+type AnswerCardProps = {
+  result: TicketOut;
+  // Replaces the result once, if the student answers the follow-up question (ADR 0023).
+  onAnswered: (next: TicketOut) => void;
+};
+
+export function AnswerCard({ result, onAnswered }: AnswerCardProps) {
   return (
     <div className="space-y-3">
       {result.emergency && <EmergencyBanner />}
@@ -276,7 +283,7 @@ export function AnswerCard({ result: first }: { result: TicketOut }) {
         {result.auto_send ? (
           <AnsweredCard result={result} />
         ) : (
-          <ForwardedCard result={result} onAnswered={setResult} />
+          <ForwardedCard result={result} onAnswered={onAnswered} />
         )}
       </div>
     </div>

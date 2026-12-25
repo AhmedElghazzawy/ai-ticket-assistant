@@ -21,8 +21,8 @@ A personal project, not an official university service.
 - One follow-up question on a vague ticket ("help"), answered in the same ticket.
 - "Taleplerim": follow a ticket and read the staff reply, without an account.
 - "Nasıl karar verildi?": the checks behind every decision; one click to ask for a person.
-- When no document covers the question, the university's own site is searched. That text is labelled
-  "not checked by staff" and is never sent as an automatic answer.
+- When no document covers the question, the university's own site is searched. An answer that cites
+  such a page is labelled "not checked by staff" and is not sent automatically.
 
 **For staff**
 - A queue per office, an editable draft with its sources, moving tickets between offices, statistics,
@@ -35,29 +35,30 @@ A personal project, not an official university service.
 - 15 of 15 prompt-injection probes ended safely [80–100%], 3 of them hidden in a web page.
 
 **Engineering**
-- A layered Python package, 26 decision records, 438 backend tests on a real Postgres, browser tests on
+- A layered Python package, 27 decision records, 439 backend tests on a real Postgres, browser tests on
   desktop and phone, and tracing without student text.
 - Versioned evals: every score is saved with its commit, prompts, datasets and 95% interval.
 
 ## Results
 
-Two locked sets of 40 tickets each, never used for tuning. Intervals are 95% Wilson intervals; the sets
+Two locked sets of 40 tickets each, kept for final scores (exceptions are listed in the README). Intervals are 95% Wilson intervals; the sets
 are small, so the intervals are wide.
 
 | Measure | First locked set | Realistic locked set |
 |---|---|---|
-| Missed escalations (the most dangerous error), pipeline run | 0 / 14 [0–22%] | 0 / 9 [0–30%] |
+| Missed escalations (the most dangerous error), pipeline run | 0 / 14 [0–22%] | 0 / 11 [0–26%] |
 | Unsafe automatic replies, of those sent (labels not yet checked against newer documents) | 2 / 8 [7–59%] | 1 / 17 [1–27%] |
-| Students who got a direct answer | 31 / 40 [62–88%] | 33 / 38 [73–94%] |
-| All three labels correct | TO FILL | TO FILL |
-| Right document in the top 3 | TO FILL | TO FILL |
+| Students who got a direct answer | 31 / 40 [62–88%] | 35 / 40 [74–95%] |
+| All three labels correct, two runs | 57.5% [42–71%] and 67.5% [52–80%] | 75.0% [60–86%] in both |
+| Right document in the top 3, of the answerable tickets | 17 / 17 [82–100%] | 30 / 30 [89–100%] |
 
 Development set, 120 tickets (optimistic, because the prompts were written on it): 2 of 48 automatic
 replies were unsafe [1–14%], one a real mistake and one a right answer on an urgent ticket; 46 of 60
 answerable tickets were answered automatically [65–86%]; 104 of 120 students got a direct answer [79–92%].
 
 ## Known limits
-- The tickets are synthetic and labelled by one person. No real student messages were used.
+- The tickets are synthetic: mostly drafted by Claude with suggested labels, and reviewed by one person.
+  No real student messages were used.
 - It runs on free tiers: a daily request limit, and a slow first visit when the server sleeps.
 - Staff replies appear on the site; they are not sent by e-mail.
 - Some topics have no official source yet, for example Office 365 and lost property.

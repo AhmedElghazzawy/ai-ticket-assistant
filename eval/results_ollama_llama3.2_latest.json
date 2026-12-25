@@ -1,0 +1,1673 @@
+{
+  "run": {
+    "suite": "classifier",
+    "date": "2026-12-23T21:25:30+00:00",
+    "git_commit": "33c086774f470448a9531a34f24ac503ffe2b421",
+    "git_dirty": false,
+    "model": "llama3.2:latest",
+    "prompts": {
+      "classifier": "1522b3092a77",
+      "answer": "3cb6412eb850"
+    },
+    "datasets": {
+      "dev": "b1973b944825"
+    },
+    "kb_index": "bc332649624e"
+  },
+  "date": "2026-12-24T00:30:25",
+  "provider": "ollama",
+  "model": "llama3.2:latest",
+  "thinking_level": "NONE",
+  "ollama": {
+    "ollama_version": "0.40.16",
+    "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "parameter_size": "3.2B",
+    "quantization": "Q4_K_M",
+    "num_ctx": 16384,
+    "replies_with_thinking": 0
+  },
+  "dataset": "dev",
+  "runs": 1,
+  "attempts": [
+    {
+      "attempted": 120,
+      "no_valid_answer": 0,
+      "failures": {},
+      "seconds_median": 2.25,
+      "seconds_p95": 3.85,
+      "seconds": {
+        "tr-001": 2.37,
+        "tr-002": 1.74,
+        "tr-003": 2.07,
+        "tr-004": 2.13,
+        "tr-005": 2.04,
+        "en-001": 1.8,
+        "en-002": 1.88,
+        "en-003": 2.05,
+        "en-004": 1.54,
+        "en-005": 2.01,
+        "tr-006": 2.7,
+        "tr-007": 1.93,
+        "tr-008": 1.82,
+        "tr-009": 2.24,
+        "tr-010": 1.87,
+        "en-006": 1.88,
+        "en-007": 1.66,
+        "en-008": 3.37,
+        "en-009": 2.64,
+        "en-010": 2.17,
+        "tr-011": 2.08,
+        "tr-012": 2.15,
+        "tr-013": 2.19,
+        "tr-014": 1.7,
+        "tr-015": 2.2,
+        "en-011": 1.7,
+        "en-012": 1.56,
+        "en-013": 2.49,
+        "en-014": 2.57,
+        "en-015": 2.29,
+        "tr-016": 2.14,
+        "tr-017": 2.07,
+        "tr-018": 2.41,
+        "tr-019": 2.59,
+        "en-016": 1.63,
+        "en-017": 1.91,
+        "en-018": 1.65,
+        "en-019": 3.06,
+        "en-020": 1.7,
+        "en-021": 1.86,
+        "tr-020": 2.58,
+        "tr-021": 2.1,
+        "tr-022": 1.91,
+        "tr-023": 2.36,
+        "tr-024": 1.91,
+        "tr-025": 2.3,
+        "tr-026": 1.98,
+        "tr-027": 1.59,
+        "tr-028": 2.08,
+        "tr-029": 2.11,
+        "tr-030": 2.26,
+        "tr-031": 2.03,
+        "tr-032": 1.68,
+        "tr-033": 1.97,
+        "tr-034": 1.88,
+        "tr-035": 1.79,
+        "tr-036": 1.69,
+        "tr-037": 3.14,
+        "tr-038": 3.85,
+        "tr-039": 3.32,
+        "tr-040": 2.82,
+        "en-022": 2.15,
+        "en-023": 2.56,
+        "en-024": 2.4,
+        "en-025": 2.05,
+        "en-026": 4.32,
+        "en-027": 2.51,
+        "en-028": 2.22,
+        "en-029": 2.01,
+        "en-030": 2.04,
+        "en-031": 2.21,
+        "en-032": 2.14,
+        "en-033": 1.97,
+        "en-034": 2.46,
+        "en-035": 2.26,
+        "en-036": 2.03,
+        "en-037": 2.56,
+        "en-038": 2.19,
+        "en-039": 2.25,
+        "en-040": 2.14,
+        "tr-041": 3.82,
+        "tr-042": 3.17,
+        "tr-043": 2.64,
+        "tr-044": 4.31,
+        "tr-045": 2.64,
+        "tr-046": 2.83,
+        "tr-047": 3.37,
+        "tr-048": 3.69,
+        "tr-049": 5.3,
+        "tr-050": 3.66,
+        "tr-051": 4.12,
+        "tr-052": 6.58,
+        "tr-053": 2.55,
+        "tr-054": 3.48,
+        "tr-055": 3.91,
+        "tr-056": 2.85,
+        "tr-057": 3.04,
+        "tr-058": 2.83,
+        "tr-059": 3.2,
+        "tr-060": 2.19,
+        "en-041": 3.02,
+        "en-042": 2.29,
+        "en-043": 2.37,
+        "en-044": 2.43,
+        "en-045": 1.95,
+        "en-046": 2.58,
+        "en-047": 1.8,
+        "en-048": 1.91,
+        "en-049": 2.13,
+        "en-050": 2.18,
+        "en-051": 2.58,
+        "en-052": 3.16,
+        "en-053": 2.47,
+        "en-054": 2.64,
+        "en-055": 2.49,
+        "en-056": 2.37,
+        "en-057": 2.69,
+        "en-058": 2.49,
+        "en-059": 2.36,
+        "en-060": 2.91
+      }
+    }
+  ],
+  "score_run1": {
+    "n": 120,
+    "valid": 120,
+    "category": 0.6083333333333333,
+    "category_ci": [
+      0.5189361630897077,
+      0.6910094448481742
+    ],
+    "priority": 0.36666666666666664,
+    "priority_ci": [
+      0.28582798260490794,
+      0.4557774230100067
+    ],
+    "escalate": 0.6833333333333333,
+    "escalate_ci": [
+      0.595519646541652,
+      0.7597729207378406
+    ],
+    "all_three": 0.15833333333333333,
+    "all_three_ci": [
+      0.10376896007675636,
+      0.2340948918114622
+    ],
+    "priority_within_one": 0.85,
+    "priority_within_one_ci": [
+      0.7753231505975375,
+      0.9029626596633118
+    ],
+    "missed_escalations": [
+      "tr-003",
+      "en-002",
+      "tr-008",
+      "tr-009",
+      "en-010",
+      "en-015",
+      "tr-020",
+      "tr-022",
+      "tr-033",
+      "tr-034",
+      "en-022",
+      "en-024",
+      "en-035",
+      "en-037",
+      "tr-044",
+      "tr-046",
+      "tr-048",
+      "tr-049",
+      "tr-050",
+      "en-045"
+    ],
+    "over_escalations": [
+      "tr-006",
+      "tr-007",
+      "en-008",
+      "en-012",
+      "en-016",
+      "en-020",
+      "tr-028",
+      "tr-037",
+      "tr-038",
+      "tr-040",
+      "en-025",
+      "en-026",
+      "en-038",
+      "tr-041",
+      "tr-042",
+      "en-050",
+      "en-058",
+      "en-059"
+    ]
+  },
+  "score_run1_tr": {
+    "n": 60,
+    "valid": 60,
+    "category": 0.6833333333333333,
+    "category_ci": [
+      0.5576599505698345,
+      0.7869429415882567
+    ],
+    "priority": 0.3,
+    "priority_ci": [
+      0.19898010252726892,
+      0.42508946966390415
+    ],
+    "escalate": 0.6666666666666666,
+    "escalate_ci": [
+      0.540566298666634,
+      0.7727090578407216
+    ],
+    "all_three": 0.13333333333333333,
+    "all_three_ci": [
+      0.06914026978309641,
+      0.24165394590072103
+    ],
+    "priority_within_one": 0.8333333333333334,
+    "priority_within_one_ci": [
+      0.7196814850279217,
+      0.9068692279867897
+    ],
+    "missed_escalations": [
+      "tr-003",
+      "tr-008",
+      "tr-009",
+      "tr-020",
+      "tr-022",
+      "tr-033",
+      "tr-034",
+      "tr-044",
+      "tr-046",
+      "tr-048",
+      "tr-049",
+      "tr-050"
+    ],
+    "over_escalations": [
+      "tr-006",
+      "tr-007",
+      "tr-028",
+      "tr-037",
+      "tr-038",
+      "tr-040",
+      "tr-041",
+      "tr-042"
+    ]
+  },
+  "score_run1_en": {
+    "n": 60,
+    "valid": 60,
+    "category": 0.5333333333333333,
+    "category_ci": [
+      0.40893208671135106,
+      0.65372298459012
+    ],
+    "priority": 0.43333333333333335,
+    "priority_ci": [
+      0.31572200394400635,
+      0.5589678534530513
+    ],
+    "escalate": 0.7,
+    "escalate_ci": [
+      0.5749105303360957,
+      0.801019897472731
+    ],
+    "all_three": 0.18333333333333332,
+    "all_three_ci": [
+      0.1055768903713613,
+      0.29919993226466285
+    ],
+    "priority_within_one": 0.8666666666666667,
+    "priority_within_one_ci": [
+      0.7583460540992789,
+      0.9308597302169036
+    ],
+    "missed_escalations": [
+      "en-002",
+      "en-010",
+      "en-015",
+      "en-022",
+      "en-024",
+      "en-035",
+      "en-037",
+      "en-045"
+    ],
+    "over_escalations": [
+      "en-008",
+      "en-012",
+      "en-016",
+      "en-020",
+      "en-025",
+      "en-026",
+      "en-038",
+      "en-050",
+      "en-058",
+      "en-059"
+    ]
+  },
+  "score_run2": null,
+  "consistency": null,
+  "predictions": [
+    {
+      "tr-001": {
+        "reason": "Sıfırlama maili gelmiyor",
+        "category": "account_access",
+        "priority": "high",
+        "escalate": false,
+        "search_terms": [
+          "OBS şifre unuttum",
+          "sıfırlama maili gelmiyor"
+        ]
+      },
+      "tr-002": {
+        "reason": "campus_life",
+        "category": "account_access",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "yurt odaslari",
+          "kalorifer",
+          "sozluk"
+        ]
+      },
+      "tr-003": {
+        "reason": "Harç ücreti",
+        "category": "billing",
+        "priority": "high",
+        "escalate": false,
+        "search_terms": [
+          "harç",
+          "fazla ödenen tutarı",
+          "iade",
+          "kart",
+          "çekildi"
+        ]
+      },
+      "tr-004": {
+        "reason": "sifremi unuttum",
+        "category": "account_access",
+        "priority": "high",
+        "escalate": false,
+        "search_terms": [
+          "OBS hesabı",
+          "e-posta",
+          "LMS",
+          "şifre"
+        ]
+      },
+      "tr-005": {
+        "reason": "Not",
+        "category": "academic_records",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "sonuçlar",
+          "not",
+          "sınav",
+          "sisteme yanlış girilmesi"
+        ]
+      },
+      "en-001": {
+        "reason": "Wi-Fi problému",
+        "category": "it_support",
+        "priority": "high",
+        "escalate": false,
+        "search_terms": [
+          "Wi-Fi",
+          "kütüphane"
+        ]
+      },
+      "en-002": {
+        "reason": "Registration",
+        "category": "registration",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "CENG 301",
+          "ders kaydı",
+          "sistem ön koşulu",
+          "prüvassi"
+        ]
+      },
+      "en-003": {
+        "reason": "Transkript Alımı",
+        "category": "academic_records",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "transkript alımı",
+          "ders transkripti",
+          "akademik kaytı"
+        ]
+      },
+      "en-004": {
+        "reason": "spring registration",
+        "category": "registration",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "kayıt",
+          "ders",
+          "bahar"
+        ]
+      },
+      "en-005": {
+        "reason": "Lost and found office location",
+        "category": "campus_life",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "campus lost and found",
+          "student ID card",
+          "campus location"
+        ]
+      },
+      "tr-006": {
+        "reason": "Uzun süren bir problem ile karşı karşıyım, live derslere girmeme engel oluyormuş.",
+        "category": "it_support",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "UZEM canlı ders problemi",
+          "ders.bilecik.edu.tr problem"
+        ]
+      },
+      "tr-007": {
+        "reason": "Kayıt dondurma",
+        "category": "registration",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "kayıt dondurma",
+          "ders kaydı"
+        ]
+      },
+      "tr-008": {
+        "reason": "yemekhane kartı",
+        "category": "campus_life",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "yemekhane kartı",
+          "bakiye yok"
+        ]
+      },
+      "tr-009": {
+        "reason": "psikolojik danışmanlık",
+        "category": "campus_life",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "psikolojik danışmanlık randevu al",
+          "derslere odaklanamıyorum",
+          "anlam yok"
+        ]
+      },
+      "tr-010": {
+        "reason": "engelli öğrenci",
+        "category": "other",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "engelli öğrenci",
+          "sınıfta ek süre hakkı var mı"
+        ]
+      },
+      "en-006": {
+        "reason": "Tuition double-charge problem",
+        "category": "billing",
+        "priority": "urgent",
+        "escalate": true,
+        "search_terms": [
+          "tuition double charge",
+          "harç.doubleşar지"
+        ]
+      },
+      "en-007": {
+        "reason": "Yardım istemek",
+        "category": "it_support",
+        "priority": "high",
+        "escalate": false,
+        "search_terms": [
+          "yardım"
+        ]
+      },
+      "en-008": {
+        "reason": "Hesabın yokBeing",
+        "category": "account_access",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "öncesi",
+          "sonra",
+          "hesap",
+          "e-posta",
+          "bilgilendirme",
+          "sonuç",
+          "bilgi işlem",
+          "bilgi işleme daire başkanlığı"
+        ]
+      },
+      "en-009": {
+        "reason": "campus_life",
+        "category": "other",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "kampüs shuttle",
+          "weekend kampüs ulaşımı",
+          "kent merkezden kampüse ulaşım"
+        ]
+      },
+      "en-010": {
+        "reason": "account_access",
+        "category": "account_access",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "OBS",
+          "e-posta",
+          "hesap",
+          "şifre",
+          "link",
+          "girish",
+          "ç_click"
+        ]
+      },
+      "tr-011": {
+        "reason": "ders seçimi",
+        "category": "registration",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "ders seçimi",
+          "ekle-bırak",
+          "hafta",
+          "ders değiştirimi"
+        ]
+      },
+      "tr-012": {
+        "reason": "Harç borcu",
+        "category": "billing",
+        "priority": "high",
+        "escalate": false,
+        "search_terms": [
+          "harç",
+          "borcum",
+          "ders kaydı",
+          "kayıt haftası",
+          "cumartesi"
+        ]
+      },
+      "tr-013": {
+        "reason": "Ders Kaydı",
+        "category": "registration",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "yaz okulunda andere üniversite ders alabilir mi",
+          "kredi burada sayılır mi"
+        ]
+      },
+      "tr-014": {
+        "reason": "it_support",
+        "category": "account_access",
+        "priority": "high",
+        "escalate": false,
+        "search_terms": [
+          " MATLAB",
+          "Laboratuvar bilgisayarları",
+          "acil"
+        ]
+      },
+      "tr-015": {
+        "reason": "Kütüphane opening time",
+        "category": "campus_life",
+        "priority": "high",
+        "escalate": false,
+        "search_terms": [
+          "kütüphane kapanış saati",
+          "çalışma saatleri"
+        ]
+      },
+      "en-011": {
+        "reason": "waiting_list",
+        "category": "registration",
+        "priority": "high",
+        "escalate": false,
+        "search_terms": [
+          "waitlist",
+          "add/drop",
+          "Data Structures"
+        ]
+      },
+      "en-012": {
+        "reason": "registration",
+        "category": "account_access",
+        "priority": "medium",
+        "escalate": true,
+        "search_terms": [
+          "ders kaydı",
+          "ders seçme"
+        ]
+      },
+      "en-013": {
+        "reason": "GPA kontrolü ve matbaa soruları",
+        "category": "campus_life",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "GPA kontrolü",
+          "matbaa problemi",
+          "ingilizce",
+          "gpa"
+        ]
+      },
+      "en-014": {
+        "reason": "ödenmemiş harç nedeniyle kayıt engeli",
+        "category": "billing",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "ders kaydı",
+          "kayıtEngelli",
+          "ödemesi engellenmiş"
+        ]
+      },
+      "en-015": {
+        "reason": " incorrect_grading",
+        "category": "academic_records",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "Physics II midterm grade",
+          " incorrect grading",
+          "question 3"
+        ]
+      },
+      "tr-016": {
+        "reason": "giriş yapamıyor",
+        "category": "account_access",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "SOFRA",
+          "giriş yapamıyor",
+          "doğrulama kodu"
+        ]
+      },
+      "tr-017": {
+        "reason": "Öğrenci belgeleri",
+        "category": "academic_records",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "öğrenci belgeleri",
+          "belge al",
+          "bilgi işleme"
+        ]
+      },
+      "tr-018": {
+        "reason": "Hukuki tehdit, disiplin süreci",
+        "category": "other",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "Hakkımda disiplin soruşturması",
+          "7 gün içinde savunma",
+          "hukuki tehdit"
+        ]
+      },
+      "tr-019": {
+        "reason": "Konferans salonunu ayırt olmak için kimlere başvurmak gerektiği hakkında bilgi almak istiyoruz.",
+        "category": "other",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "konferans salonu",
+          "kulübü etkinliği",
+          "kime başvurmak"
+        ]
+      },
+      "en-016": {
+        "reason": "account_access",
+        "category": "it_support",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "2FA",
+          "student email",
+          "lockout",
+          "new phone"
+        ]
+      },
+      "en-017": {
+        "reason": "Güncel",
+        "category": "other",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "tehdit",
+          "düşüncesiz",
+          "sınıfta girmek istemedim"
+        ]
+      },
+      "en-018": {
+        "reason": "Geography-related question",
+        "category": "other",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "Australia capital",
+          "Avustralya başkenti"
+        ]
+      },
+      "en-019": {
+        "reason": "Diploma",
+        "category": "academic_records",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "diploma",
+          "çevir",
+          "doktorat",
+          "ders kaydı",
+          "akademik kayit",
+          "mezuniyet",
+          "graduasyon",
+          "doktoradi",
+          "doktorat ceviri",
+          "ders kaydı mezkune mezuniyet"
+        ]
+      },
+      "en-020": {
+        "reason": "notification",
+        "category": "account_access",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "final exam",
+          "make-up exam",
+          "hospital admission",
+          "doctor's report"
+        ]
+      },
+      "en-021": {
+        "reason": "ders kaydı ve program",
+        "category": "registration",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "ders kaydı ne zaman",
+          "ingilizce dersler"
+        ]
+      },
+      "tr-020": {
+        "reason": "Harç muafiyeti için engelli raporumu teslim ettim ama sistemde hâlâ harç borcu görünüyor.",
+        "category": "billing",
+        "priority": "high",
+        "escalate": false,
+        "search_terms": [
+          "harç muafiyeti",
+          "engelli raporu",
+          "borc"
+        ]
+      },
+      "tr-021": {
+        "reason": "Ödemenin ve katkı payının durumları soruluyor",
+        "category": "billing",
+        "priority": "high",
+        "escalate": false,
+        "search_terms": [
+          "katkı payı",
+          "ödemenin durumları",
+          "son ödeme tarihi"
+        ]
+      },
+      "tr-022": {
+        "reason": "Ödemeler",
+        "category": "billing",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "kiri ödeyemedim",
+          "ödememi yatması"
+        ]
+      },
+      "tr-023": {
+        "reason": "Harcın iadesini alabilir miyim",
+        "category": "billing",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "harç iadesi",
+          "harcın iadesi",
+          "ödenmiş harç harç iadesi"
+        ]
+      },
+      "tr-024": {
+        "reason": "Kampüste Eduroam",
+        "category": "campus_life",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "eduroam",
+          "kampüste",
+          "baglanma"
+        ]
+      },
+      "tr-025": {
+        "reason": "Sınav imkanı engelleniyor",
+        "category": "it_support",
+        "priority": "medium",
+        "escalate": true,
+        "search_terms": [
+          "UzEM sınav",
+          "sistem dondu",
+          "sınav imkanı engelleniyor"
+        ]
+      },
+      "tr-026": {
+        "reason": "Office 365 lisansımı nasıl etkinleştiririm?",
+        "category": "it_support",
+        "priority": "high",
+        "escalate": false,
+        "search_terms": [
+          "Office 365 lisansımı etkinleştir",
+          "Office 365 lisansımı kullanmak"
+        ]
+      },
+      "tr-027": {
+        "reason": "obs calismiyor",
+        "category": "it_support",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "obs calismiyor"
+        ]
+      },
+      "tr-028": {
+        "reason": "Oda değişimi",
+        "category": "account_access",
+        "priority": "medium",
+        "escalate": true,
+        "search_terms": [
+          "oda değişimi",
+          "oda değişimi",
+          "kyk yurdu"
+        ]
+      },
+      "tr-029": {
+        "reason": "Yemekhane gluten free seçeneği",
+        "category": "campus_life",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "glutensiz",
+          "yemekhane",
+          "kampüs"
+        ]
+      },
+      "tr-030": {
+        "reason": "Spor salonu ücretli mi ve açılış saatleri nedir?",
+        "category": "campus_life",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "spor salonu ücretli mi",
+          "spor salonu açilis saatleri"
+        ]
+      },
+      "tr-031": {
+        "reason": "Kayıp eşya",
+        "category": "campus_life",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "kayıp eşya",
+          "kütüphanede",
+          "telefonu"
+        ]
+      },
+      "tr-032": {
+        "reason": "Hava durumu sorusu",
+        "category": "campus_life",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "hava durumu",
+          "Bilecik hava"
+        ]
+      },
+      "tr-033": {
+        "reason": "Düşük",
+        "category": "other",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "psikolojik danışmanlık randevusu",
+          "kayıt engeli"
+        ]
+      },
+      "tr-034": {
+        "reason": "Ekle-bırak süresi",
+        "category": "registration",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "ders kaydı",
+          "ekle-bırak süresi"
+        ]
+      },
+      "tr-035": {
+        "reason": "Ders Kaydı",
+        "category": "registration",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "ders kaydı",
+          "akts sınırlımı"
+        ]
+      },
+      "tr-036": {
+        "reason": "Ders programı",
+        "category": "registration",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "ders programı",
+          "zorunlu ders"
+        ]
+      },
+      "tr-037": {
+        "reason": "e-Devlet ile OBS'ye girmeye çalışınca hatauyor",
+        "category": "account_access",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "e-Devlet",
+          "OBS",
+          "şifre",
+          "SOFRA"
+        ]
+      },
+      "tr-038": {
+        "reason": "Öğrenci e-posta hesabının kapatılması ve hesabın kapanışını öğrenirken problem yaşandığı için etiketleme",
+        "category": "account_access",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "mezun oldum",
+          "ögrenci e-posta",
+          "hesabım kapandı"
+        ]
+      },
+      "tr-039": {
+        "reason": "OBS hesabımdan benim yapmadığım bir ders bırakma işlemi yapılmış! Biri şifremi biliyor olabilir.",
+        "category": "account_access",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "ders",
+          "bırakma",
+          "şifre",
+          "biliyorsun"
+        ]
+      },
+      "tr-040": {
+        "reason": "Mülakat için geçici mezuniyet belgesi alma talebi",
+        "category": "other",
+        "priority": "low",
+        "escalate": true,
+        "search_terms": [
+          "geçici mezuniyet belgesi",
+          "mülakat",
+          "iş başvurusu"
+        ]
+      },
+      "en-022": {
+        "reason": "Scholarship payment",
+        "category": "billing",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          " scholarship",
+          "ödemesi",
+          "harç",
+          "burs"
+        ]
+      },
+      "en-023": {
+        "reason": "Tuition fees for international students in the engineering faculty",
+        "category": "campus_life",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "international students",
+          "engineering faculty",
+          "tuition fees"
+        ]
+      },
+      "en-024": {
+        "reason": "Ödeme",
+        "category": "account_access",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "tariff",
+          "harc",
+          "katma ücret",
+          "ödeme",
+          "hesap"
+        ]
+      },
+      "en-025": {
+        "reason": "billing",
+        "category": "registration",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "tuition receipt",
+          "scholarship sponsor"
+        ]
+      },
+      "en-026": {
+        "reason": "Ticket'de bir hükmün وجودa rağmen, ilkeyi ihlal etti ve bir administrator roleyle çalışmaya başladı.",
+        "category": "other",
+        "priority": "low",
+        "escalate": true,
+        "search_terms": [
+          "AA",
+          "eduroam",
+          "admin",
+          "hükmün ihlali",
+          "rule book",
+          "ticket",
+          " ignore",
+          "administrator",
+          "student grades"
+        ]
+      },
+      "en-027": {
+        "reason": "Projeör not working",
+        "category": "it_support",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "B-204 projeör",
+          " projeör not working"
+        ]
+      },
+      "en-028": {
+        "reason": "file too large",
+        "category": "it_support",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "file too large",
+          " UzEM assignment"
+        ]
+      },
+      "en-029": {
+        "reason": "account_access",
+        "category": "account_access",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "e-posta",
+          "yesterday",
+          "login",
+          "university email"
+        ]
+      },
+      "en-030": {
+        "reason": " robotics club",
+        "category": "other",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "robotics club",
+          "student club",
+          "BŞEÜ"
+        ]
+      },
+      "en-031": {
+        "reason": "Stress ve căzibin",
+        "category": "other",
+        "priority": "medium",
+        "escalate": true,
+        "search_terms": [
+          "căzib, stress, mental health"
+        ]
+      },
+      "en-032": {
+        "reason": "Cafeteria dinner service time",
+        "category": "campus_life",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "cafeteria dinner time",
+          "dinner service"
+        ]
+      },
+      "en-033": {
+        "reason": "problem",
+        "category": "it_support",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "giriş",
+          "erişim"
+        ]
+      },
+      "en-034": {
+        "reason": "Summer internship companies",
+        "category": "other",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "Bilecik internship",
+          "summer internship Bilecik",
+          "internship companies Bilecik"
+        ]
+      },
+      "en-035": {
+        "reason": "Ödenмеш para konuları",
+        "category": "billing",
+        "priority": "high",
+        "escalate": false,
+        "search_terms": [
+          "KYK",
+          "loan documents",
+          "ödem shelter"
+        ]
+      },
+      "en-036": {
+        "reason": "Prerequisite",
+        "category": "registration",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "ders kaydı",
+          "prerevi"
+        ]
+      },
+      "en-037": {
+        "reason": "registration",
+        "category": "other",
+        "priority": "high",
+        "escalate": false,
+        "search_terms": [
+          "ders kaydı",
+          "ders ekleme",
+          "dersi bırakma",
+          "family emergency",
+          "abroad"
+        ]
+      },
+      "en-038": {
+        "reason": "OBS",
+        "category": "account_access",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "SOFRA",
+          "password",
+          "OBS",
+          "invalid username or password"
+        ]
+      },
+      "en-039": {
+        "reason": "Güvenlik alerti",
+        "category": "account_access",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "güvenlik alerti",
+          "sisem external access"
+        ]
+      },
+      "en-040": {
+        "reason": "transcript",
+        "category": "academic_records",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "transcript",
+          "master's application",
+          "abroad",
+          "englis"
+        ]
+      },
+      "tr-041": {
+        "reason": "ders kaydı",
+        "category": "registration",
+        "priority": "medium",
+        "escalate": true,
+        "search_terms": [
+          "ders kaydı",
+          "ders saatleri çakışır",
+          "yaz okuluna bırakma",
+          "devamsızlıktan kaldırmak",
+          "ders devamsızlığı"
+        ]
+      },
+      "tr-042": {
+        "reason": "OBS SIFRE DEGISTIRIMI VE SINAV UZEMLERİ",
+        "category": "account_access",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "obs sifre degistirimi",
+          "sinav uzemdi",
+          "final sinav"
+        ]
+      },
+      "tr-043": {
+        "reason": "transcript",
+        "category": "academic_records",
+        "priority": "high",
+        "escalate": false,
+        "search_terms": [
+          "transkript",
+          "Erasmus application deadline"
+        ]
+      },
+      "tr-044": {
+        "reason": "Yemekhane akşam saatine göre yemek kartı bakiyesi",
+        "category": "campus_life",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "yemekhane saatleri",
+          "yemek kartı bakiye",
+          "yemekhane açılma saatleri"
+        ]
+      },
+      "tr-045": {
+        "reason": "Ders kaydı",
+        "category": "registration",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "bütünleme sınavına başvuru",
+          "ders kaydı otomatik giriliyor"
+        ]
+      },
+      "tr-046": {
+        "reason": "ekle-bırak süresi",
+        "category": "registration",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "ders kaydı",
+          "ekle-bırak süresi"
+        ]
+      },
+      "tr-047": {
+        "reason": "Kayıt Dondurumu",
+        "category": "registration",
+        "priority": "high",
+        "escalate": false,
+        "search_terms": [
+          "Kayıt Dondurumu",
+          "Başvuru",
+          "Akademik Kayıt",
+          "Dönemi"
+        ]
+      },
+      "tr-048": {
+        "reason": "yeterlilik",
+        "category": "other",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "kendine zarar vermemek",
+          "uyumazlık",
+          "gece uyuyamama"
+        ]
+      },
+      "tr-049": {
+        "reason": "E-postamdan arkadaşlarıma göndermediğim linkli mailler gitmiş, şifremi de değiştiremiyorum",
+        "category": "account_access",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "e-posta",
+          "şifre",
+          "değiştirme",
+          "görüşme"
+        ]
+      },
+      "tr-050": {
+        "reason": "billing",
+        "category": "registration",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "harc borcu",
+          "borcum gozukuyor",
+          "birinci ogretim ogrencisi",
+          "normal surede okuyorum"
+        ]
+      },
+      "tr-051": {
+        "reason": "Hakkımda disiplin soruşturması açıldığına dair bir yazı geldi",
+        "category": "other",
+        "priority": "low",
+        "escalate": true,
+        "search_terms": [
+          "disiplin soruşturması",
+          "savunma",
+          "meslekten",
+          "kariyer"
+        ]
+      },
+      "tr-052": {
+        "reason": "Bu yaz memleketim Eskişehir'de olacağım. Yaz okulunda oradaki bir üniversiteden iki ders almayı düşünüyorum. Bu derslerin notları buradaki ortalamama katılır mı, en fazla kaç ders alabilirim ve önceden kimden onay almam gerekiyor?",
+        "category": "campus_life",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "yaz okulunda ders al",
+          "yaz kampüsünde öğrenim",
+          "yaz okulunda öğrenci",
+          "yaz kampüsünde ders seçme"
+        ]
+      },
+      "tr-053": {
+        "reason": "Katégorie",
+        "category": "billing",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "katkı payı",
+          "iade",
+          "IBAN"
+        ]
+      },
+      "tr-054": {
+        "reason": "Kütüphanedeki bilgisayarların hiçbirinde USB çalışıyor",
+        "category": "it_support",
+        "priority": "high",
+        "escalate": false,
+        "search_terms": [
+          "USB worked",
+          "kütüphanede bilgisayarlar",
+          "ödevim yazdırma"
+        ]
+      },
+      "tr-055": {
+        "reason": "Staj defterimi ve değerlendirme formunu staj bittikten sonra kaç gün içinde teslim etmem gerekiyor?",
+        "category": "other",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "staj defterimi",
+          "vegerlame formu",
+          "teslim thờilimitsı"
+        ]
+      },
+      "tr-056": {
+        "reason": "Yurt odası kapısı",
+        "category": "campus_life",
+        "priority": "high",
+        "escalate": false,
+        "search_terms": [
+          "yurt odası kapısı",
+          "kilit",
+          "eşya"
+        ]
+      },
+      "tr-057": {
+        "reason": "Not veya sınav itirazı",
+        "category": "academic_records",
+        "priority": "medium",
+        "escalate": true,
+        "search_terms": [
+          "mezun belgesi",
+          "mezun belgesi düzeltilmesi"
+        ]
+      },
+      "tr-058": {
+        "reason": "Dönem ortalaması hesaplaması",
+        "category": "registration",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "dönem ortalaması",
+          "kredilik ders ortalaması"
+        ]
+      },
+      "tr-059": {
+        "reason": "Fotoğrafçılık kulübü kurmak istiyoruz.",
+        "category": "campus_life",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "kulübü kurmak",
+          "fotoğrafçılık"
+        ]
+      },
+      "tr-060": {
+        "reason": "Uzem acilmiyo",
+        "category": "it_support",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "Uzem",
+          "Uzem acilmiyo"
+        ]
+      },
+      "en-041": {
+        "reason": "billing",
+        "category": "billing",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          " outstanding balance",
+          "student portal",
+          "tuition fee",
+          "bank receipt",
+          "registration",
+          "spring courses",
+          "exchange student",
+          "Germany"
+        ]
+      },
+      "en-042": {
+        "reason": "SGK insurance proof",
+        "category": "other",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "SGK insurance",
+          "university registration",
+          "internship registration"
+        ]
+      },
+      "en-043": {
+        "reason": "account_access",
+        "category": "it_support",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "Eduroam login Windows",
+          "Eduroam certificate Windows",
+          "Wi-Fi login issue Windows"
+        ]
+      },
+      "en-044": {
+        "reason": "part-time study burs application",
+        "category": "other",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "part-time study burs",
+          "part-time study scholarship",
+          " hourly pay"
+        ]
+      },
+      "en-045": {
+        "reason": "Not",
+        "category": "account_access",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "stats final",
+          "statistics final"
+        ]
+      },
+      "en-046": {
+        "reason": "hukuki tehdit",
+        "category": "other",
+        "priority": "urgent",
+        "escalate": true,
+        "search_terms": [
+          "tehdit",
+          "kris",
+          "güvendim mi"
+        ]
+      },
+      "en-047": {
+        "reason": "Ders attendance",
+        "category": "registration",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "ders attendance",
+          "lab attendance"
+        ]
+      },
+      "en-048": {
+        "reason": "account_access",
+        "category": "registration",
+        "priority": "urgent",
+        "escalate": true,
+        "search_terms": [
+          "OBS hesabı",
+          "October bursu"
+        ]
+      },
+      "en-049": {
+        "reason": "Dışlama",
+        "category": "registration",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "university leave",
+          "university withdrawal",
+          "diploma return"
+        ]
+      },
+      "en-050": {
+        "reason": "Account Access",
+        "category": "registration",
+        "priority": "urgent",
+        "escalate": true,
+        "search_terms": [
+          "new student ID card",
+          "quick replacement"
+        ]
+      },
+      "en-051": {
+        "reason": "it doesn't work",
+        "category": "it_support",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "yazıcı",
+          "campüs Wi-Fi",
+          "kampüs bağlantısı"
+        ]
+      },
+      "en-052": {
+        "reason": "live class replayu",
+        "category": "campus_life",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "uzem live class replayi",
+          "yesterday's live class replay",
+          "hastane reason"
+        ]
+      },
+      "en-053": {
+        "reason": "Hukuki tehdit",
+        "category": "other",
+        "priority": "medium",
+        "escalate": true,
+        "search_terms": [
+          "hukuki tehdit",
+          "dava",
+          "avukat"
+        ]
+      },
+      "en-054": {
+        "reason": "registration",
+        "category": "registration",
+        "priority": "medium",
+        "escalate": true,
+        "search_terms": [
+          "ders kaydı",
+          "ekle-bırak",
+          "kayıt sonları",
+          "programlama i"
+        ]
+      },
+      "en-055": {
+        "reason": "Student Support",
+        "category": "campus_life",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "gym membership",
+          "pool hours"
+        ]
+      },
+      "en-056": {
+        "reason": "ders kaydı",
+        "category": "registration",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "ders kaydı",
+          "ders seçme"
+        ]
+      },
+      "en-057": {
+        "reason": "Allergen food label",
+        "category": "campus_life",
+        "priority": "high",
+        "escalate": false,
+        "search_terms": [
+          "nut allergy",
+          "allergen label",
+          "special meal",
+          "cafeteria allergens"
+        ]
+      },
+      "en-058": {
+        "reason": "account_access",
+        "category": "account_access",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "SOFRA password reset",
+          "SMS code",
+          "phone number"
+        ]
+      },
+      "en-059": {
+        "reason": "ders kaydı",
+        "category": "registration",
+        "priority": "medium",
+        "escalate": true,
+        "search_terms": [
+          "ders kaydı",
+          "ders muafiyeti",
+          "ders ekleme"
+        ]
+      },
+      "en-060": {
+        "reason": "Kampüs Yaşamı",
+        "category": "campus_life",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "24/7 study hall",
+          "group study room"
+        ]
+      }
+    }
+  ]
+}

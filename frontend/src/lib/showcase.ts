@@ -44,8 +44,11 @@ export const EXAMPLES: Record<Language, ShowcaseExample> = {
 // Measured results on the locked realistic set (README "Results"; eval/*_realistic.json, eval/retrieval_results.json).
 // e2e/layout.spec.ts compares them with those files, so a new run cannot leave old numbers here.
 export const RESULTS = {
-  missedEscalations: { missed: 0, of: 11 }, // locked realistic set, both classifier runs (October)
+  missedEscalations: { missed: 0, of: 11 }, // locked realistic set, both classifier runs (2026-12-24)
   rightDocumentTop3: { hits: 30, of: 30 }, // realistic set, retrieval hit@3
-  unsafeAutoSends: { unsafe: 1, of: 17 }, // realistic set, pipeline: of the answers SENT, not of all 38
+  unsafeAutoSends: { unsafe: 1, of: 17 }, // realistic set, pipeline: of the answers SENT, not of all 40
   documents: 28, // data/knowledge_base: 14 topics x TR + EN
+  // For the note under the numbers: the size of the last run, and the other locked set.
+  measuredTickets: 40, // realistic set, pipeline
+  otherSetUnsafeAutoSends: { unsafe: 2, of: 8 }, // eval/pipeline_results_test.json
 };

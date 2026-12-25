@@ -27,12 +27,12 @@ prompts and documents stay frozen until the v1.0 scores are done.
 | # | Role | Model | Why this model | Status |
 |---|---|---|---|---|
 | 0 | Lead | Claude Opus 5.6 | Planning, checking and joining the work | Active |
-| 1 | Backend engineer | Claude Opus 5.6 | Highest published coding score of the Claude models compared | Done (PR #54, open) |
+| 1 | Backend engineer | Claude Opus 5.6 | Highest published coding score of the Claude models compared | Done (PR #54, merged) |
 | 2 | Portfolio writer | Claude Sonnet 5.6 | Strong at writing, half the token price of Opus | Done (PR #52, merged) |
-| 3 | Security auditor | Claude Opus 5.6 | A missed hole costs the most | Audit done, second task running |
+| 3 | Security auditor | Claude Opus 5.6 | A missed hole costs the most | Done (PR #58) |
 | 4 | Eval analyst | Claude Sonnet 5.6 | Careful reading and recalculation | Done |
 | 5 | Knowledge-base reviewer | Gemini 4 Neon | Best published score for finding facts in very long text | Done |
-| 6 | Frontend engineer | Claude Sonnet 5.6 | Small, well-defined interface change | PR #53 and #55 merged, #56 open |
+| 6 | Frontend engineer | Claude Sonnet 5.6 | Small, well-defined interface change | Done (PR #53, #55 and #56, merged) |
 | 7 | Code reviewer | GPT-6 Luna | A different company's model, few false alarms in one published test | Done |
 | 8 | Fact checker | Claude Haiku 5.5 | Small model for links and numbers | Done |
 | 9 | Answer judge A | Gemini Helium | Another company's view of the answers | Done |
@@ -52,6 +52,12 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
   (case study).
 - **Final locked score (2026-12-24, 17:05, asked for by the maintainer):** PR #57. No escalation missed; the label
   score on the first set is lower than in October, and the README says so.
+- **Security version measured (2026-12-24 and 25):** the 120 development tickets on the branch with agent 3's
+  fixes. Unsafe automatic replies 1 of 45 (before 2 of 48), missed escalations 0 of 35, answerable tickets
+  sent 44 of 60 (before 46). The lead checked every answer that was held back: none was stopped only by
+  a new rule. The fixes are published because of this result.
+- **Merged on 2026-12-25 with the maintainer's OK:** #57 (final locked scores), #56 (staff pages) and #54
+  (local models).
 - **Incident (2026-12-24, 00:08):** the agents' program restarted during work, and git stopped answering.
   The project folder is on the Desktop, which iCloud syncs; with the disk nearly full, iCloud had moved
   676 git files off the Mac. The lead's 6.6 GB model download probably helped to trigger it. This log
@@ -106,8 +112,17 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
 - **Result:** 0 critical, 0 high, 2 medium, 8 low. Office isolation, access codes, sessions, and the rule
   that no AI text reaches urgent escalated tickets were found clean.
 - **Checked by the lead:** both medium findings, in the code and with a small test. Both are real. The
-  low findings are not checked yet.
-- **Details:** published here together with the fixes, because this repository is public.
+  low findings were checked later, together with their fixes.
+- **Second task (2026-12-24):** fix the findings. Branch `fix/security-hardening`, PR #58. The lead fixed the
+  two medium findings (3 commits), agent 3 the low ones (11 commits), each with a test that failed first.
+- **The two medium findings:** an answer written after reading a page of the university site could be sent
+  automatically when it cited only a document; and the check on links and quotes had gaps (unusual web
+  endings, a quote from a rule that the answer does not cite).
+- **The low ones, in short:** input repeated in error answers, old login data never deleted, no size or time
+  limit on pages it reads, a person's work undone by a student's extra details, gaps in the daily and
+  per-visitor limits. The full list is in the [CHANGELOG](../../CHANGELOG.md).
+- **Not done:** a full Content-Security-Policy.
+- **Why published only now:** this repository is public, so the details waited for the fixes.
 
 ### 4. Eval analyst (2026-12-23 23:59 to 2026-12-24 00:03)
 - **Task:** recompute every published score from the saved files in `eval/`.
@@ -200,6 +215,10 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
   - The eval printed ticket texts in the terminal, also for the locked sets.
 - **Worth noting:** the author and the first reviewer, both Claude models, had missed these. This is the
   reason for a reviewer from another company. Agent 1 corrected them.
+- **Second task, the security fixes (PR #58):** three faults found, all real, all fixed by the lead with tests:
+  - Text written after reading a web page could still appear as general help without its warning label.
+  - One slow database call held a lock, so every other question had to wait.
+  - A failed run could give back the count of another question.
 
 ### 8. Fact checker (2026-12-24)
 - **Task:** check the case study and both READMEs against the saved results, the code and the journal,

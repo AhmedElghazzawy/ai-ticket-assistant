@@ -111,3 +111,37 @@ test("staff pages have one main region, so screen readers can jump past the menu
   await expect(page.getByRole("main").getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.getByRole("main")).toHaveCount(1);
 });
+
+test("the Turkish start page has no English jargon and writes decimals with a comma", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.getByText("En iyi belge eşleşmesi 0,81 (eşik 0,65).")).toBeVisible();
+  await expect(page.getByText("personele gitmesi gerekirken kaçırılan").last()).toBeVisible();
+  await expect(page.getByRole("main")).not.toContainText(/escalat|yükseltme/i);
+});
+
+test("the live example does not glue its two classification lines together", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.getByText("Düşük. İnsan gerektiren bir durum bulunmadı.")).toBeVisible();
+});
+
+// Only totals of the locked sets are read; their tickets are never opened or named.
+for (const [language, otherSet] of [
+  ["tr", (n: number, of: number) => `Diğer kilitli sette hatalı otomatik gönderim: ${n}/${of}.`],
+  ["en", (n: number, of: number) => `On the other locked set, ${n} of ${of} automatic answers`],
+] as const) {
+  test(`the results note also shows the other locked set (${language})`, async ({ page }) => {
+    const other = evalResult("pipeline_results_test");
+    const realistic = evalResult("pipeline_results_realistic");
+    await page.goto("/");
+    await page.getByRole("button", { name: language, exact: true }).click();
+    const note = page.getByText(language === "tr" ? "Kilitli, gerçekçi" : "Locked test set");
+    await expect(note).toContainText(
+      otherSet(other.summary.unsafe_auto_sends.length, other.summary.auto_sent),
+    );
+    await expect(note).toContainText(String(realistic.summary.tickets));
+  });
+}

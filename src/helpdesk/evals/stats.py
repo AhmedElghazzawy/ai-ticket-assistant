@@ -14,3 +14,11 @@ def wilson_interval(successes: int, n: int, z: float = Z_95) -> tuple[float, flo
     center = (p + z**2 / (2 * n)) / denominator
     margin = z * math.sqrt(p * (1 - p) / n + z**2 / (4 * n**2)) / denominator
     return max(0.0, center - margin), min(1.0, center + margin)
+
+
+def percentile(values: list[float], share: float) -> float:
+    """The nearest-rank percentile: the smallest value that at least `share` of the values reach.
+    Always a value that was really measured, never one invented between two."""
+    if not values or not 0 < share <= 1:
+        raise ValueError(f"need values and 0 < share <= 1, got {len(values)} values, {share}")
+    return sorted(values)[math.ceil(share * len(values)) - 1]

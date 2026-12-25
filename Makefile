@@ -5,7 +5,7 @@
 # that points there can get the "hidden" flag, which Python 3.12 skips; naming src/ is the fix.
 export PYTHONPATH := src
 .PHONY: help install db up down serve lint format typecheck test api-drift web-check check api-client context \
-	data index eval
+	data index eval compare-models
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -66,11 +66,16 @@ data: ## Check the dev tickets and print a summary (no AI calls)
 index: ## Rebuild data/kb_index.json after a knowledge-base change (paid embedding calls)
 	uv run python -m helpdesk.retrieval.search
 
-# Evals call the paid model. SET: dev (default), web (site-only questions), test or realistic (locked: measure only, never tune).
+# Evals call the Gemini model (daily quota), or with PROVIDER=ollama a free model on this computer:
+# classifier only, needs MODEL, never a locked set (ADR 0027). SET: dev (default), web (site-only questions), test or realistic (locked: measure only, never tune).
 SUITE ?=
 SET ?=
 LEVEL ?=
 MODEL ?=
 RUNS ?=
-eval: ## One eval, versioned in eval/: make eval SUITE=classifier|pipeline|retrieval|security [SET=..] [LEVEL=..] [MODEL=..] [RUNS=..]
-	uv run python -m helpdesk.evals $(SUITE) $(if $(SET),--set $(SET)) $(if $(LEVEL),--level $(LEVEL)) $(if $(MODEL),--model $(MODEL)) $(if $(RUNS),--runs $(RUNS))
+PROVIDER ?=
+eval: ## One eval, versioned in eval/: make eval SUITE=classifier|pipeline|retrieval|security [SET=..] [LEVEL=..] [MODEL=..] [RUNS=..] [PROVIDER=gemini|ollama]
+	uv run python -m helpdesk.evals $(SUITE) $(if $(SET),--set $(SET)) $(if $(LEVEL),--level $(LEVEL)) $(if $(MODEL),--model $(MODEL)) $(if $(RUNS),--runs $(RUNS)) $(if $(PROVIDER),--provider $(PROVIDER))
+
+compare-models: ## Write docs/model-comparison.md from the saved dev results in eval/ (no model calls)
+	uv run python -m helpdesk.evals.compare
