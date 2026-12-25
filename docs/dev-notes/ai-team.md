@@ -162,8 +162,8 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
   topic each: section limits and official contradictions added to the documents in both languages, the
   misplaced prompt rules moved back, notes in older decision records. It reopened the official pages
   on the same day and withdrew one of its own findings.
-- **Still to prove:** the search index must be rebuilt and the development eval run again. After v1.0;
-  dropped if the scores are not better.
+- **Measured on 2026-12-25 by the lead:** 49 of 60 answerable tickets sent (v1.0.0: 44), nothing worse, but the
+  answers are not more often right (below). Merged after v1.0.0.
 
 ### 6. Frontend engineer (started 2026-12-24 00:06)
 - **Task:** tell students, before they send, that their message is processed by Google Gemini; move the
@@ -236,9 +236,15 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
 - **How:** both had the same packet, did not see each other's marks, and were not told which answers had
   been sent automatically. No locked ticket was used. No model of the project was called.
 - **Result:** the judges often disagreed, so neither is enough alone. The lead read the disputed cases.
-  The maintainer decides them, and only then is a number published here.
 - **Mistake found:** judge B supported one mark with a sentence that is not in the documents. The lead
   checked the quotes; the conclusion was still right.
+- **Second round (2026-12-25):** the maintainer left the decision to the lead. The same two judges read all 95
+  automatic answers of v1.0.0 and of the corrected documents, shuffled and without the version. Judge A called
+  16 wrong, judge B 21, and they agree on 10.
+- **Published number:** 6 of 45 wrong in v1.0.0 and 6 of 50 after the corrections, decided by the lead. Checked
+  by AI models only, not by a person ([verdicts](../../eval/answer_correctness_dev.json)).
+- **Mistake by the lead, corrected:** its first decisions were milder than the day before for two answers. It
+  applied the stricter reading to both versions; this made the new version look worse, not better.
 
 ## Before the team
 Until 2026-12-23 one assistant at a time worked with the maintainer, mostly Claude Code with Claude

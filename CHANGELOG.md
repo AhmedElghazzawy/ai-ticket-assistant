@@ -6,6 +6,16 @@ Every individual change, with its reason and measured result, is in the engineer
 
 ## [Unreleased]
 
+### Added
+- **Are the sent answers right?** First measurement, by two AI judges and the lead agent: 6 of 50 automatic
+  development answers are wrong (v1.0.0: 6 of 45), see `eval/answer_correctness_dev.json`.
+
+### Changed
+- **Documents:** 42 of 196 sections say more clearly whom a rule is for (the internship rules are for the
+  Engineering Faculty only), name exceptions, and say where official BŞEÜ pages contradict each other.
+- **Answer prompt:** four rules for general advice stood under the wrong heading.
+- **Search index:** a rebuild embeds only new and changed sections, so untouched ones keep their results.
+
 ## [1.0.0] - 2026-12-25
 
 ### Fixed

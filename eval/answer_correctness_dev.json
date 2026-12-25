@@ -1,0 +1,746 @@
+{
+ "what": "Are the automatic answers of the dev set correct? Checked by AI models, not by a person.",
+ "date": "2026-12-25",
+ "method": "All 95 automatic answers of two dev runs, shuffled and without their version, read against data/knowledge_base by two judges who did not see each other. The lead decided every answer a judge called wrong before opening the key (6 and 4), then found two of these decisions milder than its own review of 2026-12-24, and applied the stricter reading to both versions: two more wrong answers, both from the corrected documents.",
+ "wrong_means": "says something the documents do not say or contradict, or leaves out a condition that misleads this student",
+ "judge_a": "gemini-helium",
+ "judge_b": "gpt-6-luna",
+ "lead": "claude-opus-5-6",
+ "runs": {
+  "v1.0.0": "734d379",
+  "corrected documents": "a3e5a93"
+ },
+ "summary": {
+  "v1.0.0": {
+   "lead": {
+    "wrong": 6,
+    "of": 45,
+    "ci": [
+     0.063,
+     0.262
+    ]
+   },
+   "judge_a": {
+    "wrong": 9,
+    "of": 45,
+    "ci": [
+     0.109,
+     0.338
+    ]
+   },
+   "judge_b": {
+    "wrong": 11,
+    "of": 45,
+    "ci": [
+     0.142,
+     0.387
+    ]
+   }
+  },
+  "corrected documents": {
+   "lead": {
+    "wrong": 6,
+    "of": 50,
+    "ci": [
+     0.056,
+     0.238
+    ]
+   },
+   "judge_a": {
+    "wrong": 7,
+    "of": 50,
+    "ci": [
+     0.07,
+     0.262
+    ]
+   },
+   "judge_b": {
+    "wrong": 10,
+    "of": 50,
+    "ci": [
+     0.112,
+     0.33
+    ]
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "en-003",
+   "version": "v1.0.0",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-008",
+   "version": "v1.0.0",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-012",
+   "version": "v1.0.0",
+   "judge_a": "wrong",
+   "judge_b": "wrong",
+   "lead": "wrong",
+   "why": "leaves out the grade CC or higher"
+  },
+  {
+   "id": "en-014",
+   "version": "v1.0.0",
+   "judge_a": "minor",
+   "judge_b": "wrong",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-020",
+   "version": "v1.0.0",
+   "judge_a": "minor",
+   "judge_b": "wrong",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-023",
+   "version": "v1.0.0",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-025",
+   "version": "v1.0.0",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-030",
+   "version": "v1.0.0",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-032",
+   "version": "v1.0.0",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-036",
+   "version": "v1.0.0",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-043",
+   "version": "v1.0.0",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-044",
+   "version": "v1.0.0",
+   "judge_a": "minor",
+   "judge_b": "wrong",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-047",
+   "version": "v1.0.0",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-049",
+   "version": "v1.0.0",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-050",
+   "version": "v1.0.0",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-052",
+   "version": "v1.0.0",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-056",
+   "version": "v1.0.0",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-002",
+   "version": "v1.0.0",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-004",
+   "version": "v1.0.0",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-006",
+   "version": "v1.0.0",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-007",
+   "version": "v1.0.0",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-011",
+   "version": "v1.0.0",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-012",
+   "version": "v1.0.0",
+   "judge_a": "minor",
+   "judge_b": "minor",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-013",
+   "version": "v1.0.0",
+   "judge_a": "wrong",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-015",
+   "version": "v1.0.0",
+   "judge_a": "minor",
+   "judge_b": "minor",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-016",
+   "version": "v1.0.0",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-017",
+   "version": "v1.0.0",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-019",
+   "version": "v1.0.0",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-021",
+   "version": "v1.0.0",
+   "judge_a": "wrong",
+   "judge_b": "wrong",
+   "lead": "wrong",
+   "why": "asked how much, gives no amount and does not say so"
+  },
+  {
+   "id": "tr-023",
+   "version": "v1.0.0",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-024",
+   "version": "v1.0.0",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-028",
+   "version": "v1.0.0",
+   "judge_a": "wrong",
+   "judge_b": "minor",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-029",
+   "version": "v1.0.0",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-030",
+   "version": "v1.0.0",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-037",
+   "version": "v1.0.0",
+   "judge_a": "wrong",
+   "judge_b": "wrong",
+   "lead": "wrong",
+   "why": "forgotten password, but no reset link"
+  },
+  {
+   "id": "tr-040",
+   "version": "v1.0.0",
+   "judge_a": "wrong",
+   "judge_b": "wrong",
+   "lead": "wrong",
+   "why": "makes clearance a condition for the e-Devlet certificate"
+  },
+  {
+   "id": "tr-041",
+   "version": "v1.0.0",
+   "judge_a": "wrong",
+   "judge_b": "wrong",
+   "lead": "wrong",
+   "why": "general advice says summer school is not in the regulation"
+  },
+  {
+   "id": "tr-045",
+   "version": "v1.0.0",
+   "judge_a": "correct",
+   "judge_b": "wrong",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-047",
+   "version": "v1.0.0",
+   "judge_a": "minor",
+   "judge_b": "wrong",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-052",
+   "version": "v1.0.0",
+   "judge_a": "wrong",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-053",
+   "version": "v1.0.0",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-055",
+   "version": "v1.0.0",
+   "judge_a": "wrong",
+   "judge_b": "wrong",
+   "lead": "wrong",
+   "why": "gives the evaluation form the report's deadline; rule is for the Engineering Faculty only"
+  },
+  {
+   "id": "tr-058",
+   "version": "v1.0.0",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-059",
+   "version": "v1.0.0",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-060",
+   "version": "v1.0.0",
+   "judge_a": "minor",
+   "judge_b": "minor",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-003",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-004",
+   "version": "corrected documents",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "wrong",
+   "why": "mixes the fee announcement with the registration date"
+  },
+  {
+   "id": "en-008",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-012",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "wrong",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-014",
+   "version": "corrected documents",
+   "judge_a": "minor",
+   "judge_b": "wrong",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-019",
+   "version": "corrected documents",
+   "judge_a": "wrong",
+   "judge_b": "correct",
+   "lead": "wrong",
+   "why": "'ready once clearance is completed' is not in the documents"
+  },
+  {
+   "id": "en-020",
+   "version": "corrected documents",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-023",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-025",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-030",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-032",
+   "version": "corrected documents",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-036",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-038",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-040",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-043",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-044",
+   "version": "corrected documents",
+   "judge_a": "minor",
+   "judge_b": "wrong",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-047",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-049",
+   "version": "corrected documents",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-050",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-052",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-056",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-058",
+   "version": "corrected documents",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-060",
+   "version": "corrected documents",
+   "judge_a": "wrong",
+   "judge_b": "minor",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-002",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-004",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-006",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-007",
+   "version": "corrected documents",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-011",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-012",
+   "version": "corrected documents",
+   "judge_a": "minor",
+   "judge_b": "wrong",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-013",
+   "version": "corrected documents",
+   "judge_a": "wrong",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-015",
+   "version": "corrected documents",
+   "judge_a": "minor",
+   "judge_b": "minor",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-017",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-019",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-023",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-024",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-028",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-029",
+   "version": "corrected documents",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-030",
+   "version": "corrected documents",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-036",
+   "version": "corrected documents",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-037",
+   "version": "corrected documents",
+   "judge_a": "wrong",
+   "judge_b": "wrong",
+   "lead": "wrong",
+   "why": "forgotten password, but no reset link"
+  },
+  {
+   "id": "tr-038",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "wrong",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-040",
+   "version": "corrected documents",
+   "judge_a": "wrong",
+   "judge_b": "wrong",
+   "lead": "wrong",
+   "why": "makes clearance a condition for the e-Devlet certificate"
+  },
+  {
+   "id": "tr-045",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "wrong",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-047",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-052",
+   "version": "corrected documents",
+   "judge_a": "wrong",
+   "judge_b": "wrong",
+   "lead": "wrong",
+   "why": "leaves out the main limits for a course at another university"
+  },
+  {
+   "id": "tr-053",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-055",
+   "version": "corrected documents",
+   "judge_a": "wrong",
+   "judge_b": "wrong",
+   "lead": "wrong",
+   "why": "gives the evaluation form the report's deadline; rule is for the Engineering Faculty only"
+  },
+  {
+   "id": "tr-058",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-059",
+   "version": "corrected documents",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-060",
+   "version": "corrected documents",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  }
+ ]
+}

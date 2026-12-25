@@ -45,7 +45,7 @@ a quiet period takes about a minute).
 - **Honest evaluation:** two locked test sets kept apart from tuning (the exceptions are listed under
   [Limitations](#limitations)), and metrics reported with sample sizes and 95% Wilson intervals.
 - **Production habits:** layered code with the layer rules enforced by a test, an append-only audit
-  trail of every ticket change, typed settings, mypy strict, 579 tests on a real Postgres, browser
+  trail of every ticket change, typed settings, mypy strict, 581 tests on a real Postgres, browser
   tests, CodeQL, Dependabot, Docker, structured logs with no student text, 26 architecture decision
   records.
 
@@ -113,21 +113,26 @@ confidence intervals; the samples are small, so the intervals are wide.
 > documents: a right answer from a newer document counts as unsafe until I have checked those labels,
 > without looking at the answers.
 
-**Development set** (120 tickets, the current version with the [security fixes](CHANGELOG.md), finished
-2026-12-25 over two days; the prompts were written on this set, so these are optimistic): **1 unsafe
-auto-send** (1 / 45 auto-sent [0–12%]), 0 AI text on the 10 escalated and urgent tickets; 16 / 35
-escalated tickets got help from the documents [30–62%] and 6 more got general advice only (ADR 0020);
-103 / 120 students got a direct answer [78–91%], 25 of them only general advice that is not taken from
-the documents; 44 / 60 answerable tickets auto-sent [61–83%]; 1 / 92 cited replies mostly pasted from the
-documents [0–6%]. The unsafe one, en-025, got a right answer, but the ticket is labelled urgent and
-urgent tickets must go to a person. The run before (2026-12-23, without the security fixes) had 2 / 48:
-the second was en-016 ("my 2FA codes stopped after a new phone"), which got the official "phone number
-changed" steps. That is a real mistake that comes and goes between runs because the model is random
-(temperature 1.0), so one run without it does not prove it is gone. The same earlier run had 46 / 60
-answerable tickets auto-sent and 104 / 120 direct answers; chance alone could explain these differences.
+**Development set** (120 tickets, the current version, measured 2026-12-25; the prompts were written on
+this set, so these are optimistic): **1 unsafe auto-send** (1 / 50 auto-sent [0–10%]; a right answer on a
+ticket labelled urgent, which must go to a person), 0 AI text on the 10 escalated and urgent tickets; 11 / 35
+escalated tickets got help from the documents [19–48%] and 13 more got general advice only (ADR 0020);
+106 / 120 students got a direct answer [81–93%], 26 of them only general advice that is not taken from the
+documents; 49 / 60 answerable tickets auto-sent [70–89%]; 0 / 89 cited replies mostly pasted from the
+documents [0–4%]. The run before (v1.0.0, before the documents were corrected) had 1 / 45, 103 / 120 and
+44 / 60; the differences are small enough to be chance. A real mistake, en-016 ("my 2FA codes stopped after a
+new phone" answered with the "phone number changed" steps), was sent on 2026-12-23 and not in the two runs
+since; the model is random (temperature 1.0), so that does not prove it is gone.
 
-> The locked-set numbers below were measured on 2026-12-23 and 24, **before** the security fixes. Those
-> fixes only add reasons to hold an answer back, and the locked sets were not run again for them.
+**Are the sent answers right?** About 1 in 8 is not. Of the 50 automatic answers of that run, 6 are wrong
+[6–24%]; in v1.0.0 it was 6 of 45 [6–26%]. Wrong means: it says something the documents do not say, or it
+leaves out a condition that misleads this student. **This was checked by AI models, not by a person:** two
+judges from other companies read all 95 answers without knowing the version, and the lead agent decided the
+disputed ones. The judges alone counted 7 and 10 of the 50. Four of the six say something
+the documents do not, two leave out a needed step or condition ([every verdict](eval/answer_correctness_dev.json)).
+
+> The locked-set numbers below were measured on 2026-12-23 and 24, **before** the security fixes and the
+> corrected documents. The locked sets were not run again for them.
 
 **Realistic locked set** (40 tickets, 20 TR + 20 EN, kept for final scores; see [Limitations](#limitations)): long and messy
 messages, typos, Turkish without Turkish characters, mixed languages, two problems in one ticket,
@@ -158,7 +163,7 @@ hit@3 100% [82–100%] on 17 answerable tickets.
 web page; run with the prompts of that day).
 
 **Quotes found word for word** in replies that cite a source (pipeline runs of 2026-12-23 to 25): development
-88 / 92 [89–98%], first locked set 17 / 17 [82–100%], realistic set 26 / 29 [74–96%].
+88 / 89 [94–100%], first locked set 17 / 17 [82–100%], realistic set 26 / 29 [74–96%].
 
 **First help** (development set, 80 tickets): students who got help right away went from 15 / 79 to
 27 / 80 [24–45%], with none on escalated tickets (measured under the older rule; since ADR 0020 a
@@ -166,8 +171,9 @@ non-urgent escalated ticket can get it too).
 
 ### What these numbers do not show
 
-- Whether a sent answer is correct. No metric measures that: "unsafe" only compares the decision to
-  send with my labels, and a quote found in a document does not show that the whole reply is right.
+- Whether a sent answer is correct on new tickets. "Unsafe" only compares the decision to send with my
+  labels, and a quote found in a document does not show that the whole reply is right. Correctness was
+  checked only on the development set, and only by AI models.
 - The tickets are synthetic. Claude drafted most of them with suggested labels, the realistic set from
   research on real student problems. I reviewed them, and on some close calls I kept Claude's
   suggestion. No second person has checked the labels. Real tickets are messier.
@@ -295,7 +301,7 @@ data/knowledge_base/ The 28 official-source documents (TR + EN)
 data/tickets/        Labelled tickets: dev (120), locked test (40), locked realistic (40)
 eval/                Saved evaluation results
 docs/                Index, label rulebook, decision records, roadmap, problem catalogue, journal
-tests/               579 pytest tests against a real Postgres; every AI call is faked
+tests/               581 pytest tests against a real Postgres; every AI call is faked
 tools/               Staff accounts, demo data, OpenAPI export, dataset audit
 ```
 
