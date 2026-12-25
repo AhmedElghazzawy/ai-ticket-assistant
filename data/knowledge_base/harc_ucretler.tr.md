@@ -6,7 +6,7 @@
 - Not: Tırnak içindeki cümleler Öğrenci İşleri sayfasından aynen alınmıştır. Ücret tutarları her yıl değişir; güncel tutar için Öğrenci İşleri duyurularına bakılmalıdır.
 
 ## Katkı payı kimden alınır
-"Katkı payı/öğrenim ücretleri her yıl Cumhurbaşkanı Kararı ile belirlenmektedir." Normal öğrenim süresi içinde eğitimine devam eden birinci öğretim ön lisans ve lisans öğrencilerinden katkı payı alınmaz. "Belirtilen süreler sonunda mezun olamayan öğrencilerden katkı alınır. İkinci öğretim öğrencilerinden öğrenim ücreti alınmaktadır."
+"Katkı payı/öğrenim ücretleri her yıl Cumhurbaşkanı Kararı ile belirlenmektedir." Normal öğrenim süresi içinde eğitimine devam eden birinci öğretim ön lisans ve lisans öğrencilerinden katkı payı alınmaz. "Belirtilen süreler sonunda mezun olamayan öğrencilerden katkı alınır. İkinci öğretim öğrencilerinden öğrenim ücreti alınmaktadır." İstisnalar: ikinci bir programa kayıtlı olanlar (çift anadal hariç) ve yurt dışından gelen (yabancı uyruklu) öğrenciler ücret öder; akademik izinliler harç ödemez, engelli öğrenciler ise raporlarını sunduklarında indirim/muafiyet alır.
 
 ## İkinci bir programa kayıt
 "Öğrencinin kayıtlı olduğu sadece bir programın öğrenci katkı payı, Devletçe karşılanır." Çift anadal programları hariç, ikinci bir yükseköğretim programına kayıt yaptıran öğrenci ikinci programın katkı payını kendisi öder.
@@ -15,7 +15,7 @@
 Katkı payı veya öğrenim ücreti dönem başlarında, akademik takvimde belirtilen kayıt yenileme süresi içinde ödenir. "Süresi içinde katkı payı/öğrenim ücretini ödemeyenler ve mazeretleri ilgili birimin yönetim kurulu tarafından kabul edilmeyenler, o dönem için kayıt yaptıramaz ve öğrencilik haklarından yararlanamaz."
 
 ## Nasıl ödenir
-Ödeme, Üniversitenin anlaşmalı olduğu Ziraat Bankasına, Üniversitenin Tahsilat Rehberindeki ödeme seçeneklerinden biriyle yapılır: https://www.bilecik.edu.tr/dosya/16518_a503_tahsilat%20rehberi%202023.pdf
+Ödeme, Üniversitenin anlaşmalı olduğu Ziraat Bankasına, Üniversitenin Tahsilat Rehberindeki ödeme seçeneklerinden biriyle yapılır: https://www.bilecik.edu.tr/dosya/16518_a503_tahsilat%20rehberi%202023.pdf Not: Öğrenci İşlerinin 07.09.2026 tarihli 2026-2027 duyurusu daha yeni bir Tahsilat Rehberi dosyasına (https://www.bilecik.edu.tr/dosya/41727_5d7c_28270_b59f_tahsilat%20rehberi.pdf) bağlantı verir; güncel ödeme rehberi için Öğrenci İşleri Daire Başkanlığı Harçlar Şube Müdürlüğüne bakılmalıdır.
 
 ## Kayıt sildirince iade
 "Kayıt yaptırıp kendi isteği ile kaydını sildiren öğrencilerin katkı payı/öğrenim ücretleri geri ödenmez."
@@ -34,7 +34,7 @@ Tabloda her birim için yıllık tutar ve güz taksiti (yıllık tutarın yarıs
 ## Ödeme tarihleri ve taksitler (2026-2027 güz)
 - Kaynak: BŞEÜ 2026-2027 Katkı Payı ve Öğrenim Ücreti Tablosu, Not 3
 - Bağlantı: https://bilecik.edu.tr/ogrenciisleri/Icerik/Katkı_Payı_ve_Öğrenim_Ücretleri_8b80d
-Yıllık tutar güz ve bahar olmak üzere iki taksitte ödenir; tabloda güz taksiti yıllık tutarın yarısıdır. "Kayıt yenileme işlemi yapacak aşağıda belirtilen öğrencilerin 14-18 Eylül 2026 tarihleri arasında herhangi bir Ziraat Bankası ATM (Bankamatik) veya internet bankacılığından T.C. Kimlik numaraları ile katkı payı/öğrenim ücretlerini yatırmaları gerekmektedir." Bu öğrenciler: ikinci öğretim öğrencileri, yurt dışından gelen öğrenciler, ikinci bir programa kayıt yaptıran birinci öğretim öğrencileri ve program süresi sonunda mezun olamayan birinci öğretim öğrencileri. "Katkı payı ve öğrenim ücreti ödemeleri kesinlikle banka şubelerindeki veznelerden yapılmayacaktır." Bahar taksitinin tutarı ve tarihi bahar dönemi başında Öğrenci İşleri duyurularında ilan edilir.
+Yıllık tutar güz ve bahar olmak üzere iki taksitte ödenir; tabloda güz taksiti yıllık tutarın yarısıdır. "Kayıt yenileme işlemi yapacak aşağıda belirtilen öğrencilerin 14-18 Eylül 2026 tarihleri arasında herhangi bir Ziraat Bankası ATM (Bankamatik) veya internet bankacılığından T.C. Kimlik numaraları ile katkı payı/öğrenim ücretlerini yatırmaları gerekmektedir." Bu öğrenciler: ikinci öğretim öğrencileri, yurt dışından gelen öğrenciler, ikinci bir programa kayıt yaptıran birinci öğretim öğrencileri ve program süresi sonunda mezun olamayan birinci öğretim öğrencileri. "Katkı payı ve öğrenim ücreti ödemeleri kesinlikle banka şubelerindeki veznelerden yapılmayacaktır." Bahar taksitinin tutarı ve tarihi bahar dönemi başında Öğrenci İşleri duyurularında ilan edilir. Not: Duyuru T.C. Kimlik numarasını belirtir; Öğrenci İşleri SSS sayfasına göre yabancı uyruklu öğrenciler öğrenci numarası olarak YÖK no veya YU numarasını kullanır, bu nedenle T.C. Kimlik numarası olmayan yabancı uyruklu öğrencilerin bankada hangi numarayı gireceğini Öğrenci İşleri Daire Başkanlığı Harçlar Şube Müdürlüğü doğrulayabilir.
 
 ## Yurt dışından gelen (yabancı uyruklu) öğrencilerin öğrenim ücreti
 - Kaynak: BŞEÜ Yönetim Kurulu kararı (02.09.2026), Yurt Dışından Kabul Edilen Öğrenciler Öğrenim Ücreti Tablosu

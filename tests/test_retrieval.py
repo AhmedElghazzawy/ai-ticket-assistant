@@ -38,6 +38,51 @@ def test_outdated_index_is_refused(tmp_path: Path, monkeypatch: pytest.MonkeyPat
         retrieval.load_index()
 
 
+def test_a_rebuild_embeds_only_new_and_changed_sections(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # The model gives the same text a slightly different vector each time (seen 2026-12-25), so
+    # embedding everything again also moved the results of sections nobody touched.
+    index = tmp_path / "index.json"
+    monkeypatch.setattr(retrieval, "INDEX_PATH", index)
+    saved = json.loads(REAL_INDEX.read_text(encoding="utf-8"))
+    changed = saved["chunks"][5]
+    before = saved["chunks"][6]["vector"]
+    changed["text"] += " An older wording."
+    index.write_text(json.dumps(saved), encoding="utf-8")
+    asked: list[str] = []
+
+    def fake_embed(texts: list[str]) -> list[list[float]]:
+        asked.extend(texts)
+        return [[0.5] * DIMENSIONS for _ in texts]
+
+    monkeypatch.setattr(retrieval, "embed", fake_embed)
+    retrieval.build_index()
+
+    vectors = {chunk.id: vector for chunk, vector in retrieval.load_index()}
+    assert len(asked) == 1
+    assert vectors[changed["id"]] == [0.5] * DIMENSIONS
+    assert vectors[saved["chunks"][6]["id"]] == before
+
+
+def test_a_rebuild_with_another_model_embeds_everything(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    index = tmp_path / "index.json"
+    monkeypatch.setattr(retrieval, "INDEX_PATH", index)
+    saved = json.loads(REAL_INDEX.read_text(encoding="utf-8"))
+    index.write_text(json.dumps(saved | {"model": "another-model"}), encoding="utf-8")
+    asked: list[str] = []
+
+    def fake_embed(texts: list[str]) -> list[list[float]]:
+        asked.extend(texts)
+        return [[0.5] * DIMENSIONS for _ in texts]
+
+    monkeypatch.setattr(retrieval, "embed", fake_embed)
+    retrieval.build_index()
+    assert len(asked) == len(load_chunks())
+
+
 def test_sync_copies_every_chunk_with_its_vector(db: Connection) -> None:
     assert retrieval.sync_index(db) == len(load_chunks())
     row = db.execute(

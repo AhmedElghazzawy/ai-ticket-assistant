@@ -37,7 +37,7 @@ Public transport lines H1 to H7 and H9 exist; all lines except H6 reach the camp
 ## Library halls and group study rooms (Orientation 2025-2026)
 - Source: BŞEÜ Faculty of Health Sciences 2025-2026 Orientation Presentation
 - Link: https://www.bilecik.edu.tr/dosya/33945_479a_oryantasyon sunumu.pdf
-The Prof. Dr. Azmi Özcan Library is on campus. Besides four large halls (Uluğbey, Biruni, Aşıkpaşazade and Dursun Fakih), it has the 24/7 Hall, 1 conference hall, 6 project and group study rooms for 8 people each, and 1 study room for visually impaired students. Project and group rooms are available for two hours at a time.
+The Prof. Dr. Azmi Özcan Library is on campus. Besides four large halls (Uluğbey, Biruni, Aşıkpaşazade and Dursun Fakih), it has the 24/7 Hall, 1 conference hall, 6 project and group study rooms for 8 people each, and 1 study room for visually impaired students. Project and group rooms are available for two hours at a time. Under library rules, rooms must be booked in advance at https://katalog.bilecik.edu.tr/ (groups of at least 3 people, or 5 during exam weeks); no-shows or late key returns incur a 7-day suspension of booking and borrowing rights.
 
 ## Scholarships (Orientation 2025-2026)
 - Source: BŞEÜ Faculty of Health Sciences 2025-2026 Orientation Presentation
@@ -47,7 +47,7 @@ Every academic year the university gives Part-Time Student (Kısmi Zamanlı Öğ
 ## Library opening hours
 - Source: BŞEÜ Library and Documentation Department, Opening Hours (Çalışma Saatlerimiz)
 - Link: https://bilecik.edu.tr/kutuphane/Icerik/Çalışma_Saatleri_eb798
-Hours of the Prof. Dr. Azmi Özcan Library halls (academic term / exam period): Uluğbey and Biruni halls weekdays 08:00-21:00 / 08:00-22:00, Saturday 10:00-18:00, Sunday closed. Aşık Paşazade hall weekdays 08:00-17:00 / 08:00-22:00, Saturday 10:00-18:00, Sunday closed. Internet Center weekdays 08:30-19:00, Saturday 10:00-17:00, Sunday closed. The 24/7 Hall is open 24 hours every day. The Dursun Fakih hall is optional during the academic term (staff on duty may open or close it depending on how busy the other halls are) and open 24/7 during the exam period. Outside the academic term the library is open 08:00-17:00. On public holidays only the 24/7 Hall and the cafeteria are open.
+Hours of the Prof. Dr. Azmi Özcan Library halls (academic term / exam period): Uluğbey and Biruni halls weekdays 08:00-21:00 / 08:00-22:00, Saturday 10:00-18:00, Sunday closed. Aşık Paşazade hall weekdays 08:00-17:00 / 08:00-22:00, Saturday 10:00-18:00, Sunday closed. Internet Center weekdays 08:30-19:00, Saturday 10:00-17:00, Sunday closed. The 24/7 Hall is open 24 hours every day. The Dursun Fakih hall is optional during the academic term (staff on duty may open or close it depending on how busy the other halls are) and open 24/7 during the exam period. Outside the academic term the library is open 08:00-17:00. On public holidays only the 24/7 Hall and the cafeteria are open. Note: the official opening-hours page does not state separately whether the 24/7 Hall stays open 24 hours outside the academic term; confirm this with the Library and Documentation Department.
 
 ## Borrowing books from the library
 - Source: BŞEÜ Library and Documentation Department, Library Rules and FAQ

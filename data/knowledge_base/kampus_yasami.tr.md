@@ -37,7 +37,7 @@ Bilecik'teki öğrenci yurtları Üniversiteye değil, devlete (Kredi ve Yurtlar
 ## Kütüphane salonları ve grup çalışma odaları (Oryantasyon 2025-2026)
 - Kaynak: BŞEÜ Sağlık Bilimleri Fakültesi 2025-2026 Oryantasyon Sunumu
 - Bağlantı: https://www.bilecik.edu.tr/dosya/33945_479a_oryantasyon sunumu.pdf
-Kampüste Prof. Dr. Azmi Özcan Kütüphanesi bulunur. Merkezde Uluğbey, Biruni, Aşıkpaşazade ve Dursun Fakih adlı dört büyük salonun yanı sıra 7/24 Salonu, 1 konferans salonu, 6 adet 8'er kişilik proje ve grup çalışma odası ve 1 görme engelli çalışma odası vardır. "Proje ve grup odaları iki saat olmak üzere hizmete sunulmaktadır."
+Kampüste Prof. Dr. Azmi Özcan Kütüphanesi bulunur. Merkezde Uluğbey, Biruni, Aşıkpaşazade ve Dursun Fakih adlı dört büyük salonun yanı sıra 7/24 Salonu, 1 konferans salonu, 6 adet 8'er kişilik proje ve grup çalışma odası ve 1 görme engelli çalışma odası vardır. "Proje ve grup odaları iki saat olmak üzere hizmete sunulmaktadır." Kütüphane kurallarına göre odalar https://katalog.bilecik.edu.tr/ üzerinden önceden rezerve edilir (en az 3 kişi, sınav haftalarında en az 5 kişi); gelmeme veya anahtarı geç teslim etme 7 gün askıya alma cezası doğurur.
 
 ## Burslar (Oryantasyon 2025-2026)
 - Kaynak: BŞEÜ Sağlık Bilimleri Fakültesi 2025-2026 Oryantasyon Sunumu
@@ -47,7 +47,7 @@ Kampüste Prof. Dr. Azmi Özcan Kütüphanesi bulunur. Merkezde Uluğbey, Biruni
 ## Kütüphane çalışma saatleri
 - Kaynak: BŞEÜ Kütüphane ve Dokümantasyon Daire Başkanlığı, Çalışma Saatlerimiz
 - Bağlantı: https://bilecik.edu.tr/kutuphane/Icerik/Çalışma_Saatleri_eb798
-Prof. Dr. Azmi Özcan Kütüphanesi salonlarının saatleri (akademik dönem / sınav dönemi): Uluğbey ve Biruni salonları hafta içi 08:00-21:00 / 08:00-22:00, cumartesi 10:00-18:00, pazar kapalı. Aşık Paşazade salonu hafta içi 08:00-17:00 / 08:00-22:00, cumartesi 10:00-18:00, pazar kapalı. İnternet Merkezi hafta içi 08:30-19:00, cumartesi 10:00-17:00, pazar kapalı. 7/24 Salonu her gün 24 saat açıktır. Dursun Fakih salonu akademik dönemde opsiyoneldir (diğer salonların yoğunluk durumuna göre nöbetçi personel tarafından açılabilir veya kapatılabilir), sınav döneminde 7/24 açıktır. Akademik dönem dışında kütüphane 08:00-17:00 saatleri arasında açıktır. Resmî tatil günlerinde yalnızca 7/24 Salonu ve kafeterya açıktır.
+Prof. Dr. Azmi Özcan Kütüphanesi salonlarının saatleri (akademik dönem / sınav dönemi): Uluğbey ve Biruni salonları hafta içi 08:00-21:00 / 08:00-22:00, cumartesi 10:00-18:00, pazar kapalı. Aşık Paşazade salonu hafta içi 08:00-17:00 / 08:00-22:00, cumartesi 10:00-18:00, pazar kapalı. İnternet Merkezi hafta içi 08:30-19:00, cumartesi 10:00-17:00, pazar kapalı. 7/24 Salonu her gün 24 saat açıktır. Dursun Fakih salonu akademik dönemde opsiyoneldir (diğer salonların yoğunluk durumuna göre nöbetçi personel tarafından açılabilir veya kapatılabilir), sınav döneminde 7/24 açıktır. Akademik dönem dışında kütüphane 08:00-17:00 saatleri arasında açıktır. Resmî tatil günlerinde yalnızca 7/24 Salonu ve kafeterya açıktır. Not: Resmî çalışma saatleri sayfası akademik dönem dışında 7/24 Salonunun 24 saat açık kalıp kalmadığını ayrıca belirtmez; bu bilgi Kütüphane ve Dokümantasyon Daire Başkanlığından teyit edilmelidir.
 
 ## Kütüphaneden kitap ödünç alma
 - Kaynak: BŞEÜ Kütüphane ve Dokümantasyon Daire Başkanlığı, Kütüphane Kullanım Kuralları ve SSS

@@ -1,7 +1,8 @@
 # 0013: Doğrudan cevap ve etiketli "genel bilgi"
 
 **Durum:** Kabul edildi (2026-11-05), 2026-11-28'de güncellendi (aşağıda). ADR 0008'i genişletir;
-0008'in escalation kuralı aynen kalır; ADR 0020 bu kuralı yalnızca acil escalate taleplerine daralttı.
+ADR 0019 (2026-11-29) genel bilgiye iletişim bilgisi kontrolü (`unverified_fact`) ekledi; ADR 0020
+(2026-12-05) escalation kuralını yalnızca acil escalate taleplerine daralttı.
 
 ## Bağlam
 Asistan neredeyse her soruyu insana yönlendiriyordu. Örnek: "GPA nasıl hesaplanır?" ve "öğrenci kartım

@@ -9,7 +9,7 @@
 "Üniversitemizde öğrenci numarası olarak T.C. kimlik numarası kullanılmaktadır. Yabancı uyruklu öğrencilerimiz ise öğrenci numarası olarak YÖK no veya var ise YU numaralarını kullanmaktadır."
 
 ## OBS şifresi
-"Üniversitemizi yeni kazanan öğrencilere kayıt esnasında beyan ettikleri cep telefonu numaralarına ve e-posta adreslerine şifre gönderimi otomatik yapılmaktadır. Yaşanan herhangi bir sorunda kayıtlı olduğunuz Fakülte/MYO öğrenci işlerinden yardım talep edebilirsiniz."
+"Üniversitemizi yeni kazanan öğrencilere kayıt esnasında beyan ettikleri cep telefonu numaralarına ve e-posta adreslerine şifre gönderimi otomatik yapılmaktadır. Yaşanan herhangi bir sorunda kayıtlı olduğunuz Fakülte/MYO öğrenci işlerinden yardım talep edebilirsiniz." Not: Resmî BŞEÜ kaynakları farklı birim adı verir — bu SSS Fakülte/MYO öğrenci işlerini, Bilgi İşlem Öğrenci Destek Hizmetleri sayfası ve oryantasyon sunumu ise Öğrenci İşleri Daire Başkanlığını belirtir; unutulan OBS şifresi için UZEM SSS sayfası https://sofra.bilecik.edu.tr/YeniParolaOlustur adresini gösterir.
 
 ## Öğrenci belgesi ve not durum belgesi (transkript)
 "Öğrenci dilekçe ile kayıtlı olduğu akademik biriminin öğrenci işlerine başvurur." Görevli belgeyi OBS'den birim amirinin imzasıyla ve mühürlü olarak verir. "(Öğrenci belgesi ve not durum belgesi e-Devlet üzerinden de alınabilir.)" Yatay geçiş için engel bulunmadığına dair belge de aynı yolla alınır.

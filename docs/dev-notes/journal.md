@@ -2266,3 +2266,12 @@ Branch `release/v1.0.0`. Merged before it, with the maintainer's OK: #54, #56, #
 - **Said openly in the notes:** the locked sets were measured just before the security fixes; the labels are not yet checked blind; no metric shows whether a sent answer is correct.
 - **Not in it:** the corrections to documents and the answer prompt. They wait for a new index and a development eval, and are dropped if the scores get worse.
 - **Left for the maintainer:** demo video, uptime monitor, blind label check.
+
+## Corrected documents, and a first look at whether answers are right (2026-12-25)
+Branch `feat/knowledge-v1-1`. The corrections were written by the knowledge-base reviewer (see [ai-team.md](ai-team.md)) and waited for v1.0.0.
+- **Changed:** 42 sections (scope, exceptions, contradictions between official pages), four misplaced prompt rules, notes in older decision records.
+- **Search:** after a full rebuild one ticket (tr-025) lost its document. The cause was not the text: the embedding model gives the same text a slightly different vector each time, so untouched sections moved too. A rebuild now keeps the vectors of unchanged sections (test first). Dev hit@3 is again 87/87, hit@1 93.1%. Only the dev set was searched, with a small script, because the normal suite also scores the locked sets.
+- **Dev pipeline, code a3e5a93, 120 of 120** (en-057 lost its connection and was asked again): unsafe 1/50, answerable sent 49/60 (v1.0.0: 44), direct answer 106/120 (103), missed escalations 0/35, labels 101/120. Small differences, possibly chance.
+- **Correctness:** all 95 automatic answers of both versions, shuffled without the version. Judge A (Gemini Helium) called 9/45 and 7/50 wrong, judge B (GPT-6 Luna) 11/45 and 10/50; both agree on 10 answers. The lead first counted 6/45 and 4/50, then saw that two decisions were milder than its own review the day before and used the stricter reading: **6/45 and 6/50**. That change came after the key was open and goes against the new version.
+- **Reading it:** the corrections do not make answers more correct; about five more answerable tickets get an automatic answer at the same error rate. The code checks that a quote is real, not that every sentence follows from it or that no condition is missing, so "unsafe 1/50" hides these mistakes.
+- **Limits:** no person checked the answers, the lead wrote part of this project, and an answer that neither judge called wrong was not reviewed further.

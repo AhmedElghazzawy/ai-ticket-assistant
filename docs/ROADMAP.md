@@ -5,18 +5,17 @@ engineering journal ([dev-notes/journal.md](dev-notes/journal.md)); releases in
 [CHANGELOG.md](../CHANGELOG.md).
 
 ## Current status (2026-12-25)
-**v1.0.0 is released.** Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 579
+**v1.0.0 is released.** Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 581
 backend tests, 184 browser test runs (desktop and phone), 27 ADRs.
 - **Rule from now on:** a change to the pipeline, prompts or documents is merged only if the development
   eval shows it is not worse. The locked sets are not run again for it (ADR 0003).
-- **Waiting for that check:** corrections to the documents and the answer prompt from a full review of the
-  knowledge base (section limits, contradictions between official pages). They need a new search index.
 - **AI team:** which agent did what, and how it was checked: [ai-team.md](dev-notes/ai-team.md).
-- **Dev pipeline on 120 with the security fixes (2026-12-25):** 1 of 45 auto-sent was unsafe by my labels
-  [0–12%]: en-025, a right answer on a ticket I labelled urgent. 0 AI text on escalated and urgent
-  tickets; 44/60 answerable auto-sent [61–83%]; 103/120 got a direct answer [78–91%]; all three labels
-  101/120 [77–90%]. The run before (2026-12-23, PR #47) had 2 of 48, 46/60 and 104/120; its second unsafe
-  answer, en-016, was a real mistake on an ambiguous 2FA ticket that comes and goes between runs.
+- **Dev pipeline on 120, corrected documents (2026-12-25, after v1.0.0):** 1 of 50 auto-sent was unsafe by my
+  labels [0–10%] (en-025, a right answer on a ticket I labelled urgent). 0 AI text on escalated and urgent
+  tickets; 49/60 answerable auto-sent [70–89%]; 106/120 got a direct answer [81–93%]; 0/35 missed escalations; all
+  three labels 101/120 [77–90%]. v1.0.0: 1 of 45, 44/60, 103/120. 2026-12-23: 2 of 48 (en-016, a real mistake).
+- **Correctness of the sent answers (2026-12-25, checked by AI models only):** 6/50 wrong [6–24%], v1.0.0 6/45
+  [6–26%]. Four say something the documents do not, two leave out a step or condition. This is now the most important number to improve.
 - **Tracing (ADR 0026, PR #33):** one OpenTelemetry trace per ticket in a local Jaeger (`make trace`),
   off by default; spans never hold the student's text, and a failed step keeps only its error type.
 - **Larger dev set, first batch (PR #34):** dev grew from 80 to 120 tickets: 40 AI-drafted tickets
@@ -94,8 +93,7 @@ backend tests, 184 browser test runs (desktop and phone), 27 ADRs.
 - **Left open at the v1.0 release:**
   1. The maintainer's blind check of the 33 locked tickets labelled `none`; the saved answers can then be
      scored again without new calls.
-  2. Whether sent answers are correct: a first check on development answers is done by two AI judges and
-     waits for the maintainer's decision on the disputed ones.
+  2. A person's check of the sent answers: so far only AI models judged them.
   3. Free uptime monitor on `/api/health`, so the live site does not sleep
      ([uptime-monitor.md](uptime-monitor.md)).
   4. Demo video, recorded by the maintainer with [demo-video.md](demo-video.md).

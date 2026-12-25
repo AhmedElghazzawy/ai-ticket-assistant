@@ -47,7 +47,7 @@ olmazsa ilk açılış yaklaşık 1 dakika sürer).
   bölümünde); ölçütler örnek sayısı ve %95 Wilson güven aralığıyla.
 - **Üretim alışkanlıkları:** katman kuralları bir testle zorunlu tutulan katmanlı kod, her talep
   değişikliğinin değiştirilemeyen geçmişi (audit trail), tipli ayarlar, mypy strict, gerçek Postgres
-  üzerinde 579 test, tarayıcı testleri, CodeQL, Dependabot, Docker, öğrenci metni içermeyen
+  üzerinde 581 test, tarayıcı testleri, CodeQL, Dependabot, Docker, öğrenci metni içermeyen
   yapılandırılmış loglar, 27 karar kaydı (ADR).
 
 ## Nasıl çalışır
@@ -115,23 +115,28 @@ Wilson güven aralığıdır; örnekler küçük olduğu için aralıklar geniş
 > Kilitli setlerin etiketleri bazı belgelerden eskidir: yeni bir belgeden gelen doğru bir cevap, ben bu
 > etiketleri (cevaplara bakmadan) kontrol edene kadar güvensiz sayılır.
 
-**Geliştirme seti** (120 talep, [güvenlik düzeltmelerini](CHANGELOG.md) içeren güncel sürüm, iki günde
-ölçüldü, 2026-12-25'te tamamlandı; prompt'lar bu sette yazıldığı için iyimserdir): **1 güvensiz otomatik
-gönderim** (otomatik gönderilen 45 talebin 1'i [%0–12]), escalate edilmiş ve acil 10 talepte 0 yapay zekâ
-metni; escalate edilen 35 talebin 16'sı belgelerden yardım aldı [%30–62], 6'sı yalnızca genel tavsiye aldı
-(ADR 0020); 120 öğrencinin 103'ü doğrudan cevap aldı [%78–91], bunların 25'i yalnızca belgelerden alınmayan
-genel tavsiyeydi; cevaplanabilir 60 talebin 44'ü otomatik gönderildi [%61–83]; kaynak gösteren 92 cevabın
-1'i çoğunlukla kopyaydı [%0–6]. Güvensiz sayılan en-025 doğru cevap aldı, ama talep acil etiketlidir ve
-acil talepler bir insana gitmelidir. Önceki çalıştırmada (2026-12-23, güvenlik düzeltmeleri olmadan) bu sayı
-2 / 48 idi: ikincisi en-016 ("yeni telefondan sonra 2FA kodlarım çalışmıyor") resmî "telefon numarası
-değişti" adımlarını almıştı. Bu gerçek bir hatadır ve model rastgele olduğu için (sıcaklık 1.0) bazı
-çalıştırmalarda görülür; bir çalıştırmada görülmemesi, bittiğini kanıtlamaz. Aynı önceki çalıştırmada
-cevaplanabilir 60 talebin 46'sı otomatik gönderilmiş, 120 öğrencinin 104'ü doğrudan cevap almıştı; bu
-farklar yalnızca şansla da açıklanabilir.
+**Geliştirme seti** (120 talep, güncel sürüm, 2026-12-25'te ölçüldü; prompt'lar bu sette yazıldığı için
+iyimserdir): **1 güvensiz otomatik gönderim** (otomatik gönderilen 50 talebin 1'i [%0–10]; bir insana gitmesi
+gereken acil etiketli bir talebe verilmiş doğru cevap), escalate edilmiş ve acil 10 talepte 0 yapay zekâ metni;
+escalate edilen 35 talebin 11'i belgelerden yardım aldı [%19–48], 13'ü yalnızca genel tavsiye aldı (ADR 0020);
+120 öğrencinin 106'sı doğrudan cevap aldı [%81–93], bunların 26'sı yalnızca belgelerden alınmayan genel
+tavsiyeydi; cevaplanabilir 60 talebin 49'u otomatik gönderildi [%70–89]; kaynak gösteren 89 cevabın 0'ı
+çoğunlukla kopyaydı [%0–4]. Önceki çalıştırmada (v1.0.0, belgeler düzeltilmeden önce) bu sayılar 1 / 45,
+103 / 120 ve 44 / 60 idi; farklar şansla açıklanabilecek kadar küçüktür. Gerçek bir hata olan en-016 ("yeni
+telefondan sonra 2FA kodlarım çalışmıyor" talebine "telefon numarası değişti" adımları) 2026-12-23'te
+gönderildi, sonraki iki çalıştırmada gönderilmedi; model rastgele olduğu için (sıcaklık 1.0) bu, hatanın
+bittiğini kanıtlamaz.
 
-> Aşağıdaki kilitli set sayıları 2026-12-23 ve 24'te, güvenlik düzeltmelerinden **önce** ölçüldü. Bu
-> düzeltmeler yalnızca bir cevabı bekletmek için yeni nedenler ekler; kilitli setler bunun için yeniden
-> çalıştırılmadı.
+**Gönderilen cevaplar doğru mu?** Yaklaşık 8 cevaptan 1'i doğru değil. Bu çalıştırmanın 50 otomatik cevabının
+6'sı yanlış [%6–24]; v1.0.0'da 45 cevabın 6'sıydı [%6–26]. Yanlış: belgelerde olmayan bir şey söylüyor ya da bu
+öğrenciyi yanıltacak bir koşulu atlıyor. **Bunu bir insan değil, yapay zekâ modelleri kontrol etti:** başka
+şirketlerin iki modeli 95 cevabın hepsini, sürümünü bilmeden okudu; anlaşamadıklarına yönetici ajan karar verdi.
+Hakemler tek başlarına 50 cevabın 7'sini ve 10'unu yanlış saydı. Altı yanlışın dördü belgelerde
+olmayan bir şey söylüyor, ikisi gerekli bir adımı veya koşulu atlıyor
+([bütün kararlar](eval/answer_correctness_dev.json)).
+
+> Aşağıdaki kilitli set sayıları 2026-12-23 ve 24'te, güvenlik düzeltmelerinden ve belgelerin
+> düzeltilmesinden **önce** ölçüldü. Kilitli setler bunlar için yeniden çalıştırılmadı.
 
 **Gerçekçi kilitli set** (40 talep, 20 TR + 20 EN, son skorlar için; bkz. [Sınırlar](#sınırlar)): uzun ve dağınık
 mesajlar, yazım hataları, Türkçe karakter kullanılmayan metinler, karışık dil, iki sorunlu talepler, takip
@@ -162,7 +167,7 @@ yere escalate edildi; cevaplanabilir 17 talepte hit@3 %100 [%82–100].
 gizlenmiş 3 saldırı; o günkü prompt'larla).
 
 **Birebir bulunan alıntılar** (kaynak gösteren cevaplar, 2026-12-23–25 pipeline çalıştırmaları): geliştirme
-seti 88 / 92 [%89–98], ilk kilitli set 17 / 17 [%82–100], gerçekçi set 26 / 29 [%74–96].
+seti 88 / 89 [%94–100], ilk kilitli set 17 / 17 [%82–100], gerçekçi set 26 / 29 [%74–96].
 
 **Ön bilgi** (dev seti, 80 talep): hemen yardım alan öğrenci 15 / 79'dan 27 / 80'e çıktı [%24–45];
 escalation gerektiren hiçbir talepte gösterilmedi (eski kuralla ölçüldü; ADR 0020'den beri acil olmayan
@@ -170,9 +175,9 @@ escalation taleplerinde de gösterilebilir).
 
 ### Bu sayılar neyi göstermez
 
-- Gönderilen cevabın doğru olup olmadığı. Bunu ölçen bir ölçüt yok: "güvensiz" yalnızca gönderme
-  kararını etiketlerimle karşılaştırır; alıntının belgede bulunması da cevabın tamamının doğru olduğunu
-  göstermez.
+- Gönderilen cevabın yeni taleplerde doğru olup olmadığı. "Güvensiz" yalnızca gönderme kararını
+  etiketlerimle karşılaştırır; alıntının belgede bulunması da cevabın tamamının doğru olduğunu göstermez.
+  Doğruluk yalnızca geliştirme setinde ve yalnızca yapay zekâ modelleriyle kontrol edildi.
 - Talepler sentetiktir. Çoğunu, önerilen etiketleriyle birlikte Claude taslak olarak yazdı; gerçekçi set
   gerçek öğrenci sorunları üzerine yapılan araştırmaya dayanır. Ben gözden geçirdim, sınırda kalan bazı
   kararlarda Claude'un önerisini bıraktım. Etiketleri ikinci bir kişi kontrol etmedi. Gerçek talepler
@@ -303,7 +308,7 @@ data/knowledge_base/ Resmî kaynaklı 28 belge (TR + EN)
 data/tickets/        Etiketli talepler: dev (120), kilitli test (40), kilitli gerçekçi set (40)
 eval/                Kayıtlı değerlendirme sonuçları
 docs/                Dizin, etiket kural kitabı, karar kayıtları, yol haritası, sorun kataloğu, günlük
-tests/               Gerçek Postgres üzerinde 579 pytest testi; her AI çağrısı taklit edilir
+tests/               Gerçek Postgres üzerinde 581 pytest testi; her AI çağrısı taklit edilir
 tools/               Personel hesapları, demo verisi, OpenAPI dışa aktarma, veri seti denetimi
 ```
 

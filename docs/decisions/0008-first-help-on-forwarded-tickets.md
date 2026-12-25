@@ -1,6 +1,6 @@
 # 0008: Yönlendirilen taleplerde "ön bilgi"
 
-**Durum:** Kabul edildi (2026-10-23). Escalation kuralı ADR 0020 ile daraltıldı: artık yalnızca escalate edilmiş **ve** acil taleplerde yapay zekâ metni gösterilmez.
+**Durum:** Kabul edildi (2026-10-23). Sonraki kararlarla güncellendi: alıntı kontrolü (`ungrounded`, ADR 0010, 2026-10-24) ve iletişim bilgisi kontrolü (`unverified_fact`, ADR 0019, 2026-11-29) de ön bilgiyi engeller; escalation kuralı ADR 0020 (2026-12-05) ile yalnızca escalate edilmiş **ve** acil taleplere daraltıldı; üniversite sitesi sayfalarında `web_source` zayıf eşleşmenin yerini alır (ADR 0024, 2026-12-09).
 
 ## Bağlam
 Gerçekçi kilitli setin ölçümünde 40 talepten yalnızca 15'i (%37,5) insana gitmeden cevaplandı. Yönlendirilen taleplerde öğrenci yalnızca "İlgili birime iletildi" mesajını görüyordu; belgeler sorunun bir kısmını cevaplasa bile (ör. en-p17: sınav programı belgede var, servis yok). Daha önce taslak, yönlendirilen talepte öğrenciye hiç gösterilmiyordu, çünkü kontrolden geçmemişti.

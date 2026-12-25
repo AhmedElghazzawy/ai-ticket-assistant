@@ -9,7 +9,7 @@
 The university uses the Turkish ID number (T.C. kimlik numarası) as the student number. International students use their YÖK number, or their YU number if they have one.
 
 ## OBS password
-New students automatically receive their password at the mobile phone number and e-mail address they gave at registration. For any problem, ask the student affairs office of your faculty or vocational school.
+New students automatically receive their password at the mobile phone number and e-mail address they gave at registration. For any problem, ask the student affairs office of your faculty or vocational school. Note: official BŞEÜ sources differ on which unit to contact — this FAQ names your faculty or vocational school student affairs office, while the IT Department's Student Support page and the orientation presentation name Student Affairs (Öğrenci İşleri Daire Başkanlığı); for a forgotten OBS password, the UZEM FAQ directs students to https://sofra.bilecik.edu.tr/YeniParolaOlustur.
 
 ## Student certificate and transcript
 The student applies with a petition to the student affairs office of their academic unit. The officer prints the document from OBS with the unit head's signature and stamp. The student certificate and transcript can also be obtained through e-Devlet. A document showing there is no obstacle to a horizontal transfer is obtained the same way.

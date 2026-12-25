@@ -2,7 +2,9 @@
 
 **Durum:** Kabul edildi (2026-11-14). ADR 0014'ün (tek yedek model) ve ADR 0015'in (canlı ana model
 gemini-3.1-flash-lite) yerini alır. Eval'ler değişmez: hâlâ tek bir modeli (`GEMINI_MODEL`) ölçer.
-Model sırası ADR 0021 ile değişti (Hydrogen → 3.8 Flash → 3.5 Flash-Lite).
+Model sırası ADR 0021 (2026-12-07) ile değişti (Hydrogen → 3.8 Flash → 3.5 Flash-Lite). 25 sn süre
+sınırı her model çağrısı içindir; belgelerin kapsamadığı taleplerde site araması ve ikinci cevap
+çağrısı toplam süreyi uzatabilir (ADR 0024, 2026-12-09).
 
 ## Bağlam
 2026-11-14'te canlı site yine "Şu anda cevap veremiyoruz" dedi: `POST /api/tickets` 12,26 saniye sonra

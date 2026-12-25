@@ -112,11 +112,17 @@ set and 72.5% and 77.5% on the realistic one. On the first set the newer prompts
 no sign that two months of prompt work on the development set improved the labels on new tickets.
 
 On the 120 [development tickets](../eval/pipeline_results_dev.json), which the prompts were written on,
-1 of 45 automatic replies was unsafe [0–12%]: a right answer on a ticket labelled urgent. This is the
-version with the security fixes (2026-12-25); the locked sets were measured just before them. The run
-before had 2 of 48, and the second was a real mistake: a student locked out by two-factor codes got the
+1 of 50 automatic replies was unsafe [0–10%]: a right answer on a ticket labelled urgent. This is the
+version of 2026-12-25 with the security fixes and corrected documents; the locked sets were measured
+before them. On 2026-12-23 it was 2 of 48, and the second was a real mistake: a student locked out by two-factor codes got the
 steps for a changed phone number. It was gone after a prompt rule, came back, and is gone again, so I do
 not count it as solved.
+
+**Are the sent answers right?** Not always: 6 of those 50 are wrong [6–24%]
+([every verdict](../eval/answer_correctness_dev.json)). Two AI judges from other companies read them next to the
+documents and the lead agent decided the disputed ones; no person has checked them. Four say something the
+documents do not, two leave out a needed step or condition, although the quote behind each answer is real. Correcting the documents did not lower the rate
+(6 of 45 before).
 
 **Could it run without a cloud model?** I measured two free local models on my 16 GB laptop, on the same 120
 development tickets and the same classifier prompt ([full comparison](model-comparison.md)):
@@ -133,8 +139,8 @@ the prompt was improved while testing Gemini on these tickets. One run per model
 
 ## Limits
 
-- **No metric measures whether a sent answer is actually correct.** "Unsafe" only compares the decision
-  to send with my labels.
+- **About 1 in 8 automatic answers is wrong** on the development set, by a check that only AI models did.
+  "Unsafe" does not show this: it only compares the decision to send with my labels.
 - No measurement with real students.
 - Small samples: 0 of 11 missed escalations does not show that the true rate is zero.
 - If the classifier misses a crisis, the later checks are not designed to notice it.
@@ -143,5 +149,5 @@ the prompt was improved while testing Gemini on these tickets. One run per model
 
 ## What comes next
 
-A blind recheck of the locked labels and a measurement of whether sent answers are correct; then a larger
-development set, more official documents and a second person for the labels. See the [roadmap](ROADMAP.md).
+Fewer wrong answers, a blind recheck of the locked labels, and a person's check of the
+answers; then a larger development set, more official documents and a second person for the labels. See the [roadmap](ROADMAP.md).
