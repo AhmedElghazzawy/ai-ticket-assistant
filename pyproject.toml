@@ -1,6 +1,6 @@
 [project]
 name = "ai-ticket-assistant"
-version = "0.7.0"
+version = "1.0.0"
 description = "Bilingual (TR/EN) university helpdesk assistant: classify, retrieve, draft a cited reply, auto-send or route to a human."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"

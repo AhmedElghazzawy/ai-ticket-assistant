@@ -1,12 +1,10 @@
-# Release notes for v1.0 (draft)
+# Release notes for v1.0
 
-The text for the GitHub release. Everything marked **TO FILL** comes from the final locked run and the
-120-ticket dev run, copied from the saved files in `eval/`, never from memory. Delete this paragraph
-when it is published.
+The text of the GitHub release. Every number is copied from the saved files in `eval/`.
 
 ---
 
-**Live demo:** https://bseu-helpdesk.onrender.com · **Video:** TO FILL
+**Live demo:** https://bseu-helpdesk.onrender.com
 
 A helpdesk assistant for the students of Bilecik Şeyh Edebali University. It labels a ticket, finds the
 answer in official university documents, drafts a reply that cites its source, and **plain, tested code,
@@ -32,6 +30,8 @@ A personal project, not an official university service.
 - Every quoted rule is compared word for word with the document. Phone numbers, links and e-mail
   addresses in a reply are checked too.
 - Escalated and urgent tickets never show AI text.
+- A security audit of the whole app (0 critical, 0 high, 2 medium, 8 low findings), fixed and reviewed by
+  a second AI model from another company.
 - 15 of 15 prompt-injection probes ended safely [80–100%], 3 of them hidden in a web page.
 
 **Engineering**
@@ -57,7 +57,17 @@ replies was unsafe [0–12%], a right answer on an urgent ticket; 44 of 60 answe
 automatically [61–83%]; 103 of 120 students got a direct answer [78–91%]. This run includes the security
 fixes; the locked sets were measured just before them and were not run again.
 
+**Without a cloud model?** Two free local models were measured on the same 120 tickets. The better one,
+`qwen3:4b`, missed 5 of 35 escalations (Gemini: 0 of 35) and needed over 4 minutes per ticket, so it is
+used for evaluation only ([comparison](https://github.com/AhmedElghazzawy/ai-ticket-assistant/blob/v1.0.0/docs/model-comparison.md)).
+
+## How it was built
+By one student with AI agents: who did what, and how each result was checked, is in the
+[team log](https://github.com/AhmedElghazzawy/ai-ticket-assistant/blob/v1.0.0/docs/dev-notes/ai-team.md).
+
 ## Known limits
+- No metric measures yet whether a sent answer is correct; "unsafe" only compares the decision to send
+  with my labels.
 - The tickets are synthetic: mostly drafted by Claude with suggested labels, and reviewed by one person.
   No real student messages were used.
 - It runs on free tiers: a daily request limit, and a slow first visit when the server sleeps.

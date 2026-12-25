@@ -4,13 +4,14 @@ What is built, what is next, and the known gaps. Every change and its measured r
 engineering journal ([dev-notes/journal.md](dev-notes/journal.md)); releases in
 [CHANGELOG.md](../CHANGELOG.md).
 
-## Current status (2026-12-23)
-Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 438 backend tests,
-Playwright browser tests, 26 ADRs. No pull request is waiting: the page fixes (#45, #46), the finished
-dev eval (#47) and the Python packages with the Gemini SDK 2.32 (#4) are merged.
-- **Plan (maintainer, 2026-12-22):** v1.0 first, for the January report; larger changes after it. Until
-  the final locked scores are saved, the pipeline, prompts and documents stay unchanged. The only
-  dataset change allowed is the maintainer's label check of the locked sets, before that score.
+## Current status (2026-12-25)
+**v1.0.0 is released.** Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 579
+backend tests, 184 browser test runs (desktop and phone), 27 ADRs.
+- **Rule from now on:** a change to the pipeline, prompts or documents is merged only if the development
+  eval shows it is not worse. The locked sets are not run again for it (ADR 0003).
+- **Waiting for that check:** corrections to the documents and the answer prompt from a full review of the
+  knowledge base (section limits, contradictions between official pages). They need a new search index.
+- **AI team:** which agent did what, and how it was checked: [ai-team.md](dev-notes/ai-team.md).
 - **Dev pipeline on 120 with the security fixes (2026-12-25):** 1 of 45 auto-sent was unsafe by my labels
   [0–12%]: en-025, a right answer on a ticket I labelled urgent. 0 AI text on escalated and urgent
   tickets; 44/60 answerable auto-sent [61–83%]; 103/120 got a direct answer [78–91%]; all three labels
@@ -75,9 +76,9 @@ dev eval (#47) and the Python packages with the Gemini SDK 2.32 (#4) are merged.
 | Student follow-up | Done | "Taleplerim" with a secret code (ADR 0009), feedback, the decision trace, "Send to a specialist" (ADR 0016) |
 | Security | Done | Prompt-injection fence and 15 probes, 3 of them in a web page (ADR 0010, 0024), rate limits and a daily cap, CSRF, trusted client-IP header (ADR 0007), Argon2id logins with lockout |
 | Live deployment | Done | Render + Neon (ADR 0005), deploy only after CI; hedged chain of free Gemini models with a 25 s limit (ADR 0018) |
-| Evaluation platform | Partial | Done: one command (`make eval`), versioned results (commit, prompt, dataset and KB hashes). Next: eval workflow in CI, model comparison |
+| Evaluation platform | Partial | Done: one command (`make eval`), versioned results (commit, prompt, dataset and KB hashes). a model comparison with two local models (ADR 0027). Next: eval workflow in CI |
 | Hybrid retrieval | Tried, rejected | Full-text + pgvector with RRF was worse on dev (hit@3 100% → 94%, MRR 95% → 90%), no gain on the locked sets (ADR 0025); MRR now in the retrieval eval |
-| Larger evaluation set | In progress (120 of 200+) | 200+ labelled dev tickets (LLM-drafted candidates, every label reviewed by the maintainer); model comparison incl. a local open model |
+| Larger evaluation set | In progress (120 of 200+) | 200+ labelled dev tickets (LLM-drafted candidates, every label reviewed by the maintainer) |
 | Tracing | Done (PR #33) | OpenTelemetry spans per ticket (classify, search, answer, site, each model try), local Jaeger, off by default (ADR 0026) |
 | Better advice | Next | "What you can do" steps that end with who to contact; needs a dev eval |
 | Follow-up questions | Built (PR #28) | Ask the student for missing details once, in the same ticket (ADR 0023) |
@@ -90,13 +91,11 @@ dev eval (#47) and the Python packages with the Gemini SDK 2.32 (#4) are merged.
 - **Synthetic data:** tickets are written from real BŞEÜ systems and common problems, not collected
   from real students.
 - **Brand:** the official BŞEÜ logo is not used without the university's permission.
-- **Release:** no v1.0 tag or demo video yet. Checklist for v1.0:
-  1. Done (2026-12-23): pipeline eval on the 120 dev tickets with the current rules.
-  2. Final score on the two locked sets, recorded and never tuned on (ADR 0003). Pipeline: done, except
-     2 realistic tickets. Left: those 2, the classifier on both sets, and the maintainer's blind check of
-     the 33 locked tickets labelled `none`; the saved answers can then be scored again without new calls.
+- **Left open at the v1.0 release:**
+  1. The maintainer's blind check of the 33 locked tickets labelled `none`; the saved answers can then be
+     scored again without new calls.
+  2. Whether sent answers are correct: a first check on development answers is done by two AI judges and
+     waits for the maintainer's decision on the disputed ones.
   3. Free uptime monitor on `/api/health`, so the live site does not sleep
      ([uptime-monitor.md](uptime-monitor.md)).
   4. Demo video, recorded by the maintainer with [demo-video.md](demo-video.md).
-  5. The release text is drafted in [release-notes-v1.0.md](release-notes-v1.0.md); fill in the scores.
-     CHANGELOG `[Unreleased]` → `[1.0.0]`, tag `v1.0.0` and a GitHub release that links the video.
