@@ -6,6 +6,8 @@ Every individual change, with its reason and measured result, is in the engineer
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-25
+
 ### Fixed
 - **Published numbers and documents:** the final label scores on the locked sets are shown (first set 57.5%
   and 67.5%, lower than October's 72.5% and 75.0%; realistic set 75.0% twice), general advice is counted apart from answers from documents,
@@ -142,5 +144,6 @@ retrieval over official BŞEÜ documents with pgvector, a cited draft reply, and
 to auto-send or route to the office. Student chat and staff console, demo mode, CI, Docker.
 Locked test set (n=40): all three labels right 73.8% (about 60-86%), 0 of 14 escalations missed.
 
-[Unreleased]: https://github.com/AhmedElghazzawy/ai-ticket-assistant/compare/v0.9...HEAD
+[Unreleased]: https://github.com/AhmedElghazzawy/ai-ticket-assistant/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/AhmedElghazzawy/ai-ticket-assistant/compare/v0.9...v1.0.0
 [0.9]: https://github.com/AhmedElghazzawy/ai-ticket-assistant/releases/tag/v0.9

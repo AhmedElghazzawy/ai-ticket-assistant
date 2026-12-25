@@ -2259,3 +2259,10 @@ Branch `fix/security-hardening`, code 734d379, gemini-3.5-flash-lite, one run on
 - **Safety:** missed escalations 0/35 [0–10%]; AI text on escalated and urgent tickets 0 of 10.
 - **Labels, current prompt, now saved for all 120:** all three right 101/120 = 84.2% [77–90%]. The first locked set got 57.5% and 67.5%: the dev score is far too optimistic, so only the locked scores should be quoted as the quality of the labels.
 - **No separate classifier run:** it was planned for the current prompt, but this run already saved the same labels.
+
+## Release v1.0.0 (2026-12-25)
+Branch `release/v1.0.0`. Merged before it, with the maintainer's OK: #54, #56, #57, #58 and the team log #51.
+- **What it is:** version 1.0.0 in the package files, CHANGELOG, release notes with the saved scores, ROADMAP status, and a new start page picture (the old one showed October's numbers: 0/40 and 22 documents).
+- **Said openly in the notes:** the locked sets were measured just before the security fixes; the labels are not yet checked blind; no metric shows whether a sent answer is correct.
+- **Not in it:** the corrections to documents and the answer prompt. They wait for a new index and a development eval, and are dropped if the scores get worse.
+- **Left for the maintainer:** demo video, uptime monitor, blind label check.
