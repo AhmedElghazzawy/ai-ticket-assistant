@@ -195,3 +195,14 @@ test("a ticket that really does not exist is still called that", async ({ page }
   await page.goto("/staff/tickets/9");
   await expect(page.getByText("Bu numarada bir talep yok")).toBeVisible();
 });
+
+test("too many demo logins say so, not that the server is down", async ({ page }) => {
+  await page.route("**/api/auth/me", (route) => route.fulfill({ status: 401, json: {} }));
+  await page.route("**/api/auth/options", (route) => route.fulfill({ json: { demo: true } }));
+  await page.route("**/api/auth/demo", (route) =>
+    route.fulfill({ status: 429, json: { detail: "Too many attempts. Try again later." } }),
+  );
+  await page.goto("/staff/login");
+  await page.getByRole("button", { name: "Demo olarak dene" }).click();
+  await expect(page.getByText("Çok fazla deneme.")).toBeVisible();
+});

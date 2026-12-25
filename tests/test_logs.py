@@ -9,6 +9,7 @@ from typing import Any, NoReturn
 
 import pytest
 from fakes import fake_result
+from fastapi.testclient import TestClient
 from google.genai import types
 from harness import Api
 from structlog.testing import capture_logs
@@ -62,6 +63,25 @@ def test_a_crash_logs_the_error_type_but_not_its_message(api: Api) -> None:
     [failed] = [entry for entry in logs if entry["event"] == "pipeline_failed"]
     assert failed["error_type"] == "ValueError"
     assert all("Ayşe" not in str(entry) for entry in logs)
+
+
+def test_refused_input_never_comes_back_so_it_cannot_reach_the_log(api: Api) -> None:
+    # A broken character (half of an emoji) made the 422 answer itself crash, because it repeats the
+    # input; the server then logged the crash together with the student's text (2026-12-24).
+    client = TestClient(api.app, raise_server_exceptions=False)
+    code = "a-secret-ticket-code"
+    for path, body in (
+        ("/api/tickets", {"text": SECRET + "\ud800", "language": "tr"}),
+        ("/api/tickets/lookup", {"ticket_id": 1, "code": code + "\ud800"}),
+        ("/api/tickets", {"text": SECRET * 100, "language": "tr"}),  # only too long
+    ):
+        response = client.post(
+            path, content=json.dumps(body), headers={"Content-Type": "application/json"}
+        )
+        assert response.status_code == 422
+        [problem] = response.json()["detail"]
+        assert problem.keys() == {"loc", "msg", "type"}  # which field and why, never the value
+        assert "Ayşe" not in response.text and code not in response.text
 
 
 def test_cost_estimate_uses_the_official_prices(monkeypatch: pytest.MonkeyPatch) -> None:

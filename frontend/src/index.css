@@ -201,6 +201,11 @@
       0 0 0 1px color-mix(in oklch, var(--ring) 55%, transparent),
       0 12px 56px -12px color-mix(in oklch, var(--primary) 65%, transparent);
   }
+  /* The box always glows, so typing in it needs a real outline to be seen. */
+  .glow-input:has(textarea:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
   .hero-glow {
     background: var(--glow);
     animation: glow-drift 16s ease-in-out infinite alternate; /* a slow, living light */

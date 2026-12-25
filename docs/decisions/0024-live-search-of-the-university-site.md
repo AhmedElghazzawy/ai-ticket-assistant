@@ -34,6 +34,13 @@ sonuç var ("e-posta" 2, "eduroam" 0). Sayfaların asıl metni `icerik-govde` ku
    `web_source`; zayıf eşleşme nedeninin yerine geçer, çünkü site tam bu yüzden arandı). Alıntılar
    sayfada birebir geçmelidir (aynı `is_grounded`); geçerse ön bilgi olarak gösterilir. Escalate
    edilmiş ve acil taleplerde site hiç aranmaz (ADR 0020).
+   **Değişiklik (2026-12-24, güvenlik incelemesi):** kaynak gösterilmese bile istemde sayfa varsa cevap
+   otomatik gönderilmez; sayfanın metni cevabı etkilemiş olabilir. Sayfa kaynak gösterilmemişse zayıf
+   eşleşme nedeni de yazılır. Alıntı yalnızca **kaynak gösterilen** metinlerde aranır. İkinci cevap
+   sayfayı kaynak göstermiyorsa hiç kullanılmaz, sayfalardan önce yazılan ilk cevap kalır; gösteriyorsa
+   da genel bilgi ve soru ilk cevaptan alınır, çünkü yalnızca kaynaklı cevap "kontrol edilmedi" etiketi
+   taşır (`without_unlabeled_page_text`). Kayıtlı dev ve web ölçümlerinde sayfa okunan 16 talebin
+   4'ünde sayfa kaynak gösterildi.
 6. **Dürüst etiket:** öğrenci sayfasında başlık "Üniversite sitesindeki bir sayfaya göre (personel
    kontrol etmedi)", kaynak kartında dünya simgesi ve bağlantı; "Resmî belgelere göre" asla.
    `StoredSource.web` bunu saklar (eski satırlarda `false`).
@@ -51,6 +58,9 @@ sonuç var ("e-posta" 2, "eduroam" 0). Sayfaların asıl metni `icerik-govde` ku
   çit kırma, şifre isteyen e-posta) ve sayfaya gerçekten ulaşıp ulaşmadığını kaydeder. Ölçüm için ayrı bir dev seti var: `make eval SUITE=pipeline
   SET=web` (yalnızca sitede cevabı olan 10 soru).
 - `httpx` artık doğrudan bağımlılık (zaten google-genai ile kuruluydu).
+- 2026-12-24 (güvenlik incelemesi): sayfa parça parça okunur; 2 MB'ı veya 4 saniyeyi geçince okuma
+  bırakılır. Önceden boyut ancak sayfanın tamamı indikten sonra kontrol ediliyordu ve süre sınırı her
+  bekleme için ayrıydı. Sayfadaki bozuk bir bağlantı artık yalnızca atlanır, talebi durdurmaz.
 
 ## Değerlendirilen alternatifler
 - **Gemini Google Search:** ücretsiz katmanda yok.

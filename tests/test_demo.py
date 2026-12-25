@@ -2,6 +2,7 @@
 
 import json
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 from fakes import fake_result
@@ -54,6 +55,13 @@ def test_demo_never_sees_real_tickets_and_staff_never_see_demo_tickets(demo: Api
     assert [t["id"] for t in admin.get("/api/staff/tickets").json()] == [number]
 
 
+def test_one_visitor_cannot_reset_the_demo_without_end(demo: Api) -> None:
+    # Every click rebuilds the queue in the database and empties it for other demo visitors.
+    codes = [demo.browser().post("/api/auth/demo").status_code for _ in range(6)]
+    assert codes == [200] * 5 + [429]
+    assert demo.visitor("203.0.113.9").post("/api/auth/demo").status_code == 200
+
+
 def test_the_demo_account_cannot_be_used_with_a_password(demo: Api) -> None:
     demo.browser().post("/api/auth/demo")  # creates the demo account
     with demo.database() as db:
@@ -70,6 +78,15 @@ def test_each_demo_login_starts_fresh(demo: Api) -> None:
     assert len(demo_browser.get("/api/staff/tickets").json()) == DEMO_COUNT - 1
     demo.browser().post("/api/auth/demo")  # the next visitor
     assert len(demo_browser.get("/api/staff/tickets").json()) == DEMO_COUNT
+
+
+def test_first_demo_clicks_at_the_same_moment_all_work(demo: Api) -> None:
+    # Each one tried to create the one demo account: only the first succeeded (2026-12-24).
+    browsers = [demo.browser() for _ in range(4)]
+    with ThreadPoolExecutor(4) as clicks:
+        answers = list(clicks.map(lambda browser: browser.post("/api/auth/demo"), browsers))
+    assert [answer.status_code for answer in answers] == [200] * 4
+    assert len(browsers[0].get("/api/staff/tickets").json()) == DEMO_COUNT  # not filled 4 times
 
 
 def test_demo_tickets_do_not_count_toward_the_daily_cap(make_api: Callable[..., Api]) -> None:

@@ -31,6 +31,11 @@ verebileceği bir yer yoktu.
 - Günlük kota (`daily_ticket_cap`) talepleri sayar, ek bilgi çalıştırmalarını saymaz: bir talep en
   fazla iki model çalıştırması demektir, en kötü durumda günlük çağrı sayısı ikiye katlanabilir.
   Ziyaretçi başına hız sınırı ek bilgi isteğine de uygulanır. Bilinçli bir sadelik tercihi.
+- 2026-12-24 (güvenlik incelemesi): ikinci çalıştırma bir insanın işini geri alamaz. Personelin
+  taşıdığı talep, seçilen ofiste kalır. Escalate edilmiş talep escalate kalır: ikinci sonuç aynı
+  kontrollerden escalation ile yeniden geçer, yani asla otomatik gönderilmez; acil olduysa öğrenci
+  yapay zekâ metni değil 112 satırını görür. Öğrencinin ek bilgisi reddedilmez. Güncelleme artık
+  kilitli tek bir işlemdir (transaction).
 - Bir tur sınırı sonsuz döngüyü ve kötüye kullanımı engeller; ikinci tur gerekirse personel devralır.
 - Ölçüm: pipeline eval'i gösterilen soruları `asked_back` listesinde verir; sorular tek tek okunur.
 

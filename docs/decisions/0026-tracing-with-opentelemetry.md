@@ -23,6 +23,9 @@ cevap verdi" sorusunu tek bakışta cevaplamıyor.
    mesaj ve yığın izi (stack trace) saklanmaz, çünkü bir doğrulama hatası modelin çıktısını, o da
    talebi tekrar edebilir (`core.tracing.span`, testli). İlk deneme bunu yakaladı: OpenTelemetry
    varsayılan olarak istisnanın mesajını bir "exception" olayı olarak kaydediyordu.
+   **Ek (2026-12-24, güvenlik incelemesi):** FastAPI, bir iz sağlayıcı varsa kendi spanlarını da
+   üretiyordu ve bunlarda sorgu metninin tamamı vardı (ör. personelin arama kelimeleri). Bu yüzden
+   `create_app` içinde FastAPI'nin kendi telemetrisi kapalıdır (testli).
 5. **Dışa aktarma arka planda** (`BatchSpanProcessor`): öğrencinin isteği Jaeger'ı beklemez.
 
 ## Sonuçlar

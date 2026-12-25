@@ -1,11 +1,29 @@
-"""Protection for public endpoints: per-visitor rate limits, the visitor's address, CSRF."""
+"""Protection for public endpoints: clean text, per-visitor rate limits, the visitor's address, CSRF."""
 
 import threading
 import time
 from collections import defaultdict, deque
+from ipaddress import IPv4Address, IPv6Network, ip_address
+from typing import Annotated
 from urllib.parse import urlparse
 
 from fastapi import HTTPException, Request
+from pydantic import AfterValidator
+
+
+def clean_text(text: str) -> str:
+    """Trimmed; blank text and NUL characters (Postgres cannot store them) are refused here,
+    before any Gemini call is paid for (found by stress tests)."""
+    text = text.strip()
+    if not text:
+        raise ValueError("the message is blank")
+    if "\x00" in text:
+        raise ValueError("the message contains a NUL character")
+    return text
+
+
+# Text a person typed, cleaned the same way wherever it arrives.
+CleanText = Annotated[str, AfterValidator(clean_text)]
 
 
 class RateLimiter:
@@ -19,6 +37,11 @@ class RateLimiter:
         self.lock = threading.Lock()  # requests run on several threads at once
 
     def allow(self, visitor: str) -> bool:
+        return self.admit(visitor) is not None
+
+    def admit(self, visitor: str) -> float | None:
+        """Like allow, but returns when the visitor was counted, so exactly this count can be given
+        back later. None: over a limit."""
         now = time.monotonic()
         longest = max(window for _, window in self.limits)
         with self.lock:
@@ -26,9 +49,15 @@ class RateLimiter:
             while times and now - times[0] > longest:  # forget what is too old to matter
                 times.popleft()
             if any(sum(now - t < window for t in times) >= most for most, window in self.limits):
-                return False
+                return None
             times.append(now)
-            return True
+            return now
+
+    def give_back(self, visitor: str, counted_at: float) -> None:
+        """Take back one count: the visitor got nothing for it."""
+        with self.lock:
+            if counted_at in self.seen[visitor]:  # it may be forgotten already
+                self.seen[visitor].remove(counted_at)
 
 
 def client_ip(request: Request, header: str) -> str:
@@ -40,8 +69,22 @@ def client_ip(request: Request, header: str) -> str:
     its left-most address is written by the visitor, so a bot could invent a new address every time.
     """
     if header and (forwarded := request.headers.get(header)):
-        return forwarded.strip()
-    return request.client.host if request.client else "unknown"
+        return one_visitor(forwarded.strip())
+    return one_visitor(request.client.host) if request.client else "unknown"
+
+
+def one_visitor(address: str) -> str:
+    """An IPv6 connection owns a whole /64 network, so its visitor could use a new address for every
+    request: the network counts, not the address."""
+    try:
+        ip = ip_address(address)
+    except ValueError:  # not an address, e.g. the test client's name
+        return address
+    if isinstance(ip, IPv4Address):
+        return str(ip)
+    if ip.ipv4_mapped:  # an IPv4 address written as IPv6: all of them share one /64
+        return str(ip.ipv4_mapped)
+    return str(IPv6Network((int(ip), 64), strict=False))
 
 
 def same_origin(request: Request) -> None:

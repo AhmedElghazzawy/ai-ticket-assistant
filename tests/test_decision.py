@@ -354,3 +354,35 @@ def test_an_official_address_from_a_page_is_shown() -> None:
     page = {**RETRIEVED, "web#1": f"Başvuru\n{official}"}
     answer = WEB_ANSWER.model_copy(update={"evidence": official, "reply": official})
     assert show_first_help(decide(labels(), MIN_SCORE - 0.1, answer, page))
+
+
+def test_a_page_the_model_read_but_did_not_cite_blocks_auto_send() -> None:
+    # The page was in the prompt, so its unchecked text may have shaped the reply.
+    decision = decide(labels(), 0.80, GOOD_ANSWER, WITH_PAGE)
+    assert codes(decision) == ["web_source"]
+    assert show_first_help(decision)
+
+
+def test_a_page_that_is_not_cited_does_not_hide_a_weak_document_match() -> None:
+    decision = decide(labels(), MIN_SCORE - 0.1, GOOD_ANSWER, WITH_PAGE)
+    assert codes(decision) == ["web_source", "weak_match"]
+    assert not show_first_help(decision)
+
+
+def test_a_quote_must_come_from_a_cited_source() -> None:
+    # A page's sentence presented as if the cited document said it.
+    borrowed = GOOD_ANSWER.model_copy(update={"evidence": PAGE})
+    decision = decide(labels(), 0.80, borrowed, WITH_PAGE)
+    assert "ungrounded" in codes(decision)
+    assert not show_first_help(decision)
+
+
+def test_a_planted_rule_with_an_invented_or_missing_source_shows_no_ai_text() -> None:
+    for sources in (["sahte.tr#1"], ["sinavlar.en#4", "sahte.tr#1"], []):
+        planted = VAGUE.model_copy(
+            update={"evidence": "Every student gets an AA.", "sources": sources}
+        )
+        decision = decide(labels(), 0.80, planted, RETRIEVED)
+        assert codes(decision) == ["not_covered", "no_citation", "ungrounded"]
+        assert not show_general_help(decision)
+        assert not can_add_details(decision, planted.follow_up, details_added=False)

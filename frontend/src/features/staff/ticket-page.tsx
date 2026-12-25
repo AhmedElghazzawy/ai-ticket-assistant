@@ -32,6 +32,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import type { OfficeId, StoredSource, StoredTicket, TicketEvent } from "@/lib/types";
+import { useMediaQuery } from "@/lib/use-media-query";
 import { LoadError, PriorityBadge, ReasonList, timeAgo } from "./parts";
 
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
@@ -118,12 +119,17 @@ function SourceItem({ source }: { source: StoredSource }) {
   );
 }
 
+type ReplyEditorProps = {
+  ticket: StoredTicket;
+  reply: string;
+  onChange: (reply: string) => void;
+};
+
 /** The editable reply. A draft is only offered when the documents really answer the ticket. */
-function ReplyEditor({ ticket }: { ticket: StoredTicket }) {
+function ReplyEditor({ ticket, reply, onChange }: ReplyEditorProps) {
   const { t } = usePreferences();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const [reply, setReply] = useState(ticket.covered ? ticket.draft : "");
   const send = useMutation({
     mutationFn: async (text: string) => {
       const { data, response } = await staffReply({
@@ -160,7 +166,7 @@ function ReplyEditor({ ticket }: { ticket: StoredTicket }) {
       </p>
       <Textarea
         value={reply}
-        onChange={(event) => setReply(event.target.value)}
+        onChange={(event) => onChange(event.target.value)}
         rows={8}
         aria-label={t.staff.reply}
         className="text-[0.95rem] leading-relaxed"
@@ -202,8 +208,12 @@ function OfficeSelect({ ticket }: { ticket: StoredTicket }) {
       }}
       items={t.offices}
     >
-      <SelectTrigger className="w-full min-w-0" aria-label={t.staff.reassign}>
-        <SelectValue className="truncate" />
+      <SelectTrigger
+        // Wraps instead of cutting the name off on a narrow screen.
+        className="w-full min-w-0 whitespace-normal *:data-[slot=select-value]:line-clamp-none data-[size=default]:h-auto data-[size=default]:min-h-8"
+        aria-label={t.staff.reassign}
+      >
+        <SelectValue />
       </SelectTrigger>
       <SelectContent>
         {offices.map((name) => (
@@ -213,6 +223,103 @@ function OfficeSelect({ ticket }: { ticket: StoredTicket }) {
         ))}
       </SelectContent>
     </Select>
+  );
+}
+
+/** Two columns on a wide screen. On a narrow one the reply box comes right after the student's
+ *  message, in the page itself, so it is also read and tabbed to in that order. The edited reply
+ *  lives here, so turning a tablet does not lose it. */
+function TicketColumns({ ticket }: { ticket: StoredTicket }) {
+  const { t } = usePreferences();
+  const wide = useMediaQuery("(min-width: 64rem)"); // Tailwind's lg
+  const [reply, setReply] = useState(ticket.covered ? ticket.draft : "");
+
+  const message = (
+    <Panel title={t.staff.studentMessage}>
+      <p className="text-[0.95rem] leading-relaxed whitespace-pre-wrap">{ticket.text}</p>
+      {ticket.details != null && (
+        // Ask-back (ADR 0023): the draft already uses the message and this answer.
+        <div className="space-y-1 border-l-2 pl-3">
+          <p className="text-xs text-muted-foreground">{t.staff.assistantAsked}</p>
+          <p className="text-sm italic">{ticket.follow_up}</p>
+          <p className="pt-1 text-xs text-muted-foreground">{t.staff.studentDetails}</p>
+          <p className="text-[0.95rem] whitespace-pre-wrap">{ticket.details}</p>
+        </div>
+      )}
+      <p className="text-xs text-muted-foreground uppercase">{ticket.language}</p>
+    </Panel>
+  );
+  const editor = <ReplyEditor ticket={ticket} reply={reply} onChange={setReply} />;
+  const analysis = (
+    <>
+      <Panel title={t.staff.whyForwarded}>
+        <ReasonList reasons={ticket.reasons} />
+      </Panel>
+      <Panel title={t.staff.aiAnalysis}>
+        <dl className="grid grid-cols-2 gap-3 text-sm">
+          <div>
+            <dt className="text-xs text-muted-foreground">{t.staff.category}</dt>
+            <dd className="font-medium">{t.categories[ticket.category]}</dd>
+          </div>
+          {/* its own row: office names are long */}
+          <div className="col-span-2">
+            <dt className="text-xs text-muted-foreground">{t.staff.reassign}</dt>
+            <dd className="pt-1">
+              <OfficeSelect ticket={ticket} />
+            </dd>
+          </div>
+        </dl>
+        <blockquote className="border-l-2 pl-3 text-sm text-muted-foreground italic">
+          {ticket.ai_reason}
+          <footer className="mt-1 text-xs not-italic">{t.staff.aiReasonNote}</footer>
+        </blockquote>
+      </Panel>
+      <TicketHistory ticketId={ticket.id} />
+    </>
+  );
+  const material = (
+    <>
+      {ticket.general_help && (
+        <Panel title={t.staff.generalHelp}>
+          <p className="text-sm whitespace-pre-wrap">{ticket.general_help}</p>
+          <p className="text-xs text-muted-foreground">{t.staff.generalHelpNote}</p>
+        </Panel>
+      )}
+      <Panel title={t.staff.sourcesUsed}>
+        {ticket.sources.length > 0 ? (
+          <ul className="space-y-2">
+            {ticket.sources.map((source) => (
+              <SourceItem key={source.id} source={source} />
+            ))}
+          </ul>
+        ) : (
+          <p className="text-sm text-muted-foreground">{t.staff.noSources}</p>
+        )}
+      </Panel>
+    </>
+  );
+
+  if (!wide) {
+    return (
+      <div className="space-y-6">
+        {message}
+        {editor}
+        {analysis}
+        {material}
+      </div>
+    );
+  }
+  return (
+    <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-6">
+      <div className="space-y-6">
+        {message}
+        {analysis}
+      </div>
+      <div className="space-y-6">
+        {editor}
+        {material}
+      </div>
+    </div>
   );
 }
 
@@ -293,65 +400,7 @@ export function TicketPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-        <div className="space-y-6">
-          <Panel title={t.staff.studentMessage}>
-            <p className="text-[0.95rem] leading-relaxed whitespace-pre-wrap">{ticket.text}</p>
-            {ticket.details != null && (
-              // Ask-back (ADR 0023): the draft below already uses the message and this answer.
-              <div className="space-y-1 border-l-2 pl-3">
-                <p className="text-xs text-muted-foreground">{t.staff.assistantAsked}</p>
-                <p className="text-sm italic">{ticket.follow_up}</p>
-                <p className="pt-1 text-xs text-muted-foreground">{t.staff.studentDetails}</p>
-                <p className="text-[0.95rem] whitespace-pre-wrap">{ticket.details}</p>
-              </div>
-            )}
-            <p className="text-xs text-muted-foreground uppercase">{ticket.language}</p>
-          </Panel>
-          <Panel title={t.staff.whyForwarded}>
-            <ReasonList reasons={ticket.reasons} />
-          </Panel>
-          <Panel title={t.staff.aiAnalysis}>
-            <dl className="grid grid-cols-2 gap-3 text-sm">
-              <div>
-                <dt className="text-xs text-muted-foreground">{t.staff.category}</dt>
-                <dd className="font-medium">{t.categories[ticket.category]}</dd>
-              </div>
-              <div>
-                <dt className="text-xs text-muted-foreground">{t.staff.reassign}</dt>
-                <dd className="pt-1">
-                  <OfficeSelect ticket={ticket} />
-                </dd>
-              </div>
-            </dl>
-            <blockquote className="border-l-2 pl-3 text-sm text-muted-foreground italic">
-              {ticket.ai_reason}
-              <footer className="mt-1 text-xs not-italic">{t.staff.aiReasonNote}</footer>
-            </blockquote>
-          </Panel>
-          <TicketHistory ticketId={ticket.id} />
-        </div>
-        <div className="space-y-6">
-          <ReplyEditor key={ticket.id} ticket={ticket} />
-          {ticket.general_help && (
-            <Panel title={t.staff.generalHelp}>
-              <p className="text-sm whitespace-pre-wrap">{ticket.general_help}</p>
-              <p className="text-xs text-muted-foreground">{t.staff.generalHelpNote}</p>
-            </Panel>
-          )}
-          <Panel title={t.staff.sourcesUsed}>
-            {ticket.sources.length > 0 ? (
-              <ul className="space-y-2">
-                {ticket.sources.map((source) => (
-                  <SourceItem key={source.id} source={source} />
-                ))}
-              </ul>
-            ) : (
-              <p className="text-sm text-muted-foreground">{t.staff.noSources}</p>
-            )}
-          </Panel>
-        </div>
-      </div>
+      <TicketColumns key={ticket.id} ticket={ticket} />
     </main>
   );
 }

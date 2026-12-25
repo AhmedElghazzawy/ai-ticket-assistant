@@ -99,7 +99,7 @@ function Results() {
           </div>
         ))}
       </dl>
-      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{t.results.note}</p>
+      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{t.results.note(r)}</p>
     </section>
   );
 }

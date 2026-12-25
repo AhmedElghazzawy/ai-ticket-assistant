@@ -89,20 +89,27 @@ def add_details(
 ) -> bool:
     """The student answered the follow-up question: the new run replaces the answer in the same
     ticket, the original text is kept. Only once, only with the code, only while no person has
-    replied. One statement, so two answers at the same moment cannot both win (ADR 0023)."""
+    replied. The update checks this itself, so two answers at the same moment cannot both win
+    (ADR 0023). An office chosen by staff stays: a person knew better than the labels."""
     # The question stays the one the student answered: staff read it next to the answer.
     values = {k: v for k, v in _result_columns(result).items() if k != "follow_up"}
-    assignments = ", ".join(f"{name} = %({name})s" for name in values)
-    row = connection.execute(
-        f"WITH old AS (SELECT id, office FROM tickets WHERE id = %(id)s),"  # noqa: S608 - fixed names
-        f" detailed AS (UPDATE tickets SET {assignments}, details = %(details)s"
-        " WHERE id = %(id)s AND access_hash = %(hash)s AND NOT demo AND status = 'open'"
-        " AND details IS NULL AND follow_up <> '' RETURNING id, office)"
-        " INSERT INTO ticket_events (ticket_id, kind, detail)"
-        " SELECT id, 'details_added', jsonb_build_object('from', old.office, 'to', detailed.office)"
-        " FROM detailed JOIN old USING (id) RETURNING ticket_id",
-        {**values, "details": details, "id": ticket_id, "hash": token_hash(code)},
-    ).fetchone()
+    assignments = ", ".join(f"{name} = %({name})s" for name in values if name != "office")
+    with connection.transaction():
+        # Wait for a move by staff that is happening right now, so the statement below sees it.
+        connection.execute("SELECT id FROM tickets WHERE id = %s FOR UPDATE", (ticket_id,))
+        row = connection.execute(
+            f"WITH old AS (SELECT id, office FROM tickets WHERE id = %(id)s),"  # noqa: S608 - fixed names
+            f" detailed AS (UPDATE tickets SET {assignments}, details = %(details)s,"
+            " office = CASE WHEN EXISTS (SELECT FROM ticket_events"
+            " WHERE ticket_id = %(id)s AND kind = 'reassigned') THEN office ELSE %(office)s END"
+            " WHERE id = %(id)s AND access_hash = %(hash)s AND NOT demo AND status = 'open'"
+            " AND details IS NULL AND follow_up <> '' RETURNING id, office)"
+            " INSERT INTO ticket_events (ticket_id, kind, detail)"
+            " SELECT id, 'details_added',"
+            " jsonb_build_object('from', old.office, 'to', detailed.office)"
+            " FROM detailed JOIN old USING (id) RETURNING ticket_id",
+            {**values, "details": details, "id": ticket_id, "hash": token_hash(code)},
+        ).fetchone()
     return row is not None
 
 

@@ -61,8 +61,9 @@ def create_staff(
 def authenticate(connection: Connection, email: str, password: str, ip: str) -> Staff | None:
     """The staff member if email and password match, else None. Raises TooManyAttempts first if
     this account or this address failed too often recently (even the right password waits)."""
-    email_key, ip_key = f"email:{email.strip().lower()}", f"ip:{ip}"
+    email_key, ip_key = f"email:{email.strip()}", f"ip:{ip}"
     since = now() - FAILURE_WINDOW
+    store.forget_failures(connection, since)
     if (
         store.count_failures(connection, email_key, since) >= MAX_FAILURES_PER_EMAIL
         or store.count_failures(connection, ip_key, since) >= MAX_FAILURES_PER_IP

@@ -1,6 +1,8 @@
 """Tests for the contact-fact check: every link, e-mail address and phone number the AI writes must
 come from the retrieved rules. No AI calls, only hand-made text in the documents' real formats."""
 
+import pytest
+
 from helpdesk.domain.facts import unverified_facts
 
 RULES = [
@@ -88,3 +90,42 @@ def test_outside_contacts_from_a_page_are_caught() -> None:
 def test_an_outside_contact_in_a_checked_document_still_passes() -> None:
     # Documents are checked by hand: a company site in the internship rules is allowed.
     assert unverified_facts("See kariyer.net.", ["Ads on www.kariyer.net"], [PAGE]) == []
+
+
+@pytest.mark.parametrize(
+    "link",
+    [
+        "https://bseu-obs.xyz",  # any ending counts after "https://"
+        "https://bseu-obs.zip/giris",
+        "bseu-obs.xyz",
+        "bit.ly/abc",  # a short link hides where it goes
+        "t.me/bseu_destek",
+        "http://185.12.4.7/obs",
+        "185.12.4.7",
+        "portal.bilecik.edu.tr.evil.xyz",  # a real address in front of a foreign one
+        "portal.bilecik.edu.tr.evil.zip",
+        "https://portal.bilecik.edu.tr.evil.zip/giris",
+        "https://" + "a." * 40 + "xyz",  # very many parts
+        "al.bilecik.edu.tr",  # the end of "portal.bilecik.edu.tr", but another host
+    ],
+)
+def test_an_invented_link_is_caught_whatever_its_form(link: str) -> None:
+    assert unverified_facts(f"Şifrenizi {link} adresinde yenileyin.", RULES) == [link]
+
+
+def test_text_with_dots_that_is_not_a_link_passes() -> None:
+    text = (
+        "Madde 4.2 ve 19/1. maddeye bakın.Ve kayıt bitti.De ki geç kaldınız, 24.12.2026 son gün. "
+        "Prof. Dr. vb. ve/veya 1.sınıf/2.sınıf, saat 08.30/17.30, i.e. Room 2.14."
+    )
+    assert unverified_facts(text, RULES) == []
+
+
+def test_the_main_site_of_a_known_address_passes() -> None:
+    assert unverified_facts("See bilecik.edu.tr.", RULES) == []
+
+
+def test_a_page_cannot_make_a_foreign_address_look_official() -> None:
+    page = "Giriş: https://evil.xyz/?x=.bilecik.edu.tr ve https://obs.bilecik.edu.tr.evil.xyz"
+    for link in ("https://evil.xyz/?x=.bilecik.edu.tr", "https://obs.bilecik.edu.tr.evil.xyz"):
+        assert unverified_facts(f"Go to {link}", RULES, [page]) == [link]

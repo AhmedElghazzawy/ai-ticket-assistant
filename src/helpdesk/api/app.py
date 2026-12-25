@@ -17,8 +17,10 @@ from pathlib import Path
 
 import structlog
 from fastapi import FastAPI, Request, Response
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from psycopg_pool import ConnectionPool
+from starlette.middleware.body_limit import RequestBodyLimitMiddleware
 
 from helpdesk.ai.gemini import GeminiProvider
 from helpdesk.api.deps import LazyPool, Services
@@ -36,6 +38,8 @@ from helpdesk.storage.db import Connection
 logger = get_logger(__name__)
 # The built React app (cd frontend && npm run build). FastAPI serves it, so one server runs everything.
 DIST_DIR = ROOT / "frontend" / "dist"
+# The longest allowed text, a staff reply of 5000 characters, needs at most 60 KB as JSON.
+MAX_BODY_BYTES = 100_000
 SAFE_REQUEST_ID = re.compile(r"[A-Za-z0-9-]{1,64}")
 
 
@@ -61,12 +65,31 @@ async def log_requests(
     return response
 
 
+async def security_headers(
+    request: Request, call_next: Callable[[Request], Awaitable[Response]]
+) -> Response:
+    """Two rules for the browser: no other site may show our pages in a frame (a hidden staff page
+    under a fake button), and a file is only what its Content-Type says."""
+    response = await call_next(request)
+    response.headers["Content-Security-Policy"] = "frame-ancestors 'none'"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    return response
+
+
 # A refused use case becomes an HTTP answer here, once, in FastAPI's usual {"detail": ...} shape.
 ERROR_STATUS: dict[type[Exception], int] = {NotFound: 404, Conflict: 409, AssistantUnavailable: 503}
 
 
 async def use_case_error(_: Request, error: Exception) -> Response:
     return JSONResponse({"detail": str(error)}, status_code=ERROR_STATUS[type(error)])
+
+
+async def refused_input(_: Request, error: Exception) -> Response:
+    """What is wrong with the input, never the input itself. FastAPI's own answer repeats it, and a
+    broken character then crashes that answer and puts what the student wrote in the server's log."""
+    assert isinstance(error, RequestValidationError)
+    problems = [{key: problem[key] for key in ("loc", "msg", "type")} for problem in error.errors()]
+    return JSONResponse({"detail": problems}, status_code=422)
 
 
 def create_app(
@@ -101,11 +124,17 @@ def create_app(
         # Short operation IDs ("staff_list", not "staff_list_api_staff_tickets_get"), so the
         # generated frontend functions get clean names (FastAPI's advice for client generation).
         generate_unique_id_function=lambda route: route.name,
+        # Only our own spans, which never hold what a person typed: FastAPI's hold the whole query,
+        # e.g. what staff search for (ADR 0026).
+        telemetry={"tracing": False, "metrics": False, "logs": False},
     )
     app.state.services = services
-    app.middleware("http")(log_requests)
+    app.add_middleware(RequestBodyLimitMiddleware, max_body_size=MAX_BODY_BYTES)
+    app.middleware("http")(security_headers)
+    app.middleware("http")(log_requests)  # added last, so it is the outermost: it logs every answer
     for error_type in ERROR_STATUS:
         app.add_exception_handler(error_type, use_case_error)
+    app.add_exception_handler(RequestValidationError, refused_input)
     for router in (tickets.router, login.router, staff.router, web.router):  # web last: catch-all
         app.include_router(router)
     return app

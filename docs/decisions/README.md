@@ -30,5 +30,6 @@ Projedeki önemli seçimler, her biri kısa bir dosyada: bağlam, karar, sonuçl
 | [0024](0024-live-search-of-the-university-site.md) | Belgeler eşleşmediğinde birimin bilecik.edu.tr sayfalarında arama; sayfa güvenilmez veri, asla otomatik gönderilmez | Kabul edildi |
 | [0025](0025-hybrid-retrieval-rejected.md) | Hibrit arama (anlam + anahtar kelime, RRF) denendi: dev setinde daha kötü, reddedildi | Reddedildi |
 | [0026](0026-tracing-with-opentelemetry.md) | Her talep için OpenTelemetry izi, yerelde Jaeger; varsayılan kapalı, hiçbir öğrenci metni yok | Kabul edildi |
+| [0027](0027-local-models-for-evaluation-only.md) | Yerel açık modeller (Ollama) yalnızca sınıflandırıcı eval'i için; adaptör `evals/` içinde, canlı API kullanamaz | Kabul edildi |
 
 Yeni bir önemli karar alındığında bir sonraki numarayla yeni dosya eklenir. Bir karar değişirse eski dosya silinmez: durumu "Yerini aldı: 00XX" olur.

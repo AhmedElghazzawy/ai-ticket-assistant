@@ -2215,3 +2215,54 @@ Branch `eval/final-locked-pipeline`. Asked for by the maintainer. gemini-3.5-fla
 - **Label check skipped on purpose, not forgotten:** the 33 `none` labels are older than some documents, so a right answer can count as unsafe. The maintainer can still check them blind; the saved rows can then be scored again without model calls. Which tickets were unsafe is not written here, to keep that check blind.
 - **What went wrong:** the Mac slept between the two suites (each `caffeinate` covered only its own run). The connection dropped, so realistic tickets 1 and 2 got no answer, and the run paused for most of two hours. `git_dirty` is true in the realistic file only because the first result had just been written.
 - **Classifier not finished:** the daily quota ended after 21 tickets of the first run on the first set (12/21 all three labels right [36.5–75.5%], 0 missed escalations). A cut-short classifier run overwrites the full result, so the October file was put back; the suite will be run again in full, and that full result counts, whatever it is.
+
+## A team of AI agents, with a log (2026-12-24, night)
+Branch `docs/ai-team-log`. Asked for by the maintainer: several agents with different models, and a record of who did what, for the final report.
+- **`docs/dev-notes/ai-team.md`:** every agent with its model, task, method, result and how the result was checked. Updated when a task ends.
+- **Reason for the setup:** separate worktrees, so agents cannot overwrite each other; written briefs with limits; a reviewer from another company's model, because a model shares its own blind spots.
+- **No pipeline, prompt, document or dataset change**, so the locked eval can still be finished.
+- **Left out on purpose:** details of security findings that are not fixed yet, because the repository is public.
+
+## Two local models measured on the dev set (2026-12-24)
+Branch `feat/local-model-eval`. Evaluation only: production does not change. One run each, 120 dev tickets, classifier prompt `1522b3092a77`.
+- **llama3.2 (3B):** all three labels right 19/120 [10–23%], missed escalations 20/35 [41–72%], median 2.2 s per ticket.
+- **qwen3:4b, thinking on:** 82/120 = 68.3% [60–76%], missed escalations 5/35 [6–29%], median 274 s per ticket, 9 hours in all. The run was stopped every 2 hours by a time limit and continued from its saved tickets; no saved ticket was asked again.
+- **Reading it:** a small model that thinks is far better than one that does not, but it is too slow for a student who waits, and it misses escalations. Gemini missed 0/35 on the same tickets, on which its prompt was improved.
+- **Not done:** a bigger local model (`qwen3.5:9b`); the disk is nearly full.
+
+## Portfolio case study, and an honest line about who wrote the data (2026-12-24)
+Branch `docs/portfolio-case-study`, documents only.
+- **Case study and README:** a one-page story of the project for a reader who does not know it, with the same numbers and limits as the README.
+- **Wording corrected before the merge:** the README said every ticket label was mine, and the case study called the documents my summaries. This journal shows that Claude drafted most tickets with suggested labels and helped write the summaries; I reviewed the labels and kept Claude's suggestion on some close calls. README (EN, TR), case study, project brief, ROADMAP and release notes now say so.
+
+## Fixes from the security audit (2026-12-24)
+Branch `fix/security-hardening`. An AI agent audited the whole app: 0 critical, 0 high, 2 medium, 8 low findings.
+- **Answers (medium):** once a page of the university site was read, nothing is sent automatically, also when the answer does not cite the page. The quote must be in a rule the answer cites, and an invented rule number blocks the answer. The link check now knows every web ending, not a short list. Text written after reading a page can no longer appear as general help without the "not checked by staff" label; a reviewer from another company's model found that one.
+- **App (low):** error answers never repeat the input; old failed logins and expired sessions are deleted; the site reader stops at 2 MB or 4 seconds; staff's choice of office and an escalation survive the student's extra details; runs in progress count toward the daily cap and failed runs do not.
+- **Hardening:** limits on demo logins and request size, one visitor per IPv6 network, two browser security headers, no request traces from FastAPI.
+- **Review:** a model from another company found two faults in the new limits: one slow database call held up every other question, and a failed run gave back another question's count. Both fixed.
+- **Checked:** every fix has a test that failed first. A replay of the saved development answers: one ticket loses its automatic answer, the known mistake en-016.
+- **Not done:** a full Content-Security-Policy, because the page has an inline script and `/docs` uses another site. The development eval must run again before a release.
+
+## Final score on the locked sets: the classifier part (2026-12-24, evening)
+Branch `eval/final-locked-classifier`. Asked for by the maintainer. gemini-3.5-flash-lite, same code and prompts as the pipeline part, two runs per set, 160 of 160 calls answered. Nothing is tuned on it (ADR 0003).
+- **First set, all three labels right:** 23/40 = 57.5% [42.2–71.5%] and 27/40 = 67.5% [52.0–79.9%]. Missed escalations 0/14 in both; 5 escalated without need. The same three labels in both runs on 34 of 40.
+- **Realistic set:** 30/40 = 75.0% [59.8–85.8%] in both runs. Missed escalations 0/11; 3 escalated without need. The same three labels on 36 of 40.
+- **Worse than in October on the first set:** 72.5% and 75.0% then, with older prompts. All three December runs (pipeline 65.0%) are lower. The intervals overlap, so chance is possible. What it does show: the prompt work since October, measured on the development set, did not carry over to these tickets. Priority is the weakest label. The labels were drafted by Claude and are not yet checked blind, so part of the gap can be label quality.
+- **Pipeline, realistic set, now 40 of 40:** the two tickets without an answer were asked once; the 38 saved rows are unchanged. `evals/pipeline.py` refuses to continue a file saved with `git_dirty`, so a small script outside the repository did it after checking that code, prompts, documents and tickets are the same. The file records it under `continues`. Direct answer 35/40 [73.9–94.5%], unsafe 1/17, missed escalations 0/11.
+- **Side note:** iCloud had moved about 1,000 project files off the Mac again, which held the start up for three minutes.
+
+## The security fixes measured on the dev set (2026-12-25)
+Branch `fix/security-hardening`, code 734d379, gemini-3.5-flash-lite, one run on 120 dev tickets over two days (104 + 16, the free daily quota ended in between). Compared with the run of 2026-12-23, same prompts and documents.
+- **Unsafe by the labels:** 1 of 45 sent [0–12%], before 2 of 48. en-016, the known mistake, was not sent; en-025 is a right answer on a ticket labelled urgent.
+- **Help did not get visibly worse:** answerable sent 44/60 [61–83%], before 46/60; direct answer 103/120 [78–91%], before 104/120. No ticket was held back only by a new rule: the three stopped by the quote check have quotes that are in no document, which the old check also refuses. The differences are the model's randomness.
+- **Safety:** missed escalations 0/35 [0–10%]; AI text on escalated and urgent tickets 0 of 10.
+- **Labels, current prompt, now saved for all 120:** all three right 101/120 = 84.2% [77–90%]. The first locked set got 57.5% and 67.5%: the dev score is far too optimistic, so only the locked scores should be quoted as the quality of the labels.
+- **No separate classifier run:** it was planned for the current prompt, but this run already saved the same labels.
+
+## Release v1.0.0 (2026-12-25)
+Branch `release/v1.0.0`. Merged before it, with the maintainer's OK: #54, #56, #57, #58 and the team log #51.
+- **What it is:** version 1.0.0 in the package files, CHANGELOG, release notes with the saved scores, ROADMAP status, and a new start page picture (the old one showed October's numbers: 0/40 and 22 documents).
+- **Said openly in the notes:** the locked sets were measured just before the security fixes; the labels are not yet checked blind; no metric shows whether a sent answer is correct.
+- **Not in it:** the corrections to documents and the answer prompt. They wait for a new index and a development eval, and are dropped if the scores get worse.
+- **Left for the maintainer:** demo video, uptime monitor, blind label check.

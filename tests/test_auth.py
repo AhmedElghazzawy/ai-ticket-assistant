@@ -44,6 +44,45 @@ def test_too_many_failures_block_even_the_right_password(db: Connection) -> None
         auth.authenticate(db, "ayse@bilecik.edu.tr", GOOD_PASSWORD, ip="5.6.7.8")
 
 
+def test_another_spelling_of_the_email_does_not_start_a_new_count(db: Connection) -> None:
+    # Python and Postgres write the Turkish "İ" differently in lower case: the login found the
+    # account, but the lockout counted a new e-mail for each spelling (2026-12-24).
+    auth.create_staff(db, "ali@bilecik.edu.tr", "Ali", "staff", "it", GOOD_PASSWORD)
+    other = "alİ@bilecik.edu.tr"
+    row = db.execute("SELECT lower(%s) = 'ali@bilecik.edu.tr' AS same", (other,)).fetchone()
+    if row is None or not row["same"]:
+        pytest.skip("this database's language rules keep the two spellings apart")
+    for _ in range(auth.MAX_FAILURES_PER_EMAIL):
+        auth.authenticate(db, "ali@bilecik.edu.tr", "guess guess guess", ip="1.2.3.4")
+    with pytest.raises(auth.TooManyAttempts):
+        auth.authenticate(db, other, GOOD_PASSWORD, ip="5.6.7.8")
+
+
+def failure_keys(db: Connection) -> set[str]:
+    return {row["key"] for row in db.execute("SELECT key FROM failed_logins").fetchall()}
+
+
+def test_failed_logins_are_forgotten_after_the_window(db: Connection) -> None:
+    # E-mail and IP addresses are personal data: kept only as long as the lockout needs them.
+    auth.authenticate(db, "ayse@bilecik.edu.tr", "guess guess guess", ip="1.2.3.4")
+    db.execute("UPDATE failed_logins SET at = %s", (auth.now() - auth.FAILURE_WINDOW,))
+    auth.authenticate(db, "nobody@bilecik.edu.tr", "guess guess guess", ip="5.6.7.8")
+    assert failure_keys(db) == {"email:nobody@bilecik.edu.tr", "ip:5.6.7.8"}
+    db.execute("UPDATE failed_logins SET at = %s", (auth.now() - auth.FAILURE_WINDOW,))
+    auth.authenticate(db, "ayse@bilecik.edu.tr", GOOD_PASSWORD, ip="1.2.3.4")
+    assert failure_keys(db) == set()  # a successful login clears old ones too
+
+
+def test_a_new_session_removes_the_expired_ones(db: Connection) -> None:
+    expired = auth.create_session(db, staff_id=ayse_id(db))
+    db.execute("UPDATE sessions SET expires_at = %s", (auth.now() - timedelta(minutes=1),))
+    active = auth.create_session(db, staff_id=ayse_id(db))
+    auth.create_session(db, staff_id=ayse_id(db))
+    left = {row["token_hash"] for row in db.execute("SELECT token_hash FROM sessions").fetchall()}
+    assert len(left) == 2 and store.token_hash(expired) not in left
+    assert auth.staff_for_session(db, active) is not None
+
+
 def test_staff_need_an_office_admins_do_not(db: Connection) -> None:
     with pytest.raises(ValueError, match="office"):
         auth.create_staff(db, "a@x.tr", "A", "staff", None, GOOD_PASSWORD)

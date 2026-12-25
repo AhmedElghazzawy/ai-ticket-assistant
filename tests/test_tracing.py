@@ -5,6 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 from fakes import CHUNK, FakeLLM
+from harness import Api
 from opentelemetry import trace
 from opentelemetry.sdk.trace import ReadableSpan, TracerProvider
 from opentelemetry.sdk.trace.export import SimpleSpanProcessor
@@ -56,6 +57,13 @@ def test_no_endpoint_means_no_exporter() -> None:
     # Off by default (tests, Render): the API's no-op tracer costs nothing and sends nothing.
     assert tracing.make_provider("") is None
     assert tracing.make_provider("http://127.0.0.1:4318") is not None
+
+
+def test_a_request_adds_no_spans_of_the_web_framework(traced: None, api: Api) -> None:
+    # Only our own checked spans (ADR 0026): FastAPI's hold the whole query string.
+    assert api.client.get("/api/auth/options").status_code == 200
+    assert api.client.get("/api/staff/tickets?q=2023123456").status_code == 401
+    assert by_name() == {}
 
 
 def test_a_ticket_is_one_trace_with_a_span_per_step(traced: None) -> None:

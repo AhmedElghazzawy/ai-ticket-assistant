@@ -1,0 +1,246 @@
+# The AI team: who worked on what, and how
+
+From the night of 2026-12-23 the maintainer asked for a team of AI agents instead of one assistant.
+This file records every agent: its model, its task, what it delivered, and how the result was checked.
+It is kept by the lead agent and updated as each task ends. Times are Istanbul time.
+
+The app itself is not a team of agents: one fixed pipeline answers a ticket, and plain code decides
+whether it is sent (ADR 0002). The agents below only help to build and check the project.
+
+## How the team works
+
+1. **The maintainer** (Ahmed Elghazzawy) sets the goals and limits, has the last word on labels, and
+   approves every merge, release and run that calls Gemini.
+2. **The lead agent** splits the work, writes one brief per agent, checks the results against the code
+   and the saved files, and opens the pull requests.
+3. **Each agent** gets a written brief: goal, known facts, limits, how to verify, what to report. It
+   does not see the conversation. Agents that change files work in their own git worktree (a separate
+   copy of the project on its own branch), so they cannot overwrite each other.
+4. **A reviewer from another company's model** reads new code before it is offered for merging.
+
+Limits given to every agent: no paid services, never read `.env`, no calls to the project's Gemini API,
+no change to the locked test sets, nothing sent to the live site, no push and no merge. The pipeline,
+prompts and documents stay frozen until the v1.0 scores are done.
+
+## The team
+
+| # | Role | Model | Why this model | Status |
+|---|---|---|---|---|
+| 0 | Lead | Claude Opus 5.6 | Planning, checking and joining the work | Active |
+| 1 | Backend engineer | Claude Opus 5.6 | Highest published coding score of the Claude models compared | Done (PR #54, merged) |
+| 2 | Portfolio writer | Claude Sonnet 5.6 | Strong at writing, half the token price of Opus | Done (PR #52, merged) |
+| 3 | Security auditor | Claude Opus 5.6 | A missed hole costs the most | Done (PR #58) |
+| 4 | Eval analyst | Claude Sonnet 5.6 | Careful reading and recalculation | Done |
+| 5 | Knowledge-base reviewer | Gemini 4 Neon | Best published score for finding facts in very long text | Done |
+| 6 | Frontend engineer | Claude Sonnet 5.6 | Small, well-defined interface change | Done (PR #53, #55 and #56, merged) |
+| 7 | Code reviewer | GPT-6 Luna | A different company's model, few false alarms in one published test | Done |
+| 8 | Fact checker | Claude Haiku 5.5 | Small model for links and numbers | Done |
+| 9 | Answer judge A | Gemini Helium | Another company's view of the answers | Done |
+| 10 | Answer judge B | GPT-6 Luna | A second view, independent of judge A | Done |
+
+The model choices rest on published benchmarks, mostly second-hand. They are a guide, not a proof.
+
+## Task log
+
+### 0. Lead
+- **Did:** chose the roles, wrote the briefs, decided that the code for local models lives in `evals/`
+  (the live app cannot import that layer, and the unfinished locked eval can still be continued), and
+  chose `qwen3.5:9b` as a stronger local model for a 16 GB Mac.
+- **Mistake, corrected:** the first brief said the saved dev pipeline run holds Gemini's labels for all
+  120 tickets. Only 37 rows have them. Agent 4 found it, and agent 1 was corrected while working.
+- **Merged on 2026-12-24 with the maintainer's OK:** #53 (privacy notice), #55 (interface fixes) and #52
+  (case study).
+- **Final locked score (2026-12-24, 17:05, asked for by the maintainer):** PR #57. No escalation missed; the label
+  score on the first set is lower than in October, and the README says so.
+- **Security version measured (2026-12-24 and 25):** the 120 development tickets on the branch with agent 3's
+  fixes. Unsafe automatic replies 1 of 45 (before 2 of 48), missed escalations 0 of 35, answerable tickets
+  sent 44 of 60 (before 46). The lead checked every answer that was held back: none was stopped only by
+  a new rule. The fixes are published because of this result.
+- **Merged on 2026-12-25 with the maintainer's OK:** #57 (final locked scores), #56 (staff pages) and #54
+  (local models).
+- **Incident (2026-12-24, 00:08):** the agents' program restarted during work, and git stopped answering.
+  The project folder is on the Desktop, which iCloud syncs; with the disk nearly full, iCloud had moved
+  676 git files off the Mac. The lead's 6.6 GB model download probably helped to trigger it. This log
+  was written from a fresh copy outside iCloud. No committed work was lost.
+
+### 1. Backend engineer (started 2026-12-23 23:59)
+- **Task:** let the classifier eval measure free local models through Ollama, and write a comparison
+  with Gemini. Evaluation only: production does not change.
+- **Branch:** `feat/local-model-eval` (commits `dc1f1ff`, `6f66ebd`, `39df95c`, `ffc844d`).
+- **How:** tests with a faked server, then two or three dev tickets on the real local models.
+- **Result:** an adapter for Ollama, a comparison command and ADR 0027. 499 tests passed. No scores yet:
+  the full runs come after the review. `qwen3:4b` needs about 2 minutes per ticket on this Mac.
+- **Found on the way:** Ollama can cut a long prompt without saying so and still answer in valid JSON.
+  With a small context, 3,093 tokens became 1,026. The adapter turns this off.
+- **Checked by the lead:** the adapter, the comparison, and that the Gemini path keeps its file names,
+  waits and quota handling.
+- **Second round, after agent 7's review** (commits `060f1f3`, `9aea500`, `ac82d58`, `33c0867`): a ticket
+  without an answer now counts as wrong, a stopped local run continues where it stopped, a run cannot
+  replace another model's file, and ticket texts are no longer printed. 519 tests passed. Agent 1 also
+  stopped a real run after two tickets and continued it. The lead read every changed line.
+- **First score (2026-12-24, one run on the 120 dev tickets):** `llama3.2` got all three labels right on
+  19/120 = 15.8% [10–23%] and missed 20 of 35 escalations, at about 2 seconds per ticket. Gemini missed
+  0 of 35 on the same tickets and prompt, but the prompt was improved while testing Gemini on them.
+- **Second score (2026-12-24, 12:05 to 21:30, run by the lead):** `qwen3:4b` got 82/120 = 68.3% [60–76%] and missed
+  5 of 35 escalations [6–29%], at a median of 274 seconds per ticket. Better than `llama3.2`, but too slow
+  and not safe enough to replace Gemini here.
+
+### 2. Portfolio writer (started 2026-12-23 23:59)
+- **Task:** `docs/case-study.md`, documents brought in line with the code, and the corrections to the
+  published numbers found by agent 4.
+- **Branch:** `docs/portfolio-case-study`, PR #52 (commits `85e7e8c`, `8002eba`; `43a83e1` by the lead).
+- **Result:** the case study; README (EN, TR) with agent 4's corrections; ARCHITECTURE.md brought in line
+  with the code (it said schema 6 and 18 decision records, the code has 7 and 26), with a new test that
+  failed on the old text first. 439 tests passed.
+- **Found on its own:** "never used for tuning" was not fully true. After a failure on the first locked
+  set a document was added (2026-10-10), and reading answers on the realistic set led to changes
+  (2026-10-23). Both are now disclosed in the README.
+- **Corrected by the lead:** the text promised more about web pages than the code does, and the first-help
+  score was measured under an older rule.
+- **Second task (2026-12-24):** collect the material for the final course report (outline, tables, figure
+  list, questions for the defence, statement on the use of AI). Kept private, outside this repository.
+- **Found on the way:** the README said that every ticket label is the maintainer's own work, but the
+  journal shows that Claude drafted most tickets with suggested labels, which the maintainer reviewed.
+  The lead checked the journal and corrected README, case study and the other documents before #52
+  was merged (`b0c27b6`).
+
+### 3. Security auditor (2026-12-23 23:59 to 2026-12-24 00:07)
+- **Task:** read-only audit of the whole app: prompt injection, personal data, staff access, limits,
+  dependencies.
+- **How:** read the code, ran 228 existing tests, and tried suspected problems on the local database
+  with scratch scripts outside the repository. No model calls, nothing sent to the live site.
+- **Result:** 0 critical, 0 high, 2 medium, 8 low. Office isolation, access codes, sessions, and the rule
+  that no AI text reaches urgent escalated tickets were found clean.
+- **Checked by the lead:** both medium findings, in the code and with a small test. Both are real. The
+  low findings were checked later, together with their fixes.
+- **Second task (2026-12-24):** fix the findings. Branch `fix/security-hardening`, PR #58. The lead fixed the
+  two medium findings (3 commits), agent 3 the low ones (11 commits), each with a test that failed first.
+- **The two medium findings:** an answer written after reading a page of the university site could be sent
+  automatically when it cited only a document; and the check on links and quotes had gaps (unusual web
+  endings, a quote from a rule that the answer does not cite).
+- **The low ones, in short:** input repeated in error answers, old login data never deleted, no size or time
+  limit on pages it reads, a person's work undone by a student's extra details, gaps in the daily and
+  per-visitor limits. The full list is in the [CHANGELOG](../../CHANGELOG.md).
+- **Not done:** a full Content-Security-Policy.
+- **Why published only now:** this repository is public, so the details waited for the fixes.
+
+### 4. Eval analyst (2026-12-23 23:59 to 2026-12-24 00:03)
+- **Task:** recompute every published score from the saved files in `eval/`.
+- **How:** Wilson 95% intervals with the project's own `evals/stats.py`; older versions of the files were
+  read from git history. No eval was run.
+- **Result:** most numbers match. Main corrections:
+  - The dev classifier score of 85.8% in the ROADMAP belongs to an older prompt and older labels. The
+    newest saved run is 98/119 = 82.4% [74.5–88.2%], itself made before the last prompt wording.
+  - "Direct answer" also counts general advice that does not come from a document: 26 of 104 on dev.
+  - Several older numbers are shown without their date.
+- **Weakest point of the evaluation:** nothing measures whether a sent answer is correct, only whether
+  it should have been sent.
+
+### 5. Knowledge-base reviewer (started 2026-12-24 00:03)
+- **Task:** read all university documents and all decision records together; report contradictions,
+  rules that go out of date, and places where the code differs from a decision. Read-only.
+- **How:** read all 28 documents, all 26 decision records and every module of `src/helpdesk/`, and
+  reopened the lines behind each finding. It did not see the tickets or the saved results.
+- **Result, documents:** the Turkish and English versions agree in all 14 pairs, except one phrase. But:
+  - Three sources name three different offices for a problem with the OBS login.
+  - Meal scholarships and part-time work belong to SKS in the documents, but the rulebook sends the
+    ticket to the fees office.
+  - The internship rules are for the Engineering Faculty only. When one section is retrieved alone, the
+    warning is lost and only the source name still says so. The summer-school exception for a missed
+    final can be lost in a similar way.
+  - The part-time work page gives two application periods and two monthly limits.
+  - Ten common questions look covered but are not answered, for example the price of a new student card.
+- **Result, code against decisions:** the most important one is in the answer prompt. When the
+  follow-up questions were added (2026-12-09, `1e8b78b`), four rules for `general_help` ended up under the heading for
+  `follow_up`, so the prompt contradicts itself there. Some older decision records also do not say that
+  a later one changed them.
+- **Checked by the lead:** the findings named here, in the files. The other, smaller ones are not all
+  checked yet.
+- **What happens with them:** nothing changes before v1.0, because the final scores must measure the
+  version that is released. Findings about security are listed with their fixes.
+- **Second task (2026-12-24):** write the corrections as a proposal, on a local branch. 12 commits, one
+  topic each: section limits and official contradictions added to the documents in both languages, the
+  misplaced prompt rules moved back, notes in older decision records. It reopened the official pages
+  on the same day and withdrew one of its own findings.
+- **Still to prove:** the search index must be rebuilt and the development eval run again. After v1.0;
+  dropped if the scores are not better.
+
+### 6. Frontend engineer (started 2026-12-24 00:06)
+- **Task:** tell students, before they send, that their message is processed by Google Gemini; move the
+  build tool `shadcn` out of the production packages. Both come from agent 3's audit.
+- **Branch:** `fix/privacy-notice` (commits `8068cdd`, `e622967`; `797c2ff` by the lead).
+- **How:** the browser test came first and failed in all 8 cases, then passed after the change.
+- **Result:** one sentence in Turkish and English at every box whose text goes to the model. Known
+  vulnerabilities in the production packages: 1 critical and 1 moderate before, 0 after, with no version
+  changed. 96 browser tests passed.
+- **Checked by the lead:** the code, and each part of the sentence against Google's terms.
+- **Found on the way:** the same terms limit who may use a service built on the free tier (age, region,
+  consumer use). That is a decision for the maintainer, not for an agent.
+- **Changed after the maintainer saw it:** the sentence named Google Gemini and quoted its terms, and the
+  maintainer found that unprofessional. All agents, the lead included, had approved it. The lead
+  replaced it with one short line without a vendor name; the README keeps the name and the terms.
+  It also replaces two older texts that said the same thing. All 96 browser tests passed.
+- **Second task, asked by the maintainer:** "is this the best front end this project can have?" Read-only,
+  judged from screenshots of the student and staff pages with invented data. **Answer:** 8 out of 10; small fixes,
+  no redesign. All six are fixed in PR #55 (below):
+  1. On a phone the page scrolls to the end of an answer, not its start (`chat-page.tsx:29`).
+  2. A forwarded student is not told that the reply appears under "My tickets" in the same browser
+     (`i18n.ts:31`, `:299`).
+  3. Staff read "delivery to the student is not built yet" (`i18n.ts:206`, `:470`), which is out of date.
+  4. "Escalation" in Turkish texts, and English number formats in Turkish (`i18n.ts:84`, `:149`, `:203`;
+     `insights-page.tsx:30`).
+  5. Two texts without a separator (`live-example.tsx:79`) and a cut-off office name (`ticket-page.tsx:315`).
+  6. The start page shows 1 unsafe reply of 17, but not the 2 of 8 on the other locked set. The README does.
+
+  After v1.0: on a phone, staff scroll far to reach the reply box, and the queue hides the ticket's age.
+  Not checked: a real phone, a screen reader.
+- **Checked by the lead:** these points in the code, and some of the screenshots.
+- **Third task (2026-12-24):** fix the six points. Branch `fix/frontend-review`, PR #55, merged. 148
+  browser tests passed. The lead read the changes and made two corrections of its own.
+- **Fourth task (2026-12-24):** the staff pages on a phone, and use by keyboard and screen reader. Branch
+  `fix/staff-phone-and-access`, PR #56. 182 browser tests passed. It found one real fault itself: the
+  Tab key could land on a link hidden behind the message box.
+- **Checked by the lead:** the code and the screenshots. Not checked by anyone: a real phone, Safari, a real
+  screen reader.
+
+### 7. Code reviewer (started 2026-12-24)
+- **Task:** independent review of agent 1's and agent 6's code by a model from another company.
+  Read-only.
+- **How:** read both changes and ran 64 tests. No model calls.
+- **Result, privacy notice (PR #53):** approved, nothing found.
+- **Result, local models (PR #54):** changes needed. The lead agreed with all four points:
+  - A ticket without an answer was left out of the saved scores, so a missed escalation could disappear.
+  - A crash of the local server would lose hours of finished answers.
+  - Two model names could share one result file.
+  - The eval printed ticket texts in the terminal, also for the locked sets.
+- **Worth noting:** the author and the first reviewer, both Claude models, had missed these. This is the
+  reason for a reviewer from another company. Agent 1 corrected them.
+- **Second task, the security fixes (PR #58):** three faults found, all real, all fixed by the lead with tests:
+  - Text written after reading a web page could still appear as general help without its warning label.
+  - One slow database call held a lock, so every other question had to wait.
+  - A failed run could give back the count of another question.
+
+### 8. Fact checker (2026-12-24)
+- **Task:** check the case study and both READMEs against the saved results, the code and the journal,
+  without having written them. Read-only.
+- **Result:** about 170 statements checked. The English and Turkish README agree in every number, and all
+  19 links of the case study work. Three imprecise sentences were real and are corrected in PR #52.
+- **One finding was wrong:** it reported that the label scores 65.0% and 76.3% have no source. The lead
+  recomputed both from the saved labels (26/40 and 29/38), and they are right. The text did not say how
+  they were computed; now it does.
+
+### 9 and 10. Answer judges (2026-12-24)
+- **Task:** the first check of whether the answers are correct, the weakest point named by agent 4. Each
+  judge read 77 saved answers on the development set next to the official documents and marked each one
+  right or wrong, with a quote as the reason.
+- **How:** both had the same packet, did not see each other's marks, and were not told which answers had
+  been sent automatically. No locked ticket was used. No model of the project was called.
+- **Result:** the judges often disagreed, so neither is enough alone. The lead read the disputed cases.
+  The maintainer decides them, and only then is a number published here.
+- **Mistake found:** judge B supported one mark with a sentence that is not in the documents. The lead
+  checked the quotes; the conclusion was still right.
+
+## Before the team
+Until 2026-12-23 one assistant at a time worked with the maintainer, mostly Claude Code with Claude
+Opus 5.5. Most commits name it in a `Co-Authored-By` line. What was done and why is in
+[journal.md](journal.md), and the rules the assistant works under are in ADR 0011.

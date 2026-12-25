@@ -9,7 +9,7 @@ resolution-markers = [
 
 [[package]]
 name = "ai-ticket-assistant"
-version = "0.7.0"
+version = "1.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "argon2-cffi" },
