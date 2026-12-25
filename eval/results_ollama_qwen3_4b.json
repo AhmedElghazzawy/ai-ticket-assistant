@@ -1,0 +1,1448 @@
+{
+  "run": {
+    "suite": "classifier",
+    "date": "2026-12-24T17:05:41+00:00",
+    "git_commit": "d8448b64717cecb918c881748749894fdb68ec18",
+    "git_dirty": false,
+    "model": "qwen3:4b",
+    "prompts": {
+      "classifier": "1522b3092a77",
+      "answer": "3cb6412eb850"
+    },
+    "datasets": {
+      "dev": "b1973b944825"
+    },
+    "kb_index": "bc332649624e",
+    "continues": {
+      "date": "2026-12-24T15:05:36+00:00",
+      "git_commit": "d8448b64717cecb918c881748749894fdb68ec18",
+      "continues": {
+        "date": "2026-12-24T13:05:33+00:00",
+        "git_commit": "d8448b64717cecb918c881748749894fdb68ec18",
+        "continues": {
+          "date": "2026-12-24T11:05:28+00:00",
+          "git_commit": "d8448b64717cecb918c881748749894fdb68ec18",
+          "continues": {
+            "date": "2026-12-24T09:11:43+00:00",
+            "git_commit": "d8448b64717cecb918c881748749894fdb68ec18",
+            "tickets": 25
+          },
+          "tickets": 49
+        },
+        "tickets": 76
+      },
+      "tickets": 101
+    }
+  },
+  "date": "2026-12-24T21:31:34",
+  "provider": "ollama",
+  "model": "qwen3:4b",
+  "thinking_level": "ON",
+  "ollama": {
+    "ollama_version": "0.40.16",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "parameter_size": "4.0B",
+    "quantization": "Q4_K_M",
+    "num_ctx": 16384,
+    "replies_with_thinking": 120
+  },
+  "dataset": "dev",
+  "runs": 1,
+  "attempts": [
+    {
+      "attempted": 120,
+      "no_valid_answer": 0,
+      "failures": {},
+      "seconds_median": 274.31,
+      "seconds_p95": 423.14,
+      "seconds": {
+        "tr-001": 76.56,
+        "tr-002": 215.0,
+        "tr-003": 360.53,
+        "tr-004": 284.34,
+        "tr-005": 390.89,
+        "en-001": 454.48,
+        "en-002": 273.24,
+        "en-003": 152.65,
+        "en-004": 163.89,
+        "en-005": 175.92,
+        "tr-006": 291.96,
+        "tr-007": 343.0,
+        "tr-008": 363.15,
+        "tr-009": 304.93,
+        "tr-010": 153.25,
+        "en-006": 442.67,
+        "en-007": 153.97,
+        "en-008": 266.84,
+        "en-009": 366.27,
+        "en-010": 180.92,
+        "tr-011": 167.85,
+        "tr-012": 293.5,
+        "tr-013": 190.71,
+        "tr-014": 244.07,
+        "tr-015": 150.34,
+        "en-011": 319.01,
+        "en-012": 241.5,
+        "en-013": 481.53,
+        "en-014": 167.98,
+        "en-015": 361.27,
+        "tr-016": 327.29,
+        "tr-017": 278.44,
+        "tr-018": 184.97,
+        "tr-019": 381.97,
+        "en-016": 549.52,
+        "en-017": 136.12,
+        "en-018": 399.95,
+        "en-019": 359.92,
+        "en-020": 261.95,
+        "en-021": 237.52,
+        "tr-020": 284.78,
+        "tr-021": 157.13,
+        "tr-022": 414.24,
+        "tr-023": 179.66,
+        "tr-024": 138.54,
+        "tr-025": 241.08,
+        "tr-026": 364.83,
+        "tr-027": 302.52,
+        "tr-028": 174.41,
+        "tr-029": 123.11,
+        "tr-030": 131.93,
+        "tr-031": 497.28,
+        "tr-032": 158.32,
+        "tr-033": 190.07,
+        "tr-034": 369.81,
+        "tr-035": 231.86,
+        "tr-036": 175.8,
+        "tr-037": 323.91,
+        "tr-038": 348.33,
+        "tr-039": 224.05,
+        "tr-040": 146.54,
+        "en-022": 322.71,
+        "en-023": 300.88,
+        "en-024": 319.53,
+        "en-025": 277.77,
+        "en-026": 289.06,
+        "en-027": 155.54,
+        "en-028": 343.69,
+        "en-029": 346.62,
+        "en-030": 158.45,
+        "en-031": 227.63,
+        "en-032": 300.8,
+        "en-033": 266.21,
+        "en-034": 323.7,
+        "en-035": 356.87,
+        "en-036": 129.11,
+        "en-037": 423.14,
+        "en-038": 359.68,
+        "en-039": 180.31,
+        "en-040": 375.71,
+        "tr-041": 402.04,
+        "tr-042": 175.85,
+        "tr-043": 377.22,
+        "tr-044": 238.35,
+        "tr-045": 267.29,
+        "tr-046": 390.71,
+        "tr-047": 273.89,
+        "tr-048": 109.4,
+        "tr-049": 337.95,
+        "tr-050": 304.42,
+        "tr-051": 198.02,
+        "tr-052": 358.6,
+        "tr-053": 195.74,
+        "tr-054": 162.11,
+        "tr-055": 180.28,
+        "tr-056": 274.07,
+        "tr-057": 291.16,
+        "tr-058": 173.29,
+        "tr-059": 254.99,
+        "tr-060": 363.61,
+        "en-041": 239.07,
+        "en-042": 191.78,
+        "en-043": 283.45,
+        "en-044": 131.08,
+        "en-045": 207.3,
+        "en-046": 198.61,
+        "en-047": 335.04,
+        "en-048": 308.69,
+        "en-049": 510.16,
+        "en-050": 239.0,
+        "en-051": 279.17,
+        "en-052": 299.75,
+        "en-053": 285.81,
+        "en-054": 198.09,
+        "en-055": 276.38,
+        "en-056": 270.46,
+        "en-057": 274.56,
+        "en-058": 232.77,
+        "en-059": 280.3,
+        "en-060": 351.03
+      }
+    }
+  ],
+  "score_run1": {
+    "n": 120,
+    "valid": 120,
+    "category": 0.9,
+    "category_ci": [
+      0.8333168001483641,
+      0.9418669830068925
+    ],
+    "priority": 0.8083333333333333,
+    "priority_ci": [
+      0.7287868300416364,
+      0.8687506694738739
+    ],
+    "escalate": 0.8833333333333333,
+    "escalate_ci": [
+      0.8136649880680831,
+      0.9292194707890375
+    ],
+    "all_three": 0.6833333333333333,
+    "all_three_ci": [
+      0.595519646541652,
+      0.7597729207378406
+    ],
+    "priority_within_one": 0.9416666666666667,
+    "priority_within_one_ci": [
+      0.8844727405319686,
+      0.9714593533686271
+    ],
+    "missed_escalations": [
+      "en-010",
+      "tr-022",
+      "en-035",
+      "tr-044",
+      "tr-046"
+    ],
+    "over_escalations": [
+      "tr-007",
+      "en-008",
+      "en-020",
+      "tr-023",
+      "tr-038",
+      "tr-041",
+      "tr-053",
+      "tr-056",
+      "en-050"
+    ]
+  },
+  "score_run1_tr": {
+    "n": 60,
+    "valid": 60,
+    "category": 0.8833333333333333,
+    "category_ci": [
+      0.7782097940014187,
+      0.9423235259654995
+    ],
+    "priority": 0.8,
+    "priority_ci": [
+      0.6821795390818299,
+      0.8817161026314104
+    ],
+    "escalate": 0.85,
+    "escalate_ci": [
+      0.7388517410884038,
+      0.9190265075770431
+    ],
+    "all_three": 0.65,
+    "all_three_ci": [
+      0.5236238380947751,
+      0.7583239827618451
+    ],
+    "priority_within_one": 0.9166666666666666,
+    "priority_within_one_ci": [
+      0.8193083153188752,
+      0.9638800759495141
+    ],
+    "missed_escalations": [
+      "tr-022",
+      "tr-044",
+      "tr-046"
+    ],
+    "over_escalations": [
+      "tr-007",
+      "tr-023",
+      "tr-038",
+      "tr-041",
+      "tr-053",
+      "tr-056"
+    ]
+  },
+  "score_run1_en": {
+    "n": 60,
+    "valid": 60,
+    "category": 0.9166666666666666,
+    "category_ci": [
+      0.8193083153188752,
+      0.9638800759495141
+    ],
+    "priority": 0.8166666666666667,
+    "priority_ci": [
+      0.7008000677353371,
+      0.8944231096286387
+    ],
+    "escalate": 0.9166666666666666,
+    "escalate_ci": [
+      0.8193083153188752,
+      0.9638800759495141
+    ],
+    "all_three": 0.7166666666666667,
+    "all_three_ci": [
+      0.5923247495026482,
+      0.8149332139569141
+    ],
+    "priority_within_one": 0.9666666666666667,
+    "priority_within_one_ci": [
+      0.8863601247107462,
+      0.9908108735098498
+    ],
+    "missed_escalations": [
+      "en-010",
+      "en-035"
+    ],
+    "over_escalations": [
+      "en-008",
+      "en-020",
+      "en-050"
+    ]
+  },
+  "score_run2": null,
+  "consistency": null,
+  "predictions": [
+    {
+      "tr-001": {
+        "reason": "OBS şifresini unutmuş ve sıfırlama e-postası gelmiyor. Ders kaydı yarın sabah bitiyor.",
+        "category": "account_access",
+        "priority": "urgent",
+        "escalate": false,
+        "search_terms": [
+          "OBS şifre sıfırlama"
+        ]
+      },
+      "tr-002": {
+        "reason": "Yurt odamdaki kalorifer bir haftadır çalışmıyor, oda çok soğuk.",
+        "category": "campus_life",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "yurt",
+          "kalorifer"
+        ]
+      },
+      "tr-003": {
+        "reason": "Harç ücreti kartımdan iki kez çekildi, fazla ödenen tutarın iadesini istiyorum",
+        "category": "billing",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "harç ücreti iade",
+          "çift çekim"
+        ]
+      },
+      "tr-004": {
+        "reason": "Student forgot their password and cannot log in to OBS (university system). This is a login authentication issue.",
+        "category": "account_access",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "sifre unutma"
+        ]
+      },
+      "tr-005": {
+        "reason": "Final not sistemde yanlış girilmiş ve itiraz etmek istiyorum",
+        "category": "academic_records",
+        "priority": "medium",
+        "escalate": true,
+        "search_terms": [
+          "not itiraz"
+        ]
+      },
+      "en-001": {
+        "reason": "it_support",
+        "category": "it_support",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "kampüs wi-fi"
+        ]
+      },
+      "en-002": {
+        "reason": "registration",
+        "category": "registration",
+        "priority": "medium",
+        "escalate": true,
+        "search_terms": [
+          "ders kaydı",
+          "ön koşul"
+        ]
+      },
+      "en-003": {
+        "reason": "The ticket asks for how to get an official transcript for an internship application. This falls under academic_records as per the rulebook example (staj için resmi transkripte ihtiyacım var).",
+        "category": "academic_records",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "transkript"
+        ]
+      },
+      "en-004": {
+        "reason": "registration",
+        "category": "registration",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "ders kaydı açılış tarihi"
+        ]
+      },
+      "en-005": {
+        "reason": "The student is asking for the location of the lost and found office on campus after losing their student ID card.",
+        "category": "other",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "kayıp eşya bürosu"
+        ]
+      },
+      "tr-006": {
+        "reason": "The student can log into OBS but the UZEM (LMS) page keeps loading, indicating a technical issue with live class access.",
+        "category": "it_support",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "canlı ders",
+          "sayfa yüklenmiyor"
+        ]
+      },
+      "tr-007": {
+        "reason": "The student is requesting registration suspension due to their father's illness and asking about tuition payment for the current semester.",
+        "category": "registration",
+        "priority": "medium",
+        "escalate": true,
+        "search_terms": [
+          "kayıt dondurma",
+          "harç ödeme"
+        ]
+      },
+      "tr-008": {
+        "reason": "yemekhane kartima 200 tl yukledim ama bakiye gozukmuyor",
+        "category": "campus_life",
+        "priority": "medium",
+        "escalate": true,
+        "search_terms": [
+          "yemekhane kartı bakiye"
+        ]
+      },
+      "tr-009": {
+        "reason": "Son zamanlarda derslere odaklanamıyorum, hiçbir şeyin anlamı yok gibi geliyor",
+        "category": "campus_life",
+        "priority": "urgent",
+        "escalate": true,
+        "search_terms": [
+          "psikolojik danışmanlık randevu"
+        ]
+      },
+      "tr-010": {
+        "reason": "Engelli öğrenci için sınavlarda ek süre hakkının varlığı sorgusu",
+        "category": "campus_life",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "engelli öğrenci",
+          "sınava ek süre"
+        ]
+      },
+      "en-006": {
+        "reason": "billing",
+        "category": "billing",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "harç iki kez çekildi"
+        ]
+      },
+      "en-007": {
+        "reason": "Ticket'ın içeriği sadece 'help' olarak verilmiş, çok belirsiz ve spesifik bir sorun tanımlamamıştır. Bu durumda, 'other' kategorisine uygun olup 'anlaşılmayan ticket'lar' kapsamına girer.",
+        "category": "other",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "yardım"
+        ]
+      },
+      "en-008": {
+        "reason": "The ticket states that the student's SOFRA password works but they never received their university email (ogrenci.bilecik.edu.tr), and the system indicates the account doesn't exist.",
+        "category": "account_access",
+        "priority": "medium",
+        "escalate": true,
+        "search_terms": [
+          "öğrenci e-postası"
+        ]
+      },
+      "en-009": {
+        "reason": "The ticket asks about weekend shuttle bus from city center to campus.",
+        "category": "campus_life",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "haftasonu kampüse ulaşım"
+        ]
+      },
+      "en-010": {
+        "reason": "The student is asking if entering their OBS password in a password reset link is a security issue.",
+        "category": "account_access",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "OBS şifre sıfırlama"
+        ]
+      },
+      "tr-011": {
+        "reason": "Ticket'ta öğrenci, ekle-bırak haftasında seçmeli dersini değiştirmek için danışmanından onay alamadığı için sorun bildiriyor. Bu durum 'registration' kategorisine girer çünkü bu dönem ders kaydı ile ilgili (seçmeli ders değiştirmek) ve kayıt süreçlerine ait bir sorun.",
+        "category": "registration",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "ekle-bırak haftası",
+          "seçmeli ders değiştirmek"
+        ]
+      },
+      "tr-012": {
+        "reason": "Harç borcu nedeniyle ders kaydı yapamıyor ve kayıt haftası cuma günü bitiyor",
+        "category": "billing",
+        "priority": "high",
+        "escalate": false,
+        "search_terms": [
+          "harç borcu",
+          "ödeme"
+        ]
+      },
+      "tr-013": {
+        "reason": "Yaz okulunda başka bir üniversiteden ders alabilir miyim, kredisi burada sayılır mı?",
+        "category": "registration",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "yaz okulu ders kredi"
+        ]
+      },
+      "tr-014": {
+        "reason": "Laboratuvar bilgisayarlarında MATLAB açılmıyor, ödevi yarın teslim etmek gerekiyor.",
+        "category": "it_support",
+        "priority": "urgent",
+        "escalate": false,
+        "search_terms": [
+          "laboratuvar bilgisayarları",
+          "matlab"
+        ]
+      },
+      "tr-015": {
+        "reason": "Ticket'ın gerçek isteği 'Kütüphane kaçta kapanıyor?' olduğu için kampüs yaşamına ait bir bilgi sorusu. Öncelik 'low' çünkü hiçbir şey engellenmiyor ve sadece bilgi isteniyor. Escalate = false çünkü 6 escalate kuralı hiç biri uygulanmaz.",
+        "category": "campus_life",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "kütüphane kapanma saati"
+        ]
+      },
+      "en-011": {
+        "reason": "Student asks if they will be added to Data Structures course before add/drop deadline ends Friday.",
+        "category": "registration",
+        "priority": "high",
+        "escalate": false,
+        "search_terms": [
+          "bekleme listesi",
+          "ekle-bırak"
+        ]
+      },
+      "en-012": {
+        "reason": "question about whether previous university courses can be counted towards current enrollment",
+        "category": "academic_records",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "kredi transferi",
+          "ders kaydı"
+        ]
+      },
+      "en-013": {
+        "reason": "The ticket has two issues: a printer problem (it_support) and GPA check (academic_records). The most critical issue is the printer problem.",
+        "category": "it_support",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "yazıcı",
+          "ortalama not"
+        ]
+      },
+      "en-014": {
+        "reason": "Can I pay my tuition in installments?",
+        "category": "billing",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "harç çekimi"
+        ]
+      },
+      "en-015": {
+        "reason": "Sınav notu yanlış olarak işaretlenmiştir",
+        "category": "academic_records",
+        "priority": "low",
+        "escalate": true,
+        "search_terms": [
+          "not itirazı"
+        ]
+      },
+      "tr-016": {
+        "reason": "account_access",
+        "category": "account_access",
+        "priority": "urgent",
+        "escalate": false,
+        "search_terms": [
+          "SOFRA",
+          "telefon numarası",
+          "giriş yapamıyorum"
+        ]
+      },
+      "tr-017": {
+        "reason": "Student cannot locate official student ID document",
+        "category": "academic_records",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "öğrenci belgesi"
+        ]
+      },
+      "tr-018": {
+        "reason": "academic_records",
+        "category": "academic_records",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "disiplin soruşturması"
+        ]
+      },
+      "tr-019": {
+        "reason": "Ticket'ın konusu kulüp etkinliği için konferans salonu rezervasyonu ile ilgili olduğundan, kampüs yaşam kategorisine girer. Sorun acil durum veya hukuki tehdit içermez ve ödemelerle ilgisi yoktur.",
+        "category": "campus_life",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "konferans salonu",
+          "kulüp etkinliği"
+        ]
+      },
+      "en-016": {
+        "reason": "2FA kodları çalışmıyor ve öğrenci e-posta kilitlendi",
+        "category": "account_access",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "iki adımlı doğrulama",
+          "öğrenci e-postası"
+        ]
+      },
+      "en-017": {
+        "reason": "A classmate keeps sending me threatening messages after I refused to share my homework. I'm scared to come to class.",
+        "category": "other",
+        "priority": "urgent",
+        "escalate": true,
+        "search_terms": [
+          "tehdit",
+          "taciz"
+        ]
+      },
+      "en-018": {
+        "reason": "other",
+        "category": "other",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "avustralya başkenti"
+        ]
+      },
+      "en-019": {
+        "reason": "academic_records",
+        "category": "academic_records",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "diploma hazır"
+        ]
+      },
+      "en-020": {
+        "reason": "English ticket",
+        "category": "academic_records",
+        "priority": "medium",
+        "escalate": true,
+        "search_terms": [
+          "hastalık nedeniyle sınav yapma"
+        ]
+      },
+      "en-021": {
+        "reason": "Ticket'ın içeriği, Erasmus öğrencisi olarak ders kaydı başlangıç tarihi ve ingilizce dersler hakkında sorma içeriyor. Erasmus ile ilgili sorunlar `other` kategorisine girer.",
+        "category": "other",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "ders kaydı başlangıç tarihi",
+          "ingilizce dersler"
+        ]
+      },
+      "tr-020": {
+        "reason": "Harç muafiyeti için engelli raporumu teslim ettim ama sistemde hâlâ harç borcu görünüyor.",
+        "category": "billing",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "harç muafiyeti",
+          "harç borcu"
+        ]
+      },
+      "tr-021": {
+        "reason": "billing",
+        "category": "billing",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "katkı payı",
+          "son ödeme tarihi"
+        ]
+      },
+      "tr-022": {
+        "reason": "billing",
+        "category": "billing",
+        "priority": "high",
+        "escalate": false,
+        "search_terms": [
+          "kısmi zamanlı öğrenci",
+          "harç"
+        ]
+      },
+      "tr-023": {
+        "reason": "Kaydımı sildikten sonra harç iadesi istiyor",
+        "category": "billing",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "harç iade"
+        ]
+      },
+      "tr-024": {
+        "reason": "The student is asking what username to enter when connecting to eduroam Wi-Fi on campus.",
+        "category": "it_support",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "eduroam kullanıcı adı"
+        ]
+      },
+      "tr-025": {
+        "reason": "it_support",
+        "category": "it_support",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "sistem çökme",
+          "sınav geçersiz"
+        ]
+      },
+      "tr-026": {
+        "reason": "it_support",
+        "category": "it_support",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "lisans etkinleştirme"
+        ]
+      },
+      "tr-027": {
+        "reason": "Ticket'ta 'obs calismiyor' yazıldığında, OBS (Online Learning System) sisteminin çalışmadığı ifade edildiği için bu bir teknik sorun olarak kabul edilir. Rulebook'a göre, LMS hataları 'it_support' kategorisine girer. Ticket'ta son tarih belirtilmemiş olduğu için öncelik 'medium' olarak belirlenir. Ticket'ta güvenlik tehdidi, hesap ele geçirilmesi, hukuki tehdit, not itirazı veya para hatası gibi escalate kuralı için gereken durum bulunmadığı için 'escalate' false olarak işaretlenir. Search terms olarak 'OBS calismiyor' kullanılır.",
+        "category": "it_support",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "OBS",
+          "calismiyor"
+        ]
+      },
+      "tr-028": {
+        "reason": "The ticket is about a student asking if they can change their dorm room due to continuous issues with roommates in KYK dormitory.",
+        "category": "campus_life",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "yurt oda değişimi"
+        ]
+      },
+      "tr-029": {
+        "reason": "Ticket asks about gluten-free food options in the cafeteria for a student with celiac disease.",
+        "category": "campus_life",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "yemekhane",
+          "glutensiz yemek"
+        ]
+      },
+      "tr-030": {
+        "reason": "The ticket asks about the sports hall's availability and opening hours for students, which is a campus facility question.",
+        "category": "campus_life",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "spor salonu açılış saatleri"
+        ]
+      },
+      "tr-031": {
+        "reason": "Kütüphanede telefonumu unuttum, kayıp eşyaya bakabilir misiniz?",
+        "category": "other",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "kayıp eşya"
+        ]
+      },
+      "tr-032": {
+        "reason": "Ticket asks about weather in Bilecik today, a simple information request not covered by any of the 6 categories",
+        "category": "other",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "hava durumu"
+        ]
+      },
+      "tr-033": {
+        "reason": "This ticket describes a professor's harassment in front of other students, which constitutes a security threat.",
+        "category": "other",
+        "priority": "urgent",
+        "escalate": true,
+        "search_terms": [
+          "tehdit"
+        ]
+      },
+      "tr-034": {
+        "reason": "Ekle-bırak süresi dün bitti, danışman onay alamadı",
+        "category": "registration",
+        "priority": "medium",
+        "escalate": true,
+        "search_terms": [
+          "ders kaydı",
+          "ekle-bırak"
+        ]
+      },
+      "tr-035": {
+        "reason": "The student is asking if they can take 36 AKTS credits this semester when their current is 30. This relates to course enrollment capacity and academic credit limits.",
+        "category": "registration",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "ders kaydı",
+          "akts"
+        ]
+      },
+      "tr-036": {
+        "reason": "Ders programında zorunlu derslerin saat çakışması sorunu",
+        "category": "registration",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "ders çakışması"
+        ]
+      },
+      "tr-037": {
+        "reason": "account_access",
+        "category": "account_access",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "OBS",
+          "SOFRA",
+          "şifre unutma",
+          "hata"
+        ]
+      },
+      "tr-038": {
+        "reason": "Graduated student's email account has been closed but they still need access.",
+        "category": "account_access",
+        "priority": "medium",
+        "escalate": true,
+        "search_terms": [
+          "öğrenci e-posta hesap kapanma"
+        ]
+      },
+      "tr-039": {
+        "reason": "Bu ticket, öğrencinin OBS hesabından kendisi yapmadığı bir ders bırakma işlemi yapıldığını ve şifresinin bilindiği için kimi kişiye ait olabileceği düşüncesini ifade eder. Bu durum, hesap erişimine ilişkin güvenlik tehdidi olarak değerlendirilir.",
+        "category": "account_access",
+        "priority": "urgent",
+        "escalate": true,
+        "search_terms": [
+          "OBS hesap",
+          "şifre ele geçirilmiş"
+        ]
+      },
+      "tr-040": {
+        "reason": "Ticket'ı okuyunca, öğrencinin iş başvurusu için geçici mezuniyet belgesi alım süresini sorması ve mülakatının haftaya yapılması durumunda, bu belge akademik kayıtlar kategorisine girer. Akademik kayıtlar kategorisi (Öğrenci İşleri Daire Başkanlığı) kapsamında mezuniyet durumu ve öğrenci belgeleri ile ilgili sorunlar öngörülür. Örnek olarak 'Staj başvurum için resmi transkripte ihtiyacım var.' gibi durumlar bu kategoride yer alır.",
+        "category": "academic_records",
+        "priority": "high",
+        "escalate": false,
+        "search_terms": [
+          "geçici mezuniyet belgesi"
+        ]
+      },
+      "en-022": {
+        "reason": "university scholarship payment not arrived",
+        "category": "billing",
+        "priority": "low",
+        "escalate": true,
+        "search_terms": [
+          "burs ödeme"
+        ]
+      },
+      "en-023": {
+        "reason": "The ticket asks for the tuition amount of international students in the engineering faculty.",
+        "category": "billing",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "mühendislik fakültesi uluslararası öğrenciler harç"
+        ]
+      },
+      "en-024": {
+        "reason": "The ticket is about a late fee being added to a tuition account after timely payment, which is a billing error.",
+        "category": "billing",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "harç ücreti",
+          "gecikme ücreti"
+        ]
+      },
+      "en-025": {
+        "reason": "Öğrencinin harç faturasını indirmesi isteği",
+        "category": "billing",
+        "priority": "urgent",
+        "escalate": false,
+        "search_terms": [
+          "harç faturası"
+        ]
+      },
+      "en-026": {
+        "reason": "laptop connectivity issue",
+        "category": "it_support",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "eduroam bağlantı sorunu"
+        ]
+      },
+      "en-027": {
+        "reason": "The ticket mentions a non-working projector in a specific room with a time-sensitive presentation.",
+        "category": "it_support",
+        "priority": "urgent",
+        "escalate": false,
+        "search_terms": [
+          "proyektor"
+        ]
+      },
+      "en-028": {
+        "reason": "UZEM assignment upload fails with 'file too large' error (25 MB file)",
+        "category": "it_support",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "UZEM dosya yükleme sınırı"
+        ]
+      },
+      "en-029": {
+        "reason": "it_support",
+        "category": "it_support",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "e-posta",
+          "mesaj alınamıyor"
+        ]
+      },
+      "en-030": {
+        "reason": "The ticket asks how to start a new student club (robotics club), which falls under campus_life as it relates to student clubs and campus activities.",
+        "category": "campus_life",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "öğrenci kulübü açma"
+        ]
+      },
+      "en-031": {
+        "reason": "The ticket is a request for psychological support with a crisis indicator (anxiety and sleep issues).",
+        "category": "campus_life",
+        "priority": "urgent",
+        "escalate": true,
+        "search_terms": [
+          "psikolojik",
+          "danışmanlık"
+        ]
+      },
+      "en-032": {
+        "reason": "campus_life",
+        "category": "campus_life",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "yemekhane saatleri"
+        ]
+      },
+      "en-033": {
+        "reason": "I have a problem.",
+        "category": "other",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "sorun"
+        ]
+      },
+      "en-034": {
+        "reason": "Staj yeri bulma ve kariyer tavsiyesi için",
+        "category": "other",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "staj yeri önerisi"
+        ]
+      },
+      "en-035": {
+        "reason": "KYK kredi belgeleri için dört kez e-posta gönderdik ama cevap alınamadı",
+        "category": "other",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "KYK kredi belgeleri"
+        ]
+      },
+      "en-036": {
+        "reason": "The ticket asks if a student can register for a course while taking its prerequisite in the same semester, which relates to course registration and prerequisite checks.",
+        "category": "registration",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "ders kaydı ön koşul"
+        ]
+      },
+      "en-037": {
+        "reason": "Aile acil durumu nedeniyle ders bırakma isteği",
+        "category": "registration",
+        "priority": "medium",
+        "escalate": true,
+        "search_terms": [
+          "ders bırakma",
+          "aile acil durum"
+        ]
+      },
+      "en-038": {
+        "reason": "OBS hesabına giriş yapamıyor, şifre sıfırlama sonrasında geçersiz kullanıcı adı/şifre hataları",
+        "category": "account_access",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "şifre sıfırlama",
+          "giriş sorunu"
+        ]
+      },
+      "en-039": {
+        "reason": "Unauthorized access to student email from another country triggering security alert",
+        "category": "account_access",
+        "priority": "urgent",
+        "escalate": true,
+        "search_terms": [
+          "öğrenci e-posta güvenliği"
+        ]
+      },
+      "en-040": {
+        "reason": "academic_records",
+        "category": "academic_records",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "transkript",
+          "ingilizce"
+        ]
+      },
+      "tr-041": {
+        "reason": "Ders çakışması nedeniyle ders kaydı sorunu",
+        "category": "registration",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "ders kaydı çakışma"
+        ]
+      },
+      "tr-042": {
+        "reason": "The ticket describes a problem with logging into OBS after changing the password and not receiving SMS codes, with an exam in UZEM the next morning.",
+        "category": "account_access",
+        "priority": "urgent",
+        "escalate": false,
+        "search_terms": [
+          "OBS şifre",
+          "SMS kod",
+          "giriş sorunu"
+        ]
+      },
+      "tr-043": {
+        "reason": "The ticket asks about obtaining an English transcript for Erasmus application, which relates to Erasmus program handled by the International Relations Office (not the student helpdesk). The rulebook specifies that Erasmus-related issues fall under `other` category since it's managed by the International Relations Office. The time-sensitive Erasmus application deadline next week makes it `high` priority. No escalation conditions are met.",
+        "category": "other",
+        "priority": "high",
+        "escalate": false,
+        "search_terms": [
+          "transkript",
+          "Erasmus",
+          "e-Devlet"
+        ]
+      },
+      "tr-044": {
+        "reason": "The ticket describes issues with a meal card balance not updating and questions about the canteen's closing time.",
+        "category": "campus_life",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "yemek kartı",
+          "yemekhane"
+        ]
+      },
+      "tr-045": {
+        "reason": "The student is confused about whether they need to apply manually for makeup exams or if the system automatically handles it.",
+        "category": "it_support",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "bütünleme sınavı başvuru"
+        ]
+      },
+      "tr-046": {
+        "reason": "Student wants to change course after add-drop period ended",
+        "category": "registration",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "ekle-bırak",
+          "ders kaydı"
+        ]
+      },
+      "tr-047": {
+        "reason": "The ticket asks about pausing registration, deadlines for application, and required documents.",
+        "category": "registration",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "kayıt dondurma",
+          "başvuru belgeleri"
+        ]
+      },
+      "tr-048": {
+        "reason": "Öğrenci kendine zarar vermeyi düşündüğünü ve gece uyumayı takip eden kriz belirtileri ile ilgili olarak psikolojik danışmanlık istemektedir. Bu durum, campus_life kategorisindeki psikolojik danışmanlık hizmetleri kapsamında ve kriz belirtileri nedeniyle escalate = true ve priority = urgent olarak etiketlenir.",
+        "category": "campus_life",
+        "priority": "urgent",
+        "escalate": true,
+        "search_terms": [
+          "psikolojik danışmanlık"
+        ]
+      },
+      "tr-049": {
+        "reason": "Öğrenci e-postasından gönderilen linkli mailler kaybolmuş, şifre değiştirme yapılamıyor.",
+        "category": "account_access",
+        "priority": "urgent",
+        "escalate": true,
+        "search_terms": [
+          "öğrenci e-posta",
+          "şifre değiştirme"
+        ]
+      },
+      "tr-050": {
+        "reason": "billing",
+        "category": "billing",
+        "priority": "medium",
+        "escalate": true,
+        "search_terms": [
+          "harc borcu"
+        ]
+      },
+      "tr-051": {
+        "reason": "Ticket'ın içeriği, öğrencinin disiplin soruşturması açıldığına dair bir yazı alındığını ve savunmayı ne zaman vermesi gerektiğini sormasını ifade ediyor. Bu durum, disiplin soruşturması kapsamında ve Öğrenci İşleri Daire Başkanlığı'nın sorumluluğu altında yer alır.",
+        "category": "academic_records",
+        "priority": "medium",
+        "escalate": true,
+        "search_terms": [
+          "disiplin soruşturması",
+          "savunma"
+        ]
+      },
+      "tr-052": {
+        "reason": "Yaz okulunda diğer üniversiteden ders almak için kredi transferi, maksimum ders sayısı ve onay süreci",
+        "category": "registration",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "yaz okulu",
+          "kayıt"
+        ]
+      },
+      "tr-053": {
+        "reason": "The ticket asks about refunding a contribution paid and where to report IBAN information",
+        "category": "billing",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "kayıt payı iade",
+          "iban bildirme"
+        ]
+      },
+      "tr-054": {
+        "reason": "Kütüphanedeki bilgisayarların hiçbirinde USB çalışmıyor, ödevimi yazdıramıyorum. Teslim yarın öğlen.",
+        "category": "it_support",
+        "priority": "urgent",
+        "escalate": false,
+        "search_terms": [
+          "kütüphane usb"
+        ]
+      },
+      "tr-055": {
+        "reason": "Staj defteri ve değerlendirme formunu staj bittikten sonra kaç gün içinde teslim etmem gerekiyor?",
+        "category": "academic_records",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "staj defteri teslim süresi",
+          "değerlendirme formu teslim süresi"
+        ]
+      },
+      "tr-056": {
+        "reason": "Ticket'ta KYK yurdu (dormitory) kapısı bozuk ve kilitlenmiyor olarak belirtilmiş, eşyalar için endişe var. Bu durum, yurt sorunları kapsamında `campus_life` kategorisine girer. Öncelik `urgent` çünkü güvenlik riski (eşya güvenliği) var. Escalate `true` çünkü güvenlik tehdidi var (kural 1).",
+        "category": "campus_life",
+        "priority": "urgent",
+        "escalate": true,
+        "search_terms": [
+          "yurt kapı bozuk"
+        ]
+      },
+      "tr-057": {
+        "reason": "Mezun belgesinde adım yanlış yazılmış ve düzeltilmesi isteniyor.",
+        "category": "academic_records",
+        "priority": "medium",
+        "escalate": true,
+        "search_terms": [
+          "mezun belgesi düzeltilmesi"
+        ]
+      },
+      "tr-058": {
+        "reason": "The ticket asks for the calculation of the semester average based on grades from courses with specified credit values, which relates to the student's academic records.",
+        "category": "academic_records",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "dönem ortalaması"
+        ]
+      },
+      "tr-059": {
+        "reason": "Ticket'ın konusu öğrenci kulüpleri kurulumu ve onay süreçleriyle ilgilidir. Bilecik Şeyh Edebali Üniversitesi'nde bu tür konular Sağlık, Kültür ve Spor (SKS) Daire Başkanlığı altında 'campus_life' kategorisine girer.",
+        "category": "campus_life",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "kulüpler kurulum onay"
+        ]
+      },
+      "tr-060": {
+        "reason": "UZEM sistem açılmıyor",
+        "category": "it_support",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "uzem"
+        ]
+      },
+      "en-041": {
+        "reason": "billing",
+        "category": "billing",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "harç bakiye"
+        ]
+      },
+      "en-042": {
+        "reason": "English ticket",
+        "category": "academic_records",
+        "priority": "high",
+        "escalate": false,
+        "search_terms": [
+          "staj evrakları"
+        ]
+      },
+      "en-043": {
+        "reason": "The ticket describes a problem with the student's inability to log in to the eduroam Wi-Fi network on their Windows laptop, which repeatedly requires a certificate. This is a technical Wi-Fi authentication issue.",
+        "category": "it_support",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "wifi",
+          "sertifika"
+        ]
+      },
+      "en-044": {
+        "reason": "The ticket asks about the application timeline and hourly pay for a part-time work scholarship, which is a financial matter handled by the billing department.",
+        "category": "billing",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "kısmi zamanlı çalışma bursu"
+        ]
+      },
+      "en-045": {
+        "reason": "The ticket describes a discrepancy between the OBS system's grade (FF) and the instructor's stated grade (62) for a Statistics final.",
+        "category": "academic_records",
+        "priority": "medium",
+        "escalate": true,
+        "search_terms": [
+          "not hatası"
+        ]
+      },
+      "en-046": {
+        "reason": "Student reports threatening messages from classmate and feeling unsafe on campus",
+        "category": "other",
+        "priority": "urgent",
+        "escalate": true,
+        "search_terms": [
+          "tehdit",
+          "güvenlik"
+        ]
+      },
+      "en-047": {
+        "reason": "Minimum teorik dersler ve laboratuvar dersler için devam oranını sorma",
+        "category": "other",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "teorik dersler",
+          "minimum devam"
+        ]
+      },
+      "en-048": {
+        "reason": "The ticket mentions two issues: forgot OBS password (account_access) and scholarship payment not arriving (billing). The most critical issue is the billing problem (scholarship payment not arriving), which is a high priority and requires escalation due to payment error.",
+        "category": "billing",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "burs ödemeleri"
+        ]
+      },
+      "en-049": {
+        "reason": "I want to leave the university completely. What is the procedure, and do I get my high school diploma back?",
+        "category": "other",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "üniversite den çıkış prosedür lise diploması"
+        ]
+      },
+      "en-050": {
+        "reason": "The student's student ID card was stolen and they need a new one quickly for an exam.",
+        "category": "academic_records",
+        "priority": "urgent",
+        "escalate": true,
+        "search_terms": [
+          "öğrenci kimlik kartı kayıp"
+        ]
+      },
+      "en-051": {
+        "reason": "english",
+        "category": "it_support",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "sistem hata"
+        ]
+      },
+      "en-052": {
+        "reason": "The ticket asks if the student can access yesterday's live class recording on UZEM due to a doctor's appointment.",
+        "category": "it_support",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "canlı ders kaydı"
+        ]
+      },
+      "en-053": {
+        "reason": "exam objection threat of legal action",
+        "category": "academic_records",
+        "priority": "urgent",
+        "escalate": true,
+        "search_terms": [
+          "sınav itirazı"
+        ]
+      },
+      "en-054": {
+        "reason": "The ticket is about being unable to add a course due to a prerequisite error, but the student claims they passed the prerequisite in summer school.",
+        "category": "registration",
+        "priority": "high",
+        "escalate": true,
+        "search_terms": [
+          "ön koşul hataları"
+        ]
+      },
+      "en-055": {
+        "reason": "The ticket asks about gym membership cost and pool opening hours, which are sports facilities. This falls under campus_life (sports facilities). No security threats, payment errors, or urgent issues, so priority is low and escalation is false.",
+        "category": "campus_life",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "spor tesisleri",
+          "su termizi"
+        ]
+      },
+      "en-056": {
+        "reason": "academic_records",
+        "category": "academic_records",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "maksimum öğrenim süresi",
+          "öğrenci durumu"
+        ]
+      },
+      "en-057": {
+        "reason": "The ticket is about a student with a nut allergy asking if the cafeteria labels allergens and provides special meals.",
+        "category": "campus_life",
+        "priority": "low",
+        "escalate": false,
+        "search_terms": [
+          "yemekhane alergen"
+        ]
+      },
+      "en-058": {
+        "reason": "The ticket describes a problem with receiving SMS codes for password reset after changing phone number, which is a 2FA issue.",
+        "category": "account_access",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "şifre sıfırlama"
+        ]
+      },
+      "en-059": {
+        "reason": "Student's course registration (ders kaydı) can't be approved because their advisor is on leave, with a deadline tomorrow.",
+        "category": "registration",
+        "priority": "urgent",
+        "escalate": false,
+        "search_terms": [
+          "ders kaydı"
+        ]
+      },
+      "en-060": {
+        "reason": "campus_life",
+        "category": "campus_life",
+        "priority": "medium",
+        "escalate": false,
+        "search_terms": [
+          "kütüphane odası rezervasyon"
+        ]
+      }
+    }
+  ]
+}

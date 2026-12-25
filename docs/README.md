@@ -7,7 +7,7 @@ Where to find what. Start with [README.md](../README.md) for the product and
 |---|---|---|
 | [case-study.md](case-study.md) | The problem, the design, one failure and the limits, in a few minutes | English |
 | [ARCHITECTURE.md](../ARCHITECTURE.md) | How it is built: context, layers, use cases, flows, data model, security, invariants | English |
-| [decisions/](decisions/) | Why each major choice was made (ADRs 0001-0026) | Turkish |
+| [decisions/](decisions/) | Why each major choice was made (ADRs 0001-0027) | Turkish |
 | [PROJECT_BRIEF.md](PROJECT_BRIEF.md) | What the system does: labels, offices, routing, auto-send rule, data rules | English |
 | [labels.md](labels.md) | The label rulebook: categories, priorities, escalation (also the classifier's prompt) | Turkish |
 | [problem_catalog.md](problem_catalog.md) | Real student problems the dataset is built from | Turkish |
