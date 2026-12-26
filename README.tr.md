@@ -47,8 +47,8 @@ olmazsa ilk açılış yaklaşık 1 dakika sürer).
   bölümünde); ölçütler örnek sayısı ve %95 Wilson güven aralığıyla.
 - **Üretim alışkanlıkları:** katman kuralları bir testle zorunlu tutulan katmanlı kod, her talep
   değişikliğinin değiştirilemeyen geçmişi (audit trail), tipli ayarlar, mypy strict, gerçek Postgres
-  üzerinde 581 test, tarayıcı testleri, CodeQL, Dependabot, Docker, öğrenci metni içermeyen
-  yapılandırılmış loglar, 27 karar kaydı (ADR).
+  üzerinde 592 test, tarayıcı testleri, CodeQL, Dependabot, Docker, öğrenci metni içermeyen
+  yapılandırılmış loglar, 28 karar kaydı (ADR).
 
 ## Nasıl çalışır
 
@@ -315,7 +315,7 @@ data/knowledge_base/ Resmî kaynaklı 28 belge (TR + EN)
 data/tickets/        Etiketli talepler: dev (120), kilitli test (40), kilitli gerçekçi set (40)
 eval/                Kayıtlı değerlendirme sonuçları
 docs/                Dizin, etiket kural kitabı, karar kayıtları, yol haritası, sorun kataloğu, günlük
-tests/               Gerçek Postgres üzerinde 581 pytest testi; her AI çağrısı taklit edilir
+tests/               Gerçek Postgres üzerinde 592 pytest testi; her AI çağrısı taklit edilir
 tools/               Personel hesapları, demo verisi, OpenAPI dışa aktarma, veri seti denetimi
 ```
 
@@ -325,7 +325,8 @@ tools/               Personel hesapları, demo verisi, OpenAPI dışa aktarma, v
   yalnızca yapay zekâ modelleriyle ölçüldü; "güvensiz" ise gönderme kararını etiketlerimle karşılaştırır.
 - Kilitli setler tamamen dokunulmamış değil: ilk sette bir hatadan sonra bilgi tabanına resmî bir belge
   ekledim ve o setin beklenen belge etiketlerini güncelledim (2026-10-10); gerçekçi setin cevaplarını
-  okumak da kaynak gösterimi, cevap prompt'u ve ön bilgi değişikliklerine yol açtı (2026-10-23).
+  okumak da kaynak gösterimi, cevap prompt'u ve ön bilgi değişikliklerine yol açtı (2026-10-23). Reddedilen hibrit arama da iki sette çalıştırıldı (2026-12-13); ona göre
+  hiçbir ayar yapılmadı.
 - Her talep tek bir kategori alır: iki birimi ilgilendiren bir talebin bir kısmı yanlış birime gidebilir.
 - Personelin cevabı öğrenciye yalnızca aynı tarayıcıdaki "Taleplerim" sayfasında ulaşır; e-posta
   bildirimi ve öğrenci girişi (SSO) henüz yoktur.

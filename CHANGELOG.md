@@ -6,11 +6,24 @@ Every individual change, with its reason and measured result, is in the engineer
 
 ## [Unreleased]
 
+### Added
+- **No message is lost:** when no model answers, the ticket is saved and goes to the duty staff (ADR 0028). Before,
+  the student saw an error and nobody got the message.
+- **"Taleplerim" keeps the whole answer:** sources, general advice, first help and the office's contact; before, only
+  the reply text survived a reload.
+- **Web addresses inside an answer** can be opened.
+
 ### Fixed
 - **Staff console:** a ticket that a colleague moves to another office at the same moment can no longer be answered
   or moved on by the old office.
 - **Live model chain:** a model that Google retired (404) or any 5xx error hands over to the next model.
-- **When no model answers,** the page names an office to call; the limit message says that the limit can be the day's.
+- **University page step:** if the second answer, written with the pages of the site, fails, the first one stands.
+- **Error messages** name an office to call; the limit message says that the limit can be the day's.
+- **Lost student card:** the source link opens the page that has the answer and the bank account.
+- **Page details from the live check:** the keyboard stays in the input box after the first question, the tab title and
+  login errors follow the language, the theme menu closes, "0.650 < 0.650" is gone.
+- **For hosting:** `/api/health` accepts HEAD (uptime monitors), HTTPS-only header, the API names its real version, and
+  each failed model call is logged with its model and error code.
 - **Published texts:** an independent check of about 200 numbers and claims. The scores were right; several
   descriptions were not (which version the locked sets measured, who the judges were, how blind the reading was).
 

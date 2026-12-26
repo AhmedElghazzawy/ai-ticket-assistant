@@ -2295,3 +2295,14 @@ A demo video was recorded on the live site with a script (Playwright, captions a
 Branch `docs/fresh-screenshots`. No code, prompt or document change, so no eval.
 - **Screenshots:** the pictures in the READMEs and the case study were from October and showed older wording (first help without the general advice box). Six are new, taken on the live site with v1.1.0: the student pages replay two saved real answers, the staff pages are the demo mode, so no real student text is shown.
 - **Case study:** it said the attack probes were older than the last prompt changes; they ran again on 2026-12-26 (15/15). Check 4 is about reading a web page, not citing one. The reasons why answerable tickets are not sent are now those of the v1.1.0 development run (11 of 60; the text still gave 14 of 60 from an older run).
+
+## Is everything really working? Five independent checks (2026-12-26)
+Branch `fix/agent-findings`. The maintainer asked whether everything works. Five agents checked it without having built it; who did what is in [ai-team.md](ai-team.md).
+- **Live site, real browser (8 questions, all pages, desktop and phone):** 7 of 8 questions were answered or forwarded correctly. One failed twice after 25 s and was lost. Repeated on this Mac with the same version it worked both times, so the question is not the cause. The trace showed a weak spot: Hydrogen refused at once (429, 503), 3.8-Flash gave nothing for 9 s, and only then Flash-Lite was asked and answered in 5 s. The exact cause on the live site is unknown, because the log named no model.
+- **Fixed, test first:** a ticket that no model answers is saved and goes to a person ([ADR 0028](../decisions/0028-no-message-is-lost-when-no-model-answers.md)); a failed second answer no longer costs the first one; each failed call is logged with model and code. "Taleplerim" keeps the sources, the advice and the contact. The lost-card link opens the right page (0 new vectors, no text changed, so no eval).
+- **Bug hunt:** one real race, fixed: staff could still answer a ticket that a colleague was moving at that moment. A repeated send after a lost answer can create two tickets; noted as a known gap.
+- **Models:** all four model names exist, are free and have no shutdown date. A retired model (404) used to stop the chain; now the next one is asked.
+- **Numbers:** about 200 published numbers and claims. The scores were right; several descriptions around them were not, and are corrected.
+- **Fresh copy:** everything passed. A missing key now shows at startup, and four setup steps are corrected.
+- **Not checked:** real staff accounts on the live site, Safari and Firefox, a real phone, load.
+- **Open, for the maintainer:** Flash-Lite first in the live chain would make answers faster and is the model all scores were measured with.

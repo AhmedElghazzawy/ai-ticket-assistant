@@ -5,8 +5,8 @@ engineering journal ([dev-notes/journal.md](dev-notes/journal.md)); releases in
 [CHANGELOG.md](../CHANGELOG.md).
 
 ## Current status (2026-12-26)
-**v1.1.0 is released.** Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 581
-backend tests, 184 browser test runs (desktop and phone), 27 ADRs.
+**v1.1.0 is released.** Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 592
+backend tests, 202 browser test runs (desktop and phone), 28 ADRs.
 - **Rule from now on:** a change to the pipeline, prompts or documents is merged only if the development
   eval shows it is not worse. The locked sets are not run again for it (ADR 0003).
 - **AI team:** which agent did what, and how it was checked: [ai-team.md](dev-notes/ai-team.md).
@@ -91,6 +91,10 @@ backend tests, 184 browser test runs (desktop and phone), 27 ADRs.
 - **Synthetic data:** tickets are written from real BŞEÜ systems and common problems, not collected
   from real students.
 - **Brand:** the official BŞEÜ logo is not used without the university's permission.
+- **A repeated send can create two tickets:** if the answer is lost on the way back and the student sends
+  again, both are saved; there is no request key yet.
+- **Live model order:** the first two models of the chain often refuse or are slow on the free tier, so an
+  answer can take 15–25 s although the third one answers in about 5 s. The order is the maintainer's decision.
 - **Left open:**
   1. The maintainer's blind check of the 33 locked tickets labelled `none`; the saved answers can then be
      scored again without new calls.
