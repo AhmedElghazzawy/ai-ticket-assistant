@@ -5,12 +5,13 @@ import os
 import subprocess
 import sys
 from collections.abc import MutableMapping
+from types import SimpleNamespace
 from typing import Any, NoReturn
 
 import pytest
 from fakes import fake_result
 from fastapi.testclient import TestClient
-from google.genai import types
+from google.genai import errors, types
 from harness import Api
 from structlog.testing import capture_logs
 
@@ -39,6 +40,21 @@ def test_a_missing_model_key_is_named_at_startup(monkeypatch: pytest.MonkeyPatch
     [line] = [entry for entry in logs if entry["event"] == "model_settings_invalid"]
     assert line["settings"] == ["GEMINI_API_KEY"] and line["log_level"] == "error"
     assert "some-model" not in str(logs)
+
+
+def test_a_failed_model_call_says_which_model_and_why(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Two lost questions on 2026-12-26 could not be explained: the log named no model and no code.
+    def refuse(**_kwargs: object) -> NoReturn:
+        raise errors.ClientError(429, {"error": {"code": 429, "message": SECRET}})
+
+    client = SimpleNamespace(models=SimpleNamespace(generate_content=refuse))
+    monkeypatch.setattr(gemini, "get_client", lambda: client)
+    with capture_logs() as logs, pytest.raises(errors.ClientError):
+        gemini.generate("answer", SECRET, types.GenerateContentConfig(), "some-model")
+    [line] = logs
+    assert line["event"] == "gemini_call_failed" and line["model"] == "some-model"
+    assert line["stage"] == "answer" and line["code"] == 429 and line["ms"] >= 0
+    assert line["error_type"] == "ClientError" and "Ayşe" not in str(line)
 
 
 def test_ticket_created_has_the_decision_but_not_the_text(api: Api) -> None:

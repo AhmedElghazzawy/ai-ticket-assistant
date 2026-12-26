@@ -9,6 +9,16 @@ import { BrandMark, LanguageSwitch, ThemeMenu } from "@/components/app-header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
+/** Keeps the reason, not its text: the page shows it in the language chosen at that moment. */
+class LoginFailed extends Error {
+  readonly reason: "tooManyLogins" | "wrongLogin" | "loginError";
+
+  constructor(reason: LoginFailed["reason"]) {
+    super(reason);
+    this.reason = reason;
+  }
+}
+
 export function LoginPage() {
   const { t } = usePreferences();
   const { redirect } = useSearch({ from: "/staff/login" });
@@ -27,8 +37,8 @@ export function LoginPage() {
   const demo = useMutation({
     mutationFn: async () => {
       const { data, response } = await demoLogIn();
-      if (response?.status === 429) throw new Error(t.staff.tooManyLogins);
-      if (!data) throw new Error(t.staff.loginError);
+      if (response?.status === 429) throw new LoginFailed("tooManyLogins");
+      if (!data) throw new LoginFailed("loginError");
       return data;
     },
     onSuccess: enter,
@@ -37,9 +47,9 @@ export function LoginPage() {
   const login = useMutation({
     mutationFn: async () => {
       const { data, response } = await logIn({ body: { email, password } });
-      if (response?.status === 429) throw new Error(t.staff.tooManyLogins);
-      if (response?.status === 401) throw new Error(t.staff.wrongLogin);
-      if (!data) throw new Error(t.staff.loginError);
+      if (response?.status === 429) throw new LoginFailed("tooManyLogins");
+      if (response?.status === 401) throw new LoginFailed("wrongLogin");
+      if (!data) throw new LoginFailed("loginError");
       return data;
     },
     onSuccess: (staff) => {
@@ -47,6 +57,8 @@ export function LoginPage() {
       enter(staff);
     },
   });
+
+  const failure = login.error ?? demo.error;
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -107,9 +119,9 @@ export function LoginPage() {
               />
             </div>
           </div>
-          {(login.isError || demo.isError) && (
+          {failure && (
             <p role="alert" className="text-sm text-destructive">
-              {(login.error ?? demo.error)?.message}
+              {failure instanceof LoginFailed ? t.staff[failure.reason] : t.staff.loginError}
             </p>
           )}
           <Button type="submit" className="w-full" size="lg" disabled={login.isPending}>

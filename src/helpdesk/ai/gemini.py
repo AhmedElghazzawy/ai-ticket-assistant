@@ -73,9 +73,21 @@ def generate(
     started = time.perf_counter()
     # One span per try, so a trace shows which model of the live chain answered (and which failed).
     with span("gemini_call", {"gen_ai.request.model": model, "helpdesk.stage": stage}) as current:
-        response = get_client().models.generate_content(
-            model=model, contents=contents, config=config
-        )
+        try:
+            response = get_client().models.generate_content(
+                model=model, contents=contents, config=config
+            )
+        except Exception as error:
+            # Which model failed and why; never the message, which may repeat the student's words.
+            logger.warning(
+                "gemini_call_failed",
+                stage=stage,
+                model=model,
+                ms=round((time.perf_counter() - started) * 1000),
+                error_type=type(error).__name__,
+                code=getattr(error, "code", None),
+            )
+            raise
         usage = response.usage_metadata
         if usage:
             current.set_attributes(

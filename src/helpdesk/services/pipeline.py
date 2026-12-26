@@ -7,6 +7,8 @@ from concurrent.futures import ThreadPoolExecutor
 from helpdesk.ai.answer import draft_answer
 from helpdesk.ai.classifier import classify
 from helpdesk.ai.provider import LLMProvider
+from helpdesk.ai.resilience import NoModelAnswered
+from helpdesk.core.logs import get_logger
 from helpdesk.core.tracing import span
 from helpdesk.domain.decision import decide
 from helpdesk.domain.knowledge import Chunk, is_web
@@ -15,6 +17,8 @@ from helpdesk.domain.outputs import Answer, Classification
 from helpdesk.domain.records import TicketResult, top_score
 from helpdesk.retrieval.search import search
 from helpdesk.storage.db import Database
+
+logger = get_logger(__name__)
 
 # One ticket through the whole assistant: (text, language, database) -> result. The app binds the
 # model (process_ticket with Gemini); tests pass a fake.
@@ -51,10 +55,7 @@ def process_ticket(
                 answer = draft_answer(ticket, [chunk for _, chunk in hits], language, llm)
             classification = labels.result()  # re-raises the classifier's error, if it failed
         if site is not None and not answer.covered and (pages := site_pages(classification, site)):
-            hits = hits + pages
-            with span("answer_with_pages"):
-                second = draft_answer(ticket, [chunk for _, chunk in hits], language, llm)
-            answer = without_unlabeled_page_text(answer, second)
+            answer, hits = answer_with_pages(ticket, language, llm, answer, hits, pages)
         decision = decide(
             classification, top_score(hits), answer, {chunk.id: chunk.text for _, chunk in hits}
         )
@@ -73,6 +74,21 @@ def process_ticket(
             }
         )
     return result
+
+
+def answer_with_pages(
+    ticket: str, language: str, llm: LLMProvider, first: Answer, hits: Hits, pages: Hits
+) -> tuple[Answer, Hits]:
+    """The answer written again with the site's pages, and every text it saw. The pages are an extra:
+    if no live model answers in time, the first answer stands and goes on to a person. Evals never
+    raise this error: there a failed call must stay visible, or it would change the score."""
+    try:
+        with span("answer_with_pages"):
+            second = draft_answer(ticket, [chunk for _, chunk in hits + pages], language, llm)
+    except NoModelAnswered:
+        logger.warning("answer_with_pages_failed")
+        return first, hits
+    return without_unlabeled_page_text(first, second), hits + pages
 
 
 def without_unlabeled_page_text(first: Answer, second: Answer) -> Answer:

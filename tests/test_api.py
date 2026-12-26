@@ -3,6 +3,7 @@
 import hashlib
 import json
 import threading
+import tomllib
 from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -16,9 +17,11 @@ from harness import PASSWORD, Api
 
 from helpdesk.api.security import RateLimiter
 from helpdesk.core import tracing
+from helpdesk.core.paths import ROOT
 from helpdesk.domain.decision import MIN_SCORE, SimpleReason, WeakMatch
 from helpdesk.domain.records import TicketResult
 from helpdesk.services import student_tickets
+from helpdesk.services.errors import AssistantUnavailable
 
 
 @pytest.fixture
@@ -200,14 +203,25 @@ def test_urgent_escalation_shows_emergency(api: Api) -> None:
     assert api.ask().json()["emergency"] is True
 
 
-def test_errors_do_not_leak_internal_details(api: Api) -> None:
+def test_when_no_model_answers_the_message_still_reaches_a_person(api: Api) -> None:
+    # Live, 2026-12-26: a question ended in an error twice, and nobody at the university saw it.
     def broken(*args: object) -> NoReturn:
         raise RuntimeError("internal secret details")
 
     api.use_pipeline(broken)
-    response = api.ask()
-    assert response.status_code == 503
+    response = api.ask("Kampüste şarj istasyonu var mı?")
+    assert response.status_code == 200
     assert "internal secret details" not in response.text
+    body = response.json()
+    assert body["reasons"] == [{"code": "assistant_down"}]
+    assert not body["auto_send"] and not body["first_help"] and not body["emergency"]
+    assert body["reply"] is None and body["general_help"] is None and body["follow_up"] is None
+    [waiting] = api.staff().get("/api/staff/tickets").json()
+    assert waiting["id"] == body["ticket_id"] and waiting["office"] == "duty"
+    assert waiting["text"] == "Kampüste şarj istasyonu var mı?"
+    assert (
+        waiting["priority"] == "high"
+    )  # nobody knows how urgent it is: not at the end of the queue
 
 
 def test_every_ticket_gets_a_number(api: Api) -> None:
@@ -469,22 +483,25 @@ def test_a_failed_run_gives_back_its_own_count(monkeypatch: pytest.MonkeyPatch) 
     assert not limiter.allow("visitor")  # at 70 s the question of 50 s still counts
 
 
-def failing_pipeline(*args: object) -> NoReturn:
-    raise RuntimeError("the model is down")
+@pytest.fixture
+def broken_save(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The database refuses every new ticket: the one failure that still loses a message."""
+
+    def refuse(*args: object, **kwargs: object) -> NoReturn:
+        raise AssistantUnavailable("The assistant is not available right now.")
+
+    monkeypatch.setattr(student_tickets, "submit_ticket", refuse)
 
 
-def test_a_failed_run_does_not_use_up_any_allowance(make_api: Callable[..., Api]) -> None:
+@pytest.mark.usefixtures("broken_save")
+def test_a_message_that_was_not_saved_does_not_use_up_any_allowance(api: Api) -> None:
     # During an outage, five tries locked a student out for a minute, thirty for a day (2026-12-24).
-    api = make_api(daily_ticket_cap=1)
-    api.use_pipeline(failing_pipeline)
     assert [api.ask().status_code for _ in range(7)] == [503] * 7
-    api.use_pipeline(lambda *args: fake_result(auto_send=False))
-    assert api.ask().status_code == 200  # the day's only place is still free
 
 
+@pytest.mark.usefixtures("broken_save")
 def test_a_message_that_always_fails_is_not_a_free_way_to_use_the_model(api: Api) -> None:
     api.services.refund_limiter = RateLimiter(((2, 86_400.0),))
-    api.use_pipeline(failing_pipeline)
     codes = [api.ask().status_code for _ in range(8)]
     assert codes == [503] * 7 + [429]  # two given back, then the normal five a minute
 
@@ -552,6 +569,17 @@ def test_every_answer_forbids_framing_and_guessing_the_file_type(api: Api, path:
     headers = api.client.get(path).headers  # also on refused requests (the staff queue: 401)
     assert headers["x-content-type-options"] == "nosniff"
     assert headers["content-security-policy"] == "frame-ancestors 'none'"
+    assert headers["strict-transport-security"] == "max-age=31536000"  # after one visit: HTTPS only
+
+
+def test_an_uptime_monitor_may_ask_with_head(api: Api) -> None:
+    # Many free monitors send HEAD; a 405 would be reported as "the site is down".
+    assert api.client.head("/api/health").status_code == 200
+
+
+def test_the_api_says_the_released_version(api: Api) -> None:
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    assert api.client.get("/openapi.json").json()["info"]["version"] == project["version"]
 
 
 def test_a_faked_ip_header_is_ignored_unless_a_proxy_is_configured(api: Api) -> None:
@@ -598,6 +626,32 @@ def test_new_ticket_gets_a_secret_code_and_only_its_hash_is_stored(
         ).fetchone()
     assert row is not None
     assert row["access_hash"] == hashlib.sha256(code.encode()).hexdigest()  # never the code itself
+
+
+def test_the_sources_and_the_contact_stay_with_an_automatic_answer(api: Api) -> None:
+    # The chat is gone after a reload; "Taleplerim" is the only place left to check the answer.
+    api.use_pipeline(lambda *args: fake_result(auto_send=True))
+    body = api.ask().json()
+    found = lookup(api, body["ticket_id"], body["access_code"]).json()
+    for shown in ("reply", "sources", "general_help", "office_contact", "first_help"):
+        assert found[shown] == body[shown]
+    assert found["sources"][0]["url"].startswith("https://")
+
+
+def test_first_help_can_be_read_again_until_a_person_replies(api: Api) -> None:
+    # A non-urgent escalation: the student already saw this checked help in the chat.
+    api.use_pipeline(
+        lambda *args: fake_result(False, forward_reason=SimpleReason(code="escalation"))
+    )
+    body = api.ask().json()
+    number, code = body["ticket_id"], body["access_code"]
+    found = lookup(api, number, code).json()
+    assert found["status"] == "open" and found["first_help"] is True
+    assert found["reply"] == "SECRET DRAFT" and found["sources"] == body["sources"]
+    api.staff().post(f"/api/staff/tickets/{number}/reply", json={"reply": "Dilekçe verin."})
+    answered = lookup(api, number, code).json()
+    assert answered["reply"] == "Dilekçe verin." and answered["first_help"] is False
+    assert answered["sources"] == [] and answered["general_help"] is None  # not the staff's words
 
 
 def test_student_sees_the_status_and_then_the_staff_reply(api: Api) -> None:

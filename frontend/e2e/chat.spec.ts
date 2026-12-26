@@ -173,6 +173,14 @@ test("a student can send an automatic answer on to a specialist", async ({ page 
         reply: "Program OBS'de ilan edilir.",
         handled_at: null,
         human_requested: true,
+        first_help: false,
+        sources: [],
+        general_help: null,
+        office_contact: {
+          phone: "0228 214 10 71",
+          email: "x@bilecik.edu.tr",
+          source: "https://bilecik.edu.tr",
+        },
       },
     });
   });
@@ -192,7 +200,7 @@ test("a forwarded ticket offers no specialist button: a person already has it", 
   page,
 }) => {
   await askWithAnswer(page, {});
-  await expect(page.getByText("İlgili birime iletildi")).toBeVisible();
+  await expect(page.getByText("İlgili birime iletildi").last()).toBeVisible();
   await expect(page.getByRole("button", { name: "Bir uzmana gönder" })).toHaveCount(0);
 });
 
@@ -206,6 +214,14 @@ test("my tickets shows the staff reply for a ticket sent from this browser", asy
         reply: "Dilekçe verin.",
         handled_at: null,
         human_requested: false,
+        first_help: false,
+        sources: [],
+        general_help: null,
+        office_contact: {
+          phone: "0228 214 10 71",
+          email: "x@bilecik.edu.tr",
+          source: "https://bilecik.edu.tr",
+        },
       },
     }),
   );

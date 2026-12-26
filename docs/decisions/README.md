@@ -31,5 +31,6 @@ Projedeki önemli seçimler, her biri kısa bir dosyada: bağlam, karar, sonuçl
 | [0025](0025-hybrid-retrieval-rejected.md) | Hibrit arama (anlam + anahtar kelime, RRF) denendi: dev setinde daha kötü, reddedildi | Reddedildi |
 | [0026](0026-tracing-with-opentelemetry.md) | Her talep için OpenTelemetry izi, yerelde Jaeger; varsayılan kapalı, hiçbir öğrenci metni yok | Kabul edildi |
 | [0027](0027-local-models-for-evaluation-only.md) | Yerel açık modeller (Ollama) yalnızca sınıflandırıcı eval'i için; adaptör `evals/` içinde, canlı API kullanamaz | Kabul edildi |
+| [0028](0028-no-message-is-lost-when-no-model-answers.md) | Hiçbir model cevap vermezse talep yine kaydedilir ve nöbetçi personele gider | Kabul edildi |
 
 Yeni bir önemli karar alındığında bir sonraki numarayla yeni dosya eklenir. Bir karar değişirse eski dosya silinmez: durumu "Yerini aldı: 00XX" olur.

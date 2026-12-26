@@ -13,6 +13,7 @@ import uuid
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from functools import partial
+from importlib.metadata import version
 from pathlib import Path
 
 import structlog
@@ -69,11 +70,13 @@ async def log_requests(
 async def security_headers(
     request: Request, call_next: Callable[[Request], Awaitable[Response]]
 ) -> Response:
-    """Two rules for the browser: no other site may show our pages in a frame (a hidden staff page
-    under a fake button), and a file is only what its Content-Type says."""
+    """Three rules for the browser: no other site may show our pages in a frame (a hidden staff page
+    under a fake button), a file is only what its Content-Type says, and after the first visit over
+    HTTPS it never asks over plain HTTP again (browsers ignore this one on a local http:// address)."""
     response = await call_next(request)
     response.headers["Content-Security-Policy"] = "frame-ancestors 'none'"
     response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Strict-Transport-Security"] = "max-age=31536000"
     return response
 
 
@@ -133,6 +136,7 @@ def create_app(
 
     app = FastAPI(
         title="BŞEÜ Helpdesk Assistant",
+        version=version("ai-ticket-assistant"),
         lifespan=lifespan,
         # Short operation IDs ("staff_list", not "staff_list_api_staff_tickets_get"), so the
         # generated frontend functions get clean names (FastAPI's advice for client generation).

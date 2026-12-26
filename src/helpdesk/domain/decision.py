@@ -30,6 +30,7 @@ class SimpleReason(BaseModel):
         "ungrounded",
         "unverified_fact",
         "web_source",
+        "assistant_down",  # no model answered: nobody has read the message yet (ADR 0028)
     ]
 
 
@@ -109,7 +110,7 @@ def _codes(decision: Decision) -> set[str]:
 
 
 # A forwarded draft never reaches the student if any of these checks failed (docs/decisions/0008).
-NO_FIRST_HELP = {"no_citation", "ungrounded", "weak_match", "unverified_fact"}
+NO_FIRST_HELP = {"no_citation", "ungrounded", "weak_match", "unverified_fact", "assistant_down"}
 
 
 def show_first_help(decision: Decision) -> bool:

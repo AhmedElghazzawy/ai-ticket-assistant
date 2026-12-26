@@ -226,7 +226,7 @@ export type SimpleReason = {
     /**
      * Code
      */
-    code: 'category_other' | 'escalation' | 'urgent' | 'not_covered' | 'no_citation' | 'ungrounded' | 'unverified_fact' | 'web_source';
+    code: 'category_other' | 'escalation' | 'urgent' | 'not_covered' | 'no_citation' | 'ungrounded' | 'unverified_fact' | 'web_source' | 'assistant_down';
 };
 
 /**
@@ -513,6 +513,14 @@ export type TicketOut = {
  */
 export type TicketStatusOut = {
     /**
+     * First Help
+     */
+    first_help: boolean;
+    /**
+     * General Help
+     */
+    general_help: string | null;
+    /**
      * Handled At
      */
     handled_at: string | null;
@@ -524,10 +532,15 @@ export type TicketStatusOut = {
      * Office
      */
     office: 'it' | 'student_affairs' | 'fees' | 'sks' | 'duty';
+    office_contact: OfficeContact;
     /**
      * Reply
      */
     reply: string | null;
+    /**
+     * Sources
+     */
+    sources: Array<StoredSource>;
     /**
      * Status
      */

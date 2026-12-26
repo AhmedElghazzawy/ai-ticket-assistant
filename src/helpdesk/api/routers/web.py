@@ -8,6 +8,7 @@ from helpdesk.api.deps import ServicesDep
 router = APIRouter()
 
 
+@router.head("/api/health", include_in_schema=False)  # many uptime monitors send HEAD
 @router.get("/api/health")
 def health() -> dict[str, str]:
     """For Docker and hosting services: the app is up and answering."""

@@ -38,6 +38,14 @@ const OPEN: TicketStatusOut = {
   status: "open",
   office: "sks",
   reply: null,
+  first_help: false,
+  sources: [],
+  general_help: null,
+  office_contact: {
+    phone: "0228 214 10 71",
+    email: "x@bilecik.edu.tr",
+    source: "https://bilecik.edu.tr",
+  },
   handled_at: null,
   human_requested: false,
 };

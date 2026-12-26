@@ -167,7 +167,8 @@ The classifier does not need the answer and the answer does not need the labels,
 for the slower of the two model calls, not for both. Each model step goes through the live model chain
 (ADR 0018, order in ADR 0021: `gemini-4-hydrogen`, `gemini-3.8-flash`, `gemini-3.5-flash-lite`): a busy
 model hands over at once, a slow one is raced by the next after 9 s, and no model step waits past 25 s.
-If none answers, the student gets a 503 and the log gets only the error type. The question's embedding
+If none answers, the ticket is still saved and goes to the duty staff with the reason `assistant_down`
+(ADR 0028); the log names each failed try (model, error type and code, never the text). The question's embedding
 has its own limits (8 s per try, 3 tries). Evals ask one model, never the chain.
 
 When the answer says the documents do not cover the question (`covered` false), the
