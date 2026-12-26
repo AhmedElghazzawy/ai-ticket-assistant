@@ -1,7 +1,7 @@
 """Tests for the pipeline eval's answer key: by my labels, should a ticket be auto-sent? No AI calls."""
 
 from helpdesk.domain.tickets import Category, Priority, Ticket
-from helpdesk.evals.pipeline import should_auto_send, summarize
+from helpdesk.evals.pipeline import for_terminal, should_auto_send, summarize
 from helpdesk.evals.stats import wilson_interval
 
 
@@ -236,3 +236,14 @@ def test_a_cut_short_run_is_continued_only_with_the_same_setup() -> None:
     assert (
         resumable_rows(dirty, now, same_code=True) == []
     )  # an uncommitted change cannot be traced
+
+
+def test_a_locked_set_prints_how_many_never_which() -> None:
+    # The maintainer checks these labels blind (ADR 0003): an id in the terminal gives the answer away.
+    summary = {"unsafe_auto_sends": ["tr-f001"], "asked_back": [], "helped_now_ci": [0.1, 0.4]}
+    assert for_terminal(summary, "final") == {
+        "unsafe_auto_sends": 1,
+        "asked_back": 0,
+        "helped_now_ci": [0.1, 0.4],
+    }
+    assert for_terminal(summary, "extra") == summary

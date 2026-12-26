@@ -26,6 +26,8 @@
       "Write(./data/tickets/test_tickets.jsonl)",
       "Edit(./data/tickets/realistic_tickets.jsonl)",
       "Write(./data/tickets/realistic_tickets.jsonl)",
+      "Edit(./data/tickets/final_tickets.jsonl)",
+      "Write(./data/tickets/final_tickets.jsonl)",
       "Bash(git push --force:*)",
       "Bash(git push -f:*)"
     ]

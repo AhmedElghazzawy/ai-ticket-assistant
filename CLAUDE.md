@@ -18,8 +18,9 @@ decides in plain code whether to send it or route it to the right office with th
 
 ## Safety rules
 - Never read, print, copy or commit `.env`; placeholders only in `.env.example`.
-- The locked sets `data/tickets/test_tickets.jsonl` and `data/tickets/realistic_tickets.jsonl` are
-  never edited and never used to tune a prompt; only final scores run on them (ADR 0003).
+- The locked sets `data/tickets/test_tickets.jsonl`, `data/tickets/realistic_tickets.jsonl` and
+  `data/tickets/final_tickets.jsonl` are never edited and never used to tune a prompt; only final
+  scores run on them (ADR 0003, 0029).
 - Check Gemini model names and limits in Google's official docs instead of assuming.
 - Evals make real model calls on the free tier: one suite at a time, with the built-in pauses, on the
   dev set unless a final score is asked for. Never loop over many tickets without waits.

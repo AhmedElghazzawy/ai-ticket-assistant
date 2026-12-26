@@ -5,8 +5,8 @@ engineering journal ([dev-notes/journal.md](dev-notes/journal.md)); releases in
 [CHANGELOG.md](../CHANGELOG.md).
 
 ## Current status (2026-12-26)
-**v1.1.0 is released.** Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 592
-backend tests, 204 browser test runs (desktop and phone), 28 ADRs.
+**v1.1.0 is released.** Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 599
+backend tests, 204 browser test runs (desktop and phone), 29 ADRs.
 - **Rule from now on:** a change to the pipeline, prompts or documents is merged only if the development
   eval shows it is not worse. The locked sets are not run again for it (ADR 0003).
 - **AI team:** which agent did what, and how it was checked: [ai-team.md](dev-notes/ai-team.md).
@@ -78,7 +78,7 @@ backend tests, 204 browser test runs (desktop and phone), 28 ADRs.
 | Live deployment | Done | Render + Neon (ADR 0005), deploy only after CI; hedged chain of free Gemini models with a 25 s limit (ADR 0018) |
 | Evaluation platform | Done | Done: one command (`make eval`), versioned results (commit, prompt, dataset and KB hashes), a model comparison with two local models (ADR 0027). No eval in CI: one pipeline run uses half of the free daily quota, so evals are started by hand |
 | Hybrid retrieval | Tried, rejected | Full-text + pgvector with RRF was worse on dev (hit@3 100% → 94%, MRR 95% → 90%), no gain on the locked sets (ADR 0025); MRR now in the retrieval eval |
-| Larger evaluation set | In progress (120 of 200+) | 200+ labelled dev tickets (LLM-drafted candidates, every label reviewed by the maintainer) |
+| Larger evaluation set | Tickets done, scores next | 360 dev tickets and 240 locked ones; the 400 new ones are written and labelled by several AI models, no person checked them yet (ADR 0029) |
 | Tracing | Done (PR #33) | OpenTelemetry spans per ticket (classify, search, answer, site, each model try), local Jaeger, off by default (ADR 0026) |
 | Better advice | Next | "What you can do" steps that end with who to contact; needs a dev eval |
 | Follow-up questions | Built (PR #28) | Ask the student for missing details once, in the same ticket (ADR 0023) |
@@ -86,8 +86,9 @@ backend tests, 204 browser test runs (desktop and phone), 28 ADRs.
 ## Known gaps
 - **Free hosting sleeps** after 15 minutes; the first visitor waits up to a minute. GitHub's scheduled
   keep-awake job runs only every 4–7 hours; a free external monitor on `/api/health` fixes it.
-- **One labeller:** labels were mostly suggested by Claude and reviewed by the maintainer alone; no
-  second-rater agreement score yet.
+- **Labels:** in the first sets mostly suggested by Claude and reviewed by the maintainer alone. The 400 new
+  tickets have two independent AI labels (kappa: category 0.94, escalation 0.87, priority 0.66) but no person
+  checked them; about ten unclear places in the rulebook wait until the new locked set is scored (ADR 0029).
 - **Synthetic data:** tickets are written from real BŞEÜ systems and common problems, not collected
   from real students.
 - **Brand:** the official BŞEÜ logo is not used without the university's permission.

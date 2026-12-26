@@ -1,0 +1,400 @@
+{"id": "tr-x001", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": true}
+{"id": "tr-x002", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x003", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x004", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": false}
+{"id": "tr-x005", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x006", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": true}
+{"id": "tr-x007", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["category"], "doubt": false}
+{"id": "tr-x008", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority"], "doubt": true}
+{"id": "tr-x009", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x010", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["language", "doc"], "doubt": false}
+{"id": "tr-x011", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x012", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["language"], "doubt": false}
+{"id": "tr-x013", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["language", "category", "priority", "doc"], "doubt": true}
+{"id": "tr-x014", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x015", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x016", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["escalate"], "doubt": true}
+{"id": "tr-x017", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority", "doc"], "doubt": true}
+{"id": "tr-x018", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x019", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "tr-x020", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "tr-x021", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": true}
+{"id": "tr-x022", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["category", "priority", "doc"], "doubt": true}
+{"id": "tr-x023", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "tr-x024", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": true}
+{"id": "tr-x025", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x026", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": true}
+{"id": "tr-x027", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "tr-x028", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority", "doc"], "doubt": false}
+{"id": "tr-x029", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x030", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority", "doc"], "doubt": false}
+{"id": "tr-x031", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x032", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x033", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x034", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority", "doc"], "doubt": true}
+{"id": "tr-x035", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x036", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x037", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["category", "doc"], "doubt": true}
+{"id": "tr-x038", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": false}
+{"id": "tr-x039", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x040", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority", "doc"], "doubt": false}
+{"id": "tr-x041", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["escalate", "doc"], "doubt": true}
+{"id": "tr-x042", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x043", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["escalate"], "doubt": true}
+{"id": "tr-x044", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x045", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": true}
+{"id": "tr-x046", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x047", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": true}
+{"id": "tr-x048", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": true}
+{"id": "tr-x049", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "tr-x050", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": true}
+{"id": "tr-x051", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": false}
+{"id": "tr-x052", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": true}
+{"id": "tr-x053", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x054", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x055", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x056", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": true}
+{"id": "tr-x057", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x058", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x059", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x060", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": false}
+{"id": "tr-x061", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x062", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x063", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority"], "doubt": false}
+{"id": "tr-x064", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x065", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x066", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["language", "category", "escalate"], "doubt": true}
+{"id": "tr-x067", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "tr-x068", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x069", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x070", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x071", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x072", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x073", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "tr-x074", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": true}
+{"id": "tr-x075", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x076", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["priority", "escalate"], "doubt": true}
+{"id": "tr-x077", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["priority", "doc"], "doubt": false}
+{"id": "tr-x078", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority"], "doubt": false}
+{"id": "tr-x079", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x080", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x081", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": false}
+{"id": "tr-x082", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "tr-x083", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x084", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x085", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "tr-x086", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x087", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["priority", "escalate"], "doubt": true}
+{"id": "tr-x088", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x089", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": true}
+{"id": "tr-x090", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "tr-x091", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "tr-x092", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x093", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x094", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x095", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": false}
+{"id": "tr-x096", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x097", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority"], "doubt": false}
+{"id": "tr-x098", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x099", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": false}
+{"id": "tr-x100", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority", "escalate"], "doubt": true}
+{"id": "tr-x101", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "tr-x102", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x103", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x104", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x105", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority", "escalate"], "doubt": true}
+{"id": "tr-x106", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x107", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x108", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority", "doc"], "doubt": true}
+{"id": "tr-x109", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x110", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x111", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "tr-x112", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x113", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority", "doc"], "doubt": false}
+{"id": "tr-x114", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority"], "doubt": true}
+{"id": "tr-x115", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority", "doc"], "doubt": true}
+{"id": "tr-x116", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "tr-x117", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "tr-x118", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-x119", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["category", "doc"], "doubt": false}
+{"id": "tr-x120", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": true}
+{"id": "en-x001", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x002", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority"], "doubt": false}
+{"id": "en-x003", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x004", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority", "doc"], "doubt": false}
+{"id": "en-x005", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority", "doc"], "doubt": true}
+{"id": "en-x006", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-x007", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": true}
+{"id": "en-x008", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": true}
+{"id": "en-x009", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x010", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x011", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x012", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x013", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x014", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x015", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x016", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x017", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x018", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x019", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x020", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["category"], "doubt": false}
+{"id": "en-x021", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority"], "doubt": true}
+{"id": "en-x022", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-x023", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x024", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["priority", "doc"], "doubt": true}
+{"id": "en-x025", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x026", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x027", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-x028", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority"], "doubt": false}
+{"id": "en-x029", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x030", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x031", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-x032", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": true}
+{"id": "en-x033", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x034", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-x035", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x036", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x037", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority", "doc"], "doubt": true}
+{"id": "en-x038", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": true}
+{"id": "en-x039", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-x040", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": true}
+{"id": "en-x041", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x042", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x043", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x044", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-x045", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x046", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": true}
+{"id": "en-x047", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": false}
+{"id": "en-x048", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": true}
+{"id": "en-x049", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x050", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority", "doc"], "doubt": true}
+{"id": "en-x051", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x052", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["category"], "doubt": true}
+{"id": "en-x053", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x054", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-x055", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority"], "doubt": true}
+{"id": "en-x056", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x057", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority"], "doubt": false}
+{"id": "en-x058", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x059", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": true}
+{"id": "en-x060", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": true}
+{"id": "en-x061", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority", "escalate"], "doubt": false}
+{"id": "en-x062", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x063", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-x064", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x065", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x066", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": false}
+{"id": "en-x067", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-x068", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": false}
+{"id": "en-x069", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority"], "doubt": false}
+{"id": "en-x070", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x071", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x072", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x073", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x074", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": true}
+{"id": "en-x075", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["category"], "doubt": true}
+{"id": "en-x076", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-x077", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x078", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x079", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x080", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": true}
+{"id": "en-x081", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["priority", "escalate", "doc"], "doubt": true}
+{"id": "en-x082", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x083", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["escalate"], "doubt": true}
+{"id": "en-x084", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x085", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x086", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-x087", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority"], "doubt": true}
+{"id": "en-x088", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority", "doc"], "doubt": true}
+{"id": "en-x089", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-x090", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x091", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x092", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["escalate", "doc"], "doubt": true}
+{"id": "en-x093", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x094", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["category"], "doubt": true}
+{"id": "en-x095", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-x096", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x097", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": true}
+{"id": "en-x098", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x099", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x100", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x101", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-x102", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x103", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority"], "doubt": true}
+{"id": "en-x104", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x105", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x106", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x107", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority"], "doubt": false}
+{"id": "en-x108", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-x109", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x110", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-x111", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": true}
+{"id": "en-x112", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x113", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x114", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x115", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority"], "doubt": false}
+{"id": "en-x116", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x117", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x118", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-x119", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": true}
+{"id": "en-x120", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": false}
+{"id": "tr-f001", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f002", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["category", "priority", "doc"], "doubt": true}
+{"id": "tr-f003", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f004", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f005", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f006", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f007", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority"], "doubt": false}
+{"id": "tr-f008", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "tr-f009", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f010", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority", "escalate"], "doubt": false}
+{"id": "tr-f011", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f012", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "tr-f013", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": false}
+{"id": "tr-f014", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f015", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "tr-f016", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": true}
+{"id": "tr-f017", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": true}
+{"id": "tr-f018", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "tr-f019", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["category"], "doubt": true}
+{"id": "tr-f020", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["category"], "doubt": false}
+{"id": "tr-f021", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "tr-f022", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority"], "doubt": true}
+{"id": "tr-f023", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f024", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority", "doc"], "doubt": false}
+{"id": "tr-f025", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f026", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": true}
+{"id": "tr-f027", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f028", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["priority", "doc"], "doubt": true}
+{"id": "tr-f029", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority", "doc"], "doubt": true}
+{"id": "tr-f030", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["category"], "doubt": false}
+{"id": "tr-f031", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f032", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f033", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f034", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f035", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f036", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f037", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f038", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "tr-f039", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f040", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["category", "priority", "escalate", "doc"], "doubt": true}
+{"id": "tr-f041", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f042", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": true}
+{"id": "tr-f043", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority"], "doubt": true}
+{"id": "tr-f044", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f045", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f046", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f047", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f048", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f049", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f050", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f051", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f052", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f053", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f054", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "tr-f055", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f056", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority", "escalate"], "doubt": true}
+{"id": "tr-f057", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "tr-f058", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "tr-f059", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f060", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["escalate"], "doubt": true}
+{"id": "tr-f061", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority"], "doubt": true}
+{"id": "tr-f062", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f063", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["priority", "doc"], "doubt": false}
+{"id": "tr-f064", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "tr-f065", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority", "escalate", "doc"], "doubt": true}
+{"id": "tr-f066", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f067", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": true}
+{"id": "tr-f068", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority", "escalate"], "doubt": false}
+{"id": "tr-f069", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f070", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f071", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f072", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": true}
+{"id": "tr-f073", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f074", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f075", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f076", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "tr-f077", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f078", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["category", "priority"], "doubt": true}
+{"id": "tr-f079", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "tr-f080", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f001", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": true}
+{"id": "en-f002", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f003", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["escalate"], "doubt": false}
+{"id": "en-f004", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-f005", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority", "doc"], "doubt": true}
+{"id": "en-f006", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": true}
+{"id": "en-f007", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": false}
+{"id": "en-f008", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f009", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": true}
+{"id": "en-f010", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority", "doc"], "doubt": false}
+{"id": "en-f011", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f012", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["escalate"], "doubt": true}
+{"id": "en-f013", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["priority", "doc"], "doubt": false}
+{"id": "en-f014", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-f015", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority", "doc"], "doubt": true}
+{"id": "en-f016", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f017", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-f018", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f019", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority"], "doubt": false}
+{"id": "en-f020", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f021", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f022", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f023", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f024", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-f025", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f026", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["category", "priority", "doc"], "doubt": true}
+{"id": "en-f027", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority", "doc"], "doubt": true}
+{"id": "en-f028", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f029", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-f030", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f031", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f032", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f033", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["escalate"], "doubt": false}
+{"id": "en-f034", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f035", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f036", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f037", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f038", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f039", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f040", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f041", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": false}
+{"id": "en-f042", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-f043", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": false}
+{"id": "en-f044", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f045", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f046", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f047", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["priority", "doc"], "doubt": true}
+{"id": "en-f048", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["category", "priority", "doc"], "doubt": true}
+{"id": "en-f049", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f050", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f051", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-f052", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": true}
+{"id": "en-f053", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-f054", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["category", "doc"], "doubt": false}
+{"id": "en-f055", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f056", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f057", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f058", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f059", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": true}
+{"id": "en-f060", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f061", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f062", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority"], "doubt": false}
+{"id": "en-f063", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["escalate", "doc"], "doubt": true}
+{"id": "en-f064", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f065", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-f066", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-f067", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f068", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["category", "priority", "doc"], "doubt": true}
+{"id": "en-f069", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f070", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": "claude-sonnet-5-6", "disputed": ["priority", "doc"], "doubt": true}
+{"id": "en-f071", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["priority"], "doubt": false}
+{"id": "en-f072", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-f073", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["category", "doc"], "doubt": true}
+{"id": "en-f074", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f075", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f076", "writer": "claude-sonnet-5-6", "second": "gpt-6-luna", "third": "claude-opus-5-6", "disputed": ["doc"], "doubt": false}
+{"id": "en-f077", "writer": "gpt-6-luna", "second": "claude-opus-5-6", "third": null, "disputed": [], "doubt": false}
+{"id": "en-f078", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority", "doc"], "doubt": true}
+{"id": "en-f079", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": "claude-sonnet-5-6", "disputed": ["priority"], "doubt": true}
+{"id": "en-f080", "writer": "claude-opus-5-6", "second": "gpt-6-luna", "third": null, "disputed": [], "doubt": false}

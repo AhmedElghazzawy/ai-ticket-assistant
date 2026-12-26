@@ -1,6 +1,6 @@
 """One command for every eval. Each result in eval/ records what produced it (evals/report.py).
 
-Run: make eval SUITE=classifier|pipeline|retrieval|security [SET=dev|test|realistic] [LEVEL=low|high]
+Run: make eval SUITE=classifier|pipeline|retrieval|security [SET=dev|extra|web|test|realistic|final] [LEVEL=low|high]
      [MODEL=gemini-...] [RUNS=1|2]   (MODEL: classifier or pipeline, another model, own result file;
      LEVEL and RUNS: classifier only)
      make eval SUITE=classifier PROVIDER=ollama MODEL=qwen3:4b [RUNS=1]   (a free model on this
@@ -15,7 +15,7 @@ import argparse
 from collections.abc import Sequence
 
 from helpdesk.ai.classifier import THINKING
-from helpdesk.domain.tickets import DATASETS
+from helpdesk.domain.tickets import DATASETS, LOCKED
 from helpdesk.evals import classifier, pipeline, retrieval, security
 from helpdesk.evals.ollama import OllamaUnusable
 
@@ -56,7 +56,7 @@ def parse(argv: Sequence[str] | None = None) -> argparse.Namespace:
             parser.error(
                 "--level does not apply to ollama; the result records how the model thought"
             )
-        if args.dataset in classifier.LOCKED:
+        if args.dataset in LOCKED:
             parser.error("local models are exploratory: the locked sets are for final scores only")
     args.dataset = args.dataset or "dev"
     args.level = args.level or THINKING

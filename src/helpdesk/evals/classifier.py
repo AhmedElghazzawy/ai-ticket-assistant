@@ -2,7 +2,7 @@
 
 Run: make eval SUITE=classifier                 (dev tickets, thinking level high)
      make eval SUITE=classifier SET=test        (the LOCKED test tickets: measure only, never tune on them)
-     make eval SUITE=classifier SET=realistic   (LOCKED realistic tickets: measure only)
+     make eval SUITE=classifier SET=realistic   (LOCKED realistic tickets: measure only; SET=final too)
      make eval SUITE=classifier PROVIDER=ollama MODEL=qwen3:4b RUNS=1   (a free model on this computer)
 """
 
@@ -22,7 +22,7 @@ from helpdesk.ai.classifier import classify
 from helpdesk.ai.gemini import GeminiProvider
 from helpdesk.ai.provider import LLMProvider, Thinking
 from helpdesk.core.paths import EVAL_DIR
-from helpdesk.domain.tickets import DATASETS, Ticket, load_tickets
+from helpdesk.domain.tickets import DATASETS, LOCKED, Ticket, load_tickets
 from helpdesk.evals.ollama import NoValidAnswer, OllamaProvider, OllamaUnusable
 from helpdesk.evals.report import run_metadata
 from helpdesk.evals.stats import percentile, wilson_interval
@@ -107,7 +107,6 @@ def predict_all(
 
 
 FIELDS = ("category", "priority", "escalate")
-LOCKED = ("test", "realistic")  # ADR 0003: only for final scores
 PRIORITY_ORDER = ["low", "medium", "high", "urgent"]
 
 

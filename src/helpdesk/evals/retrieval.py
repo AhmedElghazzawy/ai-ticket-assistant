@@ -8,7 +8,7 @@ from statistics import mean
 from typing import Any
 
 from helpdesk.core.paths import EVAL_DIR
-from helpdesk.domain.tickets import DATASETS, TICKETS_PATH, load_tickets
+from helpdesk.domain.tickets import DATASETS, LOCKED, TICKETS_PATH, load_tickets
 from helpdesk.evals.report import run_metadata
 from helpdesk.evals.stats import wilson_interval
 from helpdesk.retrieval.embeddings import EMBED_MODEL, embed, query_text
@@ -93,10 +93,11 @@ def run() -> None:
             rows.append(score_row(t.id, t.language, expected[t.id], scored))
         summary = summarize(rows)
         results[name] = {"summary": summary, "rows": rows}
+        misses = len(summary["misses"]) if name in LOCKED else summary["misses"] or "none"
         print(
             f"{name:9}: {summary['answerable']:3} answerable | hit@1 {rate(summary['hit@1'])} |"
             f" hit@3 {rate(summary['hit@3'])} | MRR {rate(summary['mrr'])} |"
-            f" not in top {K}: {summary['misses'] or 'none'}"
+            f" not in top {K}: {misses}"
         )
     RESULTS_PATH.write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\nSaved to {RESULTS_PATH.relative_to(RESULTS_PATH.parent.parent)}")

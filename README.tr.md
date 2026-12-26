@@ -47,8 +47,8 @@ olmazsa ilk açılış yaklaşık 1 dakika sürer).
   bölümünde); ölçütler örnek sayısı ve %95 Wilson güven aralığıyla.
 - **Üretim alışkanlıkları:** katman kuralları bir testle zorunlu tutulan katmanlı kod, her talep
   değişikliğinin değiştirilemeyen geçmişi (audit trail), tipli ayarlar, mypy strict, gerçek Postgres
-  üzerinde 592 test, tarayıcı testleri, CodeQL, Dependabot, Docker, öğrenci metni içermeyen
-  yapılandırılmış loglar, 28 karar kaydı (ADR).
+  üzerinde 599 test, tarayıcı testleri, CodeQL, Dependabot, Docker, öğrenci metni içermeyen
+  yapılandırılmış loglar, 29 karar kaydı (ADR).
 
 ## Nasıl çalışır
 
@@ -294,7 +294,7 @@ kontrolleri; `make e2e`: tarayıcı testleri (ilk seferde: `cd frontend && npx p
 CI ikisini de çalıştırır ve Docker imajını derler. `make help` tüm komutları listeler.
 
 **Değerlendirmeler** modeli çağırır: `make eval SUITE=classifier|pipeline|retrieval|security`; `SET=dev`
-(varsayılan), `SET=test` veya `SET=realistic` ile. Kasımdan beri kaydedilen her sonuç, onu üreten git commit'ini, prompt
+(varsayılan), `SET=extra`, `web`, `test`, `realistic` veya `final` ile. Kasımdan beri kaydedilen her sonuç, onu üreten git commit'ini, prompt
 hash'lerini, veri seti ve bilgi tabanı hash'lerini ve modeli içerir. Kilitli setler son skorlar içindir,
 ayar için değil (bkz. [Sınırlar](#sınırlar)).
 
@@ -312,10 +312,10 @@ src/helpdesk/        Backend paketi; her katman yalnızca altındaki katmanları
   evals/             Sınıflandırma, arama, tüm akış ve güvenlik değerlendirmeleri; Wilson aralıkları
 frontend/            React uygulaması (öğrenci sohbeti, Taleplerim, personel paneli) ve Playwright testleri
 data/knowledge_base/ Resmî kaynaklı 28 belge (TR + EN)
-data/tickets/        Etiketli talepler: dev (120), kilitli test (40), kilitli gerçekçi set (40)
+data/tickets/        Etiketli talepler: geliştirme (120 + 240), kilitli (40 + 40 + 160), web (10)
 eval/                Kayıtlı değerlendirme sonuçları
 docs/                Dizin, etiket kural kitabı, karar kayıtları, yol haritası, sorun kataloğu, günlük
-tests/               Gerçek Postgres üzerinde 592 pytest testi; her AI çağrısı taklit edilir
+tests/               Gerçek Postgres üzerinde 599 pytest testi; her AI çağrısı taklit edilir
 tools/               Personel hesapları, demo verisi, OpenAPI dışa aktarma, veri seti denetimi
 ```
 

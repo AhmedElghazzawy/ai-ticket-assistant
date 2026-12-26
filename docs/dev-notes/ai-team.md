@@ -42,6 +42,9 @@ prompts and documents stay frozen until the v1.0 scores are done.
 | 13 | Model checker | Claude Opus 5.6 | Reads Google's documentation against the code | Done |
 | 14 | Number checker | Claude Opus 5.6 | Recalculates every published number | Done |
 | 15 | Bug hunter | GPT-6 Luna | Another company's model finds other mistakes | Done |
+| 16-20 | Five ticket writers | 2 × Claude Sonnet 5.6, 2 × Claude Opus 5.6, GPT-6 Luna | Different models write differently; Opus for hard and sensitive cases | Done |
+| 21-23 | Three second labellers | 2 × GPT-6 Luna, Claude Opus 5.6 | Never the model that wrote the ticket | Done |
+| 24, 25 | Two judges of disputes | Claude Opus 5.6, Claude Sonnet 5.6 | Neither wrote nor labelled the ticket they decide | Done |
 
 The model choices rest on published benchmarks, mostly second-hand. They are a guide, not a proof.
 
@@ -268,6 +271,14 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
 - **How it was checked:** the lead repeated each finding in code, wrote a failing test first where code changed, and
   repeated the lost question with the real models: it was answered there, so the agent's guess about the question
   was not confirmed, but the lost message was real.
+
+### 16 to 25. 400 new tickets (2026-12-26)
+- **Writers:** 80 tickets each on accounts and IT, registration and records, money and other, campus life, and hard or
+  sensitive cases, after looking on the web at what students ask.
+- **Second labellers:** got only the text, in mixed order with neutral numbers, and the rulebook.
+- **Judges:** decided the 202 tickets with a difference. They saw two answers named A and B in random order.
+- **How it was checked:** scripts for form, near-copies and personal data; agreement measured per field (ADR 0029). The lead
+  did not read the locked part. No person has checked these labels yet.
 
 ### Lead, 2026-12-26
 - **Fewer wrong answers:** wrote the "last check" in the answer prompt, tested it, and kept it by a rule fixed
