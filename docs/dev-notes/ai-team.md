@@ -245,6 +245,13 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
   by AI models only, not by a person ([verdicts](../../eval/answer_correctness_dev.json)).
 - **Mistake by the lead, corrected:** its first decisions were milder than the day before for two answers. It
   applied the stricter reading to both versions; this made the new version look worse, not better.
+- **Third round (2026-12-26):** 50 answers of the version before and 50 of v1.1.0, mixed. Judge A called 7 and 4
+  wrong, judge B 10 and 2, the lead 7 and 3 ([verdicts](../../eval/answer_correctness_dev_2026-12-26.json)).
+
+### Lead, 2026-12-26
+- **Fewer wrong answers:** wrote the "last check" in the answer prompt, tested it, and kept it by a rule fixed
+  before the run (journal, 2026-12-26).
+- **Demo video:** recorded on the live site with a script; both live answers were compared with the documents.
 
 ## Before the team
 Until 2026-12-23 one assistant at a time worked with the maintainer, mostly Claude Code with Claude

@@ -12,7 +12,7 @@
 "E-posta hesapları, SOFRA sisteminin Öğrenci E-posta sekmesinde bulunan Hesabımı Oluştur düğmesi ile oluşturulmaktadır." Oluşturulan @ogrenci.bilecik.edu.tr adresi ve öğrenci bilgi sisteminde (ÖBS) kullanılan parola ile https://ogrenci.bilecik.edu.tr/ adresinden posta sistemine giriş yapılır.
 
 ## Öğrenci Bilgi Sistemine (OBS) giriş
-"Öğrenci bilgi sistemine https://obs.bilecik.edu.tr/login.aspx web adresinden erişebilir ve sofra üzerinden oluşturduğunuz şifre ile veya E-Devlet üzerinden giriş yapabilirsiniz."
+"Öğrenci bilgi sistemine https://obs.bilecik.edu.tr/login.aspx web adresinden erişebilir ve sofra üzerinden oluşturduğunuz şifre ile veya E-Devlet üzerinden giriş yapabilirsiniz." Şifre unutulduysa UZEM SSS sayfası yeni şifre için https://sofra.bilecik.edu.tr/YeniParolaOlustur adresini gösterir; onay kodu SMS ile gelir.
 
 ## Uzaktan eğitim sistemi (UZEM)
 "Atatürk İlkeleri ve İnkılap Tarihi, Temel Bilgi Teknolojisi Kullanımı, İngilizce ve Türk Dili dersleri UZEM üzerinden yürütülmektedir." Giriş https://ders.bilecik.edu.tr/ adresinden, Üniversitenin sağladığı kullanıcı adı ve şifreyle yapılır. Şifrenin sistemde aktif olması için bir kez http://obs.bilecik.edu.tr/ adresindeki Öğrenci Bilgi Sistemine giriş yapmak gerekir. UZEM SSS sayfasına göre dersler ve hesap, ders kaydından veya OBS'ye ilk girişten bir gün sonra aktif olur; kablosuz ağ (eduroam) hesabının da aktif olması gerekir.

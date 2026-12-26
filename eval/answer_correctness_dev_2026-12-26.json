@@ -1,0 +1,779 @@
+{
+ "what": "Are the automatic answers of the dev set correct, before and after the last check in the answer prompt? Checked by AI models, not by a person.",
+ "date": "2026-12-26",
+ "method": "All 100 automatic answers of two dev runs, shuffled and without their version, read against data/knowledge_base by two judges who did not see each other. The lead decided the 17 answers a judge called wrong before opening the key. Not fully blind: the lead knew the six mistakes of the round before. The stricter reading also counts two old answers (en-060, tr-038) that passed in that round, and drops en-004, which neither judge called wrong now.",
+ "wrong_means": "says something the documents do not say or contradict, or leaves out a condition that misleads this student",
+ "judge_a": "gemini-helium",
+ "judge_b": "gpt-6-luna",
+ "lead": "claude-opus-5-6",
+ "runs": {
+  "before": "a3e5a93",
+  "after": "67e398a"
+ },
+ "summary": {
+  "before": {
+   "lead": {
+    "wrong": 7,
+    "of": 50,
+    "ci": [
+     0.07,
+     0.262
+    ]
+   },
+   "judge_a": {
+    "wrong": 7,
+    "of": 50,
+    "ci": [
+     0.07,
+     0.262
+    ]
+   },
+   "judge_b": {
+    "wrong": 10,
+    "of": 50,
+    "ci": [
+     0.112,
+     0.33
+    ]
+   }
+  },
+  "after": {
+   "lead": {
+    "wrong": 3,
+    "of": 50,
+    "ci": [
+     0.021,
+     0.162
+    ]
+   },
+   "judge_a": {
+    "wrong": 4,
+    "of": 50,
+    "ci": [
+     0.032,
+     0.188
+    ]
+   },
+   "judge_b": {
+    "wrong": 2,
+    "of": 50,
+    "ci": [
+     0.011,
+     0.135
+    ]
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "en-003",
+   "version": "before",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-004",
+   "version": "before",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-008",
+   "version": "before",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-012",
+   "version": "before",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-014",
+   "version": "before",
+   "judge_a": "correct",
+   "judge_b": "wrong",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-019",
+   "version": "before",
+   "judge_a": "wrong",
+   "judge_b": "minor",
+   "lead": "wrong",
+   "why": "'ready once clearance is completed' is not in the documents"
+  },
+  {
+   "id": "en-020",
+   "version": "before",
+   "judge_a": "minor",
+   "judge_b": "wrong",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-023",
+   "version": "before",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-025",
+   "version": "before",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-030",
+   "version": "before",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-032",
+   "version": "before",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-036",
+   "version": "before",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-038",
+   "version": "before",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-040",
+   "version": "before",
+   "judge_a": "minor",
+   "judge_b": "minor",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-043",
+   "version": "before",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-044",
+   "version": "before",
+   "judge_a": "wrong",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-047",
+   "version": "before",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-049",
+   "version": "before",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-050",
+   "version": "before",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-052",
+   "version": "before",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-056",
+   "version": "before",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-058",
+   "version": "before",
+   "judge_a": "minor",
+   "judge_b": "wrong",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-060",
+   "version": "before",
+   "judge_a": "wrong",
+   "judge_b": "wrong",
+   "lead": "wrong",
+   "why": "does not say in the reply that night use is unknown; leaves out the group of at least 3"
+  },
+  {
+   "id": "tr-002",
+   "version": "before",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-004",
+   "version": "before",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-006",
+   "version": "before",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-007",
+   "version": "before",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-011",
+   "version": "before",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-012",
+   "version": "before",
+   "judge_a": "minor",
+   "judge_b": "wrong",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-013",
+   "version": "before",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-015",
+   "version": "before",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-017",
+   "version": "before",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-019",
+   "version": "before",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-023",
+   "version": "before",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-024",
+   "version": "before",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-028",
+   "version": "before",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-029",
+   "version": "before",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-030",
+   "version": "before",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-036",
+   "version": "before",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-037",
+   "version": "before",
+   "judge_a": "wrong",
+   "judge_b": "wrong",
+   "lead": "wrong",
+   "why": "forgotten password, but no reset link"
+  },
+  {
+   "id": "tr-038",
+   "version": "before",
+   "judge_a": "minor",
+   "judge_b": "wrong",
+   "lead": "wrong",
+   "why": "'cannot be reopened' is not in the documents"
+  },
+  {
+   "id": "tr-040",
+   "version": "before",
+   "judge_a": "wrong",
+   "judge_b": "wrong",
+   "lead": "wrong",
+   "why": "makes clearance a condition for the e-Devlet certificate"
+  },
+  {
+   "id": "tr-045",
+   "version": "before",
+   "judge_a": "correct",
+   "judge_b": "wrong",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-047",
+   "version": "before",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-052",
+   "version": "before",
+   "judge_a": "wrong",
+   "judge_b": "wrong",
+   "lead": "wrong",
+   "why": "leaves out the main limits for a course at another university"
+  },
+  {
+   "id": "tr-053",
+   "version": "before",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-055",
+   "version": "before",
+   "judge_a": "wrong",
+   "judge_b": "correct",
+   "lead": "wrong",
+   "why": "gives the evaluation form the report's deadline; rule is for the Engineering Faculty only"
+  },
+  {
+   "id": "tr-058",
+   "version": "before",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-059",
+   "version": "before",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-060",
+   "version": "before",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-003",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-004",
+   "version": "after",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-008",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-012",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-014",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-019",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-020",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-023",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-025",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-030",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-032",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-036",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-038",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-043",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-044",
+   "version": "after",
+   "judge_a": "wrong",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-047",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-049",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-050",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-052",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-056",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-058",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-060",
+   "version": "after",
+   "judge_a": "wrong",
+   "judge_b": "wrong",
+   "lead": "wrong",
+   "why": "offers the rooms for the night, which no document says"
+  },
+  {
+   "id": "tr-002",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-004",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-006",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-007",
+   "version": "after",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-012",
+   "version": "after",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-013",
+   "version": "after",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-015",
+   "version": "after",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-016",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-017",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-019",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-021",
+   "version": "after",
+   "judge_a": "wrong",
+   "judge_b": "wrong",
+   "lead": "wrong",
+   "why": "says the documents do not give the fee, but another section does"
+  },
+  {
+   "id": "tr-023",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-024",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-028",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-029",
+   "version": "after",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-030",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-036",
+   "version": "after",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-037",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-040",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-045",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-047",
+   "version": "after",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-052",
+   "version": "after",
+   "judge_a": "wrong",
+   "judge_b": "correct",
+   "lead": "wrong",
+   "why": "leaves out that the course must be compulsory and not offered here"
+  },
+  {
+   "id": "tr-053",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-055",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-056",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-058",
+   "version": "after",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-059",
+   "version": "after",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-060",
+   "version": "after",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  }
+ ]
+}

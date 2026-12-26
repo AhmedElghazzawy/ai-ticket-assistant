@@ -6,14 +6,21 @@ Every individual change, with its reason and measured result, is in the engineer
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-26
+Fewer wrong answers: 3 of 50 automatic development answers are wrong, 7 of 50 before (checked by AI models only).
+
 ### Added
 - **Are the sent answers right?** First measurement, by two AI judges and the lead agent: 6 of 50 automatic
-  development answers are wrong (v1.0.0: 6 of 45), see `eval/answer_correctness_dev.json`.
+  development answers are wrong (v1.0.0: 6 of 45), see `eval/answer_correctness_dev.json`. The second round is
+  in `eval/answer_correctness_dev_2026-12-26.json`.
 
 ### Changed
 - **Documents:** 42 of 196 sections say more clearly whom a rule is for (the internship rules are for the
   Engineering Faculty only), name exceptions, and say where official BŞEÜ pages contradict each other.
-- **Answer prompt:** four rules for general advice stood under the wrong heading.
+- **Answer prompt:** before it answers, the model checks whom a rule is for, what each deadline and condition
+  belongs to, and whether the documents really give the date or amount the student asks for. Four rules for
+  general advice stood under the wrong heading.
+- **Forgotten password:** the OBS login section now names the official page for a new password.
 - **Search index:** a rebuild embeds only new and changed sections, so untouched ones keep their results.
 
 ## [1.0.0] - 2026-12-25
@@ -154,6 +161,7 @@ retrieval over official BŞEÜ documents with pgvector, a cited draft reply, and
 to auto-send or route to the office. Student chat and staff console, demo mode, CI, Docker.
 Locked test set (n=40): all three labels right 73.8% (about 60-86%), 0 of 14 escalations missed.
 
-[Unreleased]: https://github.com/AhmedElghazzawy/ai-ticket-assistant/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/AhmedElghazzawy/ai-ticket-assistant/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/AhmedElghazzawy/ai-ticket-assistant/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/AhmedElghazzawy/ai-ticket-assistant/compare/v0.9...v1.0.0
 [0.9]: https://github.com/AhmedElghazzawy/ai-ticket-assistant/releases/tag/v0.9

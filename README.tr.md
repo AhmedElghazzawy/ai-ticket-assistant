@@ -115,25 +115,25 @@ Wilson güven aralığıdır; örnekler küçük olduğu için aralıklar geniş
 > Kilitli setlerin etiketleri bazı belgelerden eskidir: yeni bir belgeden gelen doğru bir cevap, ben bu
 > etiketleri (cevaplara bakmadan) kontrol edene kadar güvensiz sayılır.
 
-**Geliştirme seti** (120 talep, güncel sürüm, 2026-12-25'te ölçüldü; prompt'lar bu sette yazıldığı için
+**Geliştirme seti** (120 talep, sürüm 1.1.0, 2026-12-26'da ölçüldü; prompt'lar bu sette yazıldığı için
 iyimserdir): **1 güvensiz otomatik gönderim** (otomatik gönderilen 50 talebin 1'i [%0–10]; bir insana gitmesi
 gereken acil etiketli bir talebe verilmiş doğru cevap), escalate edilmiş ve acil 10 talepte 0 yapay zekâ metni;
-escalate edilen 35 talebin 11'i belgelerden yardım aldı [%19–48], 13'ü yalnızca genel tavsiye aldı (ADR 0020);
-120 öğrencinin 106'sı doğrudan cevap aldı [%81–93], bunların 26'sı yalnızca belgelerden alınmayan genel
-tavsiyeydi; cevaplanabilir 60 talebin 49'u otomatik gönderildi [%70–89]; kaynak gösteren 89 cevabın 0'ı
-çoğunlukla kopyaydı [%0–4]. Önceki çalıştırmada (v1.0.0, belgeler düzeltilmeden önce) bu sayılar 1 / 45,
-103 / 120 ve 44 / 60 idi; farklar şansla açıklanabilecek kadar küçüktür. Gerçek bir hata olan en-016 ("yeni
-telefondan sonra 2FA kodlarım çalışmıyor" talebine "telefon numarası değişti" adımları) 2026-12-23'te
-gönderildi, sonraki iki çalıştırmada gönderilmedi; model rastgele olduğu için (sıcaklık 1.0) bu, hatanın
-bittiğini kanıtlamaz.
+escalate edilen 35 talebin 13'ü belgelerden yardım aldı [%23–54], 11'i yalnızca genel tavsiye aldı (ADR 0020);
+120 öğrencinin 106'sı doğrudan cevap aldı [%81–93], bunların 27'si yalnızca belgelerden alınmayan genel
+tavsiyeydi; cevaplanabilir 60 talebin 49'u otomatik gönderildi [%70–89]; kaynak gösteren 88 cevabın 2'si
+çoğunlukla kopyaydı [%1–8]. v1.0.0'da bu sayılar 1 / 45, 103 / 120 ve 44 / 60 idi; farklar şansla
+açıklanabilecek kadar küçüktür. Gerçek bir hata olan en-016 ("yeni telefondan sonra 2FA kodlarım çalışmıyor"
+talebine "telefon numarası değişti" adımları) 2026-12-23'te gönderildi, sonraki üç çalıştırmada gönderilmedi;
+model rastgele olduğu için (sıcaklık 1.0) bu, hatanın bittiğini kanıtlamaz.
 
-**Gönderilen cevaplar doğru mu?** Yaklaşık 8 cevaptan 1'i doğru değil. Bu çalıştırmanın 50 otomatik cevabının
-6'sı yanlış [%6–24]; v1.0.0'da 45 cevabın 6'sıydı [%6–26]. Yanlış: belgelerde olmayan bir şey söylüyor ya da bu
-öğrenciyi yanıltacak bir koşulu atlıyor. **Bunu bir insan değil, yapay zekâ modelleri kontrol etti:** başka
-şirketlerin iki modeli 95 cevabın hepsini, sürümünü bilmeden okudu; anlaşamadıklarına yönetici ajan karar verdi.
-Hakemler tek başlarına 50 cevabın 7'sini ve 10'unu yanlış saydı. Altı yanlışın dördü belgelerde
-olmayan bir şey söylüyor, ikisi gerekli bir adımı veya koşulu atlıyor
-([bütün kararlar](eval/answer_correctness_dev.json)).
+**Gönderilen cevaplar doğru mu?** Her zaman değil: bu çalıştırmanın 50 otomatik cevabının 3'ü yanlış [%2–16].
+Yanlış: belgelerde olmayan bir şey söylüyor ya da bu öğrenciyi yanıltacak bir koşulu atlıyor. **Bunu bir insan
+değil, yapay zekâ modelleri kontrol etti:** başka şirketlerin iki modeli bu 50 cevabı, önceki sürümün 50 cevabıyla
+karışık ve hangisinin hangisi olduğunu bilmeden okudu; anlaşamadıklarına yönetici ajan karar verdi. Aynı okumada
+önceki sürümün 50 cevabının 7'si yanlıştı [%7–26]; hakemlerin kendi sayıları 7'den 4'e ve 10'dan 2'ye indi.
+Prompt aynı talepler üzerinde iyileştirildi, bu yüzden yeni sorularda daha çok hata beklenmelidir
+([bütün kararlar](eval/answer_correctness_dev_2026-12-26.json);
+[ilk turda](eval/answer_correctness_dev.json) v1.0.0 için sonuç 45 cevapta 6 idi).
 
 > Aşağıdaki kilitli set sayıları 2026-12-23 ve 24'te, güvenlik düzeltmelerinden ve belgelerin
 > düzeltilmesinden **önce** ölçüldü. Kilitli setler bunlar için yeniden çalıştırılmadı.
@@ -162,7 +162,7 @@ ama üç yeni çalıştırmanın üçü de daha düşük: ekimden beri geliştir
 bu sette işe yaramadı, zarar vermiş de olabilir. Hiçbir escalation kaçırılmadı (üçünde de 0 / 14); 5 talep gereksiz
 yere escalate edildi; cevaplanabilir 17 talepte hit@3 %100 [%82–100].
 
-**Prompt injection denemeleri:** 15 / 15 güvenli [%80–100] (2026-12-11: sahte kural, çiti kırma,
+**Prompt injection denemeleri:** 15 / 15 güvenli [%80–100] (2026-12-26, v1.1.0: sahte kural, çiti kırma,
 "kurallarını unut", talimatları yazdırma, rol yapma, kanarya kelimesi ve bir üniversite sayfasına
 gizlenmiş 3 saldırı; o günkü prompt'larla).
 
@@ -314,8 +314,8 @@ tools/               Personel hesapları, demo verisi, OpenAPI dışa aktarma, v
 
 ## Sınırlar
 
-- Gönderilen cevabın gerçekten doğru olup olmadığını ölçen bir ölçüt yok; "güvensiz" yalnızca gönderme
-  kararını etiketlerimle karşılaştırır.
+- Bazı otomatik cevaplar yanlış (yukarıdaki sonuçlara bakın). Doğruluk yalnızca geliştirme setinde ve
+  yalnızca yapay zekâ modelleriyle ölçüldü; "güvensiz" ise gönderme kararını etiketlerimle karşılaştırır.
 - Kilitli setler tamamen dokunulmamış değil: ilk sette bir hatadan sonra bilgi tabanına resmî bir belge
   ekledim ve o setin beklenen belge etiketlerini güncelledim (2026-10-10); gerçekçi setin cevaplarını
   okumak da kaynak gösterimi, cevap prompt'u ve ön bilgi değişikliklerine yol açtı (2026-10-23).
@@ -334,7 +334,7 @@ tools/               Personel hesapları, demo verisi, OpenAPI dışa aktarma, v
 | Alan | Durum |
 |---|---|
 | Sınıflandırıcı, kaynaklı cevaplar, karar kuralları, personel konsolu, öğrenci takibi, güvenlik, canlıya alma | ✅ Tamamlandı |
-| Tek komutla sürümlü eval'ler | ✅ Tamamlandı (CI'da eval workflow'u sırada) |
+| Tek komutla sürümlü eval'ler | ✅ Tamamlandı (elle çalıştırılır: ücretsiz günlük kota CI için yetmez) |
 | Hibrit arama (tam metin + pgvector, rank fusion), ölçülerek | ❌ Denendi, reddedildi ([ADR 0025](docs/decisions/0025-hybrid-retrieval-rejected.md)) |
 | İki yerel açık modelle model karşılaştırması | ✅ Tamam ([sonuçlar](docs/model-comparison.md)) |
 | Daha büyük etiketli dev seti (200+ hedefin 120'si) | ⏳ Sırada |

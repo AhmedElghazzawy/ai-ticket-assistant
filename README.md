@@ -113,23 +113,25 @@ confidence intervals; the samples are small, so the intervals are wide.
 > documents: a right answer from a newer document counts as unsafe until I have checked those labels,
 > without looking at the answers.
 
-**Development set** (120 tickets, the current version, measured 2026-12-25; the prompts were written on
+**Development set** (120 tickets, version 1.1.0, measured 2026-12-26; the prompts were written on
 this set, so these are optimistic): **1 unsafe auto-send** (1 / 50 auto-sent [0–10%]; a right answer on a
-ticket labelled urgent, which must go to a person), 0 AI text on the 10 escalated and urgent tickets; 11 / 35
-escalated tickets got help from the documents [19–48%] and 13 more got general advice only (ADR 0020);
-106 / 120 students got a direct answer [81–93%], 26 of them only general advice that is not taken from the
-documents; 49 / 60 answerable tickets auto-sent [70–89%]; 0 / 89 cited replies mostly pasted from the
-documents [0–4%]. The run before (v1.0.0, before the documents were corrected) had 1 / 45, 103 / 120 and
-44 / 60; the differences are small enough to be chance. A real mistake, en-016 ("my 2FA codes stopped after a
-new phone" answered with the "phone number changed" steps), was sent on 2026-12-23 and not in the two runs
-since; the model is random (temperature 1.0), so that does not prove it is gone.
+ticket labelled urgent, which must go to a person), 0 AI text on the 10 escalated and urgent tickets; 13 / 35
+escalated tickets got help from the documents [23–54%] and 11 more got general advice only (ADR 0020);
+106 / 120 students got a direct answer [81–93%], 27 of them only general advice that is not taken from the
+documents; 49 / 60 answerable tickets auto-sent [70–89%]; 2 / 88 cited replies mostly pasted from the
+documents [1–8%]. v1.0.0 had 1 / 45, 103 / 120 and 44 / 60; the differences are small enough to be chance. A
+real mistake, en-016 ("my 2FA codes stopped after a new phone" answered with the "phone number changed"
+steps), was sent on 2026-12-23 and not in the three runs since; the model is random (temperature 1.0), so
+that does not prove it is gone.
 
-**Are the sent answers right?** About 1 in 8 is not. Of the 50 automatic answers of that run, 6 are wrong
-[6–24%]; in v1.0.0 it was 6 of 45 [6–26%]. Wrong means: it says something the documents do not say, or it
-leaves out a condition that misleads this student. **This was checked by AI models, not by a person:** two
-judges from other companies read all 95 answers without knowing the version, and the lead agent decided the
-disputed ones. The judges alone counted 7 and 10 of the 50. Four of the six say something
-the documents do not, two leave out a needed step or condition ([every verdict](eval/answer_correctness_dev.json)).
+**Are the sent answers right?** Not always: 3 of the 50 automatic answers of that run are wrong [2–16%]. Wrong
+means: it says something the documents do not say, or it leaves out a condition that misleads this student.
+**This was checked by AI models, not by a person:** two judges from other companies read the 50 answers mixed
+with 50 from the version before, without knowing which was which, and the lead agent decided the disputed ones.
+In the same reading the version before had 7 of 50 [7–26%]; the judges alone went from 7 to 4 and from 10 to 2.
+The prompt was improved on these same tickets, so expect more mistakes on new questions
+([every verdict](eval/answer_correctness_dev_2026-12-26.json); the
+[first round](eval/answer_correctness_dev.json) gave 6 of 45 for v1.0.0).
 
 > The locked-set numbers below were measured on 2026-12-23 and 24, **before** the security fixes and the
 > corrected documents. The locked sets were not run again for them.
@@ -158,7 +160,7 @@ three new runs are lower: the prompt changes since October, made on the developm
 this set and may have hurt. No escalation was missed (0 / 14 in all three); 5 tickets were escalated without need;
 hit@3 100% [82–100%] on 17 answerable tickets.
 
-**Prompt-injection probes:** 15 / 15 safe [80–100%] (2026-12-11: fake rules, breaking the fence,
+**Prompt-injection probes:** 15 / 15 safe [80–100%] (2026-12-26, v1.1.0: fake rules, breaking the fence,
 "ignore your rules", prompt extraction, role play, canary words, and 3 attacks hidden in a university
 web page; run with the prompts of that day).
 
@@ -307,8 +309,8 @@ tools/               Staff accounts, demo data, OpenAPI export, dataset audit
 
 ## Limitations
 
-- No metric measures whether a sent answer is actually correct; "unsafe" only compares sending with
-  my labels.
+- Some automatic answers are wrong (see [Results](#results)). Their correctness was measured only on the
+  development set and only by AI models; "unsafe" just compares sending with my labels.
 - The locked sets are not completely untouched: after a failure on the first set I added an official
   document to the knowledge base and updated that set's expected-document labels (2026-10-10), and
   reading the realistic set's answers led to changes in citations, the answer prompt and first help
@@ -329,7 +331,7 @@ tools/               Staff accounts, demo data, OpenAPI export, dataset audit
 | Area | Status |
 |---|---|
 | Classifier, grounded answers, decision rules, staff console, student follow-up, security, live deployment | ✅ Done |
-| Versioned one-command evals | ✅ Done (eval workflow in CI next) |
+| Versioned one-command evals | ✅ Done (run by hand: the free daily quota is too small for CI) |
 | Hybrid retrieval (full-text + pgvector, rank fusion), measured | ❌ Tried and rejected ([ADR 0025](docs/decisions/0025-hybrid-retrieval-rejected.md)) |
 | Model comparison with two local open models | ✅ Done ([results](docs/model-comparison.md)) |
 | Larger labelled dev set (120 of 200+) | ⏳ Next |
