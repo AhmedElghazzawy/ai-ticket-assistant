@@ -62,12 +62,12 @@ def history(connection: Connection, staff_member: Staff, ticket_id: int) -> list
 
 def reply(connection: Connection, staff_member: Staff, ticket_id: int, text: str) -> StoredTicket:
     """Send the staff reply and close the ticket. Conflict if someone already handled it."""
-    visible_ticket(connection, staff_member, ticket_id)
     text = text.strip()
-    if not store.mark_handled(
-        connection, ticket_id, text, staff_member.id
-    ):  # atomic: only one sender wins
-        raise Conflict("This ticket is already handled.")
+    with connection.transaction():
+        store.lock_ticket(connection, ticket_id)  # it cannot leave the office after the check
+        visible_ticket(connection, staff_member, ticket_id)
+        if not store.mark_handled(connection, ticket_id, text, staff_member.id):
+            raise Conflict("This ticket is already handled.")
     logger.info(
         "staff_reply", ticket_id=ticket_id, staff_id=staff_member.id, reply_length=len(text)
     )
@@ -79,8 +79,10 @@ def reassign(
 ) -> StoredTicket:
     """Move the ticket to another office (it then leaves this staff member's queue). Read back
     without the office check: the staff member who moved it still gets the result."""
-    visible_ticket(connection, staff_member, ticket_id)
-    store.reassign(connection, ticket_id, office, staff_member.id)
+    with connection.transaction():
+        store.lock_ticket(connection, ticket_id)  # it cannot leave the office after the check
+        visible_ticket(connection, staff_member, ticket_id)
+        store.reassign(connection, ticket_id, office, staff_member.id)
     logger.info("staff_reassign", ticket_id=ticket_id, staff_id=staff_member.id, office=office)
     moved = store.get_ticket(connection, ticket_id)
     if moved is None:  # it existed a moment ago; checked so the type is exact
