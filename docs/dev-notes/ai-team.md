@@ -225,6 +225,9 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
   - One slow database call held a lock, so every other question had to wait.
   - A failed run could give back the count of another question.
 
+- **Third task, the fixes of 2026-12-26 (PR #64):** one small keyboard fault, fixed with a test; nothing found in what
+  students may see, message saving, limits, logs or the new link display.
+
 ### 8. Fact checker (2026-12-24)
 - **Task:** check the case study and both READMEs against the saved results, the code and the journal,
   without having written them. Read-only.

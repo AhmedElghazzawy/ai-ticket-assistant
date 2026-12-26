@@ -65,7 +65,11 @@ export function ChatPage() {
   }
 
   function ask(question: string) {
-    if (turns.length === 0) setTyped(document.activeElement instanceof HTMLTextAreaElement);
+    if (turns.length === 0) {
+      // The box itself, or its send button reached with the Tab key (not tapped).
+      const focused = document.activeElement;
+      setTyped(focused?.matches("textarea, form button:focus-visible") ?? false);
+    }
     setArrived(undefined);
     const id = Date.now();
     setTurns((current) => [...current, { id, question }]);

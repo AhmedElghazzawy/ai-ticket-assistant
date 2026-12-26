@@ -118,6 +118,16 @@ test("the keyboard stays in the input box after the first question", async ({ pa
   await expect(page.getByRole("textbox")).toBeFocused();
 });
 
+test("the keyboard also stays when the send button is reached with Tab", async ({ page }) => {
+  await page.route("**/api/tickets", (route) => route.fulfill({ json: UNREAD }));
+  await page.goto("/");
+  await page.getByRole("textbox").fill("Şarj istasyonu var mı?");
+  await page.getByRole("textbox").press("Tab");
+  await page.keyboard.press("Enter");
+  await expect(page.getByText("Talep no #42")).toBeVisible();
+  await expect(page.getByRole("textbox")).toBeFocused();
+});
+
 test("the tab title and a login error follow the chosen language", async ({ page }) => {
   await page.route("**/api/auth/options", (route) => route.fulfill({ json: { demo: false } }));
   await page.route("**/api/auth/login", (route) =>
