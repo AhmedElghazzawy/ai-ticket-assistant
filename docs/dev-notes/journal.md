@@ -2290,3 +2290,8 @@ Branch `feat/keep-conditions`, code 67e398a, gemini-3.5-flash-lite.
 ## Version 1.1.0 (2026-12-26)
 Version numbers, CHANGELOG, READMEs, ROADMAP. The library updates of PR #61 are in it. No eval in CI: one pipeline run uses half of the free daily quota, so evals stay a command that a person starts.
 A demo video was recorded on the live site with a script (Playwright, captions added afterwards, waiting time shortened and said so); it is published only after the maintainer's OK.
+
+## Current screenshots, and two outdated lines (2026-12-26)
+Branch `docs/fresh-screenshots`. No code, prompt or document change, so no eval.
+- **Screenshots:** the pictures in the READMEs and the case study were from October and showed older wording (first help without the general advice box). Six are new, taken on the live site with v1.1.0: the student pages replay two saved real answers, the staff pages are the demo mode, so no real student text is shown.
+- **Case study:** it said the attack probes were older than the last prompt changes; they ran again on 2026-12-26 (15/15). Check 4 is about reading a web page, not citing one. The reasons why answerable tickets are not sent are now those of the v1.1.0 development run (11 of 60; the text still gave 14 of 60 from an older run).
