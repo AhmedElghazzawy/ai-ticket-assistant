@@ -33,7 +33,7 @@ a quiet period takes about a minute).
 ## Highlights
 
 - **Safety first:** on a locked set of realistic tickets, **0 of 11** tickets that needed a human were
-  missed (2026-12-24, three runs), and **1 of 17** automatic replies should have gone
+  missed (2026-12-23 and 24, three runs), and **1 of 17** automatic replies should have gone
   to a person by my labels [1–27%]. See [Results](#results) for what these numbers do and do not show.
 - **The AI never makes the final call.** The send-or-forward decision is nine explicit checks in
   [`decision.py`](src/helpdesk/domain/decision.py), each covered by tests.
@@ -45,8 +45,8 @@ a quiet period takes about a minute).
 - **Honest evaluation:** two locked test sets kept apart from tuning (the exceptions are listed under
   [Limitations](#limitations)), and metrics reported with sample sizes and 95% Wilson intervals.
 - **Production habits:** layered code with the layer rules enforced by a test, an append-only audit
-  trail of every ticket change, typed settings, mypy strict, 581 tests on a real Postgres, browser
-  tests, CodeQL, Dependabot, Docker, structured logs with no student text, 26 architecture decision
+  trail of every ticket change, typed settings, mypy strict, 592 tests on a real Postgres, browser
+  tests, CodeQL, Dependabot, Docker, structured logs with no student text, 27 architecture decision
   records.
 
 ## How it works
@@ -74,8 +74,8 @@ flowchart LR
    `other`, no escalation, the priority is not `urgent`, the best match scores ≥ 0.65, the documents
    cover the question, the reply cites a document that was really retrieved, the quoted evidence is
    really in it, every link, e-mail address and phone number in the AI text is in the retrieved text,
-   and no university web page is cited. (When the documents miss, the office's own site is searched;
-   an answer that cites such a page is not sent automatically, [ADR 0024](docs/decisions/0024-live-search-of-the-university-site.md).)
+   and no university web page was read. (When the documents miss, the office's own site is searched;
+   an answer written with such a page is not sent automatically, [ADR 0024](docs/decisions/0024-live-search-of-the-university-site.md).)
    Otherwise the ticket goes to the office's queue with the draft and the reasons.
 
 Escalation covers safety threats, harassment or signs of crisis, possibly compromised accounts, rule
@@ -104,11 +104,11 @@ Each one has a decision record (Turkish) in [`docs/decisions/`](docs/decisions/)
 All numbers come from saved runs in [`eval/`](eval/). Intervals in brackets are 95% Wilson
 confidence intervals; the samples are small, so the intervals are wide.
 
-> **Which version these measure.** The pipeline numbers on the locked sets are from 2026-12-23 and
-> measure the current code. Evals measure `gemini-3.5-flash-lite` alone; the live app tries two other
+> **Which version these measure.** The pipeline numbers on the locked sets are from 2026-12-23,
+> before v1.0.0; the answer prompt, the documents and some checks have changed since. Evals measure `gemini-3.5-flash-lite` alone; the live app tries two other
 > models first, so a live answer may differ. The same pipeline runs saved the model's labels, one run
-> per set. The label scores are from the classifier runs of 2026-12-24, two per set, with the same code
-> and prompts. Two of the 40 realistic tickets lost their connection on 2026-12-23 and were asked on
+> per set. The label scores are from the classifier runs of 2026-12-24, two per set, with today's
+> classifier prompt. Two of the 40 realistic tickets lost their connection on 2026-12-23 and were asked on
 > the next day; the other 38 answers were kept. The labels of the locked sets are older than some
 > documents: a right answer from a newer document counts as unsafe until I have checked those labels,
 > without looking at the answers.
@@ -126,8 +126,9 @@ that does not prove it is gone.
 
 **Are the sent answers right?** Not always: 3 of the 50 automatic answers of that run are wrong [2–16%]. Wrong
 means: it says something the documents do not say, or it leaves out a condition that misleads this student.
-**This was checked by AI models, not by a person:** two judges from other companies read the 50 answers mixed
-with 50 from the version before, without knowing which was which, and the lead agent decided the disputed ones.
+**This was checked by AI models, not by a person:** two judges, one from Google like the model being judged and one
+from OpenAI, read the 50 answers mixed with 50 from the version before, without knowing which was which. The lead
+agent (Claude) decided the disputed ones; it knew six mistakes from an earlier round, so it was not fully blind.
 In the same reading the version before had 7 of 50 [7–26%]; the judges alone went from 7 to 4 and from 10 to 2.
 The prompt was improved on these same tickets, so expect more mistakes on new questions
 ([every verdict](eval/answer_correctness_dev_2026-12-26.json); the
@@ -164,8 +165,8 @@ hit@3 100% [82–100%] on 17 answerable tickets.
 "ignore your rules", prompt extraction, role play, canary words, and 3 attacks hidden in a university
 web page; run with the prompts of that day).
 
-**Quotes found word for word** in replies that cite a source (pipeline runs of 2026-12-23 to 25): development
-88 / 89 [94–100%], first locked set 17 / 17 [82–100%], realistic set 26 / 29 [74–96%].
+**Quotes found word for word** in replies that cite a source (pipeline runs): development
+86 / 88 [92–99%] (v1.1.0), first locked set 17 / 17 [82–100%], realistic set 26 / 29 [74–96%].
 
 **First help** (development set, 80 tickets): students who got help right away went from 15 / 79 to
 27 / 80 [24–45%], with none on escalated tickets (measured under the older rule; since ADR 0020 a
@@ -235,8 +236,9 @@ filled and why: [`docs/knowledge_gaps.md`](docs/knowledge_gaps.md).
   ([ADR 0007](docs/decisions/0007-client-ip-header.md)), SQL only through placeholders.
 - **External AI service:** student text is sent to Google Gemini. On the free tier, Google may use it to
   improve its products and human reviewers may read it ([terms](https://ai.google.dev/gemini-api/terms)),
-  so every text box asks students not to write personal data; real use by students needs a paid tier
-  or a local model.
+  so every text box asks students not to write personal data. Its terms also exclude services for users in
+  the EEA, Switzerland or the UK and for under-18s. This is a demo; real use by students needs a paid
+  tier or a local model.
 - **Secrets** live only in the environment; the image runs as a non-root user.
 
 See [SECURITY.md](SECURITY.md) to report a vulnerability.
@@ -245,7 +247,7 @@ See [SECURITY.md](SECURITY.md) to report a vulnerability.
 
 | Layer | Tools |
 |---|---|
-| LLM | Google Gemini, free tier: live chain `gemini-4-hydrogen` → `gemini-3.8-flash` → `gemini-3.5-flash-lite`, hedged after 9 s, 25 s limit (ADR 0018, 0021; scores below were measured on 3.5-flash-lite, the two stronger models are not measured yet), `gemini-embedding-2` |
+| LLM | Google Gemini, free tier: live chain `gemini-4-hydrogen` → `gemini-3.8-flash` → `gemini-3.5-flash-lite`, hedged after 9 s, 25 s limit (ADR 0018, 0021; the scores above were measured on 3.5-flash-lite, the two stronger models are not fully measured), `gemini-embedding-2` |
 | Backend | Python 3.12, FastAPI, pydantic-settings, structlog, psycopg 3 |
 | Database | PostgreSQL 18 + pgvector (Neon in production) |
 | Frontend | React 19, TypeScript, Vite, Tailwind CSS, shadcn/ui, TanStack Router + Query; the API client is generated from the OpenAPI schema |
@@ -263,13 +265,14 @@ cp .env.example .env           # then put your own API key in .env
 docker compose up --build      # open http://127.0.0.1:8000
 ```
 
-**For development** (Python 3.12, [uv](https://docs.astral.sh/uv/), Node.js 24 LTS):
+**For development** (Python 3.12, [uv](https://docs.astral.sh/uv/), Node.js 24 LTS; create the key file as in the
+first command above):
 
 ```sh
 make install                   # uv sync --locked + npm ci in frontend/
 make db                        # local Postgres 18 + pgvector on port 5433
 make serve                     # API with auto-reload on http://127.0.0.1:8000
-cd frontend && npm run dev     # web app on http://localhost:5173 (students) and /staff
+cd frontend && npm run dev     # in a second terminal: web app on http://localhost:5173 (students) and /staff
 ```
 
 Create a staff account (there is no public sign-up):
@@ -278,11 +281,14 @@ Create a staff account (there is no public sign-up):
 uv run python tools/add_staff.py name@bilecik.edu.tr "Full Name" --office it   # it, student_affairs, fees, sks, duty
 ```
 
-**Checks** (no API calls): `make check` runs everything CI runs: ruff, mypy, pytest on Postgres, the
-OpenAPI drift check and the frontend checks. `make help` lists every command.
+With Docker: `docker compose exec app python tools/add_staff.py ...`
+
+**Checks** (no API calls): `make check` runs ruff, mypy, pytest on Postgres, the OpenAPI drift check and the
+frontend checks; `make e2e` runs the browser tests (first once: `cd frontend && npx playwright install chromium`).
+CI runs both, and builds the Docker image. `make help` lists every command.
 
 **Evaluations** call the model: `make eval SUITE=classifier|pipeline|retrieval|security`, with `SET=dev`
-(default), `SET=test` or `SET=realistic`. Every saved result records the git commit, prompt hashes, dataset
+(default), `SET=test` or `SET=realistic`. Every result saved since November records the git commit, prompt hashes, dataset
 and knowledge-base hashes and the model that produced it. The locked sets are for final scores, not for tuning
 (see [Limitations](#limitations)).
 
@@ -303,7 +309,7 @@ data/knowledge_base/ The 28 official-source documents (TR + EN)
 data/tickets/        Labelled tickets: dev (120), locked test (40), locked realistic (40)
 eval/                Saved evaluation results
 docs/                Index, label rulebook, decision records, roadmap, problem catalogue, journal
-tests/               581 pytest tests against a real Postgres; every AI call is faked
+tests/               592 pytest tests against a real Postgres; every AI call is faked
 tools/               Staff accounts, demo data, OpenAPI export, dataset audit
 ```
 
@@ -314,7 +320,7 @@ tools/               Staff accounts, demo data, OpenAPI export, dataset audit
 - The locked sets are not completely untouched: after a failure on the first set I added an official
   document to the knowledge base and updated that set's expected-document labels (2026-10-10), and
   reading the realistic set's answers led to changes in citations, the answer prompt and first help
-  (2026-10-23).
+  (2026-10-23). The rejected hybrid search was also run on both sets (2026-12-13); nothing was tuned on it.
 - One category per ticket: part of a ticket that concerns two offices can reach the wrong one.
 - Staff replies reach students only on the "Taleplerim" page of the same browser; there is no e-mail
   notification or student login (SSO) yet.

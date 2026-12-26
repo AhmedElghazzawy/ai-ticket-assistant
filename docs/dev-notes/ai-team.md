@@ -37,6 +37,11 @@ prompts and documents stay frozen until the v1.0 scores are done.
 | 8 | Fact checker | Claude Haiku 5.5 | Small model for links and numbers | Done |
 | 9 | Answer judge A | Gemini Helium | Another company's view of the answers | Done |
 | 10 | Answer judge B | GPT-6 Luna | A second view, independent of judge A | Done |
+| 11 | Live site tester | Claude Sonnet 5.6 | Patient browser work with a script | Done |
+| 12 | Fresh-copy tester | Claude Sonnet 5.6 | Follows the README exactly as a new person would | Done |
+| 13 | Model checker | Claude Opus 5.6 | Reads Google's documentation against the code | Done |
+| 14 | Number checker | Claude Opus 5.6 | Recalculates every published number | Done |
+| 15 | Bug hunter | GPT-6 Luna | Another company's model finds other mistakes | Done |
 
 The model choices rest on published benchmarks, mostly second-hand. They are a guide, not a proof.
 
@@ -220,6 +225,9 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
   - One slow database call held a lock, so every other question had to wait.
   - A failed run could give back the count of another question.
 
+- **Third task, the fixes of 2026-12-26 (PR #64):** one small keyboard fault, fixed with a test; nothing found in what
+  students may see, message saving, limits, logs or the new link display.
+
 ### 8. Fact checker (2026-12-24)
 - **Task:** check the case study and both READMEs against the saved results, the code and the journal,
   without having written them. Read-only.
@@ -247,6 +255,19 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
   applied the stricter reading to both versions; this made the new version look worse, not better.
 - **Third round (2026-12-26):** 50 answers of the version before and 50 of v1.1.0, mixed. Judge A called 7 and 4
   wrong, judge B 10 and 2, the lead 7 and 3 ([verdicts](../../eval/answer_correctness_dev_2026-12-26.json)).
+
+### 11 to 15. Is everything really working? (2026-12-26)
+- **Task:** five read-only checks by agents that had not built the part they checked.
+- **11, live site:** 7 test tickets, 2 failed sends, every page on two screen sizes. Found the lost message, the
+  missing sources in "Taleplerim", a wrong link, and seven small things.
+- **12, fresh copy:** cloned the public repository and followed the README: all tests, browser tests and the
+  Docker image worked. Four setup or log problems of medium weight.
+- **13, models:** names, limits and shutdown dates from Google's pages. A retired model would have stopped the chain.
+- **14, numbers:** about 200 claims in the documents. Every score was right; 25 descriptions were wrong or unclear.
+- **15, bugs:** one real race in the staff console; one doubt could not be proven and is a known gap.
+- **How it was checked:** the lead repeated each finding in code, wrote a failing test first where code changed, and
+  repeated the lost question with the real models: it was answered there, so the agent's guess about the question
+  was not confirmed, but the lost message was real.
 
 ### Lead, 2026-12-26
 - **Fewer wrong answers:** wrote the "last check" in the answer prompt, tested it, and kept it by a rule fixed

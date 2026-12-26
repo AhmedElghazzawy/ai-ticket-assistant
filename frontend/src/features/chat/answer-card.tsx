@@ -20,6 +20,7 @@ import { cn } from "@/lib/utils";
 import { AskSpecialist } from "./ask-specialist";
 import { DecisionTrace } from "./decision-trace";
 import { FollowUp } from "./follow-up";
+import { LinkedText } from "./linked-text";
 import { ReplyPlace } from "./reply-place";
 
 /** Thumbs up / down, saved with the ticket's secret code (the last choice counts). */
@@ -99,7 +100,7 @@ function SourceCard({ source }: { source: StoredSource }) {
   );
 }
 
-function SourceList({ sources }: { sources: StoredSource[] }) {
+export function SourceList({ sources }: { sources: StoredSource[] }) {
   const { t } = usePreferences();
   return (
     <div className="space-y-2">
@@ -141,14 +142,16 @@ function EmergencyBanner() {
 }
 
 /** Advice for what the rules do not answer. The PAGE labels it as not official, never the model. */
-function GeneralHelp({ text }: { text: string }) {
+export function GeneralHelp({ text }: { text: string }) {
   const { t } = usePreferences();
   return (
     <div className="space-y-2 rounded-lg border border-dashed bg-muted/40 p-3.5">
       <p className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
         <Lightbulb className="size-4" /> {t.generalHelp}
       </p>
-      <p className="text-[0.95rem] leading-relaxed whitespace-pre-wrap">{text}</p>
+      <p className="text-[0.95rem] leading-relaxed whitespace-pre-wrap">
+        <LinkedText text={text} />
+      </p>
       <p className="text-xs text-muted-foreground">{t.generalHelpNote}</p>
     </div>
   );
@@ -161,7 +164,9 @@ function AnsweredCard({ result }: { result: TicketOut }) {
       <p className="flex items-center gap-1.5 text-xs font-semibold text-success">
         <BadgeCheck className="size-4" /> {t.answered}
       </p>
-      <p className="text-[0.95rem] leading-relaxed whitespace-pre-wrap">{result.reply}</p>
+      <p className="text-[0.95rem] leading-relaxed whitespace-pre-wrap">
+        <LinkedText text={result.reply ?? ""} />
+      </p>
       <SourceList sources={result.sources} />
       {result.general_help && <GeneralHelp text={result.general_help} />}
       <AskSpecialist ticketId={result.ticket_id} code={result.access_code} office={result.office} />
@@ -175,7 +180,7 @@ function AnsweredCard({ result }: { result: TicketOut }) {
 }
 
 /** The office's official phone and e-mail, from the server's code (domain/offices.py). */
-function OfficeContactLinks({ contact }: { contact: TicketOut["office_contact"] }) {
+export function OfficeContactLinks({ contact }: { contact: TicketOut["office_contact"] }) {
   // "0228 214 10 71" -> "tel:+902282141071": a phone link needs the country code, no spaces.
   const tel = `tel:+90${contact.phone.replace(/\s/g, "").replace(/^0/, "")}`;
   return (
@@ -200,6 +205,7 @@ function ForwardedCard({
   const { t } = usePreferences();
   const official = result.first_help ? result.reply : null; // passed decision.show_first_help
   const answered = Boolean(official || result.general_help);
+  const unread = result.reasons.some((reason) => reason.code === "assistant_down"); // no model answered
   // From a university web page (ADR 0024): an honest heading, in amber instead of "official" green.
   const fromWeb = result.sources.some((source) => source.web);
   return (
@@ -215,7 +221,9 @@ function ForwardedCard({
               <BadgeCheck className="size-4" /> {t.firstHelp}
             </p>
           )}
-          <p className="text-[0.95rem] leading-relaxed whitespace-pre-wrap">{official}</p>
+          <p className="text-[0.95rem] leading-relaxed whitespace-pre-wrap">
+            <LinkedText text={official} />
+          </p>
           <SourceList sources={result.sources} />
         </div>
       )}
@@ -235,9 +243,11 @@ function ForwardedCard({
       ) : (
         <>
           <p className="flex items-center gap-1.5 text-xs font-semibold text-warning-foreground dark:text-warning">
-            <Forward className="size-4" /> {t.forwarded}
+            <Forward className="size-4" /> {unread ? t.unread : t.forwarded}
           </p>
-          <p className="text-[0.95rem] leading-relaxed">{t.forwardedText}</p>
+          <p className="text-[0.95rem] leading-relaxed">
+            {unread ? t.unreadText : t.forwardedText}
+          </p>
         </>
       )}
       <div className="space-y-3 rounded-lg border bg-muted/40 p-3.5">
@@ -261,7 +271,7 @@ function ForwardedCard({
           </p>
         </div>
       </div>
-      <DecisionTrace result={result} />
+      {!unread && <DecisionTrace result={result} />}
       <div className="border-t pt-3">
         <TicketMeta result={result} />
       </div>

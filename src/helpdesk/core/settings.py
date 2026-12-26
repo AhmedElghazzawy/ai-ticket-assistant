@@ -60,7 +60,7 @@ class GeminiSettings(BaseSettings):
     gemini_retry_attempts: int = Field(default=5, ge=1)  # tries in total, counting the first
     # The live API's model chain, best first (docs/decisions/0018): a busy, slow or out-of-quota
     # model hands over to the next. The two strongest free models first (docs/decisions/0021); their
-    # free quota is small, so 3.5-flash-lite stays last and the live site never runs dry. A default
+    # free quota is small, so 3.5-flash-lite stays last (about 500 calls a day, 2 or 3 per ticket). A default
     # in code, so the live site never depends on a dashboard setting. Evals never use it: a score
     # measures GEMINI_MODEL alone.
     gemini_live_models: list[str] = Field(

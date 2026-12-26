@@ -1,16 +1,27 @@
 import { ArrowUp } from "lucide-react";
-import { type FormEvent, type KeyboardEvent, useId, useState } from "react";
+import { type FormEvent, type KeyboardEvent, useEffect, useId, useRef, useState } from "react";
 import { usePreferences } from "@/app/preferences";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 
 const MAX_LENGTH = 2000; // same limit as the API (TicketIn.text)
 
-export function Composer({ onSend, busy }: { onSend: (text: string) => void; busy: boolean }) {
+type Props = {
+  onSend: (text: string) => void;
+  busy: boolean;
+  takeFocus?: boolean; // it replaces the box the student was typing in
+};
+
+export function Composer({ onSend, busy, takeFocus = false }: Props) {
   const { t } = usePreferences();
   const [text, setText] = useState("");
   const ready = text.trim().length > 0 && !busy;
   const noticeId = useId();
+  const box = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    if (takeFocus) box.current?.focus({ preventScroll: true });
+  }, [takeFocus]);
 
   function submit(event?: FormEvent) {
     event?.preventDefault();
@@ -29,6 +40,7 @@ export function Composer({ onSend, busy }: { onSend: (text: string) => void; bus
     <form onSubmit={submit} aria-label={t.placeholder} className="space-y-2">
       <div className="glow-input relative rounded-2xl border bg-card transition-shadow">
         <Textarea
+          ref={box}
           value={text}
           onChange={(event) => setText(event.target.value)}
           onKeyDown={onKeyDown}

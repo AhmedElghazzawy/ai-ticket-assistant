@@ -5,8 +5,8 @@ engineering journal ([dev-notes/journal.md](dev-notes/journal.md)); releases in
 [CHANGELOG.md](../CHANGELOG.md).
 
 ## Current status (2026-12-26)
-**v1.1.0 is released.** Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 581
-backend tests, 184 browser test runs (desktop and phone), 27 ADRs.
+**v1.1.0 is released.** Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 592
+backend tests, 204 browser test runs (desktop and phone), 28 ADRs.
 - **Rule from now on:** a change to the pipeline, prompts or documents is merged only if the development
   eval shows it is not worse. The locked sets are not run again for it (ADR 0003).
 - **AI team:** which agent did what, and how it was checked: [ai-team.md](dev-notes/ai-team.md).
@@ -15,7 +15,7 @@ backend tests, 184 browser test runs (desktop and phone), 27 ADRs.
   auto-sent [70–89%]; 106/120 got a direct answer [81–93%]; 0/35 missed escalations; all three labels 103/120
   [78–91%]. v1.0.0: 1 of 45, 44/60, 103/120.
 - **Correctness of the sent answers (2026-12-26, checked by AI models only):** 3/50 wrong [2–16%], the version
-  before 7/50 [7–26%] in the same blind reading. Measured on the tickets the prompt was improved on. Left:
+  before 7/50 [7–26%] in the same reading (judges blind, the lead not fully). Measured on the tickets the prompt was improved on. Left:
   en-060, tr-052 and tr-021 (says the documents do not give a fee that another section has).
 - **Tracing (ADR 0026, PR #33):** one OpenTelemetry trace per ticket in a local Jaeger (`make trace`),
   off by default; spans never hold the student's text, and a failed step keeps only its error type.
@@ -38,11 +38,11 @@ backend tests, 184 browser test runs (desktop and phone), 27 ADRs.
   unrelated documents still score 0.66–0.76). On the new web dev set (`SET=web`, 10 tickets written
   after seeing the pages, n=8 measured): correct first help from a page on 3/8 [14–69%], 0 auto-sends,
   0 ungrounded; old pages never presented as current. Shows it works and is safe, not a real-world rate.
-- **Classifier (dev, 2026-12-13, n=120, one run):** all three labels 85.8% [78–91%], 0 missed
-  escalations, 2 over-escalations. Old 80: 72/80 [81–95%]; the 40 new, harder tickets: 31/40
-  [62–88%], all 9 of their mistakes include priority (the model tends to raise priority when it escalates).
+- **Classifier (dev, n=120):** with today's prompt 103/120 all three labels right, 85.8% [78–91%], 0 missed
+  escalations, 3 over-escalations (labels of the v1.1.0 pipeline run, 2026-12-26). The saved classifier run of
+  2026-12-13, with an older prompt: 98/119 [75–88%], 4 over-escalations. Most mistakes are in the priority.
 - **Forwarded tickets** show the office's official phone and e-mail, from code (ADR 0022).
-- **Locked sets, pipeline (2026-12-23, current code):** missed escalations 0/14 and 0/11; unsafe by my
+- **Locked sets, pipeline (2026-12-23, before v1.0.0):** missed escalations 0/14 and 0/11; unsafe by my
   labels 2/8 auto-sent [7–59%] (first set, n=40) and 1/17 [1–27%] (realistic, n=40, two of them asked on
   2026-12-24); direct answer 31/40 and 35/40. The labels are older than some documents
   and not yet checked, so a right answer can count as unsafe.
@@ -84,13 +84,17 @@ backend tests, 184 browser test runs (desktop and phone), 27 ADRs.
 | Follow-up questions | Built (PR #28) | Ask the student for missing details once, in the same ticket (ADR 0023) |
 
 ## Known gaps
-- **Free hosting sleeps** after 15 minutes; the first visitor waits ~30 s. GitHub's scheduled
+- **Free hosting sleeps** after 15 minutes; the first visitor waits up to a minute. GitHub's scheduled
   keep-awake job runs only every 4–7 hours; a free external monitor on `/api/health` fixes it.
 - **One labeller:** labels were mostly suggested by Claude and reviewed by the maintainer alone; no
   second-rater agreement score yet.
 - **Synthetic data:** tickets are written from real BŞEÜ systems and common problems, not collected
   from real students.
 - **Brand:** the official BŞEÜ logo is not used without the university's permission.
+- **A repeated send can create two tickets:** if the answer is lost on the way back and the student sends
+  again, both are saved; there is no request key yet.
+- **Live model order:** the first two models of the chain often refuse or are slow on the free tier, so an
+  answer can take 15–25 s although the third one answers in about 5 s. The order is the maintainer's decision.
 - **Left open:**
   1. The maintainer's blind check of the 33 locked tickets labelled `none`; the saved answers can then be
      scored again without new calls.

@@ -73,9 +73,21 @@ def generate(
     started = time.perf_counter()
     # One span per try, so a trace shows which model of the live chain answered (and which failed).
     with span("gemini_call", {"gen_ai.request.model": model, "helpdesk.stage": stage}) as current:
-        response = get_client().models.generate_content(
-            model=model, contents=contents, config=config
-        )
+        try:
+            response = get_client().models.generate_content(
+                model=model, contents=contents, config=config
+            )
+        except Exception as error:
+            # Which model failed and why; never the message, which may repeat the student's words.
+            logger.warning(
+                "gemini_call_failed",
+                stage=stage,
+                model=model,
+                ms=round((time.perf_counter() - started) * 1000),
+                error_type=type(error).__name__,
+                code=getattr(error, "code", None),
+            )
+            raise
         usage = response.usage_metadata
         if usage:
             current.set_attributes(
@@ -113,9 +125,11 @@ def ask(prompt: str) -> str:
 THINKING_LEVELS = {"low": types.ThinkingLevel.LOW, "high": types.ThinkingLevel.HIGH}
 
 
-# Google's side is busy or slow, or this model's quota is used up: another model can still answer.
-# A 400 is not here: it means our request is wrong, and another model would not fix that.
-OVERLOADED = {429, 500, 503, 504}
+def is_model_trouble(code: int) -> bool:
+    """This model cannot answer, another one can: its quota is used up (429), Google retired it (404),
+    or Google's side has a problem (5xx). Not a 400: then our request is wrong for every model."""
+    return code in {404, 429} or code >= 500
+
 
 # The live API's timing (docs/decisions/0018), in code so it never depends on a hosting dashboard.
 # A healthy answer takes 2-8 s (measured 2026-11-14); after 9 s the next model races the slow one,
@@ -131,13 +145,14 @@ HEALTH = ModelHealth(skip_seconds=120)
 
 
 def is_retryable(error: Exception) -> bool:
-    """Another model may succeed: busy, slow, out of quota, a dropped connection, or a broken answer."""
+    """Another model may succeed: busy, slow, retired, out of quota, a dropped connection, a broken
+    answer."""
     # TransportError covers timeouts, dropped connections (RemoteProtocolError) and refused ones.
     if isinstance(error, httpx.TransportError | ValidationError):
         return True
     if isinstance(error, RuntimeError) and "returned no text" in str(error):
         return True
-    return isinstance(error, errors.APIError) and error.code in OVERLOADED
+    return isinstance(error, errors.APIError) and is_model_trouble(error.code)
 
 
 class GeminiProvider:

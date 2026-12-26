@@ -86,6 +86,7 @@ test("a failed question can be asked again without typing it again", async ({ pa
   await page.getByRole("textbox").fill("Sınav programı nerede?");
   await page.getByRole("textbox").press("Enter");
   await expect(page.getByRole("alert")).toContainText("Şu anda cevap veremiyoruz");
+  await expect(page.getByRole("alert")).toContainText("0228 214 10 71"); // someone to call
   await page.getByRole("button", { name: "Tekrar dene" }).click();
   await expect.poll(() => asked).toEqual(["Sınav programı nerede?", "Sınav programı nerede?"]);
   await expect(page.getByText("Sınav programı nerede?")).toHaveCount(1); // the same turn, not a copy

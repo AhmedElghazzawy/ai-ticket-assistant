@@ -1,7 +1,7 @@
 // Every text the student sees, in Turkish and English. The `satisfies` check makes
 // TypeScript fail the build if a key exists in one language but not the other.
 
-import { decimal } from "@/lib/format";
+import { decimal, decimalDown } from "@/lib/format";
 import type { RESULTS } from "@/lib/showcase";
 import type { Category, Language, OfficeId, Priority } from "@/lib/types";
 
@@ -30,6 +30,10 @@ const tr = {
   forwarded: "İlgili birime iletildi",
   forwardedText:
     "Bu konuda kesin bir cevabı yalnızca bir personel verebilir. Talebiniz ve yapay zekânın hazırladığı taslak, aşağıdaki birime iletildi.",
+  // No model answered (ADR 0028): nobody has read the message yet, so the 112 line is always shown.
+  unread: "Mesajınız bir personele iletildi",
+  unreadText:
+    "Asistan şu anda cevap veremedi, bu yüzden mesajınız doğrudan bir personele gitti. Tekrar göndermenize gerek yok. Acil bir tehlike varsa hemen 112'yi arayın.",
   nextStep: "Bir personel talebinizi inceleyecek.",
   replyPlace: ["Personelin cevabı bu tarayıcıda ", " sayfasında görünür."], // around the link
   replyNotSaved:
@@ -102,7 +106,7 @@ const tr = {
     match: (score: number, min: number) =>
       `En iyi belge eşleşmesi ${decimal(score, "tr", 2)} (eşik ${decimal(min, "tr", 2)}).`,
     weak: (score: number, min: number) =>
-      `Güçlü bir belge bulunamadı: ${decimal(score, "tr", 2)} < ${decimal(min, "tr", 2)}.`,
+      `Güçlü bir belge bulunamadı: ${decimalDown(score, "tr", 2)} < ${decimal(min, "tr", 2)}.`,
     covered: "Belgeler soruyu cevaplıyor.",
     notCovered: "Belgeler sorunun tamamını cevaplamıyor.",
     cited: "Cevap, bulunan resmî bir belgeye dayanıyor.",
@@ -116,9 +120,12 @@ const tr = {
     forwarded: "Talep, cevaplaması için ilgili birime iletildi.",
   },
   newChat: "Yeni talep",
-  error: "Şu anda cevap veremiyoruz. Lütfen biraz sonra tekrar deneyin.",
+  // No ticket exists after a failure, so the page itself names a person to call (offices.py).
+  error:
+    "Şu anda cevap veremiyoruz. Lütfen biraz sonra tekrar deneyin. Bekleyemeyecek bir konuysa Öğrenci İşleri'ni arayın: 0228 214 10 71.",
   tryAgain: "Tekrar dene",
-  tooMany: "Kısa sürede çok fazla soru gönderdiniz. Lütfen bir dakika bekleyin.",
+  tooMany:
+    "Şu anda çok fazla soru var. Lütfen bir dakika bekleyin; yine olmazsa yarın tekrar deneyin.",
   notice: "Kişisel bir projedir, resmî bir BŞEÜ hizmeti değildir.",
   // Shown at every box whose text goes to the model. Which service, and what its free tier may do
   // with the text, is in the README (Security and privacy).
@@ -242,12 +249,14 @@ const tr = {
       escalation: "İnsan incelemesi kuralı geçerli: bu talebi bir personel yanıtlamalı.",
       urgent: "Acil: bugün bir personelin ilgilenmesi gerekiyor.",
       weak_match: (score: number, min: number) =>
-        `Belge eşleşmesi zayıf (${decimal(score, "tr", 3)} < ${decimal(min, "tr", 3)}).`,
+        `Belge eşleşmesi zayıf (${decimalDown(score, "tr", 3)} < ${decimal(min, "tr", 3)}).`,
       not_covered: "Belgeler talebi yanıtlamıyor.",
       no_citation: "Taslak, bulunan bir belgeye kaynak göstermiyor.",
       ungrounded: "Taslaktaki alıntı, bulunan belgelerde birebir geçmiyor.",
       unverified_fact: "Taslaktaki bir bağlantı, e-posta veya telefon bulunan belgelerde geçmiyor.",
       web_source: "Üniversite sitesinde de arandı; oradaki sayfaları personel kontrol etmedi.",
+      assistant_down:
+        "Yapay zekâ cevap veremedi: mesajı henüz kimse okumadı. Kategori ve öncelik geçicidir.",
     },
   },
   theme: { light: "Açık", dark: "Koyu", system: "Sistem" },
@@ -302,6 +311,9 @@ const en: Texts = {
   forwarded: "Forwarded to the right office",
   forwardedText:
     "Only a staff member can give a definite answer here. Your request and the AI's draft were sent to the office below.",
+  unread: "Your message went to a staff member",
+  unreadText:
+    "The assistant could not answer right now, so your message went straight to a person. You do not need to send it again. If you are in immediate danger, call 112 now.",
   nextStep: "A staff member will review your request.",
   replyPlace: ["The staff reply will appear in this browser under ", "."],
   replyNotSaved:
@@ -369,7 +381,7 @@ const en: Texts = {
     match: (score: number, min: number) =>
       `Best document match ${decimal(score, "en", 2)} (threshold ${decimal(min, "en", 2)}).`,
     weak: (score: number, min: number) =>
-      `No strong document found: ${decimal(score, "en", 2)} < ${decimal(min, "en", 2)}.`,
+      `No strong document found: ${decimalDown(score, "en", 2)} < ${decimal(min, "en", 2)}.`,
     covered: "The documents answer the question.",
     notCovered: "The documents do not answer all of the question.",
     cited: "The answer is based on a retrieved official document.",
@@ -384,9 +396,11 @@ const en: Texts = {
     forwarded: "The ticket was sent to the right office to answer.",
   },
   newChat: "New request",
-  error: "We can't answer right now. Please try again in a moment.",
+  error:
+    "We can't answer right now. Please try again in a moment. If it can't wait, call Student Affairs: 0228 214 10 71.",
   tryAgain: "Try again",
-  tooMany: "You sent many questions in a short time. Please wait a minute.",
+  tooMany:
+    "Too many questions right now. Please wait a minute; if it still fails, try again tomorrow.",
   notice: "A personal project, not an official BŞEÜ service.",
   aiNotice:
     "Your message is processed by an external AI service. Do not write personal data such as passwords, verification codes or ID numbers.",
@@ -511,13 +525,15 @@ const en: Texts = {
       escalation: "An escalation rule applies: a human must answer.",
       urgent: "Urgent: a staff member must act today.",
       weak_match: (score: number, min: number) =>
-        `Weak document match (${decimal(score, "en", 3)} < ${decimal(min, "en", 3)}).`,
+        `Weak document match (${decimalDown(score, "en", 3)} < ${decimal(min, "en", 3)}).`,
       not_covered: "The documents do not answer the ticket.",
       no_citation: "The draft does not cite a retrieved document.",
       ungrounded: "The quote in the draft is not found word for word in the retrieved documents.",
       unverified_fact:
         "A link, e-mail address or phone number in the draft is not in the retrieved documents.",
       web_source: "The university site was searched too; staff have not checked its pages.",
+      assistant_down:
+        "The AI could not answer: nobody has read this message yet. Category and priority are placeholders.",
     },
   },
   theme: { light: "Light", dark: "Dark", system: "System" },

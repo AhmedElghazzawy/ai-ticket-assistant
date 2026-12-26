@@ -9,6 +9,7 @@ from fakes import CHUNK, FakeLLM
 from pydantic import BaseModel
 
 from helpdesk.ai.provider import Output, Thinking
+from helpdesk.ai.resilience import NoModelAnswered
 from helpdesk.domain.knowledge import Chunk
 from helpdesk.domain.offices import OfficeId
 from helpdesk.domain.outputs import Answer, Classification
@@ -62,7 +63,7 @@ def test_a_failed_classifier_call_fails_the_ticket() -> None:
                 raise TimeoutError("Gemini is busy")
             return super().generate_json(stage, system, contents, schema, thinking)
 
-    with pytest.raises(TimeoutError):  # the API turns this into "not available right now"
+    with pytest.raises(TimeoutError):  # the API sends such a ticket to a person
         pipeline.process_ticket("Harç?", "tr", no_database, BrokenClassifier(LABELS, ANSWER))
 
 
@@ -157,6 +158,22 @@ def test_no_page_found_keeps_the_first_answer_without_another_call() -> None:
     assert len(answer_calls(llm)) == 1
     assert result.answer == UNCOVERED
     assert [chunk.id for _, chunk in result.hits] == [CHUNK.id]
+
+
+def test_a_failure_after_the_first_answer_keeps_the_first_answer() -> None:
+    # Reading the site's pages is an extra: a slow model there must not cost the whole ticket.
+    class NoSecondAnswer(TwoAnswersLLM):
+        def generate_json(
+            self, stage: str, system: str, contents: str, schema: type[Output], thinking: Thinking
+        ) -> Output:
+            if schema is Answer and len(self.queue) == 1:
+                raise NoModelAnswered("No model answered in time.")
+            return super().generate_json(stage, system, contents, schema, thinking)
+
+    llm = NoSecondAnswer(SEARCHING, UNCOVERED, FROM_PAGE)
+    result = pipeline.process_ticket("Yatay geçiş?", "tr", no_database, llm, FakeSite([PAGE_CHUNK]))
+    assert result.answer == UNCOVERED
+    assert [chunk.id for _, chunk in result.hits] == [CHUNK.id]  # no page shaped this answer
 
 
 def test_an_urgent_escalation_never_searches_the_site() -> None:

@@ -146,6 +146,11 @@ def get_ticket(connection: Connection, ticket_id: int) -> StoredTicket | None:
     return StoredTicket.model_validate(row) if row else None
 
 
+def lock_ticket(connection: Connection, ticket_id: int) -> None:
+    """Nobody else can change this ticket until the caller's transaction ends."""
+    connection.execute("SELECT FROM tickets WHERE id = %s FOR UPDATE", (ticket_id,))
+
+
 def find_for_student(connection: Connection, ticket_id: int, code: str) -> StoredTicket | None:
     """The ticket, only with its secret code. A wrong code and an unknown number both give None."""
     row = connection.execute(

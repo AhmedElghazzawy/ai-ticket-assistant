@@ -13,6 +13,7 @@ import uuid
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from functools import partial
+from importlib.metadata import version
 from pathlib import Path
 
 import structlog
@@ -20,6 +21,7 @@ from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from psycopg_pool import ConnectionPool
+from pydantic import ValidationError
 from starlette.middleware.body_limit import RequestBodyLimitMiddleware
 
 from helpdesk.ai.gemini import GeminiProvider
@@ -28,7 +30,7 @@ from helpdesk.api.routers import login, staff, tickets, web
 from helpdesk.core import tracing
 from helpdesk.core.logs import configure, get_logger
 from helpdesk.core.paths import ROOT
-from helpdesk.core.settings import AppSettings, get_app_settings
+from helpdesk.core.settings import AppSettings, get_app_settings, get_gemini_settings
 from helpdesk.retrieval.search import load_index, open_synced_pool
 from helpdesk.retrieval.site import SiteSearch
 from helpdesk.services.errors import AssistantUnavailable, Conflict, NotFound
@@ -68,11 +70,13 @@ async def log_requests(
 async def security_headers(
     request: Request, call_next: Callable[[Request], Awaitable[Response]]
 ) -> Response:
-    """Two rules for the browser: no other site may show our pages in a frame (a hidden staff page
-    under a fake button), and a file is only what its Content-Type says."""
+    """Three rules for the browser: no other site may show our pages in a frame (a hidden staff page
+    under a fake button), a file is only what its Content-Type says, and after the first visit over
+    HTTPS it never asks over plain HTTP again (browsers ignore this one on a local http:// address)."""
     response = await call_next(request)
     response.headers["Content-Security-Policy"] = "frame-ancestors 'none'"
     response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Strict-Transport-Security"] = "max-age=31536000"
     return response
 
 
@@ -92,6 +96,16 @@ async def refused_input(_: Request, error: Exception) -> Response:
     return JSONResponse({"detail": problems}, status_code=422)
 
 
+def check_model_settings() -> None:
+    """Say at startup which model setting is missing or wrong (its name, never its value). The app
+    still starts: the staff console and "Taleplerim" work without a model."""
+    try:
+        get_gemini_settings()
+    except ValidationError as error:
+        names = [str(problem["loc"][0]).upper() for problem in error.errors()]
+        logger.error("model_settings_invalid", settings=names)
+
+
 def create_app(
     settings: AppSettings | None = None,
     *,
@@ -104,6 +118,8 @@ def create_app(
     settings = settings or get_app_settings()  # a bad setting stops the app here, before serving
     configure(settings.log_format)
     tracing.configure(settings.otel_endpoint)  # off unless OTEL_ENDPOINT is set (ADR 0026)
+    if pipeline is None:
+        check_model_settings()
     load_index()  # fail at startup, not on the first ticket, if the search index is out of date
     services = Services(
         settings=settings,
@@ -120,6 +136,7 @@ def create_app(
 
     app = FastAPI(
         title="BŞEÜ Helpdesk Assistant",
+        version=version("ai-ticket-assistant"),
         lifespan=lifespan,
         # Short operation IDs ("staff_list", not "staff_list_api_staff_tickets_get"), so the
         # generated frontend functions get clean names (FastAPI's advice for client generation).

@@ -21,6 +21,7 @@
 "Kayıt silme işlemi Öğrenci Bilgi Sistemi üzerinden yapıldıktan bir gün sonra YÖKSİS'te veriler güncellenmektedir."
 
 ## Öğrenci kimlik kartı (Akıllı Kart) kaybolursa veya bozulursa
+- Bağlantı: https://bilecik.edu.tr/ogrenciisleri/Icerik/ogrenci_kimlik_kartinin_deforme_olmasi_ve_kaybolmasi_halinde_ne_yapmak_gerekir_
 Üniversitenin Ziraat Bankası hesabına (IBAN: TR39 0001 0001 1848 3433 4750 01) ‘Kart Basım Bedeli’ açıklamasıyla kimlik kartı ücreti yatırılır. "Yatırılan ücreti gösteren dekont/makbuz ile birlikte Öğrenci İşleri Daire Başkanlığına gelen öğrenciye yeni öğrenci kimlik kartı basılarak teslim edilmektedir." Not: IBAN bilgisi değişebilir; ödemeden önce Öğrenci İşleri sayfasından kontrol edin.
 
 ## Mezuniyet tarihi

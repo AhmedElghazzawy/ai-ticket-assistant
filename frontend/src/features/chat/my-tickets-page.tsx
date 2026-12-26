@@ -2,19 +2,29 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { CircleCheck, Clock, Inbox, MessageSquareReply, RefreshCw } from "lucide-react";
 import { usePreferences } from "@/app/preferences";
-import { lookupTicket } from "@/client";
+import { lookupTicket, type TicketStatusOut } from "@/client";
 import { AppHeader } from "@/components/app-header";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import type { Texts } from "@/lib/i18n";
 import { loadMyTickets, type MyTicket } from "@/lib/my-tickets";
 import { cn } from "@/lib/utils";
+import { GeneralHelp, OfficeContactLinks, SourceList } from "./answer-card";
 import { AskSpecialist } from "./ask-specialist";
+import { LinkedText } from "./linked-text";
 
 const STATUS_STYLE = {
   auto_sent: "text-success",
   open: "text-warning-foreground dark:text-warning",
   handled: "text-success",
 } as const;
+
+/** Whose words the reply is: a person's, a web page's, first help's or the automatic answer's. */
+function replyLabel(ticket: TicketStatusOut, t: Texts): string {
+  if (ticket.status === "handled") return t.statusLabels.handled;
+  if (ticket.sources.some((source) => source.web)) return t.firstHelpWeb;
+  return ticket.first_help ? t.firstHelp : t.answered;
+}
 
 function TicketStatus({ ticket }: { ticket: MyTicket }) {
   const { t, language } = usePreferences();
@@ -60,18 +70,23 @@ function TicketStatus({ ticket }: { ticket: MyTicket }) {
               )}
               {t.statusLabels[status.data.status]} · {t.offices[status.data.office]}
             </p>
-            {status.data.reply ? (
-              <div className="rounded-lg border bg-muted/40 p-3.5">
+            {status.data.reply && (
+              <div className="space-y-3 rounded-lg border bg-muted/40 p-3.5">
                 <p className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
-                  <MessageSquareReply className="size-3.5" />
-                  {status.data.status === "handled" ? t.statusLabels.handled : t.answered}
+                  <MessageSquareReply className="size-3.5" /> {replyLabel(status.data, t)}
                 </p>
-                <p className="mt-2 text-sm leading-relaxed whitespace-pre-wrap">
-                  {status.data.reply}
+                <p className="text-sm leading-relaxed whitespace-pre-wrap">
+                  <LinkedText text={status.data.reply} />
                 </p>
+                {status.data.sources.length > 0 && <SourceList sources={status.data.sources} />}
               </div>
-            ) : (
+            )}
+            {status.data.general_help && <GeneralHelp text={status.data.general_help} />}
+            {status.data.status === "open" && (
               <p className="text-sm text-muted-foreground">{t.waiting}</p>
+            )}
+            {status.data.status !== "handled" && (
+              <OfficeContactLinks contact={status.data.office_contact} />
             )}
             {status.data.human_requested && (
               <p className="text-xs text-muted-foreground">{t.humanRequested}</p>

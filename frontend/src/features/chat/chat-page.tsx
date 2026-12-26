@@ -21,7 +21,8 @@ interface Turn {
 
 /** What a screen reader hears when a reply arrives: an emergency is said first. */
 function announcement(result: TicketOut, t: Texts): string {
-  return result.emergency ? `${t.emergency} ${t.answerArrived}` : t.answerArrived;
+  const news = result.reply || result.general_help ? t.answerArrived : t.forwarded;
+  return result.emergency ? `${t.emergency} ${news}` : news;
 }
 
 export function ChatPage() {
@@ -31,6 +32,9 @@ export function ChatPage() {
   const [arrived, setArrived] = useState<TicketOut>();
   const shownTurns = useRef(turns);
   const dock = useRef<HTMLDivElement>(null);
+  // The start page's input box disappears with the first question. Only a keyboard that was in it
+  // moves to the new box: after a tap on an example, a phone's keyboard must stay closed.
+  const [typed, setTyped] = useState(false);
   const busy = turns.some((turn) => !turn.result && !turn.error);
 
   // A new question shows the waiting card at the end of the page; an answer or an error is read
@@ -61,6 +65,11 @@ export function ChatPage() {
   }
 
   function ask(question: string) {
+    if (turns.length === 0) {
+      // The box itself, or its send button reached with the Tab key (not tapped).
+      const focused = document.activeElement;
+      setTyped(focused?.matches("textarea, form button:focus-visible") ?? false);
+    }
     setArrived(undefined);
     const id = Date.now();
     setTurns((current) => [...current, { id, question }]);
@@ -148,7 +157,7 @@ export function ChatPage() {
           className="sticky bottom-0 bg-linear-to-t from-background via-background to-background/0 pt-6 pb-4"
         >
           <div className="mx-auto max-w-3xl px-4">
-            <Composer onSend={ask} busy={busy} />
+            <Composer onSend={ask} busy={busy} takeFocus={typed} />
           </div>
         </div>
       )}

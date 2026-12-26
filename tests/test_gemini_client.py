@@ -104,7 +104,9 @@ def ask(live: bool) -> Classification:
         errors.ServerError(503, {"error": {"code": 503}}),  # "high demand"
         errors.ServerError(504, {"error": {"code": 504}}),  # deadline exceeded
         errors.ServerError(500, {"error": {"code": 500}}),
+        errors.ServerError(529, {"error": {"code": 529}}),  # any other trouble on Google's side
         errors.ClientError(429, {"error": {"code": 429}}),  # this model's free quota is used up
+        errors.ClientError(404, {"error": {"code": 404}}),  # Google retired this model
         httpx.ReadTimeout("no answer in time"),
         # Google dropped the connection (12 times in the 2026-11-17 dev eval) or refused it.
         httpx.RemoteProtocolError("Server disconnected without sending a response."),

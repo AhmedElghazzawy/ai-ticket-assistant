@@ -15,12 +15,14 @@ from helpdesk.domain.decision import (
     MIN_SCORE,
     Decision,
     Reason,
+    SimpleReason,
     can_add_details,
     decide,
     show_first_help,
     show_general_help,
 )
 from helpdesk.domain.offices import OFFICE_CONTACTS, OfficeContact, OfficeId
+from helpdesk.domain.outputs import Answer, Classification
 from helpdesk.domain.records import Feedback, Status, StoredSource, StoredTicket, TicketResult
 from helpdesk.domain.tickets import Category, Language, Priority
 from helpdesk.services.errors import AssistantUnavailable, Conflict, NotFound
@@ -64,33 +66,53 @@ class TicketStatusOut(BaseModel):
     ticket_id: int
     status: Status
     office: OfficeId
-    # The staff reply, else the automatic answer the student already got (also after they asked for
-    # a person); None while staff work on a forwarded ticket.
+    # The staff reply, else the automatic answer or first help the student already got (also after
+    # they asked for a person); None when only a person answers.
     reply: str | None
+    # With `reply` from the assistant: what the chat showed too, which is gone after a reload.
+    first_help: bool
+    sources: list[StoredSource]
+    general_help: str | None
+    office_contact: OfficeContact
     handled_at: datetime | None
     human_requested: bool  # the student sent the automatic answer on to a person
 
 
 def daily_cap_reached(connection: Connection, cap: int, midnight: datetime, running: int) -> bool:
-    """The whole system's daily limit of new tickets (a cost guard for the paid model): the saved
-    ones and those the assistant is working on. A failed run saves nothing, so it does not count:
-    an hour without the model must not close the assistant for the rest of the day."""
+    """The whole system's daily limit of new tickets (a guard for the model's cost and the database):
+    the saved ones and those the assistant is working on."""
     reached = store.count_tickets_since(connection, midnight) + running >= cap
     if reached:
         logger.warning("daily_cap_reached", cap=cap)
     return reached
 
 
+def unread_ticket() -> TicketResult:
+    """What is saved when no model answered (ADR 0028): the message goes to the duty staff without
+    an answer. The labels are placeholders. "high", because nobody knows yet how urgent it is."""
+    return TicketResult(
+        classification=Classification(
+            reason="No model answered: the assistant did not read this ticket, please label it.",
+            category="other",
+            priority="high",
+            escalate=False,
+        ),
+        hits=[],
+        answer=Answer(evidence="", covered=False, reply="", sources=[], general_help=""),
+        decision=Decision(auto_send=False, reasons=[SimpleReason(code="assistant_down")]),
+    )
+
+
 def submit_ticket(text: str, language: Language, run: Pipeline, database: Database) -> TicketOut:
     """Run the assistant on one message, save the result with a new secret code, and return what
-    the student may see."""
+    the student may see. A failed assistant never loses the message: a person gets it."""
     try:
         result = run(text, language, database)
     except Exception as error:
         # Only the error TYPE: an error message can contain the model's output, which may echo
         # the student's words (personal data never goes into logs).
         logger.error("pipeline_failed", error_type=type(error).__name__)
-        raise AssistantUnavailable("The assistant is not available right now.") from error
+        result = unread_ticket()
     code = secrets.token_urlsafe(16)  # 128 random bits; only its hash is stored
     with database() as db:
         saved = store.get_ticket(
@@ -197,17 +219,22 @@ def answer_view(saved: StoredTicket, code: str) -> TicketOut:
 
 
 def status_view(found: StoredTicket) -> TicketStatusOut:
-    """The later view: the staff reply, else the automatic answer already shown; a forwarded draft
-    never."""
-    if found.status == "handled":
-        reply = found.final_reply
-    else:
-        reply = found.draft if found.auto_send else None
+    """The later view: the staff reply, else exactly what the chat showed from the assistant (the
+    same rules as answer_view); a draft that was not shown, never."""
+    decision = Decision(auto_send=found.auto_send, reasons=found.reasons)
+    answered = found.status == "handled"  # then only the person's own words
+    first_help = show_first_help(decision) and not answered
+    shown = (found.auto_send or first_help) and not answered
+    general_help = show_general_help(decision) and not answered
     return TicketStatusOut(
         ticket_id=found.id,
         status=found.status,
         office=found.office,
-        reply=reply,
+        reply=found.final_reply if answered else found.draft if shown else None,
+        first_help=first_help,
+        sources=found.sources if shown else [],
+        general_help=(found.general_help or None) if general_help else None,
+        office_contact=OFFICE_CONTACTS[found.office],
         handled_at=found.handled_at,
         human_requested=found.human_requested_at is not None,
     )

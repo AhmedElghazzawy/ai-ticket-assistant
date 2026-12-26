@@ -21,6 +21,7 @@ If the diploma is delayed for unforeseen reasons, a "Graduation Certificate" (Me
 After the withdrawal is done in the Student Information System, the data in YÖKSİS is updated one day later.
 
 ## Lost or damaged student ID card (Akıllı Kart)
+- Link: https://bilecik.edu.tr/ogrenciisleri/Icerik/ogrenci_kimlik_kartinin_deforme_olmasi_ve_kaybolmasi_halinde_ne_yapmak_gerekir_
 Pay the ID card fee to the university's Ziraat Bankası account (IBAN: TR39 0001 0001 1848 3433 4750 01) with the description "Kart Basım Bedeli". Students who come to Student Affairs with the receipt get a newly printed student ID card. Note: account details can change; check the Student Affairs website before paying.
 
 ## Graduation date

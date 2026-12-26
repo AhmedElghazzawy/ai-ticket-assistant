@@ -175,5 +175,5 @@ Kaynak türü: **[BŞEÜ]** = BŞEÜ hakkında gerçek bir şikâyet (Şikayetva
 - [Bilecik KYK yurtları (kariyer.net)](https://www.kariyer.net/kyk-yurt-rehberi/bilecik)
 - [Üniversitede kayıt dondurma (eleman.net)](https://www.eleman.net/is-rehberi/egitim/universitede-kayit-dondurma-islemi-nasil-yapilir-h4413)
 - [University of Iowa: en sık IT talepleri](https://now.uiowa.edu/node/28776)
-- [UWM Technology: en sık yardım masası kategorileri](https://uwm.edu/technology/?p=4672)
+- UWM Technology: en sık yardım masası kategorileri (sayfa kaldırılmış; eski adres: uwm.edu/technology/?p=4672)
 - [SFSU: öğrenci hizmetleri sorun çözme yolları](https://vpsaem.sfsu.edu/problem-solving-pathways-student-services)

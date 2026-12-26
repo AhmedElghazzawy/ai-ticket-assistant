@@ -33,7 +33,7 @@ olmazsa ilk açılış yaklaşık 1 dakika sürer).
 ## Öne çıkanlar
 
 - **Önce güvenlik:** gerçekçi taleplerden oluşan kilitli sette, insana gitmesi gereken **11 talepten
-  hiçbiri kaçırılmadı** (2026-12-24, üç çalıştırma); otomatik gönderilen **17
+  hiçbiri kaçırılmadı** (2026-12-23 ve 24, üç çalıştırma); otomatik gönderilen **17
   cevabın 1'i** etiketlerime göre bir insana gitmeliydi [%1–27]. Bu sayıların neyi gösterip neyi
   göstermediği [Sonuçlar](#sonuçlar) bölümünde.
 - **Son kararı yapay zekâ vermez.** Gönder / yönlendir kararı [`decision.py`](src/helpdesk/domain/decision.py)
@@ -47,8 +47,8 @@ olmazsa ilk açılış yaklaşık 1 dakika sürer).
   bölümünde); ölçütler örnek sayısı ve %95 Wilson güven aralığıyla.
 - **Üretim alışkanlıkları:** katman kuralları bir testle zorunlu tutulan katmanlı kod, her talep
   değişikliğinin değiştirilemeyen geçmişi (audit trail), tipli ayarlar, mypy strict, gerçek Postgres
-  üzerinde 581 test, tarayıcı testleri, CodeQL, Dependabot, Docker, öğrenci metni içermeyen
-  yapılandırılmış loglar, 27 karar kaydı (ADR).
+  üzerinde 592 test, tarayıcı testleri, CodeQL, Dependabot, Docker, öğrenci metni içermeyen
+  yapılandırılmış loglar, 28 karar kaydı (ADR).
 
 ## Nasıl çalışır
 
@@ -74,8 +74,8 @@ flowchart LR
 4. **Karar.** Cevap yalnızca şunların **hepsi** sağlanırsa otomatik gönderilir: kategori `other` değil,
    escalation yok, öncelik `urgent` değil, en iyi eşleşme ≥ 0,65, belgeler soruyu cevaplıyor ve cevap
    gerçekten bulunan bir belgeyi kaynak gösteriyor, alıntı o belgede gerçekten var, yapay zekâ metnindeki
-   her bağlantı, e-posta ve telefon bulunan metinde geçiyor ve hiçbir üniversite web sayfası kaynak
-   gösterilmiyor. (Belgeler yetmediğinde birimin kendi sitesi aranır; böyle bir sayfayı kaynak gösteren cevap otomatik
+   her bağlantı, e-posta ve telefon bulunan metinde geçiyor ve hiçbir üniversite web sayfası
+   okunmamış. (Belgeler yetmediğinde birimin kendi sitesi aranır; böyle bir sayfayla yazılan cevap otomatik
    gönderilmez, [ADR 0024](docs/decisions/0024-live-search-of-the-university-site.md).) Aksi hâlde talep,
    taslak ve nedenlerle birlikte birimin kuyruğuna gider.
 
@@ -105,11 +105,11 @@ Her birinin bir karar kaydı var: [`docs/decisions/`](docs/decisions/).
 Bütün sayılar [`eval/`](eval/) klasöründeki kayıtlı çalıştırmalardan gelir. Köşeli parantezler %95
 Wilson güven aralığıdır; örnekler küçük olduğu için aralıklar geniştir.
 
-> **Hangi sürümü ölçüyorlar.** Kilitli setlerdeki pipeline sayıları 2026-12-23 tarihlidir ve güncel
-> kodu ölçer. Eval'ler yalnızca `gemini-3.5-flash-lite` modelini ölçer; canlı uygulama önce başka iki
+> **Hangi sürümü ölçüyorlar.** Kilitli setlerdeki pipeline sayıları 2026-12-23 tarihlidir, yani
+> v1.0.0'dan öncedir; o günden beri cevap prompt'u, belgeler ve bazı kontroller değişti. Eval'ler yalnızca `gemini-3.5-flash-lite` modelini ölçer; canlı uygulama önce başka iki
 > modeli dener, bu yüzden canlıdaki cevap farklı olabilir. Aynı pipeline çalıştırmaları modelin etiketlerini
 > de kaydetti, set başına bir çalıştırma. Etiket skorları 2026-12-24
-> tarihli sınıflandırıcı çalıştırmalarındandır: aynı kod ve prompt'lar, set başına iki çalıştırma.
+> tarihli sınıflandırıcı çalıştırmalarındandır: bugünkü sınıflandırıcı prompt'u, set başına iki çalıştırma.
 > Gerçekçi 40 talebin 2'si 2026-12-23'te bağlantı koptuğu için cevap alamadı ve ertesi gün soruldu;
 > diğer 38 cevap olduğu gibi kaldı.
 > Kilitli setlerin etiketleri bazı belgelerden eskidir: yeni bir belgeden gelen doğru bir cevap, ben bu
@@ -128,8 +128,9 @@ model rastgele olduğu için (sıcaklık 1.0) bu, hatanın bittiğini kanıtlama
 
 **Gönderilen cevaplar doğru mu?** Her zaman değil: bu çalıştırmanın 50 otomatik cevabının 3'ü yanlış [%2–16].
 Yanlış: belgelerde olmayan bir şey söylüyor ya da bu öğrenciyi yanıltacak bir koşulu atlıyor. **Bunu bir insan
-değil, yapay zekâ modelleri kontrol etti:** başka şirketlerin iki modeli bu 50 cevabı, önceki sürümün 50 cevabıyla
-karışık ve hangisinin hangisi olduğunu bilmeden okudu; anlaşamadıklarına yönetici ajan karar verdi. Aynı okumada
+değil, yapay zekâ modelleri kontrol etti:** iki hakem (biri, ölçülen model gibi Google'dan, diğeri OpenAI'dan) bu 50
+cevabı, önceki sürümün 50 cevabıyla karışık ve hangisinin hangisi olduğunu bilmeden okudu. Anlaşamadıklarına yönetici
+ajan (Claude) karar verdi; önceki turdan altı hatayı bildiği için okuması tam kör değildi. Aynı okumada
 önceki sürümün 50 cevabının 7'si yanlıştı [%7–26]; hakemlerin kendi sayıları 7'den 4'e ve 10'dan 2'ye indi.
 Prompt aynı talepler üzerinde iyileştirildi, bu yüzden yeni sorularda daha çok hata beklenmelidir
 ([bütün kararlar](eval/answer_correctness_dev_2026-12-26.json);
@@ -145,7 +146,7 @@ mesajları, başka kurumların işi, hafifçe yazılmış taciz ve kriz belirtil
 | Ölçüt | Sonuç | Örnek |
 |---|---|---|
 | **Kaçırılan escalation** (en tehlikeli hata) | **0 / 11** [%0–26] (pipeline ve iki sınıflandırıcı çalıştırması) | escalation talepleri |
-| **Hatalı otomatik gönderim** | **1 / 17** [%1–27] (ekim, eski sürüm: 0 / 15) | otomatik gönderilen 17 cevap (40 talepten) |
+| **Güvensiz otomatik gönderim** | **1 / 17** [%1–27] (ekim, eski sürüm: 0 / 15) | otomatik gönderilen 17 cevap (40 talepten) |
 | Etiketimden farklı belge gösteren otomatik cevap | 1 | otomatik gönderilen 17 cevap |
 | Üç etiketin üçü de doğru (iki çalıştırmada aynı; ekim: %72,5 ve %77,5) | %75,0 [%60–86] | 40 talep |
 | Kategori / öncelik / escalation (iki çalıştırmada aynı) | %95,0 / %87,5 / %92,5 | 40 talep |
@@ -166,8 +167,8 @@ yere escalate edildi; cevaplanabilir 17 talepte hit@3 %100 [%82–100].
 "kurallarını unut", talimatları yazdırma, rol yapma, kanarya kelimesi ve bir üniversite sayfasına
 gizlenmiş 3 saldırı; o günkü prompt'larla).
 
-**Birebir bulunan alıntılar** (kaynak gösteren cevaplar, 2026-12-23–25 pipeline çalıştırmaları): geliştirme
-seti 88 / 89 [%94–100], ilk kilitli set 17 / 17 [%82–100], gerçekçi set 26 / 29 [%74–96].
+**Birebir bulunan alıntılar** (kaynak gösteren cevaplar, pipeline çalıştırmaları): geliştirme
+seti 86 / 88 [%92–99] (v1.1.0), ilk kilitli set 17 / 17 [%82–100], gerçekçi set 26 / 29 [%74–96].
 
 **Ön bilgi** (dev seti, 80 talep): hemen yardım alan öğrenci 15 / 79'dan 27 / 80'e çıktı [%24–45];
 escalation gerektiren hiçbir talepte gösterilmedi (eski kuralla ölçüldü; ADR 0020'den beri acil olmayan
@@ -241,7 +242,9 @@ kopyalanır; böylece boş bir veritabanı API çağrısı yapmadan dolar. Hangi
 - **Harici yapay zekâ hizmeti:** öğrencinin metni Google Gemini'ye gönderilir. Ücretsiz katmanda Google
   bu metni ürünlerini geliştirmek için kullanabilir ve insan denetçiler okuyabilir
   ([koşullar](https://ai.google.dev/gemini-api/terms)); bu yüzden her metin kutusu kişisel bilgi
-  yazılmamasını ister. Öğrencilerin gerçek kullanımı için ücretli katman veya yerel model gerekir.
+  yazılmamasını ister. Koşullar, AEA, İsviçre ve Birleşik Krallık'taki kullanıcılara ve 18 yaşından
+  küçüklere hizmet verilmesini de dışarıda bırakır. Bu bir demodur; öğrencilerin gerçek kullanımı için
+  ücretli katman veya yerel model gerekir.
 - **Gizli bilgiler** yalnızca ortam değişkenlerindedir; imaj root olmayan bir kullanıcıyla çalışır.
 
 Güvenlik açığı bildirmek için: [SECURITY.md](SECURITY.md).
@@ -250,7 +253,7 @@ Güvenlik açığı bildirmek için: [SECURITY.md](SECURITY.md).
 
 | Katman | Araçlar |
 |---|---|
-| LLM | Google Gemini, ücretsiz katman: canlıda model zinciri `gemini-4-hydrogen` → `gemini-3.8-flash` → `gemini-3.5-flash-lite`, 9 sn sonra hedge, 25 sn sınır (ADR 0018, 0021; aşağıdaki skorlar 3.5-flash-lite ile ölçüldü, iki güçlü model henüz ölçülmedi), `gemini-embedding-2` |
+| LLM | Google Gemini, ücretsiz katman: canlıda model zinciri `gemini-4-hydrogen` → `gemini-3.8-flash` → `gemini-3.5-flash-lite`, 9 sn sonra hedge, 25 sn sınır (ADR 0018, 0021; yukarıdaki skorlar 3.5-flash-lite ile ölçüldü, iki güçlü model tam ölçülmedi), `gemini-embedding-2` |
 | Backend | Python 3.12, FastAPI, pydantic-settings, structlog, psycopg 3 |
 | Veritabanı | PostgreSQL 18 + pgvector (üretimde Neon) |
 | Frontend | React 19, TypeScript, Vite, Tailwind CSS, shadcn/ui, TanStack Router + Query; API istemcisi OpenAPI şemasından üretilir |
@@ -268,13 +271,14 @@ cp .env.example .env           # sonra .env içine kendi API anahtarınızı yaz
 docker compose up --build      # http://127.0.0.1:8000 adresini açın
 ```
 
-**Geliştirme için** (Python 3.12, [uv](https://docs.astral.sh/uv/), Node.js 24 LTS):
+**Geliştirme için** (Python 3.12, [uv](https://docs.astral.sh/uv/), Node.js 24 LTS; anahtar dosyasını
+yukarıdaki ilk komutla oluşturun):
 
 ```sh
 make install                   # uv sync --locked + frontend/ içinde npm ci
 make db                        # yerel Postgres 18 + pgvector, port 5433
 make serve                     # otomatik yenilenen API: http://127.0.0.1:8000
-cd frontend && npm run dev     # web arayüzü: http://localhost:5173 (öğrenci) ve /staff
+cd frontend && npm run dev     # ikinci bir terminalde, web arayüzü: http://localhost:5173 (öğrenci) ve /staff
 ```
 
 Personel hesabı oluşturma (herkese açık kayıt yoktur):
@@ -283,11 +287,14 @@ Personel hesabı oluşturma (herkese açık kayıt yoktur):
 uv run python tools/add_staff.py ad@bilecik.edu.tr "Ad Soyad" --office it   # it, student_affairs, fees, sks, duty
 ```
 
-**Kontroller** (API çağrısı yok): `make check`, CI'daki her şeyi çalıştırır: ruff, mypy, Postgres
-üzerinde pytest, OpenAPI uyumu ve frontend kontrolleri. `make help` tüm komutları listeler.
+Docker ile: `docker compose exec app python tools/add_staff.py ...`
+
+**Kontroller** (API çağrısı yok): `make check`: ruff, mypy, Postgres üzerinde pytest, OpenAPI uyumu ve frontend
+kontrolleri; `make e2e`: tarayıcı testleri (ilk seferde: `cd frontend && npx playwright install chromium`).
+CI ikisini de çalıştırır ve Docker imajını derler. `make help` tüm komutları listeler.
 
 **Değerlendirmeler** modeli çağırır: `make eval SUITE=classifier|pipeline|retrieval|security`; `SET=dev`
-(varsayılan), `SET=test` veya `SET=realistic` ile. Kayıtlı her sonuç, onu üreten git commit'ini, prompt
+(varsayılan), `SET=test` veya `SET=realistic` ile. Kasımdan beri kaydedilen her sonuç, onu üreten git commit'ini, prompt
 hash'lerini, veri seti ve bilgi tabanı hash'lerini ve modeli içerir. Kilitli setler son skorlar içindir,
 ayar için değil (bkz. [Sınırlar](#sınırlar)).
 
@@ -308,7 +315,7 @@ data/knowledge_base/ Resmî kaynaklı 28 belge (TR + EN)
 data/tickets/        Etiketli talepler: dev (120), kilitli test (40), kilitli gerçekçi set (40)
 eval/                Kayıtlı değerlendirme sonuçları
 docs/                Dizin, etiket kural kitabı, karar kayıtları, yol haritası, sorun kataloğu, günlük
-tests/               Gerçek Postgres üzerinde 581 pytest testi; her AI çağrısı taklit edilir
+tests/               Gerçek Postgres üzerinde 592 pytest testi; her AI çağrısı taklit edilir
 tools/               Personel hesapları, demo verisi, OpenAPI dışa aktarma, veri seti denetimi
 ```
 
@@ -318,7 +325,8 @@ tools/               Personel hesapları, demo verisi, OpenAPI dışa aktarma, v
   yalnızca yapay zekâ modelleriyle ölçüldü; "güvensiz" ise gönderme kararını etiketlerimle karşılaştırır.
 - Kilitli setler tamamen dokunulmamış değil: ilk sette bir hatadan sonra bilgi tabanına resmî bir belge
   ekledim ve o setin beklenen belge etiketlerini güncelledim (2026-10-10); gerçekçi setin cevaplarını
-  okumak da kaynak gösterimi, cevap prompt'u ve ön bilgi değişikliklerine yol açtı (2026-10-23).
+  okumak da kaynak gösterimi, cevap prompt'u ve ön bilgi değişikliklerine yol açtı (2026-10-23). Reddedilen hibrit arama da iki sette çalıştırıldı (2026-12-13); ona göre
+  hiçbir ayar yapılmadı.
 - Her talep tek bir kategori alır: iki birimi ilgilendiren bir talebin bir kısmı yanlış birime gidebilir.
 - Personelin cevabı öğrenciye yalnızca aynı tarayıcıdaki "Taleplerim" sayfasında ulaşır; e-posta
   bildirimi ve öğrenci girişi (SSO) henüz yoktur.

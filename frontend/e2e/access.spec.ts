@@ -75,10 +75,12 @@ test("a screen reader hears the 112 line when an emergency reply arrives", async
   await page.goto("/");
   await ask(page, "Birinci soru");
   const heard = page.getByRole("main").getByRole("status").first();
-  await expect(heard).toHaveText("Acil bir tehlike varsa hemen 112'yi arayın. Cevap geldi.");
+  await expect(heard).toHaveText(
+    "Acil bir tehlike varsa hemen 112'yi arayın. İlgili birime iletildi",
+  );
   emergency = false;
   await ask(page, "İkinci soru");
-  await expect(heard).toHaveText("Cevap geldi.");
+  await expect(heard).toHaveText("İlgili birime iletildi");
 });
 
 test("the 112 line is also heard when the follow-up answer is the emergency", async ({ page }) => {

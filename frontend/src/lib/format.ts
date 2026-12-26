@@ -14,3 +14,9 @@ export function decimal(value: number, language: Language, digits: number): stri
   const options = { minimumFractionDigits: digits, maximumFractionDigits: digits };
   return new Intl.NumberFormat(LOCALES[language], options).format(value);
 }
+
+/** Like `decimal`, but never rounded up: a score just under a limit must not look equal to it. */
+export function decimalDown(value: number, language: Language, digits: number): string {
+  const scale = 10 ** digits;
+  return decimal(Math.floor(value * scale + 1e-6) / scale, language, digits); // 1e-6: 0.57 * 100 is 56.999...
+}

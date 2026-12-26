@@ -43,6 +43,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     save("language", language);
     document.documentElement.lang = language; // screen readers pronounce Turkish correctly
+    document.title = `BŞEÜ ${TEXTS[language].title}`;
   }, [language]);
 
   useEffect(() => {

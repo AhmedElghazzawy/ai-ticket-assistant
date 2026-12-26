@@ -4,7 +4,7 @@
 # The package lives in src/helpdesk. It is installed in editable mode, but on macOS the .pth file
 # that points there can get the "hidden" flag, which Python 3.12 skips; naming src/ is the fix.
 export PYTHONPATH := src
-.PHONY: help install db up down serve lint format typecheck test api-drift web-check check api-client context \
+.PHONY: help install db up down serve lint format typecheck test api-drift web-check e2e check api-client context \
 	data index eval compare-models
 
 help: ## List the targets
@@ -51,7 +51,10 @@ api-drift: ## Fail if frontend/openapi.json is out of date
 web-check: ## Frontend: Biome, TypeScript, production build
 	cd frontend && npx biome ci . && npm run typecheck && npm run build
 
-check: lint typecheck test api-drift web-check ## Every check CI runs (browser tests run in CI)
+e2e: ## Browser tests with a fake API (first once: cd frontend && npx playwright install chromium)
+	cd frontend && npm run build && npm run test:e2e
+
+check: lint typecheck test api-drift web-check ## The fast checks of CI (CI also runs e2e, client drift and the Docker build)
 
 api-client: ## After an API change: export the schema and regenerate the TypeScript client
 	uv run python tools/export_openapi.py

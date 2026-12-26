@@ -64,7 +64,7 @@ export function ThemeMenu() {
           {(Object.keys(THEME_ICONS) as Theme[]).map((option) => {
             const OptionIcon = THEME_ICONS[option];
             return (
-              <DropdownMenuRadioItem key={option} value={option}>
+              <DropdownMenuRadioItem key={option} value={option} closeOnClick>
                 <OptionIcon /> {t.theme[option]}
               </DropdownMenuRadioItem>
             );
