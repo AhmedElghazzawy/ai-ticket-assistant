@@ -21,7 +21,7 @@ documents, with the sentence it relies on. It does not decide whether to send it
 1. The category is not `other`.
 2. The ticket is not marked for escalation.
 3. The priority is not `urgent`.
-4. No web page is cited.
+4. No web page was read for the answer.
 5. The best document match scores at least 0.65.
 6. The model reports that the documents answer the question.
 7. The reply cites retrieved rules only, and at least one.
@@ -46,7 +46,8 @@ Ticket `en-047` from the development set, as saved in the
    covered.
 4. **Decide:** the quote is found and no check fails. The reply is sent.
 
-Students can see the checks behind a decision. Below, a Turkish ticket that was only partly answered:
+Students can see the checks behind a decision. Below, a Turkish ticket about a fee charged twice.
+The documents explain how to apply for a refund, but the decision belongs to a person:
 
 ![A forwarded ticket with first help and the decision trace](images/student_trace.jpg)
 
@@ -54,8 +55,8 @@ Students can see the checks behind a decision. Below, a Turkish ticket that was 
 
 **Code decides, not a second model call** ([ADR 0002](decisions/0002-decision-is-plain-code.md)). The
 checks have [unit tests](../tests/test_decision.py) and reason codes. The cost is caution: in the
-development run, 14 of 60 answerable tickets were not sent (6 escalated without need, 6 judged not
-covered, 2 failed the quote check).
+development run, 11 of 60 answerable tickets were not sent (3 escalated without need, 7 judged not
+covered, 1 failed the quote check).
 
 **Quotes are compared word for word** ([ADR 0010](decisions/0010-prompt-injection-defence.md),
 [`grounding.py`](../src/helpdesk/domain/grounding.py)), not by similarity or by asking another model, so
@@ -147,7 +148,7 @@ the prompt was improved while testing Gemini on these tickets. One run per model
 - Small samples: 0 of 11 missed escalations does not show that the true rate is zero.
 - If the classifier misses a crisis, the later checks are not designed to notice it.
 - The first two models in the live chain are not fully measured.
-- The security probes predate later prompt changes, with one probe per page attack.
+- Few security probes: 15 in total, with one probe per kind of page attack.
 
 ## What comes next
 
