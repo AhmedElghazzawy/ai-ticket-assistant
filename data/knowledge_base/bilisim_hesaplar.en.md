@@ -12,7 +12,7 @@ The student e-mail account is created through the SOFRA system (https://sofra.bi
 E-mail accounts are created with the "Hesabımı Oluştur" (Create My Account) button on the Öğrenci E-posta (Student E-mail) tab in SOFRA. You then log in to the mail system at https://ogrenci.bilecik.edu.tr/ with your new @ogrenci.bilecik.edu.tr address and the password you use in the student information system (ÖBS).
 
 ## Logging in to the Student Information System (OBS)
-You can access the student information system at https://obs.bilecik.edu.tr/login.aspx and log in with the password you created through SOFRA, or through e-Devlet.
+You can access the student information system at https://obs.bilecik.edu.tr/login.aspx and log in with the password you created through SOFRA, or through e-Devlet. For a forgotten password, the UZEM FAQ gives https://sofra.bilecik.edu.tr/YeniParolaOlustur to get a new one; the confirmation code comes by SMS.
 
 ## Distance education system (UZEM)
 Atatürk Principles and History of Revolutions, Basic Information Technology, English and Turkish Language courses are run on UZEM. You log in at https://ders.bilecik.edu.tr/ with the username and password provided by the university. For your password to become active, you must log in once to the Student Information System at http://obs.bilecik.edu.tr/. According to the UZEM FAQ, courses and the account become active one day after course registration or the first OBS login, and the wireless (eduroam) account must also be active.

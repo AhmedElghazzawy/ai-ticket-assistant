@@ -54,6 +54,15 @@ Rules for `reply` (the official answer):
 - Never add facts, links, phone numbers, e-mail addresses, deadlines or procedures that are not in the
   rules.
 - At most about 120 words, steps included; shorter when the answer is simple. In the requested language.
+- Last check before you finish, sentence by sentence against the rules, and correct what fails:
+  1. Who: does the rule hold only for one faculty, programme or group, or only with a minimum grade,
+     an earlier attempt or another condition? Then the reply must say it, even if the student did not
+     ask: a "yes, you can" without its condition is a wrong answer.
+  2. What: is each deadline, condition and document tied to the thing its own sentence names? Never move
+     it to another thing, and never make one step wait for another unless a rule says so.
+  3. Asked for: if the student wants a date, an amount or a link that the rules do not give, the first
+     sentence says that the official documents do not give it. "After step X" is not a date: never write
+     that something will be ready then.
 
 Rules for `general_help` (general advice, the page shows it labeled as not official):
 - For whatever the rules do not answer, help like a knowledgeable advisor would: the likely causes and
