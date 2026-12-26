@@ -6,8 +6,17 @@ Every individual change, with its reason and measured result, is in the engineer
 
 ## [Unreleased]
 
+### Fixed
+- **Staff console:** a ticket that a colleague moves to another office at the same moment can no longer be answered
+  or moved on by the old office.
+- **Live model chain:** a model that Google retired (404) or any 5xx error hands over to the next model.
+- **When no model answers,** the page names an office to call; the limit message says that the limit can be the day's.
+- **Published texts:** an independent check of about 200 numbers and claims. The scores were right; several
+  descriptions were not (which version the locked sets measured, who the judges were, how blind the reading was).
+
 ## [1.1.0] - 2026-12-26
 Fewer wrong answers: 3 of 50 automatic development answers are wrong, 7 of 50 before (checked by AI models only).
+A first, milder reading of the same 50 older answers had given 6: the check itself moves by an answer or two.
 
 ### Added
 - **Are the sent answers right?** First measurement, by two AI judges and the lead agent: 6 of 50 automatic
@@ -159,7 +168,7 @@ Fewer wrong answers: 3 of 50 automatic development answers are wrong, 7 of 50 be
 First complete version and live demo: classification (7 categories, 4 priorities, escalation),
 retrieval over official BŞEÜ documents with pgvector, a cited draft reply, and a plain-code decision
 to auto-send or route to the office. Student chat and staff console, demo mode, CI, Docker.
-Locked test set (n=40): all three labels right 73.8% (about 60-86%), 0 of 14 escalations missed.
+Locked test set (n=40): all three labels right 72.5% [57-84%] and 75.0% [60-86%] in two runs, 0 of 14 escalations missed.
 
 [Unreleased]: https://github.com/AhmedElghazzawy/ai-ticket-assistant/compare/v1.1.0...HEAD
 [1.1.0]: https://github.com/AhmedElghazzawy/ai-ticket-assistant/compare/v1.0.0...v1.1.0

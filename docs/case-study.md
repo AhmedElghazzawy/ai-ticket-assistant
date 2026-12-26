@@ -34,12 +34,12 @@ come from the model, so code limits what a model error can do but does not remov
 ## One ticket, from question to decision
 
 Ticket `en-047` from the development set, as saved in the
-[run of 2026-12-23](../eval/pipeline_results_dev.json):
+[run of 2026-12-26](../eval/pipeline_results_dev.json):
 
 > What is the minimum attendance for theory classes, and is it different for labs?
 
 1. **Classify:** `academic_records`, priority `low`, no escalation.
-2. **Retrieve:** the best match scores 0.792.
+2. **Retrieve:** the best match scores 0.793.
 3. **Draft:** the model quotes "Students must attend 70% of theory classes and 80% of practical,
    laboratory, workshop and studio classes." from the
    [attendance section](../data/knowledge_base/devam_sure_mezuniyet.en.md) and reports the question as
@@ -120,9 +120,10 @@ codes got the steps for a changed phone number. It was gone after a prompt rule,
 sent in the three runs since, so I do not count it as solved.
 
 **Are the sent answers right?** Not always: 3 of those 50 are wrong [2–16%]
-([every verdict](../eval/answer_correctness_dev_2026-12-26.json)). Two AI judges from other companies read them next to the
-documents, mixed with 50 answers of the version before, and the lead agent decided the disputed ones; no person
-has checked them. The version before had 7 of 50 [7–26%]. The mistakes had a pattern: a condition left out, a
+([every verdict](../eval/answer_correctness_dev_2026-12-26.json)). Two AI judges, one from Google like the model
+being judged and one from OpenAI, read them next to the documents, mixed with 50 answers of the version before.
+The lead agent decided the disputed ones; it knew six mistakes from an earlier round, so it was not fully blind. No
+person has checked them. The version before had 7 of 50 [7–26%]. The mistakes had a pattern: a condition left out, a
 deadline moved to another document, a missing date hidden behind a neighbouring rule. The prompt now makes the
 model check for these three before it answers. It was improved on these same tickets, so new questions will
 show more mistakes.
