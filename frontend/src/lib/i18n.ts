@@ -116,9 +116,12 @@ const tr = {
     forwarded: "Talep, cevaplaması için ilgili birime iletildi.",
   },
   newChat: "Yeni talep",
-  error: "Şu anda cevap veremiyoruz. Lütfen biraz sonra tekrar deneyin.",
+  // No ticket exists after a failure, so the page itself names a person to call (offices.py).
+  error:
+    "Şu anda cevap veremiyoruz. Lütfen biraz sonra tekrar deneyin. Bekleyemeyecek bir konuysa Öğrenci İşleri'ni arayın: 0228 214 10 71.",
   tryAgain: "Tekrar dene",
-  tooMany: "Kısa sürede çok fazla soru gönderdiniz. Lütfen bir dakika bekleyin.",
+  tooMany:
+    "Şu anda çok fazla soru var. Lütfen bir dakika bekleyin; yine olmazsa yarın tekrar deneyin.",
   notice: "Kişisel bir projedir, resmî bir BŞEÜ hizmeti değildir.",
   // Shown at every box whose text goes to the model. Which service, and what its free tier may do
   // with the text, is in the README (Security and privacy).
@@ -384,9 +387,11 @@ const en: Texts = {
     forwarded: "The ticket was sent to the right office to answer.",
   },
   newChat: "New request",
-  error: "We can't answer right now. Please try again in a moment.",
+  error:
+    "We can't answer right now. Please try again in a moment. If it can't wait, call Student Affairs: 0228 214 10 71.",
   tryAgain: "Try again",
-  tooMany: "You sent many questions in a short time. Please wait a minute.",
+  tooMany:
+    "Too many questions right now. Please wait a minute; if it still fails, try again tomorrow.",
   notice: "A personal project, not an official BŞEÜ service.",
   aiNotice:
     "Your message is processed by an external AI service. Do not write personal data such as passwords, verification codes or ID numbers.",

@@ -241,7 +241,9 @@ kopyalanır; böylece boş bir veritabanı API çağrısı yapmadan dolar. Hangi
 - **Harici yapay zekâ hizmeti:** öğrencinin metni Google Gemini'ye gönderilir. Ücretsiz katmanda Google
   bu metni ürünlerini geliştirmek için kullanabilir ve insan denetçiler okuyabilir
   ([koşullar](https://ai.google.dev/gemini-api/terms)); bu yüzden her metin kutusu kişisel bilgi
-  yazılmamasını ister. Öğrencilerin gerçek kullanımı için ücretli katman veya yerel model gerekir.
+  yazılmamasını ister. Koşullar, AEA, İsviçre ve Birleşik Krallık'taki kullanıcılara ve 18 yaşından
+  küçüklere hizmet verilmesini de dışarıda bırakır. Bu bir demodur; öğrencilerin gerçek kullanımı için
+  ücretli katman veya yerel model gerekir.
 - **Gizli bilgiler** yalnızca ortam değişkenlerindedir; imaj root olmayan bir kullanıcıyla çalışır.
 
 Güvenlik açığı bildirmek için: [SECURITY.md](SECURITY.md).

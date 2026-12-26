@@ -235,8 +235,9 @@ filled and why: [`docs/knowledge_gaps.md`](docs/knowledge_gaps.md).
   ([ADR 0007](docs/decisions/0007-client-ip-header.md)), SQL only through placeholders.
 - **External AI service:** student text is sent to Google Gemini. On the free tier, Google may use it to
   improve its products and human reviewers may read it ([terms](https://ai.google.dev/gemini-api/terms)),
-  so every text box asks students not to write personal data; real use by students needs a paid tier
-  or a local model.
+  so every text box asks students not to write personal data. Its terms also exclude services for users in
+  the EEA, Switzerland or the UK and for under-18s. This is a demo; real use by students needs a paid
+  tier or a local model.
 - **Secrets** live only in the environment; the image runs as a non-root user.
 
 See [SECURITY.md](SECURITY.md) to report a vulnerability.
