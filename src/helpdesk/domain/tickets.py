@@ -22,14 +22,26 @@ Priority = Literal["low", "medium", "high", "urgent"]
 Language = Literal["tr", "en"]
 
 TICKETS_PATH = DATA_DIR / "tickets" / "tickets.jsonl"
-# The two LOCKED sets (ADR 0003): measure only, never tune a prompt on them.
+# The first two LOCKED sets (ADR 0003): measure only, never tune a prompt on them.
 TEST_PATH = TICKETS_PATH.parent / "test_tickets.jsonl"
 REALISTIC_PATH = (
     TICKETS_PATH.parent / "realistic_tickets.jsonl"
 )  # typos, mixed TR/EN, several issues
 # A dev set (tunable) of questions answered on bilecik.edu.tr but not in our documents (ADR 0024).
 WEB_PATH = TICKETS_PATH.parent / "web_tickets.jsonl"
-DATASETS = {"dev": TICKETS_PATH, "test": TEST_PATH, "realistic": REALISTIC_PATH, "web": WEB_PATH}
+# 400 tickets written and labelled by several AI models, then split at random (ADR 0029): "extra" is
+# a dev set (tunable), "final" is locked.
+EXTRA_PATH = TICKETS_PATH.parent / "extra_tickets.jsonl"
+FINAL_PATH = TICKETS_PATH.parent / "final_tickets.jsonl"
+DATASETS = {
+    "dev": TICKETS_PATH,
+    "test": TEST_PATH,
+    "realistic": REALISTIC_PATH,
+    "web": WEB_PATH,
+    "extra": EXTRA_PATH,
+    "final": FINAL_PATH,
+}
+LOCKED = ("test", "realistic", "final")  # only for final scores
 
 
 class Ticket(BaseModel):

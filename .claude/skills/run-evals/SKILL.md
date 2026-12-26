@@ -14,6 +14,8 @@ Evals make real, paid Gemini calls. Run one only when the user asks, and say how
 | web | data/tickets/web_tickets.jsonl | Dev questions answered only on bilecik.edu.tr (site search, ADR 0024) |
 | test | data/tickets/test_tickets.jsonl | LOCKED: final score only, never tune on it |
 | realistic | data/tickets/realistic_tickets.jsonl | LOCKED realistic set: final score only |
+| extra | data/tickets/extra_tickets.jsonl | 240 dev tickets, labels by AI models only (ADR 0029); two days of quota |
+| final | data/tickets/final_tickets.jsonl | LOCKED, 160 tickets, labels by AI models only: final score only |
 
 Never change a prompt, a rule or a threshold after looking at locked-set results (ADR 0003). If a locked
 run shows a problem, write it down; fixing it needs NEW tickets to measure the fix.

@@ -8,7 +8,7 @@ import sys
 import pytest
 
 from helpdesk.core.paths import ROOT
-from helpdesk.domain.tickets import DATASETS
+from helpdesk.domain.tickets import DATASETS, LOCKED
 
 HOOK = ROOT / ".claude" / "hooks" / "guard_files.py"
 
@@ -53,7 +53,7 @@ def test_allowed(tool: str, tool_input: dict[str, str]) -> None:
     assert run_hook(tool, **tool_input) == 0
 
 
-@pytest.mark.parametrize("name", ["test", "realistic"])
+@pytest.mark.parametrize("name", LOCKED)
 def test_every_locked_dataset_is_guarded(name: str) -> None:
     # Renaming a locked set must move its guard too, or the new file would be editable.
     path = DATASETS[name].relative_to(ROOT).as_posix()

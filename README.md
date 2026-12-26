@@ -45,7 +45,7 @@ a quiet period takes about a minute).
 - **Honest evaluation:** two locked test sets kept apart from tuning (the exceptions are listed under
   [Limitations](#limitations)), and metrics reported with sample sizes and 95% Wilson intervals.
 - **Production habits:** layered code with the layer rules enforced by a test, an append-only audit
-  trail of every ticket change, typed settings, mypy strict, 592 tests on a real Postgres, browser
+  trail of every ticket change, typed settings, mypy strict, 599 tests on a real Postgres, browser
   tests, CodeQL, Dependabot, Docker, structured logs with no student text, 27 architecture decision
   records.
 
@@ -288,7 +288,7 @@ frontend checks; `make e2e` runs the browser tests (first once: `cd frontend && 
 CI runs both, and builds the Docker image. `make help` lists every command.
 
 **Evaluations** call the model: `make eval SUITE=classifier|pipeline|retrieval|security`, with `SET=dev`
-(default), `SET=test` or `SET=realistic`. Every result saved since November records the git commit, prompt hashes, dataset
+(default), `SET=extra`, `web`, `test`, `realistic` or `final`. Every result saved since November records the git commit, prompt hashes, dataset
 and knowledge-base hashes and the model that produced it. The locked sets are for final scores, not for tuning
 (see [Limitations](#limitations)).
 
@@ -306,10 +306,10 @@ src/helpdesk/        Backend package; a layer imports only the layers below it (
   evals/             Classifier, retrieval, pipeline and security evals; Wilson intervals
 frontend/            React app (student chat, Taleplerim, staff console) and Playwright tests
 data/knowledge_base/ The 28 official-source documents (TR + EN)
-data/tickets/        Labelled tickets: dev (120), locked test (40), locked realistic (40)
+data/tickets/        Labelled tickets: dev (120 + 240), locked (40 + 40 + 160), web (10)
 eval/                Saved evaluation results
 docs/                Index, label rulebook, decision records, roadmap, problem catalogue, journal
-tests/               592 pytest tests against a real Postgres; every AI call is faked
+tests/               599 pytest tests against a real Postgres; every AI call is faked
 tools/               Staff accounts, demo data, OpenAPI export, dataset audit
 ```
 

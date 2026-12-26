@@ -7,6 +7,8 @@ Every individual change, with its reason and measured result, is in the engineer
 ## [Unreleased]
 
 ### Added
+- **400 new tickets** by five AI writers: 240 for development (`extra`), 160 locked (`final`), each labelled twice
+  independently, disputes decided by a third model (ADR 0029). Not scored yet; no person checked the labels.
 - **No message is lost:** when no model answers, the ticket is saved and goes to the duty staff (ADR 0028). Before,
   the student saw an error and nobody got the message.
 - **"Taleplerim" keeps the whole answer:** sources, general advice, first help and the office's contact; before, only

@@ -60,8 +60,11 @@ text is in the retrieved sections; and no university web page is cited. Otherwis
   - `tickets.jsonl`: 120 dev tickets (60 TR + 60 EN; 40 added 2026-12-13, drafted by AI and reviewed label by label by the maintainer). Prompts are developed on these.
   - `test_tickets.jsonl`: 40 tickets, **locked** (ADR 0003): only final scores, never prompt tuning.
   - `realistic_tickets.jsonl`: 40 realistic tickets (typos, mixed languages, several issues), **locked**.
+  - `extra_tickets.jsonl`: 240 more dev tickets, and `final_tickets.jsonl`: 160 more, **locked**. Written and
+    labelled by several AI models, split at random (ADR 0029); who labelled what is in `label_checks.jsonl`.
   - `expected_docs.jsonl`: for every ticket, the document that answers it, or none (retrieval eval).
 - **Labels are human decisions:** an LLM may draft tickets and suggest labels; the maintainer decides.
+  Exception: the 400 tickets of ADR 0029 were labelled by AI models only, and every score on them says so.
   The datasets are synthetic, written from real BŞEÜ systems and common student problems, and
   checked by one person only; scores are reported with that limit.
 - **Privacy:** student messages are personal data. Ticket text and e-mail addresses never go into

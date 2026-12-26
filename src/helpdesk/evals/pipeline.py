@@ -20,7 +20,7 @@ from helpdesk.core.paths import EVAL_DIR, ROOT
 from helpdesk.domain.decision import can_add_details, show_first_help, show_general_help
 from helpdesk.domain.grounding import is_grounded
 from helpdesk.domain.knowledge import is_web
-from helpdesk.domain.tickets import DATASETS, TICKETS_PATH, Ticket, load_tickets
+from helpdesk.domain.tickets import DATASETS, LOCKED, TICKETS_PATH, Ticket, load_tickets
 from helpdesk.evals.copying import copy_rate
 from helpdesk.evals.report import run_metadata
 from helpdesk.evals.stats import wilson_interval
@@ -155,6 +155,19 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def for_terminal(summary: dict[str, Any], dataset: str) -> dict[str, Any]:
+    """The summary to print: for a locked set only how many tickets, never which ones (ADR 0003)."""
+    if dataset not in LOCKED:
+        return summary
+    # A list of ids holds strings (or nothing); an interval holds numbers and stays.
+    return {
+        key: len(value)
+        if isinstance(value, list) and all(isinstance(item, str) for item in value)
+        else value
+        for key, value in summary.items()
+    }
+
+
 def result_path(dataset: str, model: str | None, complete: bool = True) -> Path:
     """The main model keeps its usual file; a compared model or a cut-short run gets its own, so a
     full result is never overwritten."""
@@ -193,7 +206,8 @@ def run(dataset: str, model: str | None = None) -> None:
                 print(f"[{number}/{len(tickets)}] Quota used up, stopping: {error}")
                 complete = False
                 break
-            print(f"[{number}/{len(tickets)}] {t.id} ERROR {type(error).__name__}: {error}")
+            # Only the type: the message can quote the reply, and so the ticket.
+            print(f"[{number}/{len(tickets)}] {t.id} ERROR {type(error).__name__}")
             continue
         cited_docs = {s.split(".")[0] for s in r.answer.sources}
         rows.append(
@@ -227,13 +241,14 @@ def run(dataset: str, model: str | None = None) -> None:
                 "copy_rate": round(copy_rate(r.answer.reply, [c.text for _, c in r.hits]), 3),
             }
         )
-        print(f"[{number}/{len(tickets)}] {t.id} auto_send={r.decision.auto_send}", flush=True)
+        outcome = "" if dataset in LOCKED else f" auto_send={r.decision.auto_send}"
+        print(f"[{number}/{len(tickets)}] {t.id}{outcome}", flush=True)
 
     if not rows:
         print("No ticket measured; nothing saved.")
         return
     summary = summarize(rows)
-    print(json.dumps(summary, ensure_ascii=False, indent=1))
+    print(json.dumps(for_terminal(summary, dataset), ensure_ascii=False, indent=1))
     saved = {"run": current, "summary": summary, "rows": rows}
     path = result_path(dataset, model, complete)
     path.write_text(

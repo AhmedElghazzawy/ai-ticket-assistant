@@ -33,7 +33,8 @@ Tests never call Gemini, so `make check` works without a key. Evals do call it; 
 ## Commits
 - One topic per commit; the summary line says what changed, the body says why.
 - Eval results are committed together with the change that produced them, with sample sizes and
-  intervals. Never tune a prompt on `data/tickets/test_tickets.jsonl` or `realistic_tickets.jsonl`.
+  intervals. Never tune a prompt on `data/tickets/test_tickets.jsonl`, `realistic_tickets.jsonl` or
+  `final_tickets.jsonl`.
 
 ## Data and privacy
 Student messages are personal data. Never log ticket text or e-mail addresses, never commit real

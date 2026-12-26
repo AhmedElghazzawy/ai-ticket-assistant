@@ -2306,3 +2306,12 @@ Branch `fix/agent-findings`. The maintainer asked whether everything works. Five
 - **Fresh copy:** everything passed. A missing key now shows at startup, and four setup steps are corrected.
 - **Not checked:** real staff accounts on the live site, Safari and Firefox, a real phone, load.
 - **Open, for the maintainer:** Flash-Lite first in the live chain would make answers faster and is the model all scores were measured with.
+
+## 400 new tickets, written and labelled by several models (2026-12-26)
+Branch `feat/more-tickets`. The maintainer asked for many more tickets, written by agents. Details and the split: [ADR 0029](../decisions/0029-tickets-written-and-labelled-by-several-models.md).
+- **Checks by script:** 400 valid, half Turkish and half English, no near-copy of an old ticket or of each other, no personal data pattern.
+- **Two independent labels:** category the same in 94.8% (kappa 0.94), escalation 94.5% (0.87), priority 75.5% (0.66), answering document 69.3% (0.62). 202 tickets differed in at least one field; a model that had not touched the ticket decided them and called 96 of its decisions doubtful.
+- **What that says:** category and escalation are clear rules. Priority is partly taste, so a priority score near 75% may be as good as the labels allow.
+- **Split:** by a fixed random seed, 240 `extra` (dev) and 160 `final` (locked). The lead saw only counts of the locked part.
+- **Eval output:** a locked set now prints only counts in the pipeline and retrieval evals too, and an error line no longer repeats the error's message, which can quote a reply.
+- **Not proven:** no person checked these labels; models can share the same mistake; most writers read search summaries of student questions, not whole forum pages, so this is not real student language.

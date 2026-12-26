@@ -70,7 +70,7 @@ index: ## Rebuild data/kb_index.json after a knowledge-base change (embedding ca
 	uv run python -m helpdesk.retrieval.search
 
 # Evals call the Gemini model (daily quota), or with PROVIDER=ollama a free model on this computer:
-# classifier only, needs MODEL, never a locked set (ADR 0027). SET: dev (default), web (site-only questions), test or realistic (locked: measure only, never tune).
+# classifier only, needs MODEL, never a locked set (ADR 0027). SET: dev (default), web (site-only questions), extra, or test, realistic, final (locked: measure only, never tune).
 SUITE ?=
 SET ?=
 LEVEL ?=
