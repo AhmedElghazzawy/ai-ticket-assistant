@@ -271,13 +271,14 @@ cp .env.example .env           # sonra .env içine kendi API anahtarınızı yaz
 docker compose up --build      # http://127.0.0.1:8000 adresini açın
 ```
 
-**Geliştirme için** (Python 3.12, [uv](https://docs.astral.sh/uv/), Node.js 24 LTS):
+**Geliştirme için** (Python 3.12, [uv](https://docs.astral.sh/uv/), Node.js 24 LTS; anahtar dosyasını
+yukarıdaki ilk komutla oluşturun):
 
 ```sh
 make install                   # uv sync --locked + frontend/ içinde npm ci
 make db                        # yerel Postgres 18 + pgvector, port 5433
 make serve                     # otomatik yenilenen API: http://127.0.0.1:8000
-cd frontend && npm run dev     # web arayüzü: http://localhost:5173 (öğrenci) ve /staff
+cd frontend && npm run dev     # ikinci bir terminalde, web arayüzü: http://localhost:5173 (öğrenci) ve /staff
 ```
 
 Personel hesabı oluşturma (herkese açık kayıt yoktur):
@@ -286,8 +287,11 @@ Personel hesabı oluşturma (herkese açık kayıt yoktur):
 uv run python tools/add_staff.py ad@bilecik.edu.tr "Ad Soyad" --office it   # it, student_affairs, fees, sks, duty
 ```
 
-**Kontroller** (API çağrısı yok): `make check`, CI'daki her şeyi çalıştırır: ruff, mypy, Postgres
-üzerinde pytest, OpenAPI uyumu ve frontend kontrolleri. `make help` tüm komutları listeler.
+Docker ile: `docker compose exec app python tools/add_staff.py ...`
+
+**Kontroller** (API çağrısı yok): `make check`: ruff, mypy, Postgres üzerinde pytest, OpenAPI uyumu ve frontend
+kontrolleri; `make e2e`: tarayıcı testleri (ilk seferde: `cd frontend && npx playwright install chromium`).
+CI ikisini de çalıştırır ve Docker imajını derler. `make help` tüm komutları listeler.
 
 **Değerlendirmeler** modeli çağırır: `make eval SUITE=classifier|pipeline|retrieval|security`; `SET=dev`
 (varsayılan), `SET=test` veya `SET=realistic` ile. Kasımdan beri kaydedilen her sonuç, onu üreten git commit'ini, prompt

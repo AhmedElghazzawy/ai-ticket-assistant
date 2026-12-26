@@ -16,7 +16,8 @@ from structlog.testing import capture_logs
 
 from helpdesk.ai import gemini
 from helpdesk.ai.gemini import estimated_cost
-from helpdesk.core.settings import GeminiSettings
+from helpdesk.api.app import create_app
+from helpdesk.core.settings import AppSettings, GeminiSettings
 
 SECRET = "Benim adım Ayşe Yılmaz, TC 12345678901, harç iade edilir mi?"  # personal data
 
@@ -27,6 +28,17 @@ def send(api: Api, **headers: str) -> tuple[list[MutableMapping[str, Any]], str]
     with capture_logs() as logs:
         response = api.ask(SECRET, headers=headers)
     return logs, response.headers["x-request-id"]
+
+
+def test_a_missing_model_key_is_named_at_startup(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Without it every question fails; the log must say which setting is missing, never a value.
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setenv("GEMINI_MODEL", "some-model")
+    with capture_logs() as logs:
+        create_app(AppSettings(_env_file=None))
+    [line] = [entry for entry in logs if entry["event"] == "model_settings_invalid"]
+    assert line["settings"] == ["GEMINI_API_KEY"] and line["log_level"] == "error"
+    assert "some-model" not in str(logs)
 
 
 def test_ticket_created_has_the_decision_but_not_the_text(api: Api) -> None:

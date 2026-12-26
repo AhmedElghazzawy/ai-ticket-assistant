@@ -42,7 +42,7 @@ Run from the repository root; `make help` lists them all.
 |---|---|
 | Install | `make install` |
 | Postgres for tests | `make db` |
-| Every CI check | `make check` |
+| The fast CI checks | `make check` (browser tests: `make e2e`) |
 | Python only | `make lint`, `make typecheck`, `make test` |
 | Frontend only | `make web-check` |
 | Whole app | `make up`, then http://127.0.0.1:8000 |

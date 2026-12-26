@@ -265,13 +265,14 @@ cp .env.example .env           # then put your own API key in .env
 docker compose up --build      # open http://127.0.0.1:8000
 ```
 
-**For development** (Python 3.12, [uv](https://docs.astral.sh/uv/), Node.js 24 LTS):
+**For development** (Python 3.12, [uv](https://docs.astral.sh/uv/), Node.js 24 LTS; create the key file as in the
+first command above):
 
 ```sh
 make install                   # uv sync --locked + npm ci in frontend/
 make db                        # local Postgres 18 + pgvector on port 5433
 make serve                     # API with auto-reload on http://127.0.0.1:8000
-cd frontend && npm run dev     # web app on http://localhost:5173 (students) and /staff
+cd frontend && npm run dev     # in a second terminal: web app on http://localhost:5173 (students) and /staff
 ```
 
 Create a staff account (there is no public sign-up):
@@ -280,8 +281,11 @@ Create a staff account (there is no public sign-up):
 uv run python tools/add_staff.py name@bilecik.edu.tr "Full Name" --office it   # it, student_affairs, fees, sks, duty
 ```
 
-**Checks** (no API calls): `make check` runs everything CI runs: ruff, mypy, pytest on Postgres, the
-OpenAPI drift check and the frontend checks. `make help` lists every command.
+With Docker: `docker compose exec app python tools/add_staff.py ...`
+
+**Checks** (no API calls): `make check` runs ruff, mypy, pytest on Postgres, the OpenAPI drift check and the
+frontend checks; `make e2e` runs the browser tests (first once: `cd frontend && npx playwright install chromium`).
+CI runs both, and builds the Docker image. `make help` lists every command.
 
 **Evaluations** call the model: `make eval SUITE=classifier|pipeline|retrieval|security`, with `SET=dev`
 (default), `SET=test` or `SET=realistic`. Every result saved since November records the git commit, prompt hashes, dataset

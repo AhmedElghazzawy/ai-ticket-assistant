@@ -20,6 +20,7 @@ from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from psycopg_pool import ConnectionPool
+from pydantic import ValidationError
 from starlette.middleware.body_limit import RequestBodyLimitMiddleware
 
 from helpdesk.ai.gemini import GeminiProvider
@@ -28,7 +29,7 @@ from helpdesk.api.routers import login, staff, tickets, web
 from helpdesk.core import tracing
 from helpdesk.core.logs import configure, get_logger
 from helpdesk.core.paths import ROOT
-from helpdesk.core.settings import AppSettings, get_app_settings
+from helpdesk.core.settings import AppSettings, get_app_settings, get_gemini_settings
 from helpdesk.retrieval.search import load_index, open_synced_pool
 from helpdesk.retrieval.site import SiteSearch
 from helpdesk.services.errors import AssistantUnavailable, Conflict, NotFound
@@ -92,6 +93,16 @@ async def refused_input(_: Request, error: Exception) -> Response:
     return JSONResponse({"detail": problems}, status_code=422)
 
 
+def check_model_settings() -> None:
+    """Say at startup which model setting is missing or wrong (its name, never its value). The app
+    still starts: the staff console and "Taleplerim" work without a model."""
+    try:
+        get_gemini_settings()
+    except ValidationError as error:
+        names = [str(problem["loc"][0]).upper() for problem in error.errors()]
+        logger.error("model_settings_invalid", settings=names)
+
+
 def create_app(
     settings: AppSettings | None = None,
     *,
@@ -104,6 +115,8 @@ def create_app(
     settings = settings or get_app_settings()  # a bad setting stops the app here, before serving
     configure(settings.log_format)
     tracing.configure(settings.otel_endpoint)  # off unless OTEL_ENDPOINT is set (ADR 0026)
+    if pipeline is None:
+        check_model_settings()
     load_index()  # fail at startup, not on the first ticket, if the search index is out of date
     services = Services(
         settings=settings,

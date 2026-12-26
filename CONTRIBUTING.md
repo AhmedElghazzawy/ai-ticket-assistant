@@ -10,7 +10,8 @@ Needs Python 3.12 with [uv](https://docs.astral.sh/uv/), Node 24, and Docker.
 make install            # uv sync --locked + npm ci
 cp .env.example .env    # then put your own Gemini key in .env (never commit it)
 make db                 # Postgres 18 + pgvector on 127.0.0.1:5433
-make check              # every check CI runs
+make check              # lint, types, tests, API drift, frontend build
+make e2e                # browser tests (first once: cd frontend && npx playwright install chromium)
 make up                 # the whole app at http://127.0.0.1:8000
 ```
 
