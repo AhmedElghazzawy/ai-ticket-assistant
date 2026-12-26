@@ -2275,3 +2275,17 @@ Branch `feat/knowledge-v1-1`. The corrections were written by the knowledge-base
 - **Correctness:** all 95 automatic answers of both versions, shuffled without the version. Judge A (Gemini Helium) called 9/45 and 7/50 wrong, judge B (GPT-6 Luna) 11/45 and 10/50; both agree on 10 answers. The lead first counted 6/45 and 4/50, then saw that two decisions were milder than its own review the day before and used the stricter reading: **6/45 and 6/50**. That change came after the key was open and goes against the new version.
 - **Reading it:** the corrections do not make answers more correct; about five more answerable tickets get an automatic answer at the same error rate. The code checks that a quote is real, not that every sentence follows from it or that no condition is missing, so "unsafe 1/50" hides these mistakes.
 - **Limits:** no person checked the answers, the lead wrote part of this project, and an answer that neither judge called wrong was not reviewed further.
+
+## Fewer wrong answers: the model checks its conditions (2026-12-26)
+Branch `feat/keep-conditions`, code 67e398a, gemini-3.5-flash-lite.
+- **Why:** 6 of 50 automatic answers were wrong. The mistakes had a pattern: a condition left out (tr-052, tr-055), a deadline or condition moved to another document (tr-040, tr-055), a missing date hidden behind a neighbouring rule (en-004, en-019), a reset page that the retrieved section did not name (tr-037).
+- **Change:** a "last check" at the end of the reply rules with three questions: who, what, asked for. The same rules as normal bullets in the middle of the prompt helped less when tried on eight tickets. The OBS login section now names the forgotten-password page (from the UZEM FAQ, already in another section); two vectors rebuilt, dev hit@3 still 87/87.
+- **Rule written before the run:** keep it only if no escalation is missed, no AI text on sensitive tickets, unsafe at most 1, at least 44/60 answerable sent, and a lower share of wrong answers than the old version in the same reading.
+- **Pipeline, 120 of 120:** unsafe 1/50, answerable sent 49/60, direct answer 106/120, missed 0/35, labels 103/120. The same as before.
+- **Correctness, 100 answers of both versions mixed:** wrong by the lead 7/50 before and 3/50 after [2–16%]; judge A 7 and 4, judge B 10 and 2. The intervals overlap, but all three readers go the same way.
+- **Limits:** the prompt was improved on these same tickets, so the 3/50 is optimistic. No person checked the answers. The lead knew the six old mistakes, so it was not fully blind; it decided before opening the key.
+- **A new mistake:** tr-021 says the documents do not give a fee, but another section does; before, this ticket went to a person. The model only sees the sections the search found and speaks for all of them. Still wrong: en-060, tr-052.
+
+## Version 1.1.0 (2026-12-26)
+Version numbers, CHANGELOG, READMEs, ROADMAP. The library updates of PR #61 are in it. No eval in CI: one pipeline run uses half of the free daily quota, so evals stay a command that a person starts.
+A demo video was recorded on the live site with a script (Playwright, captions added afterwards, waiting time shortened and said so); it is published only after the maintainer's OK.

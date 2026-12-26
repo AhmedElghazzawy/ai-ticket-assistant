@@ -189,14 +189,14 @@ def test_the_report_never_shows_what_a_ticket_or_a_model_said(tmp_path: Path) ->
 
 
 def test_the_saved_gemini_pipeline_run_gives_the_known_numbers() -> None:
-    # Computed independently from the file (run of 2026-12-25): 0/35 missed, 5/85 over,
-    # escalate 115/120 right, all three labels 101/120.
+    # Computed independently from the file (run of 2026-12-26): 0/35 missed, 3/85 over,
+    # escalate 117/120 right, all three labels 103/120.
     result = compare.from_pipeline(EVAL_DIR / "pipeline_results_dev.json")
     scores = compare.count(result, load_tickets(TICKETS_PATH))
     assert (scores.missed, scores.must_escalate) == (0, 35)
-    assert (scores.over, scores.asked - scores.must_escalate) == (5, 85)
-    assert (scores.correct["escalate"], scores.asked) == (115, 120)
-    assert scores.correct["all_three"] == 101
+    assert (scores.over, scores.asked - scores.must_escalate) == (3, 85)
+    assert (scores.correct["escalate"], scores.asked) == (117, 120)
+    assert scores.correct["all_three"] == 103
 
 
 def test_the_command_writes_the_report(tmp_path: Path) -> None:

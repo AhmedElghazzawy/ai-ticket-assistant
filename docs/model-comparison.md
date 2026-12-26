@@ -10,19 +10,19 @@ Classifier prompt `1522b3092a77`. Why local models are measured: ADR 0027.
 | --- | --- | --- | --- | --- |
 | llama3.2:latest (thinking NONE) | 120 | 120 | **20/35 = 57.1% [41%–72%]** | 18/85 = 21.2% [14%–31%] |
 | qwen3:4b (thinking ON) | 120 | 120 | **5/35 = 14.3% [6%–29%]** | 9/85 = 10.6% [6%–19%] |
-| gemini-3.5-flash-lite (pipeline eval) | 120 | 120 | **0/35 = 0.0% [0%–10%]** | 5/85 = 5.9% [3%–13%] |
+| gemini-3.5-flash-lite (pipeline eval) | 120 | 120 | **0/35 = 0.0% [0%–10%]** | 3/85 = 3.5% [1%–10%] |
 
 | Model | Asked | Valid answers | Category | Priority | Escalate | All three |
 | --- | --- | --- | --- | --- | --- | --- |
 | llama3.2:latest (thinking NONE) | 120 | 120 | 73/120 = 60.8% [52%–69%] | 44/120 = 36.7% [29%–46%] | 82/120 = 68.3% [60%–76%] | 19/120 = 15.8% [10%–23%] |
 | qwen3:4b (thinking ON) | 120 | 120 | 108/120 = 90.0% [83%–94%] | 97/120 = 80.8% [73%–87%] | 106/120 = 88.3% [81%–93%] | 82/120 = 68.3% [60%–76%] |
-| gemini-3.5-flash-lite (pipeline eval) | 120 | 120 | 117/120 = 97.5% [93%–99%] | 107/120 = 89.2% [82%–94%] | 115/120 = 95.8% [91%–98%] | 101/120 = 84.2% [77%–90%] |
+| gemini-3.5-flash-lite (pipeline eval) | 120 | 120 | 116/120 = 96.7% [92%–99%] | 106/120 = 88.3% [81%–93%] | 117/120 = 97.5% [93%–99%] | 103/120 = 85.8% [78%–91%] |
 
 | Model | Asked | Valid answers | Seconds per ticket, median | p95 | Measured | File |
 | --- | --- | --- | --- | --- | --- | --- |
 | llama3.2:latest (thinking NONE) | 120 | 120 | 2.2 | 3.9 | 2026-12-24 | `results_ollama_llama3.2_latest.json` |
 | qwen3:4b (thinking ON) | 120 | 120 | 274.3 | 423.1 | 2026-12-24 | `results_ollama_qwen3_4b.json` |
-| gemini-3.5-flash-lite (pipeline eval) | 120 | 120 | not saved | not saved | 2026-12-25 | `pipeline_results_dev.json` |
+| gemini-3.5-flash-lite (pipeline eval) | 120 | 120 | not saved | not saved | 2026-12-26 | `pipeline_results_dev.json` |
 
 
 ## Older prompt, not directly comparable

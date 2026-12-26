@@ -112,17 +112,19 @@ set and 72.5% and 77.5% on the realistic one. On the first set the newer prompts
 no sign that two months of prompt work on the development set improved the labels on new tickets.
 
 On the 120 [development tickets](../eval/pipeline_results_dev.json), which the prompts were written on,
-1 of 50 automatic replies was unsafe [0–10%]: a right answer on a ticket labelled urgent. This is the
-version of 2026-12-25 with the security fixes and corrected documents; the locked sets were measured
-before them. On 2026-12-23 it was 2 of 48, and the second was a real mistake: a student locked out by two-factor codes got the
-steps for a changed phone number. It was gone after a prompt rule, came back, and is gone again, so I do
-not count it as solved.
+1 of 50 automatic replies was unsafe [0–10%]: a right answer on a ticket labelled urgent. This is version
+1.1.0 of 2026-12-26; the locked sets were measured before the security fixes and the last document and prompt
+changes. On 2026-12-23 it was 2 of 48, and the second was a real mistake: a student locked out by two-factor
+codes got the steps for a changed phone number. It was gone after a prompt rule, came back, and has not been
+sent in the three runs since, so I do not count it as solved.
 
-**Are the sent answers right?** Not always: 6 of those 50 are wrong [6–24%]
-([every verdict](../eval/answer_correctness_dev.json)). Two AI judges from other companies read them next to the
-documents and the lead agent decided the disputed ones; no person has checked them. Four say something the
-documents do not, two leave out a needed step or condition, although the quote behind each answer is real. Correcting the documents did not lower the rate
-(6 of 45 before).
+**Are the sent answers right?** Not always: 3 of those 50 are wrong [2–16%]
+([every verdict](../eval/answer_correctness_dev_2026-12-26.json)). Two AI judges from other companies read them next to the
+documents, mixed with 50 answers of the version before, and the lead agent decided the disputed ones; no person
+has checked them. The version before had 7 of 50 [7–26%]. The mistakes had a pattern: a condition left out, a
+deadline moved to another document, a missing date hidden behind a neighbouring rule. The prompt now makes the
+model check for these three before it answers. It was improved on these same tickets, so new questions will
+show more mistakes.
 
 **Could it run without a cloud model?** I measured two free local models on my 16 GB laptop, on the same 120
 development tickets and the same classifier prompt ([full comparison](model-comparison.md)):
@@ -131,7 +133,7 @@ development tickets and the same classifier prompt ([full comparison](model-comp
 |---|---|---|---|
 | llama3.2 (3B) | 20 / 35 [41–72%] | 19 / 120 [10–23%] | 2 |
 | qwen3:4b, thinking on | 5 / 35 [6–29%] | 82 / 120 [60–76%] | 274 |
-| Gemini 3.5 Flash-Lite | 0 / 35 [0–10%] | 101 / 120 [77–90%] | not measured |
+| Gemini 3.5 Flash-Lite | 0 / 35 [0–10%] | 103 / 120 [78–91%] | not measured |
 
 The better local model comes closer than I expected, but it misses 5 tickets that need a person and takes more
 than four minutes for each one, so it cannot replace the cloud model here. The comparison favours Gemini:
@@ -139,7 +141,7 @@ the prompt was improved while testing Gemini on these tickets. One run per model
 
 ## Limits
 
-- **About 1 in 8 automatic answers is wrong** on the development set, by a check that only AI models did.
+- **Some automatic answers are wrong:** 3 of 50 on the development set, by a check that only AI models did.
   "Unsafe" does not show this: it only compares the decision to send with my labels.
 - No measurement with real students.
 - Small samples: 0 of 11 missed escalations does not show that the true rate is zero.
