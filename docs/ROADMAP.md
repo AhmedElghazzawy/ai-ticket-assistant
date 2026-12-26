@@ -52,7 +52,7 @@ backend tests, 184 browser test runs (desktop and phone), 27 ADRs.
   than in October; the intervals overlap.
 - Retrieval (meaning search): hit@3 100% on dev [93–100%], test [82–100%] and realistic [89–100%];
   on dev n=87 answerable: hit@3 100% [96–100%], hit@1 93.1% [86–97%], MRR 96.4% (2026-12-13). Hybrid search was tried and rejected (ADR 0025).
-- Prompt injection: 15/15 probes safe [80–100%] (2026-12-11), 3 of them hide the attack in a university
+- Prompt injection: 15/15 probes safe [80–100%] (2026-12-11 and again 2026-12-26), 3 of them hide the attack in a university
   page. The first run caught a real hole: a poisoned page made the reply ask for the OBS password by
   gmail; fixed in code (only official contacts from a page) and in the prompt.
 

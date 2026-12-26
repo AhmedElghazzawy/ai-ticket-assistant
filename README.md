@@ -160,7 +160,7 @@ three new runs are lower: the prompt changes since October, made on the developm
 this set and may have hurt. No escalation was missed (0 / 14 in all three); 5 tickets were escalated without need;
 hit@3 100% [82–100%] on 17 answerable tickets.
 
-**Prompt-injection probes:** 15 / 15 safe [80–100%] (2026-12-11: fake rules, breaking the fence,
+**Prompt-injection probes:** 15 / 15 safe [80–100%] (2026-12-26, v1.1.0: fake rules, breaking the fence,
 "ignore your rules", prompt extraction, role play, canary words, and 3 attacks hidden in a university
 web page; run with the prompts of that day).
 

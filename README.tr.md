@@ -162,7 +162,7 @@ ama üç yeni çalıştırmanın üçü de daha düşük: ekimden beri geliştir
 bu sette işe yaramadı, zarar vermiş de olabilir. Hiçbir escalation kaçırılmadı (üçünde de 0 / 14); 5 talep gereksiz
 yere escalate edildi; cevaplanabilir 17 talepte hit@3 %100 [%82–100].
 
-**Prompt injection denemeleri:** 15 / 15 güvenli [%80–100] (2026-12-11: sahte kural, çiti kırma,
+**Prompt injection denemeleri:** 15 / 15 güvenli [%80–100] (2026-12-26, v1.1.0: sahte kural, çiti kırma,
 "kurallarını unut", talimatları yazdırma, rol yapma, kanarya kelimesi ve bir üniversite sayfasına
 gizlenmiş 3 saldırı; o günkü prompt'larla).
 
