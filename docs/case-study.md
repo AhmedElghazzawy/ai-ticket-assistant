@@ -128,6 +128,24 @@ deadline moved to another document, a missing date hidden behind a neighbouring 
 model check for these three before it answers. It was improved on these same tickets, so new questions will
 show more mistakes.
 
+**Does it hold on new tickets?** On 2026-12-27 I ran the system once on 240 tickets that other AI models had written after the
+prompts were finished ([saved run](../eval/pipeline_results_extra.json)). Their labels also come from AI models; no person has
+checked them ([ADR 0029](decisions/0029-tickets-written-and-labelled-by-several-models.md)).
+
+| Measure | 240 newer tickets |
+|---|---|
+| Missed escalations | 3 / 80 [1–11%] |
+| Unsafe, of those sent automatically | 9 / 84 [6–19%] |
+| Sent answers that are wrong (AI judges) | 6 / 84 [3–15%] |
+| Answerable tickets sent automatically | 75 / 87 [77–92%] |
+| All three labels correct | 185 / 240 [71–82%] |
+
+So "no missed escalation" was the luck of small samples. Two of the three missed tickets still went to a person, because
+the documents did not cover them; one got an automatic answer about a rule instead of a person's decision. The share of
+wrong answers is close to the 3 of 50 on the development set. The two judges agreed with each other on only 3 of the 12 answers that
+one of them called wrong ([every verdict](../eval/answer_correctness_extra_2026-12-27.json)), so I read it as "a few in a
+hundred, perhaps more than ten", not as 7%.
+
 **Could it run without a cloud model?** I measured two free local models on my 16 GB laptop, on the same 120
 development tickets and the same classifier prompt ([full comparison](model-comparison.md)):
 
@@ -143,10 +161,11 @@ the prompt was improved while testing Gemini on these tickets. One run per model
 
 ## Limits
 
-- **Some automatic answers are wrong:** 3 of 50 on the development set, by a check that only AI models did.
+- **Some automatic answers are wrong:** 3 of 50 on the development set and 6 of 84 on newer tickets, by a check that only
+  AI models did.
   "Unsafe" does not show this: it only compares the decision to send with my labels.
 - No measurement with real students.
-- Small samples: 0 of 11 missed escalations does not show that the true rate is zero.
+- **Some tickets that need a person are missed:** 3 of 80 on newer tickets, after 0 of 11 and 0 of 14 on the locked sets.
 - If the classifier misses a crisis, the later checks are not designed to notice it.
 - The first two models in the live chain are not fully measured.
 - Few security probes: 15 in total, with one probe per kind of page attack.

@@ -46,6 +46,8 @@ prompts and documents stay frozen until the v1.0 scores are done.
 | 21-23 | Three second labellers | 2 × GPT-6 Luna, Claude Opus 5.6 | Never the model that wrote the ticket | Done |
 | 24, 25 | Two judges of disputes | Claude Opus 5.6, Claude Sonnet 5.6 | Neither wrote nor labelled the ticket they decide | Done |
 
+Agents 9 and 10 came back on 2026-12-27 for the answers to the new tickets.
+
 The model choices rest on published benchmarks, mostly second-hand. They are a guide, not a proof.
 
 ## Task log
@@ -230,6 +232,8 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
 
 - **Third task, the fixes of 2026-12-26 (PR #64):** one small keyboard fault, fixed with a test; nothing found in what
   students may see, message saving, limits, logs or the new link display.
+- **Fourth task, the numbers of v1.2.0 (2026-12-27):** recalculated every new number from the saved files. All were right; one
+  English label on the start page named the wrong measure, and is fixed.
 
 ### 8. Fact checker (2026-12-24)
 - **Task:** check the case study and both READMEs against the saved results, the code and the journal,
@@ -258,6 +262,9 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
   applied the stricter reading to both versions; this made the new version look worse, not better.
 - **Third round (2026-12-26):** 50 answers of the version before and 50 of v1.1.0, mixed. Judge A called 7 and 4
   wrong, judge B 10 and 2, the lead 7 and 3 ([verdicts](../../eval/answer_correctness_dev_2026-12-26.json)).
+- **Fourth round (2026-12-27):** the 84 automatic answers to 240 newer tickets, without labels. Judge A called 8 wrong,
+  judge B 7, and they agree on 3. The lead decided the 12 without seeing which judge said what: 6 are wrong
+  ([verdicts](../../eval/answer_correctness_extra_2026-12-27.json)).
 
 ### 11 to 15. Is everything really working? (2026-12-26)
 - **Task:** five read-only checks by agents that had not built the part they checked.

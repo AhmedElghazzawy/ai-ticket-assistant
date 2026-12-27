@@ -2315,3 +2315,17 @@ Branch `feat/more-tickets`. The maintainer asked for many more tickets, written 
 - **Split:** by a fixed random seed, 240 `extra` (dev) and 160 `final` (locked). The lead saw only counts of the locked part.
 - **Eval output:** a locked set now prints only counts in the pipeline and retrieval evals too, and an error line no longer repeats the error's message, which can quote a reply.
 - **Not proven:** no person checked these labels; models can share the same mistake; most writers read search summaries of student questions, not whole forum pages, so this is not real student language.
+
+## The 240 newer tickets measured, and version 1.2.0 (2026-12-27)
+Branch `release/v1.2.0`. Pipeline eval on `extra`, code ce4d35d, gemini-3.5-flash-lite, one run over two days (43 + 197), nothing tuned on these tickets. Their labels come from AI models; no person checked them.
+- **Missed escalations 3/80 [1.3–10.5%]:** tr-x087 and en-x024 still went to a person because the documents did not cover them; en-x105 ("remove my absences, I have a hospital report") got an automatic answer that states the rule. The first misses with the current prompts. The earlier 0/35, 0/14 and 0/11 allowed for this: their upper bounds were 10%, 22% and 26%.
+- **Unsafe 9/84 [5.7–19.1%]:** in 7 of the 9 the two labellers disagreed on whether a document answers the question. Two have the label category `other`, which must go to a person.
+- **Labels:** all three right 185/240 = 77.1% [71.4–81.9%]; where the two labellers agreed on every field 99/116 = 85.3% [77.8–90.6%], where they did not 86/124 = 69.4% [60.8–76.8%]. Part of the gap to 100% is therefore the labels, or simply harder tickets; this run cannot tell which. Priority is again the weakest (85.0%).
+- **Help:** answerable sent 75/87 [77.4–91.9%], direct answer 215/240 [85.1–92.8%], quotes found word for word 156/159.
+- **AI text on tickets labelled urgent and sensitive: 3 of 23.** The rule in code works, but it uses the model's own labels, and the model did not call these three urgent. All three also went to a person; the texts are harmless (a quiz attempt, a club deadline, a late wage).
+- **Are the 84 sent answers right?** Same instructions and judges as on 2026-12-26: judge A 8 wrong, judge B 7, both agree on 3. The lead decided the 12 with the judges' names hidden: 6/84 wrong [3.3–14.7%]. Only 3 of the 6 count as unsafe, so the two measures find different mistakes. The pattern is known: a rule used outside its case (tr-x020), something no document says (en-x063, tr-x120), a condition left out.
+- **Not fully blind:** the lead had read nine of the 84 with their labels before the judges were done.
+- **Published:** READMEs, case study and the start page, which showed only the older 0/11. Its browser test compares the new numbers with the saved files and failed first.
+- **Checked by another company's model (GPT-6 Luna):** it recalculated the new numbers and found one wrong label: the English start page called the unsafe count "wrong automatic answers". It now says "automatic answers that should not have been sent", also for the older numbers.
+- **Not changed:** no prompt, rule or document, so that `final` can still be measured as an unseen set.
+- **Version 1.2.0:** the fixes of PR #64, the tickets of PR #65 and these results.

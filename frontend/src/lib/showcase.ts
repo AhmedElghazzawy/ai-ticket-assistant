@@ -51,4 +51,10 @@ export const RESULTS = {
   // For the note under the numbers: the size of the last run, and the other locked set.
   measuredTickets: 40, // realistic set, pipeline
   otherSetUnsafeAutoSends: { unsafe: 2, of: 8 }, // eval/pipeline_results_test.json
+  // 240 newer tickets, never used for the prompts, labelled by AI models only (ADR 0029).
+  newerSet: {
+    tickets: 240,
+    missedEscalations: { missed: 3, of: 80 },
+    unsafeAutoSends: { unsafe: 9, of: 84 }, // eval/pipeline_results_extra.json
+  },
 };

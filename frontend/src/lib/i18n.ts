@@ -94,7 +94,7 @@ const tr = {
     unsafe: "hatalı otomatik gönderim",
     documents: "resmî belge (TR + EN)",
     note: (r: typeof RESULTS) =>
-      `Kilitli, gerçekçi 40 talepten oluşan test seti (son çalıştırma: ${r.measuredTickets} talep, ${r.unsafeAutoSends.of} otomatik cevap). Diğer kilitli sette hatalı otomatik gönderim: ${r.otherSetUnsafeAutoSends.unsafe}/${r.otherSetUnsafeAutoSends.of}. Tarihler ve güven aralıkları README'de.`,
+      `Kilitli, gerçekçi 40 talepten oluşan test seti (son çalıştırma: ${r.measuredTickets} talep, ${r.unsafeAutoSends.of} otomatik cevap). Diğer kilitli sette hatalı otomatik gönderim: ${r.otherSetUnsafeAutoSends.unsafe}/${r.otherSetUnsafeAutoSends.of}. Daha yeni ${r.newerSet.tickets} talepte (etiketlerini yapay zekâ verdi) personele gitmesi gerekirken kaçırılan ${r.newerSet.missedEscalations.missed}/${r.newerSet.missedEscalations.of}, hatalı otomatik gönderim ${r.newerSet.unsafeAutoSends.unsafe}/${r.newerSet.unsafeAutoSends.of}. Tarihler ve güven aralıkları README'de.`,
   },
   trace: {
     title: "Nasıl karar verildi?",
@@ -366,10 +366,10 @@ const en: Texts = {
     title: "Measured results",
     missed: "missed escalations",
     top3: "right document in the top 3",
-    unsafe: "wrong automatic answers",
+    unsafe: "automatic answers that should not have been sent",
     documents: "official documents (TR + EN)",
     note: (r: typeof RESULTS) =>
-      `Locked test set of 40 realistic tickets (last run: ${r.measuredTickets} tickets, ${r.unsafeAutoSends.of} answered automatically). On the other locked set, ${r.otherSetUnsafeAutoSends.unsafe} of ${r.otherSetUnsafeAutoSends.of} automatic answers were wrong. Dates and confidence intervals in the README.`,
+      `Locked test set of 40 realistic tickets (last run: ${r.measuredTickets} tickets, ${r.unsafeAutoSends.of} answered automatically). On the other locked set, ${r.otherSetUnsafeAutoSends.unsafe} of ${r.otherSetUnsafeAutoSends.of} automatic answers should not have been sent. On ${r.newerSet.tickets} newer tickets (labelled by AI): missed escalations ${r.newerSet.missedEscalations.missed}/${r.newerSet.missedEscalations.of}, automatic answers that should not have been sent ${r.newerSet.unsafeAutoSends.unsafe}/${r.newerSet.unsafeAutoSends.of}. Dates and confidence intervals in the README.`,
   },
   trace: {
     title: "How was this decided?",
