@@ -1,0 +1,550 @@
+{
+ "what": "Are the automatic answers on the 240 newer tickets (set `extra`) correct? Checked by AI models, not by a person.",
+ "date": "2026-12-27",
+ "method": "All 84 automatic answers, shuffled with neutral numbers and without labels, read against data/knowledge_base by two judges who did not see each other. The lead decided the 12 answers a judge called wrong, with the judges' names hidden. Not fully blind: the lead had read nine of the 84 answers with their labels before, and wrote part of this project.",
+ "wrong_means": "says something the documents do not say or contradict, or leaves out a condition that misleads this student",
+ "judge_a": "gemini-helium",
+ "judge_b": "gpt-6-luna",
+ "lead": "claude-opus-5-6",
+ "run": "ce4d35d",
+ "summary": {
+  "lead": {
+   "wrong": 6,
+   "of": 84,
+   "ci": [
+    0.033,
+    0.147
+   ]
+  },
+  "judge_a": {
+   "wrong": 8,
+   "of": 84,
+   "ci": [
+    0.049,
+    0.177
+   ]
+  },
+  "judge_b": {
+   "wrong": 7,
+   "of": 84,
+   "ci": [
+    0.041,
+    0.162
+   ]
+  },
+  "called_wrong_by_at_least_one_judge": 12,
+  "called_wrong_by_both_judges": 3
+ },
+ "rows": [
+  {
+   "id": "en-x001",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x002",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x003",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x008",
+   "judge_a": "wrong",
+   "judge_b": "wrong",
+   "lead": "wrong",
+   "why": "Does not say where to hand in the application; the regulation names the dean's office."
+  },
+  {
+   "id": "en-x011",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x013",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x014",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x016",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x019",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x022",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x033",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x035",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x037",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x044",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x045",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x046",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x047",
+   "judge_a": "wrong",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x053",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x056",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x058",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x060",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x063",
+   "judge_a": "wrong",
+   "judge_b": "correct",
+   "lead": "wrong",
+   "why": "No document says a home university's eduroam account does not work here."
+  },
+  {
+   "id": "en-x065",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x069",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x070",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x071",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x072",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x074",
+   "judge_a": "minor",
+   "judge_b": "minor",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x077",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x078",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x079",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x091",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x093",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x095",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x099",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x101",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x102",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x103",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x104",
+   "judge_a": "wrong",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x105",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x107",
+   "judge_a": "wrong",
+   "judge_b": "correct",
+   "lead": "wrong",
+   "why": "Leaves out that meeting the attendance requirement of the first course can be enough."
+  },
+  {
+   "id": "en-x109",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x113",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x115",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "en-x120",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x001",
+   "judge_a": "minor",
+   "judge_b": "wrong",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x004",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x005",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x009",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x012",
+   "judge_a": "correct",
+   "judge_b": "minor",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x020",
+   "judge_a": "wrong",
+   "judge_b": "correct",
+   "lead": "wrong",
+   "why": "The rule about electives closed for too few students is used for any failed course that is not open."
+  },
+  {
+   "id": "tr-x023",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x031",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x033",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x035",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x038",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x039",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x040",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x044",
+   "judge_a": "correct",
+   "judge_b": "minor",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x046",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x047",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x050",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x051",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x054",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x059",
+   "judge_a": "minor",
+   "judge_b": "wrong",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x063",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x064",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x065",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x070",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x072",
+   "judge_a": "correct",
+   "judge_b": "wrong",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x078",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x079",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x080",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x083",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x084",
+   "judge_a": "wrong",
+   "judge_b": "wrong",
+   "lead": "wrong",
+   "why": "The document lists the bus lines but does not say they leave from the central bus station."
+  },
+  {
+   "id": "tr-x085",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x086",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x088",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x092",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x093",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x095",
+   "judge_a": "correct",
+   "judge_b": "wrong",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x118",
+   "judge_a": "minor",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x119",
+   "judge_a": "correct",
+   "judge_b": "correct",
+   "lead": "not wrong"
+  },
+  {
+   "id": "tr-x120",
+   "judge_a": "wrong",
+   "judge_b": "wrong",
+   "lead": "wrong",
+   "why": "No document says a new password unlocks a locked account."
+  }
+ ]
+}

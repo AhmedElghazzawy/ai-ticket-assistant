@@ -6,9 +6,15 @@ Every individual change, with its reason and measured result, is in the engineer
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-27
+No message is lost, and the first measurement on tickets the prompts never saw: 3 of 80 escalations missed, 6 of 84 sent
+answers wrong (labels and check by AI models only). Prompts and label rules are the same as in v1.1.0.
+
 ### Added
+- **Results on 240 newer tickets** in the READMEs, the case study and on the start page
+  (`eval/pipeline_results_extra.json`, `eval/answer_correctness_extra_2026-12-27.json`).
 - **400 new tickets** by five AI writers: 240 for development (`extra`), 160 locked (`final`), each labelled twice
-  independently, disputes decided by a third model (ADR 0029). Not scored yet; no person checked the labels.
+  independently, disputes decided by a third model (ADR 0029). No person checked the labels; `final` is not scored yet.
 - **No message is lost:** when no model answers, the ticket is saved and goes to the duty staff (ADR 0028). Before,
   the student saw an error and nobody got the message.
 - **"Taleplerim" keeps the whole answer:** sources, general advice, first help and the office's contact; before, only
@@ -16,6 +22,7 @@ Every individual change, with its reason and measured result, is in the engineer
 - **Web addresses inside an answer** can be opened.
 
 ### Fixed
+- **Start page, English:** the count of answers that should not have been sent was called "wrong automatic answers".
 - **Staff console:** a ticket that a colleague moves to another office at the same moment can no longer be answered
   or moved on by the old office.
 - **Live model chain:** a model that Google retired (404) or any 5xx error hands over to the next model.
@@ -185,7 +192,8 @@ retrieval over official BŞEÜ documents with pgvector, a cited draft reply, and
 to auto-send or route to the office. Student chat and staff console, demo mode, CI, Docker.
 Locked test set (n=40): all three labels right 72.5% [57-84%] and 75.0% [60-86%] in two runs, 0 of 14 escalations missed.
 
-[Unreleased]: https://github.com/AhmedElghazzawy/ai-ticket-assistant/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/AhmedElghazzawy/ai-ticket-assistant/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/AhmedElghazzawy/ai-ticket-assistant/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/AhmedElghazzawy/ai-ticket-assistant/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/AhmedElghazzawy/ai-ticket-assistant/compare/v0.9...v1.0.0
 [0.9]: https://github.com/AhmedElghazzawy/ai-ticket-assistant/releases/tag/v0.9

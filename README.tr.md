@@ -34,7 +34,8 @@ olmazsa ilk açılış yaklaşık 1 dakika sürer).
 
 - **Önce güvenlik:** gerçekçi taleplerden oluşan kilitli sette, insana gitmesi gereken **11 talepten
   hiçbiri kaçırılmadı** (2026-12-23 ve 24, üç çalıştırma); otomatik gönderilen **17
-  cevabın 1'i** etiketlerime göre bir insana gitmeliydi [%1–27]. Bu sayıların neyi gösterip neyi
+  cevabın 1'i** etiketlerime göre bir insana gitmeliydi [%1–27]. Etiketlerini yalnızca yapay zekânın verdiği 240 yeni
+  talepte bu sayılar **3 / 80** [%1–11] ve **9 / 84** [%6–19] oldu. Bu sayıların neyi gösterip neyi
   göstermediği [Sonuçlar](#sonuçlar) bölümünde.
 - **Son kararı yapay zekâ vermez.** Gönder / yönlendir kararı [`decision.py`](src/helpdesk/domain/decision.py)
   içinde dokuz açık kontroldür ve her biri testlidir.
@@ -136,6 +137,29 @@ Prompt aynı talepler üzerinde iyileştirildi, bu yüzden yeni sorularda daha �
 ([bütün kararlar](eval/answer_correctness_dev_2026-12-26.json);
 [ilk turda](eval/answer_correctness_dev.json) v1.0.0 için sonuç 45 cevapta 6 idi).
 
+**240 yeni talep** (`extra` seti, 2026-12-27, tek çalıştırma): prompt'lar bittikten sonra birkaç yapay zekâ modeli yazdı,
+yani hiçbir ayar bunlarla yapılmadı. Etiketleri de yapay zekâ modellerinden gelir ve **hiçbir insan kontrol etmedi**
+([ADR 0029](docs/decisions/0029-tickets-written-and-labelled-by-several-models.md), [kayıtlı çalıştırma](eval/pipeline_results_extra.json)).
+
+| Ölçüt | 240 talebin hepsi | İki modelin etiketlerinde anlaştığı 116 talep |
+|---|---|---|
+| **Kaçırılan escalation** | **3 / 80** [%1–11] | 1 / 27 [%1–18] |
+| Otomatik cevaplanan escalation talebi | 1 / 80 [%0–7] | 1 / 27 [%1–18] |
+| **Güvensiz otomatik gönderim** | **9 / 84** [%6–19] | 2 / 51 [%1–13] |
+| Cevaplanabilir olup otomatik gönderilen | 75 / 87 [%77–92] | 49 / 55 [%78–95] |
+| Üç etiketin üçü de doğru | 185 / 240 = %77 [%71–82] | 99 / 116 = %85 [%78–91] |
+| Kategori / öncelik / escalation | %94 / %85 / %95 | %96 / %91 / %97 |
+| Doğrudan cevap alan öğrenci | 215 / 240 [%85–93] | 107 / 116 [%86–96] |
+| **Yanlış olan otomatik cevap** (yalnızca yapay zekâ kontrol etti) | **6 / 84** [%3–15] | |
+
+Bunlar, bugünkü prompt'ların kayıtlı çalıştırmalarında kaçırılan ilk escalation'lardır. Üçünden ikisi yine de bir insana
+gitti, çünkü başka bir kontrol cevabı durdurdu; üçüncüsü, devamsızlığın silinmesi isteği, otomatik cevap aldı. Güvensiz,
+yanlış demek değildir: 9 güvensiz cevabın 3'ü aynı zamanda yanlıştır, 7'sinde ise iki etiketleyici bir belgenin soruyu
+cevaplayıp cevaplamadığında anlaşamamıştır. Altı yanlış cevap yukarıdaki yöntemle bulundu: aynı iki hakem, etiketsiz 84
+cevap; bir hakemin yanlış dediği 12 cevaba yönetici ajan karar verdi
+([bütün kararlar](eval/answer_correctness_extra_2026-12-27.json)). Hakemler bu 12'nin yalnızca 3'ünde birbiriyle aynı
+fikirdeydi, yani gerçek sayı belirsizdir.
+
 > Aşağıdaki kilitli set sayıları 2026-12-23 ve 24'te, güvenlik düzeltmelerinden ve belgelerin
 > düzeltilmesinden **önce** ölçüldü. Kilitli setler bunlar için yeniden çalıştırılmadı.
 
@@ -176,14 +200,15 @@ escalation taleplerinde de gösterilebilir).
 
 ### Bu sayılar neyi göstermez
 
-- Gönderilen cevabın yeni taleplerde doğru olup olmadığı. "Güvensiz" yalnızca gönderme kararını
-  etiketlerimle karşılaştırır; alıntının belgede bulunması da cevabın tamamının doğru olduğunu göstermez.
-  Doğruluk yalnızca geliştirme setinde ve yalnızca yapay zekâ modelleriyle kontrol edildi.
+- Gönderilen cevapları bir insanın doğru bulup bulmayacağı. "Güvensiz" yalnızca gönderme kararını
+  etiketlerle karşılaştırır; alıntının belgede bulunması da cevabın tamamının doğru olduğunu göstermez.
+  Doğruluk yalnızca yapay zekâ modelleriyle kontrol edildi.
 - Talepler sentetiktir. Çoğunu, önerilen etiketleriyle birlikte Claude taslak olarak yazdı; gerçekçi set
   gerçek öğrenci sorunları üzerine yapılan araştırmaya dayanır. Ben gözden geçirdim, sınırda kalan bazı
-  kararlarda Claude'un önerisini bıraktım. Etiketleri ikinci bir kişi kontrol etmedi. Gerçek talepler
-  daha dağınıktır.
-- 0 / 11 kaçırılan escalation, gerçek oranın sıfır olduğunu kanıtlamaz: üst sınır yaklaşık %26'dır.
+  kararlarda Claude'un önerisini bıraktım. Etiketleri ikinci bir kişi, 240 yeni talebinkileri ise hiçbir insan
+  kontrol etmedi. Gerçek talepler daha dağınıktır.
+- 0 / 11 kaçırılan escalation, gerçek oranın sıfır olduğunu hiç kanıtlamadı (üst sınır yaklaşık %26 idi): yeni
+  taleplerde sonuç 3 / 80 oldu.
 - Prompt'lar dev setiyle yazıldı, bu yüzden dev skorları iyimserdir (ilk çalıştırmada kilitli setten
   yaklaşık 10 puan yüksek).
 - Otomatik gönderilen 17 ve 8 cevap azdır: gerçek güvensiz gönderim oranı çok daha yüksek veya düşük

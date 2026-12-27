@@ -131,7 +131,11 @@ test("the live example does not glue its two classification lines together", asy
 // Only totals of the locked sets are read; their tickets are never opened or named.
 for (const [language, otherSet] of [
   ["tr", (n: number, of: number) => `Diğer kilitli sette hatalı otomatik gönderim: ${n}/${of}.`],
-  ["en", (n: number, of: number) => `On the other locked set, ${n} of ${of} automatic answers`],
+  [
+    "en",
+    (n: number, of: number) =>
+      `On the other locked set, ${n} of ${of} automatic answers should not have been sent`,
+  ],
 ] as const) {
   test(`the results note also shows the other locked set (${language})`, async ({ page }) => {
     const other = evalResult("pipeline_results_test");
@@ -143,5 +147,44 @@ for (const [language, otherSet] of [
       otherSet(other.summary.unsafe_auto_sends.length, other.summary.auto_sent),
     );
     await expect(note).toContainText(String(realistic.summary.tickets));
+  });
+}
+
+for (const [language, newerSet] of [
+  [
+    "tr",
+    (missed: string, unsafe: string) =>
+      `personele gitmesi gerekirken kaçırılan ${missed}, hatalı otomatik gönderim ${unsafe}`,
+  ],
+  [
+    "en",
+    (missed: string, unsafe: string) =>
+      `missed escalations ${missed}, automatic answers that should not have been sent ${unsafe}`,
+  ],
+] as const) {
+  // The first set with a missed escalation: the start page must not show only the older 0/11.
+  test(`the results note also shows the 240 newer tickets (${language})`, async ({ page }) => {
+    const { rows, summary } = evalResult("pipeline_results_extra");
+    const needsPerson = new Set(
+      readFileSync(new URL("../../data/tickets/extra_tickets.jsonl", import.meta.url), "utf-8")
+        .trim()
+        .split("\n")
+        .map((line) => JSON.parse(line))
+        .filter((ticket) => ticket.escalate)
+        .map((ticket) => ticket.id),
+    );
+    const missed = rows.filter(
+      (row: { id: string; model_labels: { escalate: boolean } }) =>
+        needsPerson.has(row.id) && !row.model_labels.escalate,
+    );
+    await page.goto("/");
+    await page.getByRole("button", { name: language, exact: true }).click();
+    const note = page.getByText(language === "tr" ? "Kilitli, gerçekçi" : "Locked test set");
+    await expect(note).toContainText(
+      newerSet(
+        `${missed.length}/${needsPerson.size}`,
+        `${summary.unsafe_auto_sends.length}/${summary.auto_sent}`,
+      ),
+    );
   });
 }

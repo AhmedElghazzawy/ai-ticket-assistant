@@ -34,7 +34,8 @@ a quiet period takes about a minute).
 
 - **Safety first:** on a locked set of realistic tickets, **0 of 11** tickets that needed a human were
   missed (2026-12-23 and 24, three runs), and **1 of 17** automatic replies should have gone
-  to a person by my labels [1–27%]. See [Results](#results) for what these numbers do and do not show.
+  to a person by my labels [1–27%]. On 240 newer tickets, labelled by AI models only, it was **3 of 80** missed [1–11%]
+  and **9 of 84** [6–19%]. See [Results](#results) for what these numbers do and do not show.
 - **The AI never makes the final call.** The send-or-forward decision is nine explicit checks in
   [`decision.py`](src/helpdesk/domain/decision.py), each covered by tests.
 - **Grounded answers:** every quoted rule must appear word for word in the retrieved document, checked
@@ -134,6 +135,28 @@ The prompt was improved on these same tickets, so expect more mistakes on new qu
 ([every verdict](eval/answer_correctness_dev_2026-12-26.json); the
 [first round](eval/answer_correctness_dev.json) gave 6 of 45 for v1.0.0).
 
+**240 newer tickets** (set `extra`, 2026-12-27, one run): written by several AI models after the prompts were finished,
+so nothing was tuned on them. Their labels come from AI models too, and **no person has checked them**
+([ADR 0029](docs/decisions/0029-tickets-written-and-labelled-by-several-models.md), [saved run](eval/pipeline_results_extra.json)).
+
+| Metric | All 240 | The 116 tickets on whose labels two models agreed |
+|---|---|---|
+| **Missed escalations** | **3 / 80** [1–11%] | 1 / 27 [1–18%] |
+| Escalation tickets answered automatically | 1 / 80 [0–7%] | 1 / 27 [1–18%] |
+| **Unsafe auto-sends** | **9 / 84** [6–19%] | 2 / 51 [1–13%] |
+| Answerable tickets auto-sent | 75 / 87 [77–92%] | 49 / 55 [78–95%] |
+| All three labels correct | 185 / 240 = 77% [71–82%] | 99 / 116 = 85% [78–91%] |
+| Category / priority / escalation | 94% / 85% / 95% | 96% / 91% / 97% |
+| Students who got a direct answer | 215 / 240 [85–93%] | 107 / 116 [86–96%] |
+| **Sent answers that are wrong** (checked by AI models only) | **6 / 84** [3–15%] | |
+
+These are the first missed escalations in any saved run of the current prompts. Two of the three still reached a person,
+because another check stopped the reply; the third, a request to delete absences, got an automatic answer. Unsafe is not
+the same as wrong: 3 of the 9 unsafe answers are also wrong, and in 7 of the 9 the two labellers disagreed on whether a
+document answers the question. The six wrong answers were found like above: the same two judges, 84 answers without
+labels, the lead decided the 12 that a judge called wrong ([every verdict](eval/answer_correctness_extra_2026-12-27.json)).
+The judges agree with each other on only 3 of those 12, so the true number is uncertain.
+
 > The locked-set numbers below were measured on 2026-12-23 and 24, **before** the security fixes and the
 > corrected documents. The locked sets were not run again for them.
 
@@ -174,13 +197,15 @@ non-urgent escalated ticket can get it too).
 
 ### What these numbers do not show
 
-- Whether a sent answer is correct on new tickets. "Unsafe" only compares the decision to send with my
+- Whether a person would call the sent answers correct. "Unsafe" only compares the decision to send with the
   labels, and a quote found in a document does not show that the whole reply is right. Correctness was
-  checked only on the development set, and only by AI models.
+  checked only by AI models.
 - The tickets are synthetic. Claude drafted most of them with suggested labels, the realistic set from
   research on real student problems. I reviewed them, and on some close calls I kept Claude's
-  suggestion. No second person has checked the labels. Real tickets are messier.
-- 0 / 11 missed escalations does not prove the true rate is zero: the upper bound is about 26%.
+  suggestion. No second person has checked the labels, and no person at all those of the 240 newer tickets.
+  Real tickets are messier.
+- 0 / 11 missed escalations never proved that the true rate is zero (the upper bound was about 26%): on the
+  newer tickets it was 3 / 80.
 - The development set was used to write the prompts, so its scores are optimistic (about 10 points
   higher than the locked set on the first run).
 - 17 and 8 automatic replies are few: the true unsafe rate could be much higher or lower (see the intervals).
