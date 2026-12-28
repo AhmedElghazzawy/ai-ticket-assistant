@@ -1,6 +1,6 @@
 # 0021: Canlı zincirde en güçlü ücretsiz modeller önce
 
-**Durum:** Kabul edildi (2026-12-07). ADR 0018'in model sırasını değiştirir; zincir, hedge (9 sn) ve
+**Durum:** Yerini aldı: 0031 (2026-12-28). Kabul edilmişti (2026-12-07). ADR 0018'in model sırasını değiştirir; zincir, hedge (9 sn) ve
 süre sınırı (25 sn) aynı kalır.
 
 ## Bağlam

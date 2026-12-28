@@ -4,7 +4,7 @@ How the BŞEÜ helpdesk assistant is built and why. Written for engineers, revie
 The product overview is in [README.md](README.md) (Turkish: [README.tr.md](README.tr.md)); the
 reasons behind each major choice are in [docs/decisions/](docs/decisions/) (ADRs, in Turkish).
 
-Describes `main` as of 2026-12-28: database schema version 7, 30 ADRs.
+Describes `main` as of 2026-12-28: database schema version 7, 31 ADRs.
 
 **Contents:** 1 [Goals](#1-goals-and-constraints) · 2 [Context](#2-system-context) ·
 3 [Containers](#3-containers-and-deployment) · 4 [Layers](#4-code-layers) ·
@@ -165,7 +165,7 @@ sequenceDiagram
 
 The classifier does not need the answer and the answer does not need the labels, so the student waits
 for the slower of the two model calls, not for both. Each model step goes through the live model chain
-(ADR 0018, order in ADR 0021: `gemini-4-hydrogen`, `gemini-3.8-flash`, `gemini-3.5-flash-lite`): a busy
+(ADR 0018, order in ADR 0031: `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite`, `gemini-helium`): a busy
 model hands over at once and is asked again 2 s later (3 tries at most, ADR 0030), a slow one is raced by
 the next after 9 s, and no model step waits past 25 s.
 If none answers, the ticket is still saved and goes to the duty staff with the reason `assistant_down`
@@ -405,5 +405,5 @@ A change that breaks one of these needs a new ADR.
 | One category per ticket | split multi-issue tickets, or route to several offices |
 | Knowledge base updated by hand | an owner per document, review dates, change alerts |
 | Cost and latency are logged per call; traces are local and off by default | a hosted trace collector and a cost panel |
-| Free model quotas are small (`gemini-4-hydrogen`: about 20 requests a day) | a paid tier, after measuring each model |
+| Free model quotas are small (two light models with about 500 requests a day each, the stronger ones 20) | a paid tier, after measuring each model |
 | Free hosting sleeps after 15 minutes | a paid instance with health-based restarts |

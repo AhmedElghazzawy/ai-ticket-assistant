@@ -6,6 +6,11 @@ Every individual change, with its reason and measured result, is in the engineer
 
 ## [Unreleased]
 
+### Changed
+- **The live site now asks the measured model first:** gemini-3.5-flash-lite, then gemini-3.1-flash-lite (its own daily
+  quota; labels measured on 120 tickets), then gemini-helium (ADR 0031). The stronger models that came first allow only 20
+  free requests a day, so most students waited for them for nothing.
+
 ### Fixed
 - **Fewer unanswered questions when the models are busy:** a briefly busy model is asked again after 2 s, and a model
   that hangs is put last at once (ADR 0030). On 2026-12-28 the live site left 4 of 5 test questions to the duty staff.

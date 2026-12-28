@@ -24,7 +24,7 @@ Projedeki önemli seçimler, her biri kısa bir dosyada: bağlam, karar, sonuçl
 | [0018](0018-live-model-chain.md) | Canlı API için model zinciri, hedged request ve 25 sn süre sınırı | Kabul edildi (sıra: 0021; toplam süre: 0024) |
 | [0019](0019-advisor-answers-and-contact-check.md) | Danışman üslubunda cevaplar ve iletişim bilgisi kontrolü (bağlantı, e-posta, telefon belgelerde olmalı) | Kabul edildi |
 | [0020](0020-help-on-non-urgent-escalated-tickets.md) | Acil olmayan escalate taleplerinde de kontrol edilmiş ön bilgi ve genel bilgi; acil olanlarda yapay zekâ metni yok | Kabul edildi |
-| [0021](0021-strongest-free-models-first.md) | Canlı zincirde en güçlü ücretsiz modeller önce: Hydrogen → 3.8 Flash → 3.5 Flash-Lite | Kabul edildi |
+| [0021](0021-strongest-free-models-first.md) | Canlı zincirde en güçlü ücretsiz modeller önce: Hydrogen → 3.8 Flash → 3.5 Flash-Lite | Yerini aldı: 0031 |
 | [0022](0022-office-contacts-from-code.md) | Yönlendirilen talepte birimin resmî telefonu ve e-postası koddan gösterilir (faks numaraları hariç) | Kabul edildi |
 | [0023](0023-ask-back-on-vague-tickets.md) | Belirsiz taleplerde bir kez geri soru; cevap aynı talepte yeniden çalışır (acil escalate taleplerinde asla) | Kabul edildi |
 | [0024](0024-live-search-of-the-university-site.md) | Belgeler eşleşmediğinde birimin bilecik.edu.tr sayfalarında arama; sayfa güvenilmez veri, asla otomatik gönderilmez | Kabul edildi |
@@ -34,5 +34,6 @@ Projedeki önemli seçimler, her biri kısa bir dosyada: bağlam, karar, sonuçl
 | [0028](0028-no-message-is-lost-when-no-model-answers.md) | Hiçbir model cevap vermezse talep yine kaydedilir ve nöbetçi personele gider | Kabul edildi |
 | [0029](0029-tickets-written-and-labelled-by-several-models.md) | 400 yeni talep: beş ajan yazdı, iki bağımsız etiket ve bir hakem; 240 geliştirme, 160 kilitli | Kabul edildi |
 | [0030](0030-ask-a-briefly-busy-model-again.md) | Kısa süre meşgul olan modele aynı talepte yeniden sorulur (2 sn sonra, en fazla 3 deneme) | Kabul edildi |
+| [0031](0031-measured-model-first.md) | Canlı zincirde ölçülen model önce, sonra kendi kotası olan yedek; ADR 0021'in sırasını değiştirir | Kabul edildi |
 
 Yeni bir önemli karar alındığında bir sonraki numarayla yeni dosya eklenir. Bir karar değişirse eski dosya silinmez: durumu "Yerini aldı: 00XX" olur.

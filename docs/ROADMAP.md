@@ -6,7 +6,7 @@ engineering journal ([dev-notes/journal.md](dev-notes/journal.md)); releases in
 
 ## Current status (2026-12-27)
 **v1.2.0 is released.** Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 612
-backend tests, 208 browser test runs (desktop and phone), 30 ADRs.
+backend tests, 208 browser test runs (desktop and phone), 31 ADRs.
 - **Rule from now on:** a change to the pipeline, prompts or documents is merged only if the development
   eval shows it is not worse. The locked sets are not run again for it (ADR 0003).
 - **AI team:** which agent did what, and how it was checked: [ai-team.md](dev-notes/ai-team.md).
@@ -26,12 +26,11 @@ backend tests, 208 browser test runs (desktop and phone), 30 ADRs.
 - **Larger dev set, first batch (PR #34):** dev grew from 80 to 120 tickets: 40 AI-drafted tickets
   (long, misspelt, mixed TR/EN, two problems), every label reviewed by the maintainer (one changed:
   en-048 escalates). Classifier, retrieval and pipeline are all measured on 120.
-- **Live model chain:** gemini-4-hydrogen → gemini-3.8-flash → gemini-3.5-flash-lite (ADR 0021); a briefly
-  busy model is asked again after 2 s (ADR 0030).
-  Hydrogen, partial (2026-12-13, n=22 before its daily 429): labels 86.4% [67–95%], 0 missed
+- **Live model chain:** gemini-3.5-flash-lite → gemini-3.1-flash-lite → gemini-helium (ADR 0031, since
+  2026-12-28); a briefly busy model is asked again after 2 s (ADR 0030).
+  Hydrogen, first until then, partial (2026-12-13, n=22 before its daily 429): labels 86.4% [67–95%], 0 missed
   escalations, the same as Flash-Lite on those tickets; its free limit is 20 requests a day (Google's
-  429 body, seen in a trace), about 10 tickets. Kept first by the maintainer's decision (ADR 0021 note). All other scores
-  below are gemini-3.5-flash-lite.
+  429 body, seen in a trace), about 10 tickets. All other scores below are gemini-3.5-flash-lite.
 - **Dev pipeline before that (2026-12-13, n=80 of 80, PR #31):** 0 unsafe auto-sends (0/33, 0–10%); 0 AI text on
   escalated and urgent tickets; 33/38 answerable auto-sent [73–94%]; 68/80 got a direct answer
   [76–91%]. The run before (2026-12-12) had 1 unsafe auto-send (en-016, a 2FA lock-out answered with
@@ -62,8 +61,8 @@ backend tests, 208 browser test runs (desktop and phone), 30 ADRs.
   gmail; fixed in code (only official contacts from a page) and in the prompt.
 
 ## Next steps (agreed 2026-12-13)
-1. **Chain order: decided** (2026-12-13, maintainer): Hydrogen stays first, knowing its free limit is
-   20 requests a day (about 10 tickets) and that it labelled like Flash-Lite on 22 tickets.
+1. **Chain order: changed** (2026-12-28, maintainer): the measured Flash-Lite first, so the live site
+   behaves like the published scores (ADR 0031).
 2. **More web tickets from real student questions**, not from pages I already saw, to measure how often
    the site helps.
 3. **More official documents (Option A):** still without an official source: Office 365, MATLAB and
