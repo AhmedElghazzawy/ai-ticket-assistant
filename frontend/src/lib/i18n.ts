@@ -41,6 +41,7 @@ const tr = {
   firstHelp: "Resmî belgelere göre",
   firstHelpWeb: "Üniversite sitesindeki bir sayfaya göre (personel kontrol etmedi)",
   generalHelp: "Genel bilgi",
+  helpNow: "Şimdi yapabilecekleriniz",
   generalHelpNote:
     "Bu kısım BŞEÜ'nün resmî belgelerinden değil, genel bilgidir. Resmî bir konuda birime danışın.",
   alsoForwarded: "Talebiniz ayrıca ilgili birime iletildi",
@@ -321,6 +322,7 @@ const en: Texts = {
   firstHelp: "From official documents",
   firstHelpWeb: "From a page of the university site (not checked by staff)",
   generalHelp: "General guidance",
+  helpNow: "What you can do now",
   generalHelpNote:
     "This is general guidance, not from BŞEÜ's official documents. Check with the office for anything official.",
   alsoForwarded: "Your request was also sent to the right office",

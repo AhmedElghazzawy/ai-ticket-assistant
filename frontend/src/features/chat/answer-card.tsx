@@ -141,9 +141,28 @@ function EmergencyBanner() {
   );
 }
 
-/** Advice for what the rules do not answer. The PAGE labels it as not official, never the model. */
-export function GeneralHelp({ text }: { text: string }) {
+/** Advice for what the rules do not answer. The PAGE labels it as not official, never the model.
+ * `main`: no official answer stands next to it, so it is what the student came for and leads. */
+export function GeneralHelp({ text, main = false }: { text: string; main?: boolean }) {
   const { t } = usePreferences();
+  if (main) {
+    return (
+      <div className="space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="flex items-center gap-1.5 text-sm font-semibold">
+            <Lightbulb className="size-4 text-primary" /> {t.helpNow}
+          </h3>
+          <span className="rounded-full border px-2 py-0.5 text-xs text-muted-foreground">
+            {t.generalHelp}
+          </span>
+        </div>
+        <p className="text-[0.95rem] leading-relaxed whitespace-pre-wrap">
+          <LinkedText text={text} />
+        </p>
+        <p className="text-xs text-muted-foreground">{t.generalHelpNote}</p>
+      </div>
+    );
+  }
   return (
     <div className="space-y-2 rounded-lg border border-dashed bg-muted/40 p-3.5">
       <p className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
@@ -227,7 +246,7 @@ function ForwardedCard({
           <SourceList sources={result.sources} />
         </div>
       )}
-      {result.general_help && <GeneralHelp text={result.general_help} />}
+      {result.general_help && <GeneralHelp text={result.general_help} main={!official} />}
       {result.follow_up && (
         <FollowUp
           ticketId={result.ticket_id}

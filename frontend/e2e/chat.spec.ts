@@ -136,6 +136,22 @@ test("general help is shown labeled as not official", async ({ page }) => {
   await expect(page.getByText("Genel bilgi", { exact: true })).toBeVisible();
   await expect(page.getByText("resmî belgelerinden değil")).toBeVisible();
   await expect(page.getByText("Resmî belgelere göre")).toHaveCount(0); // nothing cited
+  // It is the only help on the card, so it leads; that staff also got the ticket comes after it.
+  const help = page.getByRole("heading", { name: "Şimdi yapabilecekleriniz" });
+  const forwarded = page.getByText("Talebiniz ayrıca ilgili birime iletildi");
+  const [top, below] = [await help.boundingBox(), await forwarded.boundingBox()];
+  expect(top?.y ?? 0).toBeLessThan(below?.y ?? 0);
+});
+
+test("next to an official answer the general help stays a side note", async ({ page }) => {
+  await askWithAnswer(page, {
+    first_help: true,
+    reply: "Program OBS'de ilan edilir.",
+    sources: [SOURCE],
+    general_help: "Kartı temizleyip tekrar deneyin.",
+  });
+  await expect(page.getByText("Genel bilgi", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Şimdi yapabilecekleriniz" })).toHaveCount(0);
 });
 
 test("an urgent escalation shows the 112 line and no AI text", async ({ page }) => {
