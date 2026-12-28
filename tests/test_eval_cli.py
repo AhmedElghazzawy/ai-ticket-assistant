@@ -92,8 +92,8 @@ def test_each_compared_model_gets_its_own_result_file() -> None:
 
 
 def test_the_pipeline_can_measure_another_model_in_its_own_file() -> None:
-    # The live chain starts with gemini-4-hydrogen (ADR 0021); its pipeline score must not
-    # overwrite the main model's.
+    # The live chain also holds other models (ADR 0031); measuring one must not overwrite the main
+    # model's score.
     assert cli.parse(["pipeline", "--model", "gemini-4-hydrogen"]).model == "gemini-4-hydrogen"
     assert pipeline.result_path("dev", None).name == "pipeline_results_dev.json"
     assert pipeline.result_path("dev", "gemini-4-hydrogen").name == (

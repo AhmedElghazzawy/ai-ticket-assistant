@@ -2340,3 +2340,11 @@ Branch `fix/live-chain-second-try`. I asked for a check that everything works, m
 - **Corrected:** CLAUDE.md, CONTRIBUTING, ARCHITECTURE and ROADMAP said Render deploys only after CI. On 2026-12-27 it deployed 23 s before CI on `main` ended. The dashboard setting is still mine to change.
 - **Also seen:** the first request took 32 s because the free server was asleep; the GitHub keep-awake job runs only every 4–8 hours (known).
 - **Open, my decision:** Flash-Lite first in the live chain (would change ADR 0021).
+
+### 2026-12-28: The measured model first on the live site
+Branch `feat/live-model-order`, ADR 0031. My decision after the fix above.
+- **Why:** Hydrogen, 3.8 Flash and Helium allow 20 free requests a day each (read from the API's 429 answer), so after 7–10 tickets every student waited for two failing models. All published scores are 3.5 Flash-Lite's.
+- **New order:** 3.5 Flash-Lite, 3.1 Flash-Lite, Helium. Test first (`tests/test_settings.py`).
+- **The backup measured before it went live** (`make eval SUITE=classifier MODEL=gemini-3.1-flash-lite`, dev, n=120, two rounds, the same prompt as 3.5's last run): category 97.5% [93–99%] and 94.2% [88–97%], priority 83.3% [76–89%] and 78.3% [70–85%], escalation 90.0% [83–94%] and 91.7% [85–95%]. No escalation missed when it answered; 1 of 35 in each round got no answer (504 after 60 s), where the live chain asks the next model. It escalates 10 and 7 of 85 tickets without need (3.5: 3 of 85): more work for staff, not less safety.
+- **Not measured:** Helium's labels (20 requests a day). It answers only when both others fail.
+- **The earlier file of 3.1 Flash-Lite** (2026-11-05, an older ticket set) is replaced by this run.

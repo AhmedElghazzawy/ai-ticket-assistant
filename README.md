@@ -272,7 +272,7 @@ See [SECURITY.md](SECURITY.md) to report a vulnerability.
 
 | Layer | Tools |
 |---|---|
-| LLM | Google Gemini, free tier: live chain `gemini-4-hydrogen` → `gemini-3.8-flash` → `gemini-3.5-flash-lite`, hedged after 9 s, 25 s limit (ADR 0018, 0021; the scores above were measured on 3.5-flash-lite, the two stronger models are not fully measured), `gemini-embedding-2` |
+| LLM | Google Gemini, free tier: live chain `gemini-3.5-flash-lite` → `gemini-3.1-flash-lite` → `gemini-helium`, hedged after 9 s, 25 s limit (ADR 0018, 0031; the first is the model the scores above were measured on, the others answer only when it is busy), `gemini-embedding-2` |
 | Backend | Python 3.12, FastAPI, pydantic-settings, structlog, psycopg 3 |
 | Database | PostgreSQL 18 + pgvector (Neon in production) |
 | Frontend | React 19, TypeScript, Vite, Tailwind CSS, shadcn/ui, TanStack Router + Query; the API client is generated from the OpenAPI schema |
