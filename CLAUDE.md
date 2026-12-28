@@ -71,8 +71,8 @@ core <- domain <- ai, storage <- retrieval <- services <- api, evals.
 4. **Verify** with `make check`; a prompt or retrieval change also needs a dev-set eval.
 5. **Record** an entry in `docs/dev-notes/journal.md`, an ADR for a significant choice, ROADMAP and
    CHANGELOG.md if a milestone moved.
-6. **Ship** on a topic branch with one PR; CI must be green before merge, and Render deploys main only
-   after CI passes. Deploy commands (render, neonctl) are run by the maintainer.
+6. **Ship** on a topic branch with one PR; CI must be green before merge, because Render deploys what
+   lands on main (it does not wait for main's own CI run). Deploy commands (render, neonctl) are run by the maintainer.
 
 Conventions: Python 3.12, one topic per commit, imperative summary line and the reason in the body;
 API changes regenerate `frontend/openapi.json` and the client (CI fails otherwise).

@@ -46,7 +46,7 @@ a quiet period takes about a minute).
 - **Honest evaluation:** two locked test sets kept apart from tuning (the exceptions are listed under
   [Limitations](#limitations)), and metrics reported with sample sizes and 95% Wilson intervals.
 - **Production habits:** layered code with the layer rules enforced by a test, an append-only audit
-  trail of every ticket change, typed settings, mypy strict, 599 tests on a real Postgres, browser
+  trail of every ticket change, typed settings, mypy strict, 612 tests on a real Postgres, browser
   tests, CodeQL, Dependabot, Docker, structured logs with no student text, 27 architecture decision
   records.
 
@@ -334,7 +334,7 @@ data/knowledge_base/ The 28 official-source documents (TR + EN)
 data/tickets/        Labelled tickets: dev (120 + 240), locked (40 + 40 + 160), web (10)
 eval/                Saved evaluation results
 docs/                Index, label rulebook, decision records, roadmap, problem catalogue, journal
-tests/               599 pytest tests against a real Postgres; every AI call is faked
+tests/               612 pytest tests against a real Postgres; every AI call is faked
 tools/               Staff accounts, demo data, OpenAPI export, dataset audit
 ```
 

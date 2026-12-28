@@ -5,8 +5,8 @@ engineering journal ([dev-notes/journal.md](dev-notes/journal.md)); releases in
 [CHANGELOG.md](../CHANGELOG.md).
 
 ## Current status (2026-12-27)
-**v1.2.0 is released.** Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 599
-backend tests, 208 browser test runs (desktop and phone), 29 ADRs.
+**v1.2.0 is released.** Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 612
+backend tests, 208 browser test runs (desktop and phone), 30 ADRs.
 - **Rule from now on:** a change to the pipeline, prompts or documents is merged only if the development
   eval shows it is not worse. The locked sets are not run again for it (ADR 0003).
 - **AI team:** which agent did what, and how it was checked: [ai-team.md](dev-notes/ai-team.md).
@@ -26,7 +26,8 @@ backend tests, 208 browser test runs (desktop and phone), 29 ADRs.
 - **Larger dev set, first batch (PR #34):** dev grew from 80 to 120 tickets: 40 AI-drafted tickets
   (long, misspelt, mixed TR/EN, two problems), every label reviewed by the maintainer (one changed:
   en-048 escalates). Classifier, retrieval and pipeline are all measured on 120.
-- **Live model chain:** gemini-4-hydrogen → gemini-3.8-flash → gemini-3.5-flash-lite (ADR 0021).
+- **Live model chain:** gemini-4-hydrogen → gemini-3.8-flash → gemini-3.5-flash-lite (ADR 0021); a briefly
+  busy model is asked again after 2 s (ADR 0030).
   Hydrogen, partial (2026-12-13, n=22 before its daily 429): labels 86.4% [67–95%], 0 missed
   escalations, the same as Flash-Lite on those tickets; its free limit is 20 requests a day (Google's
   429 body, seen in a trace), about 10 tickets. Kept first by the maintainer's decision (ADR 0021 note). All other scores
@@ -79,7 +80,7 @@ backend tests, 208 browser test runs (desktop and phone), 29 ADRs.
 | Staff console | Done | Login, per-office queue, edit and send, reassign, demo mode (ADR 0006), first help on forwarded tickets (ADR 0008), Insights page, append-only ticket history (ADR 0017) |
 | Student follow-up | Done | "Taleplerim" with a secret code (ADR 0009), feedback, the decision trace, "Send to a specialist" (ADR 0016) |
 | Security | Done | Prompt-injection fence and 15 probes, 3 of them in a web page (ADR 0010, 0024), rate limits and a daily cap, CSRF, trusted client-IP header (ADR 0007), Argon2id logins with lockout |
-| Live deployment | Done | Render + Neon (ADR 0005), deploy only after CI; hedged chain of free Gemini models with a 25 s limit (ADR 0018) |
+| Live deployment | Done | Render + Neon (ADR 0005), merge only after CI; hedged chain of free Gemini models with a 25 s limit (ADR 0018) |
 | Evaluation platform | Done | Done: one command (`make eval`), versioned results (commit, prompt, dataset and KB hashes), a model comparison with two local models (ADR 0027). No eval in CI: one pipeline run uses half of the free daily quota, so evals are started by hand |
 | Hybrid retrieval | Tried, rejected | Full-text + pgvector with RRF was worse on dev (hit@3 100% → 94%, MRR 95% → 90%), no gain on the locked sets (ADR 0025); MRR now in the retrieval eval |
 | Larger evaluation set | Tickets done, scores next | 360 dev tickets and 240 locked ones; the 400 new ones are written and labelled by several AI models, no person checked them yet (ADR 0029) |

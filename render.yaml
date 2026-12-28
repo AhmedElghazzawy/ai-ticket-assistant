@@ -11,7 +11,7 @@ services:
     region: frankfurt
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
-    autoDeployTrigger: checksPass # deploy a new commit only after GitHub CI passed
+    autoDeployTrigger: checksPass # only after GitHub CI passed; not active yet (see the header): set it in the dashboard
     envVars:
       - key: GEMINI_API_KEY
         sync: false # secret: typed into Render's dashboard

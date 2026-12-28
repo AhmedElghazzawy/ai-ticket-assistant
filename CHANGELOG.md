@@ -6,6 +6,12 @@ Every individual change, with its reason and measured result, is in the engineer
 
 ## [Unreleased]
 
+### Fixed
+- **Fewer unanswered questions when the models are busy:** a briefly busy model is asked again after 2 s, and a model
+  that hangs is put last at once (ADR 0030). On 2026-12-28 the live site left 4 of 5 test questions to the duty staff.
+- **Documents said Render waits for CI on `main`.** It does not yet; what holds is that a pull request is merged only
+  after CI passed.
+
 ## [1.2.0] - 2026-12-27
 No message is lost, and the first measurement on tickets the prompts never saw: 3 of 80 escalations missed, 6 of 84 sent
 answers wrong (labels and check by AI models only). Prompts and label rules are the same as in v1.1.0.

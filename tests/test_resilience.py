@@ -3,7 +3,7 @@ hedged, and a student never waits past the deadline. Real threads, fake models, 
 
 import threading
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 
 import pytest
 
@@ -14,6 +14,10 @@ class Busy(Exception):
     """Stands in for a 503 / 429 / timeout: another model may answer."""
 
 
+class QuotaUsedUp(Busy):
+    """Stands in for a 429: another model may answer, but asking this one again is pointless."""
+
+
 class BadRequest(Exception):
     """Stands in for a 400: our request is wrong, another model would not fix it."""
 
@@ -22,10 +26,18 @@ def retryable(error: Exception) -> bool:
     return isinstance(error, Busy)
 
 
-class Models:
-    """Fake models: each name maps to (seconds before it answers, error to raise or None)."""
+def passing(error: Exception) -> bool:
+    return isinstance(error, Busy) and not isinstance(error, QuotaUsedUp)
 
-    def __init__(self, behaviour: dict[str, tuple[float, Exception | None]]) -> None:
+
+Behaviour = tuple[float, Exception | None]
+
+
+class Models:
+    """Fake models: each name maps to (seconds before it answers, error to raise or None), or to a
+    list of these: one per try, the last one repeats."""
+
+    def __init__(self, behaviour: Mapping[str, Behaviour | list[Behaviour]]) -> None:
         self.behaviour = behaviour
         self.asked: list[str] = []
         self.lock = threading.Lock()
@@ -33,7 +45,9 @@ class Models:
     def __call__(self, model: str) -> str:
         with self.lock:
             self.asked.append(model)
-        delay, error = self.behaviour[model]
+            tries = self.asked.count(model)
+        plan = self.behaviour[model]
+        delay, error = plan[min(tries, len(plan)) - 1] if isinstance(plan, list) else plan
         time.sleep(delay)
         if error is not None:
             raise error
@@ -47,6 +61,9 @@ def run(
         list(models.behaviour),
         models,
         retryable=retryable,
+        passing=passing,
+        pause=0.05,
+        max_tries=3,
         hedge_after=hedge,
         deadline=deadline,
         health=health or ModelHealth(skip_seconds=60),
@@ -99,6 +116,36 @@ def test_when_every_model_is_busy_the_last_error_is_reported() -> None:
     assert isinstance(caught.value.__cause__, Busy)
 
 
+def test_a_briefly_busy_model_is_asked_again_while_the_others_hang() -> None:
+    # Seen live on 2026-12-28: two models hung, the healthy one said "busy" once, and the student got
+    # no answer although most of the 25 s were left.
+    models = Models({"a": [(0.0, Busy()), (0.0, None)], "b": (3.0, None), "c": (3.0, None)})
+    started = time.perf_counter()
+    assert run(models, hedge=2.0, deadline=3.0) == "answer from a"
+    assert time.perf_counter() - started < 1.0  # after the short pause, not after a hedge wait
+    assert models.asked == ["a", "b", "a"]
+
+
+def test_when_all_were_briefly_busy_the_first_to_recover_answers() -> None:
+    models = Models({"a": (0.0, Busy()), "b": [(0.0, Busy()), (0.0, None)]})
+    assert run(models) == "answer from b"
+    assert models.asked == ["a", "b", "a", "b"]
+
+
+def test_a_model_is_asked_three_times_at_most() -> None:
+    models = Models({"a": (0.0, Busy())})
+    with pytest.raises(NoModelAnswered):
+        run(models)
+    assert models.asked == ["a", "a", "a"]
+
+
+def test_a_model_without_quota_is_not_asked_again() -> None:
+    models = Models({"a": (0.0, QuotaUsedUp()), "b": (0.0, QuotaUsedUp())})
+    with pytest.raises(NoModelAnswered):
+        run(models)
+    assert models.asked == ["a", "b"]
+
+
 def test_nobody_waits_past_the_deadline() -> None:
     models = Models({"a": (3.0, None), "b": (3.0, None)})
     started = time.perf_counter()
@@ -149,3 +196,19 @@ def test_a_model_that_lost_the_race_rests_too() -> None:
     next_ticket = Models({"a": (0.0, None), "b": (0.0, None)})
     assert run(next_ticket, health) == "answer from b"
     assert next_ticket.asked == ["b"]
+
+
+def test_a_model_that_hangs_rests_even_when_nobody_answered() -> None:
+    # Without this, every ticket of a bad minute waits for the same silent model again.
+    health = ModelHealth(skip_seconds=60)
+    with pytest.raises(NoModelAnswered):
+        run(Models({"a": (1.0, None), "b": (1.0, None)}), health, hedge=0.1, deadline=0.15)
+    next_ticket = Models({"a": (0.0, None), "b": (0.0, None)})
+    assert run(next_ticket, health) == "answer from b"
+
+
+def test_a_model_that_answers_again_stops_resting() -> None:
+    health = ModelHealth(skip_seconds=60)
+    run(Models({"a": [(0.0, Busy()), (0.0, None)]}), health)
+    next_ticket = Models({"a": (0.0, None), "b": (0.0, None)})
+    assert run(next_ticket, health) == "answer from a"
