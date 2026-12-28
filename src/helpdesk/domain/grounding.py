@@ -19,12 +19,14 @@ PIECE_BREAK = re.compile(
 # order: `gerekmez'.` and `gerekmez.'` are the same quote.
 EDGE = " \"'-*•()"
 END = ".!?;:,"
-QUOTES = str.maketrans({"“": '"', "”": '"', "„": '"', "‘": "'", "’": "'", "«": '"', "»": '"'})
+# Every kind of quote mark is dropped on both sides: models copy a rule's words but change its inner
+# marks ("bseuca.crt" becomes 'bseuca.crt' or bseuca.crt). The words must still all be there.
+QUOTES = str.maketrans("", "", "\"'“”„‘’«»")
 MIN_WORDS = 3  # shorter pieces ("Evet.", "Madde 19") prove nothing either way
 
 
 def normalize(text: str) -> str:
-    """Compare text, not formatting: same Unicode form, straight quotes, lower case, single spaces."""
+    """Compare text, not formatting: same Unicode form, no quote marks, lower case, single spaces."""
     text = unicodedata.normalize("NFKC", text).translate(QUOTES).casefold()
     return " ".join(text.split())
 

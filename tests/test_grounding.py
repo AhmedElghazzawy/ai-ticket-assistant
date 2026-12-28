@@ -1,5 +1,7 @@
 """Tests for the evidence check: no AI calls, only hand-made quotes."""
 
+import pytest
+
 from helpdesk.domain.grounding import is_grounded
 
 RULES = [
@@ -98,3 +100,26 @@ def test_an_invented_quote_joined_by_and_is_still_caught() -> None:
         'iade edilir."'
     )
     assert not is_grounded(evidence, RULES)
+
+
+@pytest.mark.parametrize(
+    "evidence",
+    [
+        "First, download the root certificate 'bseuca.crt' and install it. Then connect again.",
+        "First, download the root certificate bseuca.crt and install it.",
+        "Giriş ekranındaki Parolanızı mı unutunuz? bağlantısı kullanılır.",
+    ],
+)
+def test_quote_marks_inside_a_rule_are_formatting(evidence: str) -> None:
+    # The model copied every word but changed or dropped the rule's inner quote marks (dev tickets
+    # tr-001 and en-026, 2026-12-28), and a correct answer was withheld from the student.
+    rules = [
+        'First, download the root certificate "bseuca.crt" and install it. Then connect again.',
+        'Giriş ekranındaki "Parolanızı mı unutunuz?" bağlantısı kullanılır.',
+    ]
+    assert is_grounded(evidence, rules)
+
+
+def test_other_words_inside_the_quote_marks_still_fail() -> None:
+    rules = ['Download the root certificate "bseuca.crt" and install it.']
+    assert not is_grounded("Download the root certificate 'virus.crt' and install it.", rules)
