@@ -90,6 +90,7 @@ def fake(monkeypatch: pytest.MonkeyPatch) -> FakeGemini:
     monkeypatch.setattr(gemini, "get_gemini_settings", lambda: settings)
     monkeypatch.setattr(gemini, "generate", fake.generate)
     monkeypatch.setattr(gemini, "HEALTH", ModelHealth(skip_seconds=60))  # fresh per test
+    monkeypatch.setattr(gemini, "LIVE_PAUSE_SECONDS", 0.01, raising=False)
     return fake
 
 
@@ -160,6 +161,24 @@ def test_when_every_live_model_fails_the_student_gets_a_clear_error(fake: FakeGe
     fake.failures = {"first": busy, "second": busy}
     with pytest.raises(NoModelAnswered):
         ask(live=True)
+
+
+@pytest.mark.parametrize(
+    ("failure", "again"),
+    [
+        (errors.ServerError(503, {"error": {"code": 503}}), True),  # "high demand", often seconds
+        (errors.ServerError(500, {"error": {"code": 500}}), True),
+        (httpx.RemoteProtocolError("Server disconnected without sending a response."), True),
+        (errors.ClientError(429, {"error": {"code": 429}}), False),  # no quota: still none in 2 s
+        (errors.ClientError(404, {"error": {"code": 404}}), False),  # retired
+        (httpx.ReadTimeout("no answer in time"), False),  # it already used the student's time
+        (errors.ServerError(504, {"error": {"code": 504}}), False),
+    ],
+)
+def test_only_a_short_problem_is_worth_asking_the_same_model_again(
+    failure: Exception, again: bool
+) -> None:
+    assert gemini.is_passing(failure) is again
 
 
 def test_a_model_that_just_failed_is_asked_last_on_the_next_ticket(fake: FakeGemini) -> None:

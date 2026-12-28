@@ -4,7 +4,7 @@ How the BŞEÜ helpdesk assistant is built and why. Written for engineers, revie
 The product overview is in [README.md](README.md) (Turkish: [README.tr.md](README.tr.md)); the
 reasons behind each major choice are in [docs/decisions/](docs/decisions/) (ADRs, in Turkish).
 
-Describes `main` as of 2026-12-26: database schema version 7, 29 ADRs.
+Describes `main` as of 2026-12-28: database schema version 7, 30 ADRs.
 
 **Contents:** 1 [Goals](#1-goals-and-constraints) · 2 [Context](#2-system-context) ·
 3 [Containers](#3-containers-and-deployment) · 4 [Layers](#4-code-layers) ·
@@ -61,8 +61,8 @@ flowchart LR
 
 One deployable unit on purpose: one maintainer gains nothing from separate services, and the free
 tier runs one container (ADR 0004, 0005). Locally `docker compose up` runs the same image next to a
-Postgres container, and `make trace` adds a local Jaeger for traces. CI must pass before Render
-deploys. The SPA's API client is generated from the backend's OpenAPI schema, and CI fails if the two
+Postgres container, and `make trace` adds a local Jaeger for traces. A pull request is
+merged only after CI passed; Render then deploys `main`. The SPA's API client is generated from the backend's OpenAPI schema, and CI fails if the two
 drift.
 
 ## 4. Code layers
@@ -166,7 +166,8 @@ sequenceDiagram
 The classifier does not need the answer and the answer does not need the labels, so the student waits
 for the slower of the two model calls, not for both. Each model step goes through the live model chain
 (ADR 0018, order in ADR 0021: `gemini-4-hydrogen`, `gemini-3.8-flash`, `gemini-3.5-flash-lite`): a busy
-model hands over at once, a slow one is raced by the next after 9 s, and no model step waits past 25 s.
+model hands over at once and is asked again 2 s later (3 tries at most, ADR 0030), a slow one is raced by
+the next after 9 s, and no model step waits past 25 s.
 If none answers, the ticket is still saved and goes to the duty staff with the reason `assistant_down`
 (ADR 0028); the log names each failed try (model, error type and code, never the text). The question's embedding
 has its own limits (8 s per try, 3 tries). Evals ask one model, never the chain.

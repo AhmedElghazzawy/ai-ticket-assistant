@@ -2329,3 +2329,14 @@ Branch `release/v1.2.0`. Pipeline eval on `extra`, code ce4d35d, gemini-3.5-flas
 - **Checked by another company's model (GPT-6 Luna):** it recalculated the new numbers and found one wrong label: the English start page called the unsafe count "wrong automatic answers". It now says "automatic answers that should not have been sent", also for the older numbers.
 - **Not changed:** no prompt, rule or document, so that `final` can still be measured as an unseen set.
 - **Version 1.2.0:** the fixes of PR #64, the tickets of PR #65 and these results.
+
+### 2026-12-28: The live site gave no answer to 4 of 5 questions, and the fix
+Branch `fix/live-chain-second-try`. I asked for a check that everything works, models included.
+- **Found:** code, tests, CI and the site's pages were fine, but 4 of 5 live test questions ended as `assistant_down` after about 25 s (tickets #294–#297, sent safely to the duty staff). Google was overloaded: Hydrogen answered 503, 3.8 Flash hung for 44 s, Flash-Lite answered in 5 and 11 s but also gave short 503s.
+- **First idea was not enough:** Flash-Lite first still failed 2 of 4, because the chain asked every model only once.
+- **Fix, tests first (ADR 0030):** a briefly busy model is asked again after 2 s, three times at most; not after 429, 404 or a timeout. A model that hangs rests at once; one that answers again stops resting.
+- **Measured at the same minute, same 5 questions, classifier step only:** old 2/5, new 4/5, new with Flash-Lite first 5/5. Too few to give a rate; my three parallel runs also shared one per-minute quota.
+- **Checks:** 612 backend tests (13 new), ruff, mypy, frontend checks, 208 browser runs.
+- **Corrected:** CLAUDE.md, CONTRIBUTING, ARCHITECTURE and ROADMAP said Render deploys only after CI. On 2026-12-27 it deployed 23 s before CI on `main` ended. The dashboard setting is still mine to change.
+- **Also seen:** the first request took 32 s because the free server was asleep; the GitHub keep-awake job runs only every 4–8 hours (known).
+- **Open, my decision:** Flash-Lite first in the live chain (would change ADR 0021).

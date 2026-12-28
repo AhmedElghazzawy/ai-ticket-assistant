@@ -33,5 +33,6 @@ Projedeki önemli seçimler, her biri kısa bir dosyada: bağlam, karar, sonuçl
 | [0027](0027-local-models-for-evaluation-only.md) | Yerel açık modeller (Ollama) yalnızca sınıflandırıcı eval'i için; adaptör `evals/` içinde, canlı API kullanamaz | Kabul edildi |
 | [0028](0028-no-message-is-lost-when-no-model-answers.md) | Hiçbir model cevap vermezse talep yine kaydedilir ve nöbetçi personele gider | Kabul edildi |
 | [0029](0029-tickets-written-and-labelled-by-several-models.md) | 400 yeni talep: beş ajan yazdı, iki bağımsız etiket ve bir hakem; 240 geliştirme, 160 kilitli | Kabul edildi |
+| [0030](0030-ask-a-briefly-busy-model-again.md) | Kısa süre meşgul olan modele aynı talepte yeniden sorulur (2 sn sonra, en fazla 3 deneme) | Kabul edildi |
 
 Yeni bir önemli karar alındığında bir sonraki numarayla yeni dosya eklenir. Bir karar değişirse eski dosya silinmez: durumu "Yerini aldı: 00XX" olur.

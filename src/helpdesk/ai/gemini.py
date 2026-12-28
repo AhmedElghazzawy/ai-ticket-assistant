@@ -133,9 +133,12 @@ def is_model_trouble(code: int) -> bool:
 
 # The live API's timing (docs/decisions/0018), in code so it never depends on a hosting dashboard.
 # A healthy answer takes 2-8 s (measured 2026-11-14); after 9 s the next model races the slow one,
-# and nobody waits more than 25 s for one step. One try per model: the next model beats a retry.
+# and nobody waits more than 25 s for one step. The client itself never retries: the chain passes the work on at once
+# and asks a briefly busy model again after a pause (docs/decisions/0030).
 LIVE_HEDGE_SECONDS = 9.0
 LIVE_DEADLINE_SECONDS = 25.0
+LIVE_PAUSE_SECONDS = 2.0
+LIVE_MAX_TRIES = 3  # per model and step
 LIVE_LIMITS = types.HttpOptions(
     timeout=int(LIVE_DEADLINE_SECONDS * 1000),  # milliseconds: an abandoned call ends by itself
     retry_options=types.HttpRetryOptions(attempts=1),
@@ -153,6 +156,14 @@ def is_retryable(error: Exception) -> bool:
     if isinstance(error, RuntimeError) and "returned no text" in str(error):
         return True
     return isinstance(error, errors.APIError) and is_model_trouble(error.code)
+
+
+def is_passing(error: Exception) -> bool:
+    """The same model may answer in a moment: Google was briefly busy or dropped the connection. Not
+    without quota (429), when retired (404), or after a timeout, which already used the student's time."""
+    if isinstance(error, httpx.TransportError):
+        return not isinstance(error, httpx.TimeoutException)
+    return isinstance(error, errors.APIError) and error.code >= 500 and error.code != 504
 
 
 class GeminiProvider:
@@ -196,6 +207,9 @@ class GeminiProvider:
             get_gemini_settings().gemini_live_models,
             answer_from,
             retryable=is_retryable,
+            passing=is_passing,
+            pause=LIVE_PAUSE_SECONDS,
+            max_tries=LIVE_MAX_TRIES,
             hedge_after=LIVE_HEDGE_SECONDS,
             deadline=LIVE_DEADLINE_SECONDS,
             health=HEALTH,

@@ -27,7 +27,8 @@ Tests never call Gemini, so `make check` works without a key. Evals do call it; 
 6. A significant choice gets a decision record in `docs/decisions/` (Turkish, next number).
 7. Add an entry to `docs/dev-notes/journal.md`: what changed, why, the commands run and their results.
 8. `make check` is green, then open a pull request (the template lists what review checks). CI runs on
-   the PR and again on `main`; Render deploys `main` only after CI passes. If `main` turns red, fixing
+   the PR and again on `main`; merge only when the PR is green, because Render
+   deploys what lands on `main`. If `main` turns red, fixing
    it comes before anything else.
 
 ## Commits
