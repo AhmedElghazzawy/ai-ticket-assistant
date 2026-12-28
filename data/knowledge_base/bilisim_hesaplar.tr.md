@@ -49,3 +49,10 @@ Canlı ders programları OBS'de görülür. "Canlı ders sistemi bilgisayarını
 - Kaynak: BŞEÜ Bilgi İşlem Daire Başkanlığı, İletişim
 - Bağlantı: https://bilecik.edu.tr/bilgiislem/Icerik/İletişim_997cf
 Bilgi İşlem Daire Başkanlığının sayfasında verilen iletişim bilgileri: Telefon (Çağrı Merkezi): 0228 214 10 41. E-posta: bilgiislem@bilecik.edu.tr. Belgegeçer (faks): 0228 214 10 42. Adres: Bilecik Şeyh Edebali Üniversitesi Rektörlüğü Bilgi İşlem Daire Başkanlığı, Pelitözü Mah. Fatih Sultan Mehmet Bulvarı No:27 11100 Merkez/BİLECİK. Sayfa, öğrenciler için ayrı bir arıza bildirim formu veya çalışma saatleri belirtmez.
+
+## Mezun olduktan veya ilişiğim kesildikten sonra e-posta hesabımı kullanmaya devam edebilir miyim?
+- Kaynak: BŞEÜ Bilişim Kaynakları Kullanım Yönergesi (Senato kararı 549/4), Madde 5(18)
+- Bağlantı: https://kms.kaysis.gov.tr/Home/Goster/212695
+Yönergeye göre: "Üniversite ile ilişiği kesilen kullanıcılar, tüm bilişim kaynakları kullanım haklarının sonlandırılacağını kabul eder." Bununla birlikte bir istisna tanınır: "ilişiği kesilen kullanıcılar gerekçeli olarak yazılı beyanda bulundukları takdirde, e-posta hesaplarını ilişik kesme sonrasında 3 ay daha kullanmaya devam edebilirler." Yani süre kendiliğinden uzamaz; gerekçenizi belirten yazılı bir başvuru gerekir. Başvuru yeri için Bilgi İşlem Daire Başkanlığına danışın (0228 214 10 41, bilgiislem@bilecik.edu.tr).
+
+Not: Öğrenci e-posta ayarları sayfası ise öğrencilik hakları sona erince e-posta hizmetinin otomatik olarak sonlandırıldığını yazar ve bu 3 aylık istisnadan söz etmez.

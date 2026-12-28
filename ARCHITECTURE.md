@@ -344,7 +344,7 @@ erDiagram
 - **History** (`ticket_events`) is append-only: a trigger refuses every UPDATE, and the code deletes rows
   only together with their ticket (the demo reset).
 - **Search index:** `make index` embeds the documents into `data/kb_index.json`; the app copies that file
-  into `kb_chunks` when the pool opens. Exact scan, no ANN index (196 rows: fast and never misses).
+  into `kb_chunks` when the pool opens. Exact scan, no ANN index (292 rows: fast and never misses).
   Hybrid full-text + vector search was measured and rejected (ADR 0025).
 
 ## 10. Security and privacy

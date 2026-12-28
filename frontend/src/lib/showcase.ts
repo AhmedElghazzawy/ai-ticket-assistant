@@ -47,7 +47,7 @@ export const RESULTS = {
   missedEscalations: { missed: 0, of: 11 }, // locked realistic set, both classifier runs (2026-12-24)
   rightDocumentTop3: { hits: 30, of: 30 }, // realistic set, retrieval hit@3
   unsafeAutoSends: { unsafe: 1, of: 17 }, // realistic set, pipeline: of the answers SENT, not of all 40
-  documents: 28, // data/knowledge_base: 14 topics x TR + EN
+  documents: 50, // data/knowledge_base: 25 topics x TR + EN
   // For the note under the numbers: the size of the last run, and the other locked set.
   measuredTickets: 40, // realistic set, pipeline
   otherSetUnsafeAutoSends: { unsafe: 2, of: 8 }, // eval/pipeline_results_test.json

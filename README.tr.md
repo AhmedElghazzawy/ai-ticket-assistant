@@ -96,7 +96,7 @@ Her birinin bir karar kaydı var: [`docs/decisions/`](docs/decisions/).
 | **LangChain veya LangGraph yok** | Sistemin bir modelden tek ihtiyacı belirli bir şemada JSON. Tek metotluk bir `LLMProvider` protokolü ve sade bir pipeline fonksiyonu bunu karşılar; bir framework büyük bir bağımlılık ekler ve prompt'ları gizler. Akışta gerçek döngüler olursa yeniden değerlendirilir. | [0012](docs/decisions/0012-package-factory-llm-provider.md) |
 | **Son kararı model vermez** | Göndermek ya da yönlendirmek sade kodda dokuz açık kontroldür, her biri test edilir; model yalnızca etiketleri ve taslağı verir. | [0002](docs/decisions/0002-decision-is-plain-code.md) |
 | **Kaynaklar kodla kontrol edilir** | Alıntı, getirilen bölümde kelimesi kelimesine geçmelidir; kaynak kartları doğrulanmış parça kimliklerinden oluşturulur. Bu, talebin içine yerleştirilen sahte kuralları da etkisiz kılar. | [0010](docs/decisions/0010-prompt-injection-defence.md) |
-| **Postgres + pgvector, ayrı vektör veritabanı yok** | Talepler, geçmiş ve vektörler tek veritabanında, transaction'larla; 196 parça için ayrı bir depo gerekmez. | [0004](docs/decisions/0004-postgres-pgvector.md) |
+| **Postgres + pgvector, ayrı vektör veritabanı yok** | Talepler, geçmiş ve vektörler tek veritabanında, transaction'larla; 292 parça için ayrı bir depo gerekmez. | [0004](docs/decisions/0004-postgres-pgvector.md) |
 | **İki kilitli test seti** | Prompt'lar yalnızca dev setinde geliştirilir; kilitli setler son skorlar içindir (istisnalar [Sınırlar](#sınırlar) bölümünde) ve bir hook onlarda her değişikliği engeller. | [0003](docs/decisions/0003-locked-test-set.md) |
 | **Ücretsiz modellerden hedge'li bir zincir** | Ücretsiz katmandaki modeller sık sık meşgul: meşgul model işi hemen devreder, yavaş olanla 9 sn sonra yarışılır, hiçbir model adımı 25 sn'den fazla beklemez. | [0018](docs/decisions/0018-live-model-chain.md) |
 | **Resmî bilgi ve genel bilgi ayrı** | Resmî cevap ve etiketli genel tavsiye ayrı alanlardır; "resmî değildir" etiketini model değil sayfa koyar. | [0013](docs/decisions/0013-direct-answer-and-general-help.md) |
@@ -247,11 +247,13 @@ escalation taleplerinde de gösterilebilir).
 
 ## Bilgi tabanı
 
-14 konu × 2 dil = 28 belge ve 196 parça, yalnızca resmî BŞEÜ kaynaklarından: Ön Lisans ve Lisans
+25 konu × 2 dil = 50 belge ve 292 parça, yalnızca resmî BŞEÜ kaynaklarından: Ön Lisans ve Lisans
 Eğitim-Öğretim Yönetmeliği, Muafiyet ve İntibak, Yaz Okulu, Staj, Öğrenci Kulüpleri ve Engelli
 Öğrenciler yönergeleri, Öğrenci İşleri SSS, SKS sayfaları, Kütüphane sayfaları, Bilgi İşlem e-posta
-sayfası, 2026-2027 katkı payı tabloları, Tahsilat Rehberi, UZEM SSS ve 2025-2026 oryantasyon
-sunumları. Tırnak içindeki her cümle resmî metinle birebir kontrol edildi (önce 119; notlar belgesinin 11 alıntısı 2026-11-05'te eklenip kontrol edildi). Vektörler
+sayfası, 2026-2027 katkı payı tabloları, Tahsilat Rehberi, UZEM SSS, 2025-2026 oryantasyon
+sunumları ve 2026-12-28'den beri yatay geçiş, değişim, yabancı uyruklu öğrenci, askerlik, burs, eduroam ve
+kampüs destek sayfaları. Tırnak içindeki her cümle resmî metinle birebir kontrol edildi (önce 119; notlar belgesinin 11 alıntısı 2026-11-05'te, 48 yeni bölümün 90 alıntısı 2026-12-28'de kontrol edildi; bu bölümleri üniversite
+personeli değil, yapay zekâ modelleri resmî sayfalara bakarak yazdı ve denetledi). Vektörler
 [`data/kb_index.json`](data/kb_index.json) dosyasında saklanır ve uygulama başlarken Postgres'e
 kopyalanır; böylece boş bir veritabanı API çağrısı yapmadan dolar. Hangi boşluğun neden kapatıldığı:
 [`docs/knowledge_gaps.md`](docs/knowledge_gaps.md).
@@ -336,7 +338,7 @@ src/helpdesk/        Backend paketi; her katman yalnızca altındaki katmanları
   api/               FastAPI uygulama fabrikası ve ince router'lar (öğrenci, giriş, personel)
   evals/             Sınıflandırma, arama, tüm akış ve güvenlik değerlendirmeleri; Wilson aralıkları
 frontend/            React uygulaması (öğrenci sohbeti, Taleplerim, personel paneli) ve Playwright testleri
-data/knowledge_base/ Resmî kaynaklı 28 belge (TR + EN)
+data/knowledge_base/ Resmî kaynaklı 50 belge (TR + EN)
 data/tickets/        Etiketli talepler: geliştirme (120 + 240), kilitli (40 + 40 + 160), web (10)
 eval/                Kayıtlı değerlendirme sonuçları
 docs/                Dizin, etiket kural kitabı, karar kayıtları, yol haritası, sorun kataloğu, günlük

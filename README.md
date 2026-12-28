@@ -95,7 +95,7 @@ Each one has a decision record (Turkish) in [`docs/decisions/`](docs/decisions/)
 | **No LangChain or LangGraph** | The system needs one thing from a model: JSON in a given schema. A one-method `LLMProvider` protocol and a plain pipeline function cover that; a framework would add a large dependency and hide the prompts. A framework is reconsidered only if the flow gains real loops. | [0012](docs/decisions/0012-package-factory-llm-provider.md) |
 | **The model never makes the final call** | Sending or forwarding is nine explicit checks in plain code, each unit-tested; the model only supplies labels and a draft. | [0002](docs/decisions/0002-decision-is-plain-code.md) |
 | **Citations are checked by code** | A cited quote must appear word for word in the retrieved section, and source cards are built from verified chunk ids; this also defeats rules planted in a ticket. | [0010](docs/decisions/0010-prompt-injection-defence.md) |
-| **Postgres + pgvector, no separate vector DB** | Tickets, history and vectors in one database with transactions; 196 chunks do not need a dedicated store. | [0004](docs/decisions/0004-postgres-pgvector.md) |
+| **Postgres + pgvector, no separate vector DB** | Tickets, history and vectors in one database with transactions; 292 chunks do not need a dedicated store. | [0004](docs/decisions/0004-postgres-pgvector.md) |
 | **Two locked test sets** | Prompts are developed on the dev set only; the locked sets are for final scores (exceptions under [Limitations](#limitations)), and a hook blocks any edit to them. | [0003](docs/decisions/0003-locked-test-set.md) |
 | **A hedged chain of free models** | Free-tier models are often busy: a busy model hands over at once, a slow one is raced after 9 s, and no model step waits more than 25 s. | [0018](docs/decisions/0018-live-model-chain.md) |
 | **Official and general help kept apart** | The official answer and labeled general advice are separate fields; the page, not the model, adds the "not official" label. | [0013](docs/decisions/0013-direct-answer-and-general-help.md) |
@@ -242,12 +242,14 @@ non-urgent escalated ticket can get it too).
 
 ## Knowledge base
 
-14 topics × 2 languages = 28 documents and 196 chunks, written only from official BŞEÜ sources: the
+25 topics × 2 languages = 50 documents and 292 chunks, written only from official BŞEÜ sources: the
 undergraduate education regulation, exemption, summer school, internship, student club and disabled
 students directives, the student affairs FAQ, the culture and sports (SKS) pages, the library pages, the IT
 department's e-mail page, the 2026-2027 fee tables, the payment guide, the distance-learning (UZEM)
-FAQ and the 2025-2026 orientation slides. Every quoted sentence was checked word for word against the
-official text (119 at first; the grades document's 11 quotes were added and checked on 2026-11-05). The vectors are stored in [`data/kb_index.json`](data/kb_index.json) and copied
+FAQ, the 2025-2026 orientation slides and, since 2026-12-28, the transfer, exchange, international student,
+military service, scholarship, eduroam and campus support pages. Every quoted sentence was checked word for word against the
+official text (119 at first; the grades document's 11 quotes were added and checked on 2026-11-05, and 90 quotes in 48 new sections on 2026-12-28; those sections were
+written and checked by AI models against the official pages, not by university staff). The vectors are stored in [`data/kb_index.json`](data/kb_index.json) and copied
 into Postgres at startup, so a fresh database fills itself without any API call. Which gaps were
 filled and why: [`docs/knowledge_gaps.md`](docs/knowledge_gaps.md).
 
@@ -330,7 +332,7 @@ src/helpdesk/        Backend package; a layer imports only the layers below it (
   api/               FastAPI app factory and thin routers (students, auth, staff)
   evals/             Classifier, retrieval, pipeline and security evals; Wilson intervals
 frontend/            React app (student chat, Taleplerim, staff console) and Playwright tests
-data/knowledge_base/ The 28 official-source documents (TR + EN)
+data/knowledge_base/ The 50 official-source documents (TR + EN)
 data/tickets/        Labelled tickets: dev (120 + 240), locked (40 + 40 + 160), web (10)
 eval/                Saved evaluation results
 docs/                Index, label rulebook, decision records, roadmap, problem catalogue, journal
