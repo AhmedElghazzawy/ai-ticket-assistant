@@ -21,14 +21,17 @@ EDGE = " \"'-*•()"
 END = ".!?;:,"
 # Every kind of quote mark is dropped on both sides: models copy a rule's words but change its inner
 # marks ("bseuca.crt" becomes 'bseuca.crt' or bseuca.crt). The words must still all be there.
-QUOTES = str.maketrans("", "", "\"'“”„‘’«»")
+# Between two letters or digits a mark belongs to the word (5'ten, 5'10) and stays, in one form.
+QUOTE = "[\"'“”„‘’«»]"
+INNER_MARK = re.compile(rf"(?<=\w){QUOTE}(?=\w)")
+OUTER_MARK = re.compile(rf"(?<!\w){QUOTE}|{QUOTE}(?!\w)")
 MIN_WORDS = 3  # shorter pieces ("Evet.", "Madde 19") prove nothing either way
 
 
 def normalize(text: str) -> str:
-    """Compare text, not formatting: same Unicode form, no quote marks, lower case, single spaces."""
-    text = unicodedata.normalize("NFKC", text).translate(QUOTES).casefold()
-    return " ".join(text.split())
+    """Compare text, not formatting: same Unicode form, no quotation marks, lower case, single spaces."""
+    text = OUTER_MARK.sub("", unicodedata.normalize("NFKC", text))
+    return " ".join(INNER_MARK.sub("'", text).casefold().split())
 
 
 def pieces(evidence: str) -> list[str]:

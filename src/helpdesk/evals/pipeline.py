@@ -213,6 +213,7 @@ def run(dataset: str, model: str | None = None) -> None:
                 break
             # Only the type: the message can quote the reply, and so the ticket.
             print(f"[{number}/{len(tickets)}] {t.id} ERROR {type(error).__name__}")
+            complete = False  # the same command asks only the missing tickets again
             continue
         cited_docs = {s.split(".")[0] for s in r.answer.sources}
         rows.append(
@@ -259,3 +260,5 @@ def run(dataset: str, model: str | None = None) -> None:
     print(f"Saved to {path.relative_to(RESULTS_DIR.parent)}")
     if complete:  # its rows are now part of the full result
         partial_path.unlink(missing_ok=True)
+    else:
+        print(f"{len(tickets) - len(rows)} tickets missing: run the same command again.")

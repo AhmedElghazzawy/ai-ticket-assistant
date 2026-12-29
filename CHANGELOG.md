@@ -18,8 +18,8 @@ Every individual change, with its reason and measured result, is in the engineer
   free requests a day, so most students waited for them for nothing.
 
 ### Fixed
-- **Correct answers were withheld over quote marks:** the check of quoted rules now ignores the kind of quote mark; every
-  word must still match.
+- **Correct answers were withheld over quote marks:** the check of quoted rules now ignores quotation marks; every word and
+  every apostrophe inside a word or number (5'ten) must still match.
 - **Fewer unanswered questions when the models are busy:** a briefly busy model is asked again after 2 s, and a model
   that hangs is put last at once (ADR 0030). On 2026-12-28 the live site left 4 of 5 test questions to the duty staff.
 - **Documents said Render waits for CI on `main`.** It does not yet; what holds is that a pull request is merged only

@@ -67,7 +67,7 @@ flowchart LR
    `medium`, `low`) and whether it must go to a human (`escalate`). The label rulebook
    ([`docs/labels.md`](docs/labels.md), Turkish) is the system prompt; the output is constrained to a
    JSON schema, and the model writes its reasoning before the labels.
-2. **Retrieve.** The ticket is embedded (`gemini-embedding-2`, multilingual) and the three closest
+2. **Retrieve.** The ticket is embedded (`gemini-embedding-2`, multilingual) and the five closest
    chunks are found in Postgres with pgvector, in the ticket's language.
 3. **Draft.** The model first quotes the rule it relies on, then states whether the documents cover
    the question, then writes the reply.

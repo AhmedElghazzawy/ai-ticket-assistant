@@ -68,7 +68,7 @@ flowchart LR
    `low`) ve insana gidip gitmeyeceğini (`escalate`) verir. Etiket kural kitabı
    ([`docs/labels.md`](docs/labels.md)) system prompt'tur; çıktı bir JSON şemasıyla sınırlıdır ve model
    etiketlerden önce gerekçesini yazar.
-2. **Belge arama.** Talebin embedding'i çıkarılır (`gemini-embedding-2`, çok dilli) ve en yakın üç parça
+2. **Belge arama.** Talebin embedding'i çıkarılır (`gemini-embedding-2`, çok dilli) ve en yakın beş parça
    Postgres'te pgvector ile, talebin dilinde bulunur.
 3. **Taslak.** Model önce dayandığı kuralı aynen alıntılar, sonra belgelerin soruyu cevaplayıp
    cevaplamadığını söyler, sonra cevabı yazar.

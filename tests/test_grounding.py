@@ -123,3 +123,16 @@ def test_quote_marks_inside_a_rule_are_formatting(evidence: str) -> None:
 def test_other_words_inside_the_quote_marks_still_fail() -> None:
     rules = ['Download the root certificate "bseuca.crt" and install it.']
     assert not is_grounded("Download the root certificate 'virus.crt' and install it.", rules)
+
+
+@pytest.mark.parametrize(
+    "changed", ["The ramp may rise by 510 at most.", "Notu 5ten fazla olanlar."]
+)
+def test_an_apostrophe_inside_a_word_or_number_is_part_of_it(changed: str) -> None:
+    # Code review, 2026-12-29: without its apostrophe 5'10 reads as 510, another number.
+    rules = ["The ramp may rise by 5'10 at most.", "Notu 5'ten fazla olanlar."]
+    assert not is_grounded(changed, rules)
+
+
+def test_the_kind_of_apostrophe_inside_a_word_does_not_matter() -> None:
+    assert is_grounded("Notu 5’ten fazla olanlar.", ["Notu 5'ten fazla olanlar."])

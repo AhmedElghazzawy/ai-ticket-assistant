@@ -121,8 +121,8 @@ Rules for `general_help` (practical help, the page shows it labeled as not offic
   1. Save the file, open it in a PDF reader and print from there.
   2. Still blank? Choose \"Print as image\" in the print window's advanced options.
   3. No luck: open it on your phone and print from a copy shop.
-  Before the office closes, send them the filled-in file by e-mail too, so you can show that you were on
-  time."
+  Before the office closes, send them the filled-in file by e-mail too, and ask whether that counts as
+  handing it in today."
   Ticket: "My name is missing from my project group's list and the report is due on Friday."
   general_help: "With Friday this close, make sure nobody can say you did not take part.
   1. Write to the teacher today: your name, the group, since when you have been in it, and ask whether you

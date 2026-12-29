@@ -15,7 +15,7 @@ katmanda model eğitimi (fine-tuning) yok; değiştirilebilen şeyler belgeler, 
    Üniversitenin işleyişi hakkında tahmin yazılmaz; bilinmeyen şey kontrol edilecek veya sorulacak bir şeye çevrilir.
 3. **Arama:** cevap adımı 3 yerine 5 bölüm okur (`RULES_PER_TICKET`). Bağımsız iki etiketleyicinin aynı bölümü
    gösterdiği taleplerde doğru bölüm ilk 3'te dev'de 58/60, `extra`'da 118/127 (%93); ilk 5'te 59/60 ve 123/127 (%97).
-4. **Alıntı kontrolü** tırnak işaretlerini yok sayar; sözcüklerin hepsi yine birebir aranır.
+4. **Alıntı kontrolü** tırnak işaretlerini yok sayar; sözcüklerin hepsi, kelime ve sayı içindeki kesme işaretleriyle birlikte, yine birebir aranır.
 
 ## Ölçümler (dev, kör karşılaştırma, eski cevap v1.2.0)
 | Tur | Çift | Luna: eski / yeni / eşit | Sonnet: eski / yeni / eşit | Dayanaksız iddia, Luna eski → yeni | Sonnet eski → yeni |
