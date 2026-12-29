@@ -2361,3 +2361,12 @@ Branch `feat/help-first`. I asked for answers with a better persona, fewer mista
 - **Bug fixed, test first:** the quote check compared quote marks. A rule with "bseuca.crt" and a copy with 'bseuca.crt' did not match, and a correct answer was withheld. Quote marks are now ignored on both sides; every word must still match. On all saved answers the new check frees 6 correct ones and rejects none that passed before.
 - **Tried and dropped: a second AI check of each answer.** Flash-Lite as reviewer read 47 of the 84 judged `extra` answers: it caught 1 of 4 known wrong ones, changed 4 good ones harmlessly and blocked 1 good one. Too weak for one more call per ticket.
 - **Next:** all 120 dev tickets again after the quota resets, a second blind comparison, then `extra`, which these changes were not tuned on.
+
+### 2026-12-29: Second blind comparison, Helium as writer, and five sections instead of three
+Branch `feat/help-first`, ADR 0032 (proposal).
+- **Dev pipeline, commit 916f543:** 71 of 120 tickets, then the 500 free requests were gone: Google was overloaded and each failed try counts. On the same 71 tickets: 29 full answers (old 29), official help plus staff 20 (18), general advice plus staff 13 (15), staff only 9 (9). No missed escalation (19 escalated tickets), no AI text on sensitive tickets. One answer counts as unsafe by its label: en-029 (missing e-mails; the reply explains the mailbox limit).
+- **Blind comparison, 64 pairs that differed:** Luna old better 29, new 28, tie 7; Sonnet 12, 34, 18. Clearly better: Luna 5 old, 11 new; Sonnet 2 and 8. Unsupported claims: Luna 8 old, 10 new; Sonnet 9 and 5. Both judges agree on 31 pairs with a winner: new 22, old 9. Better than round 1, but one judge sees no overall difference: not merged.
+- **Causes of lost points:** the fee table was the 4th section and the answer step read 3; "usually" came back because my own examples used it. Now 5 sections (`RULES_PER_TICKET`, test first) and cleaner examples. The exact section two annotators named: extra 118/127 in the top 3, 123/127 in the top 5.
+- **Helium as the answer writer:** 3 answers (12, 38 and 48 s) before its 20 free requests were gone, failed tries included; the live limit is 25 s. Not usable first; its quality could not be compared.
+- **Lost time:** the first run stood still because the Mac's lid was closed; a closed Mac sleeps in spite of `caffeinate`.
+- **Next:** `extra`, which no instruction was tuned on, with failed tries limited to 2 per call.

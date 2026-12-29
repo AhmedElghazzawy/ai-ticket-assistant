@@ -4,7 +4,7 @@ How the BŞEÜ helpdesk assistant is built and why. Written for engineers, revie
 The product overview is in [README.md](README.md) (Turkish: [README.tr.md](README.tr.md)); the
 reasons behind each major choice are in [docs/decisions/](docs/decisions/) (ADRs, in Turkish).
 
-Describes `main` as of 2026-12-28: database schema version 7, 31 ADRs.
+Describes `main` as of 2026-12-28: database schema version 7, 32 ADRs.
 
 **Contents:** 1 [Goals](#1-goals-and-constraints) · 2 [Context](#2-system-context) ·
 3 [Containers](#3-containers-and-deployment) · 4 [Layers](#4-code-layers) ·
@@ -150,7 +150,7 @@ sequenceDiagram
     par in a worker thread
         P->>C: classify (ticket fenced as data)
     and on the request thread
-        P->>S: embed + top 3 chunks (pgvector)
+        P->>S: embed + top 5 chunks (pgvector)
         P->>W: grounded answer: evidence, covered, reply, sources, general_help, follow_up
     end
     opt the documents do not cover the question

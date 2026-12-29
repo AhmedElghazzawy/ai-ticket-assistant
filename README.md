@@ -55,7 +55,7 @@ a quiet period takes about a minute).
 ```mermaid
 flowchart LR
     T[Student ticket<br/>TR / EN] --> C[Classify<br/>category · priority · escalate]
-    C --> R[Retrieve - RAG<br/>pgvector, top 3 chunks]
+    C --> R[Retrieve - RAG<br/>pgvector, top 5 chunks]
     R --> A[Grounded draft<br/>quote first, then answer]
     A --> D{Decide<br/>plain code, 9 checks}
     D -->|all pass| S[Auto-reply to student]

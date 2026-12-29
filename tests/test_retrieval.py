@@ -153,7 +153,7 @@ def test_search_holds_no_connection_during_the_ai_call(
     monkeypatch.setattr(retrieval, "embed_query", fake_embed)
     hits = retrieval.search("ticket", database, language="tr")
     assert events == ["embed", "borrow", "return"]
-    assert len(hits) == 3
+    assert len(hits) == retrieval.RULES_PER_TICKET == 5  # ADR 0032
 
 
 def test_search_on_an_empty_knowledge_base_fails_loudly(
