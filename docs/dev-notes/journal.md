@@ -2370,3 +2370,4 @@ Branch `feat/help-first`, ADR 0032 (proposal).
 - **Helium as the answer writer:** 3 answers (12, 38 and 48 s) before its 20 free requests were gone, failed tries included; the live limit is 25 s. Not usable first; its quality could not be compared.
 - **Lost time:** the first run stood still because the Mac's lid was closed; a closed Mac sleeps in spite of `caffeinate`.
 - **Next:** `extra`, which no instruction was tuned on, with failed tries limited to 2 per call.
+- **A stopped run no longer loses its results** (test first): the pipeline eval saved its rows only at the end or when the quota ran out. It now saves after every ticket, in one step, so the same command continues it. Skill `run-evals`: two tries per call when Google is busy, lid open.

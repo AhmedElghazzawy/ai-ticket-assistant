@@ -1,6 +1,15 @@
 """Tests for the pipeline eval's answer key: by my labels, should a ticket be auto-sent? No AI calls."""
 
+import json
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+from fakes import fake_result
+
+from helpdesk.domain.records import TicketResult
 from helpdesk.domain.tickets import Category, Priority, Ticket
+from helpdesk.evals import pipeline
 from helpdesk.evals.pipeline import for_terminal, should_auto_send, summarize
 from helpdesk.evals.stats import wilson_interval
 
@@ -247,3 +256,31 @@ def test_a_locked_set_prints_how_many_never_which() -> None:
         "helped_now_ci": [0.1, 0.4],
     }
     assert for_terminal(summary, "extra") == summary
+
+
+def test_a_stopped_run_keeps_every_measured_ticket(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # 2026-12-29: the Mac slept, the run had to be stopped, and its answers were lost, because only
+    # the end of a run or a used up quota saved them.
+    monkeypatch.setattr(pipeline, "RESULTS_DIR", tmp_path)
+    monkeypatch.setattr(pipeline, "WAIT_SECONDS", 0)
+    monkeypatch.setattr(pipeline, "open_synced_pool", lambda: SimpleNamespace(connection=None))
+    monkeypatch.setattr(pipeline, "GeminiProvider", lambda model: SimpleNamespace(model="fake"))
+    monkeypatch.setattr(pipeline, "SiteSearch", lambda: None)
+    answered: list[str] = []
+
+    def stopped_at_the_third(text: str, *_: object) -> TicketResult:
+        if len(answered) == 2:
+            raise KeyboardInterrupt
+        answered.append(text)
+        return fake_result(auto_send=True)
+
+    monkeypatch.setattr(pipeline, "process_ticket", stopped_at_the_third)
+    with pytest.raises(KeyboardInterrupt):
+        pipeline.run("dev")
+
+    saved = json.loads((tmp_path / "pipeline_results_dev.partial.json").read_text(encoding="utf-8"))
+    assert [row["text"] for row in saved["rows"]] == answered
+    assert saved["run"]["suite"] == "pipeline"
+    assert not (tmp_path / "pipeline_results_dev.json").exists()

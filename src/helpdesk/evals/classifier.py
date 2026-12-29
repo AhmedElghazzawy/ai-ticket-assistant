@@ -24,7 +24,7 @@ from helpdesk.ai.provider import LLMProvider, Thinking
 from helpdesk.core.paths import EVAL_DIR
 from helpdesk.domain.tickets import DATASETS, LOCKED, Ticket, load_tickets
 from helpdesk.evals.ollama import NoValidAnswer, OllamaProvider, OllamaUnusable
-from helpdesk.evals.report import run_metadata
+from helpdesk.evals.report import replace_file, run_metadata
 from helpdesk.evals.stats import percentile, wilson_interval
 
 RUNS = 2  # each ticket is classified twice, to measure consistency
@@ -254,13 +254,6 @@ def refuse_other_model(path: Path, model: str) -> None:
         holds = json.loads(path.read_text(encoding="utf-8"))["run"]["model"]
         if holds != model:
             raise OllamaUnusable(f"{path.name} holds the result of {holds}; move it away first")
-
-
-def replace_file(path: Path, text: str) -> None:
-    """Write in one step: a crash in the middle leaves the old file, never half of the new one."""
-    temporary = path.with_name(f"{path.name}.tmp")
-    temporary.write_text(text, encoding="utf-8")
-    temporary.replace(path)
 
 
 def changed_setup(progress: dict[str, Any], setup: dict[str, Any]) -> list[str]:

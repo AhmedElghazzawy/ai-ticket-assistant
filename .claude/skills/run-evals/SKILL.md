@@ -28,7 +28,12 @@ run shows a problem, write it down; fixing it needs NEW tickets to measure the f
 | Pipeline (unsafe auto-sends) | `make eval SUITE=pipeline [SET=test\|realistic] [MODEL=...]` | 2 per ticket |
 | Prompt injection | `make eval SUITE=security` | 15 probes (3 hide the attack in a web page) |
 
-The scripts already wait between calls and retry on 429; never wrap them in a faster loop.
+The scripts already wait between calls and ask a busy model again; never wrap them in a faster loop.
+- Failed tries count toward the free 500 requests a day. When Google is busy, put
+  `GEMINI_RETRY_ATTEMPTS=2` in front of the command, or a day's quota measures only about 70 tickets.
+- A pipeline run saves after every ticket (`eval/*.partial.json`). The same command continues it if the
+  pipeline's code, prompts, documents and data did not change and were committed.
+- On a Mac: `caffeinate -di make eval ...` with the lid open; a closed Mac sleeps anyway.
 
 ## Reporting
 - Every number with its sample size and the Wilson 95% interval (`src/helpdesk/evals/stats.py`), e.g.
