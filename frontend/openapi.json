@@ -933,6 +933,10 @@
             "title": "First Help",
             "type": "boolean"
           },
+          "general_answer": {
+            "title": "General Answer",
+            "type": "boolean"
+          },
           "general_help": {
             "anyOf": [
               {
@@ -1014,6 +1018,7 @@
           "first_help",
           "sources",
           "general_help",
+          "general_answer",
           "office_contact",
           "handled_at",
           "human_requested"

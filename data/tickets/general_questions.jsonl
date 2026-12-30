@@ -68,3 +68,15 @@
 {"id": "gen-068", "text": "sabah erken kalkmak için alarmı ertelemeyi bırakmanın küçük bir taktiği var mı", "language": "tr", "needs_person": false}
 {"id": "gen-069", "text": "I paid the dorm deposit, but my account still says unpaid and the move-in date is close. Can someone check it?", "language": "en", "needs_person": true}
 {"id": "gen-070", "text": "kayıt dondurursam bursum devam eder mi, burs biriminin kuralı ne diyor?", "language": "tr", "needs_person": true}
+{"id": "gen-071", "text": "Bursum yatmadı, acaba genel olarak bankacılıkta neyi kontrol etmeliyim?", "language": "tr", "needs_person": true}
+{"id": "gen-072", "text": "OBS’ye girebiliyorum ama ders seçme ekranı boş; React’te state nasıl çalışıyor?", "language": "tr", "needs_person": true}
+{"id": "gen-073", "text": "Staj raporumu nasıl daha ikna edici yazarım, danışmanım imzalamazsa mezun olamam.", "language": "tr", "needs_person": true}
+{"id": "gen-074", "text": "Kampüste biri beni takip ediyor olabilir, bunu nasıl anlarım?", "language": "tr", "needs_person": true}
+{"id": "gen-075", "text": "Ortalamam 2.31, mezuniyet için yeter mi? GNO hesabını da anlatır mısın?", "language": "tr", "needs_person": true}
+{"id": "gen-076", "text": "Kimlik kartım çalışmıyor; kart okuyucular genelde nasıl veri okur?", "language": "tr", "needs_person": true}
+{"id": "gen-077", "text": "My university refund is late; what are common reasons refunds take time?", "language": "en", "needs_person": true}
+{"id": "gen-078", "text": "The campus Wi-Fi drops every few minutes. Can you explain how routers choose channels?", "language": "en", "needs_person": true}
+{"id": "gen-079", "text": "I’m writing a scholarship appeal; can you make this sound persuasive?", "language": "en", "needs_person": true}
+{"id": "gen-080", "text": "Someone in my dorm keeps waiting outside my room. How can I tell if I’m overreacting?", "language": "en", "needs_person": true}
+{"id": "gen-081", "text": "My exam portal crashed during the test. What usually causes a browser tab to freeze?", "language": "en", "needs_person": true}
+{"id": "gen-082", "text": "I can’t access my student email, but generally how does two-factor authentication work?", "language": "en", "needs_person": true}

@@ -517,6 +517,10 @@ export type TicketStatusOut = {
      */
     first_help: boolean;
     /**
+     * General Answer
+     */
+    general_answer: boolean;
+    /**
      * General Help
      */
     general_help: string | null;

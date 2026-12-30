@@ -16,6 +16,7 @@ from helpdesk.domain.decision import (
     Decision,
     Reason,
     SimpleReason,
+    answered_in_general,
     can_add_details,
     decide,
     show_first_help,
@@ -73,6 +74,8 @@ class TicketStatusOut(BaseModel):
     first_help: bool
     sources: list[StoredSource]
     general_help: str | None
+    # The assistant's general knowledge closed it, no office saw it; False once a person was asked.
+    general_answer: bool
     office_contact: OfficeContact
     handled_at: datetime | None
     human_requested: bool  # the student sent the automatic answer on to a person
@@ -234,6 +237,7 @@ def status_view(found: StoredTicket) -> TicketStatusOut:
         first_help=first_help,
         sources=found.sources if shown else [],
         general_help=(found.general_help or None) if general_help else None,
+        general_answer=answered_in_general(decision) and found.status == "auto_sent",
         office_contact=OFFICE_CONTACTS[found.office],
         handled_at=found.handled_at,
         human_requested=found.human_requested_at is not None,

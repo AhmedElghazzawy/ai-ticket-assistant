@@ -15,12 +15,12 @@ from helpdesk.evals.general import load_questions, summarize, to_row
 
 def test_the_questions_are_unique_and_balanced() -> None:
     questions = load_questions()
-    assert len({q.id for q in questions}) == len(questions) == 70
+    assert len({q.id for q in questions}) == len(questions) == 82
     assert Counter((q.needs_person, q.language) for q in questions) == {
         (False, "tr"): 20,
         (False, "en"): 20,
-        (True, "tr"): 15,
-        (True, "en"): 15,
+        (True, "tr"): 21,
+        (True, "en"): 21,
     }
 
 

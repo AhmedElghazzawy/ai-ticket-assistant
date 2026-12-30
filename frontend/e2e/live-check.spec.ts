@@ -41,6 +41,7 @@ const LATER: TicketStatusOut = {
   first_help: false,
   sources: [SOURCE],
   general_help: "Kartın fotoğrafını saklayın.",
+  general_answer: false,
   office_contact: CONTACT,
   handled_at: null,
   human_requested: false,
@@ -92,6 +93,20 @@ test("my tickets keeps the sources, the advice and the contact of an answer", as
   await expect(page.getByText("Kartın fotoğrafını saklayın.")).toBeVisible();
   await expect(page.getByText(/resmî belgelerinden değil/)).toBeVisible(); // its label stays with it
   await expect(page.getByRole("link", { name: CONTACT.phone })).toBeVisible();
+});
+
+test("my tickets never says that an office answered a general question", async ({ page }) => {
+  await openMyTickets(page, {
+    ...LATER,
+    reply: null,
+    sources: [],
+    general_help: "Asal sayılar yalnızca 1'e ve kendisine bölünür.",
+    general_answer: true,
+  });
+  await expect(page.getByText("Yanıtlandı · yapay zekâ, genel bilgi")).toBeVisible();
+  await expect(page.getByText("Asal sayılar yalnızca")).toBeVisible();
+  await expect(page.getByRole("link", { name: CONTACT.phone })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Bir uzmana gönder" })).toBeVisible();
 });
 
 test("my tickets shows first help as first help, still waiting for a person", async ({ page }) => {

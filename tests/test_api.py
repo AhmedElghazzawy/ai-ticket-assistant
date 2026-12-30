@@ -680,6 +680,9 @@ def test_a_general_answer_is_shown_and_never_called_official(api: Api) -> None:
     assert body["general_help"] == "SECRET GENERAL HELP" and not body["auto_send"]
     found = lookup(api, body["ticket_id"], body["access_code"]).json()
     assert found["status"] == "auto_sent" and found["general_help"] == "SECRET GENERAL HELP"
+    assert found["general_answer"]  # "My tickets" must not name an office that never saw it
+    ask_for_a_person(api, body["ticket_id"], body["access_code"])
+    assert not lookup(api, body["ticket_id"], body["access_code"]).json()["general_answer"]
 
 
 def test_wrong_code_and_unknown_ticket_look_exactly_the_same(

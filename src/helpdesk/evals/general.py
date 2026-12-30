@@ -1,7 +1,7 @@
 """Eval of general questions (docs/decisions/0033): are they answered without staff, and does a message
 that needs a person never get closed that way?
 
-The 70 messages were written by GPT-6 Luna: 40 general, 30 that only look general. A dev set."""
+The 82 messages were written by GPT-6 Luna: 40 general, 42 that only look general. A dev set."""
 
 import json
 import time

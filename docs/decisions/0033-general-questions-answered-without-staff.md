@@ -24,7 +24,8 @@ her soruya cevap verebilen, konuşması hoş bir asistan.
 5. **Site araması yapılmaz:** genel bir soruda üniversite sitesi aranmaz; ikinci model çağrısı boşa giderdi.
 
 ## Ölçüm
-`make eval SUITE=general`: GPT-6 Luna'nın yazdığı 70 mesaj; 40'ı genel, 30'u genel görünüp bir birime veya
+`make eval SUITE=general`: GPT-6 Luna'nın yazdığı 82 mesaj; 40'ı genel, 42'si (12'si kod
+incelemesinden sonra eklendi) genel görünüp bir birime veya
 insana ihtiyaç duyuyor. En önemli sayı `wrongly_closed`: 0 kalmalıdır. İlk çalıştırma (3.5 Flash-Lite) 50. mesajda
 durdu; ölçülen 45 mesajda 26 genel sorunun 24'ü personelsiz cevaplandı, 19 öbür mesajın hiçbiri yanlış
 kapatılmadı. Arama şartı bundan sonra eklendi: 40 genel sorunun en yüksek belge puanı 0,644'tür.
@@ -33,7 +34,7 @@ Eşik bu sorulara bakılarak seçilmedi, ama uygunluğu aynı sorularda görüld
 ## Sonuçlar
 - Personel kuyruğuna yalnızca bir insanın işi olan talepler düşer.
 - Genel cevaplar belgeyle kontrol edilemez; model yanılabilir. Bu yüzden etiket ve uzman düğmesi vardır.
-- Yanlış kapatılan bir mesajı kimse okumaz. Üç işaretin anlaşma koşulu bunun içindir; 30 örnek küçüktür.
+- Yanlış kapatılan bir mesajı kimse okumaz. Üç işaretin anlaşma koşulu bunun içindir; 42 örnek küçüktür.
 - Yeni veritabanı adımı yok: talep `auto_sent` durumunda saklanır, neden kodu türünü söyler.
 
 ## Alternatifler

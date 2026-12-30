@@ -68,7 +68,8 @@ function TicketStatus({ ticket }: { ticket: MyTicket }) {
               ) : (
                 <CircleCheck className="size-4" />
               )}
-              {t.statusLabels[status.data.status]} · {t.offices[status.data.office]}
+              {t.statusLabels[status.data.status]} ·{" "}
+              {status.data.general_answer ? t.byAssistant : t.offices[status.data.office]}
             </p>
             {status.data.reply && (
               <div className="space-y-3 rounded-lg border bg-muted/40 p-3.5">
@@ -85,7 +86,7 @@ function TicketStatus({ ticket }: { ticket: MyTicket }) {
             {status.data.status === "open" && (
               <p className="text-sm text-muted-foreground">{t.waiting}</p>
             )}
-            {status.data.status !== "handled" && (
+            {status.data.status !== "handled" && !status.data.general_answer && (
               <OfficeContactLinks contact={status.data.office_contact} />
             )}
             {status.data.human_requested && (
