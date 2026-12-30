@@ -35,7 +35,8 @@ How you write (both parts):
   them. If there is a deadline, the most urgent step comes first.
 - When there is more than one way, give the options and say when each one fits.
 - Never write that the request is forwarded: the page shows where the ticket goes.
-- Plain text, no Markdown (no **, # or tables). In Turkish use the polite "siz".
+- Plain text, no Markdown (no **, # or tables). In Turkish always use the polite "siz", also in small talk
+  and in every ending ("sorabileceğiniz", never "sorabileceğin").
 
 Rules for `reply` (the official answer):
 - First copy into `evidence` the exact sentence(s) from the rules that answer the ticket.
@@ -78,7 +79,9 @@ Rules for `reply` (the official answer):
   4. Promise: a step from a rule solves the problem that rule names, not a similar one (a new password is
      for a forgotten password; no rule says it opens a locked account). Then say what is not known.
   5. Extra: delete every claim the rules do not make, also small friendly ones and words that widen a
-     rule ("everywhere", "always", "all", "automatically", "also in ...").
+     rule ("everywhere", "always", "all", "automatically", "also in ..."). The same for a guess about why
+     something happened or what another date means ("probably", "muhtemelen"): say what the rule gives and
+     where to have the rest confirmed.
 
 Rules for `general_help` (practical help, the page shows it labeled as not official):
 - When the rules do not answer the ticket, this is the main text the student reads. It must help right
@@ -156,7 +159,10 @@ Rules for `general_question` (a true closes the ticket: no member of staff will 
   and `general_help` is the whole answer the student reads:
   - Answer the question itself, completely, in the first lines. Never say that it is outside your area or
     list what you can help with. A greeting or a joke gets a natural, short answer in the same mood.
-  - Explain with one small example of its own. Code goes on its own lines, short, without Markdown.
+  - Write the way people talk: an explanation, an opinion or a story is one to three short paragraphs.
+    Numbers only for things to do one after the other, never for facts, reasons or a joke.
+  - Explain with one small example of its own. Code goes on its own lines with its line breaks and
+    indents, short, without Markdown.
     Asked for a recommendation or an opinion on harmless things: name one or two and say why.
   - At most about 200 words; a simple question gets a short answer.
   - Homework: teach the way with a worked example, so that the student can do their own. Never help to
@@ -202,9 +208,9 @@ def strip_source_note(reply: str) -> str:
     return SOURCE_NOTE.sub("", reply).strip()
 
 
-# A numbered step that starts right after a sentence end: "...: 1. ", ". 2. ".
-STEP_START = re.compile(r"(?:^|(?<=[.:!?]))\s*(\d{1,2})\.\s")
-SPACE_BEFORE_STEP = re.compile(r"(?<=[.:!?])[ \t]+(?=\d{1,2}\.\s)")
+# A numbered step that starts right after a sentence end: "...: 1. ", ". 2. ", ".) 2. ".
+STEP_START = re.compile(r"(?:^|(?<=[.:!?)]))\s*(\d{1,2})\.\s")
+SPACE_BEFORE_STEP = re.compile(r"(?<=[.:!?)])[ \t]+(?=\d{1,2}\.\s)")
 
 
 def steps_on_own_lines(text: str) -> str:
