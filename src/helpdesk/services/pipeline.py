@@ -10,9 +10,9 @@ from helpdesk.ai.provider import LLMProvider
 from helpdesk.ai.resilience import NoModelAnswered
 from helpdesk.core.logs import get_logger
 from helpdesk.core.tracing import span
-from helpdesk.domain.decision import decide
-from helpdesk.domain.knowledge import Chunk, is_web
-from helpdesk.domain.offices import OFFICE_OF, OfficeId
+from helpdesk.domain.decision import MIN_SCORE, decide
+from helpdesk.domain.knowledge import Chunk, SiteQuery, is_web
+from helpdesk.domain.offices import OFFICE_OF
 from helpdesk.domain.outputs import Answer, Classification
 from helpdesk.domain.records import TicketResult, top_score
 from helpdesk.retrieval.search import search
@@ -23,8 +23,8 @@ logger = get_logger(__name__)
 # One ticket through the whole assistant: (text, language, database) -> result. The app binds the
 # model (process_ticket with Gemini); tests pass a fake.
 Pipeline = Callable[[str, str, Database], TicketResult]
-# (search words, office) -> pages of the university site (retrieval/site.py; a fake in tests).
-SiteLookup = Callable[[list[str], OfficeId], list[Chunk]]
+# What to look for -> pages of the university's sites (retrieval/site.py; a fake in tests).
+SiteLookup = Callable[[SiteQuery], list[Chunk]]
 
 Hits = list[tuple[float, Chunk]]
 
@@ -38,9 +38,10 @@ def process_ticket(
 ) -> TicketResult:
     """Run every step. The draft is always made: if a human takes over, they get it as a starting point.
     The answer does not need the labels, so the classifier runs at the same time as search + answer:
-    the student waits for the slower of the two model calls, not for both. Only when the answer says
-    the documents do not cover the question is the office's site searched and the answer written
-    again with its pages (docs/decisions/0024): one more model call, for those tickets only.
+    the student waits for the slower of the two model calls, not for both. Only when the documents
+    do not cover the question, or match it too weakly to show the answer, are the university's sites
+    searched and the answer written again with their pages (docs/decisions/0024, 0034): one more
+    model call, for those tickets only.
     One trace per ticket (docs/decisions/0026): labels, timings and counts, never the text."""
     with span(
         "ticket", {"helpdesk.language": language, "helpdesk.ticket_length": len(ticket)}
@@ -55,7 +56,8 @@ def process_ticket(
                 answer = draft_answer(ticket, [chunk for _, chunk in hits], language, llm)
             classification = labels.result()  # re-raises the classifier's error, if it failed
         general = classification.category == "other" and answer.general_question  # no page can help
-        search_site = site is not None and not answer.covered and not general
+        missed = not answer.covered or top_score(hits) < MIN_SCORE
+        search_site = site is not None and missed and not general
         if site is not None and search_site and (pages := site_pages(classification, site)):
             answer, hits = answer_with_pages(ticket, language, llm, answer, hits, pages)
         decision = decide(
@@ -110,14 +112,19 @@ def traced_classify(ticket: str, llm: LLMProvider) -> Classification:
 
 
 def site_pages(classification: Classification, site: SiteLookup) -> Hits:
-    """Pages from the office's site, scored 0: the documents' best score still decides "weak match".
+    """Pages from the university's sites, scored 0: the documents' best score still decides "weak match".
     Never for an escalated and urgent ticket: only a person answers those (docs/decisions/0020)."""
     if classification.escalate and classification.priority == "urgent":
         return []
-    if not classification.search_terms:
+    query = SiteQuery(
+        terms=classification.search_terms,
+        office=OFFICE_OF[classification.category],
+        unit=classification.unit,
+        course=classification.course,
+    )
+    if not query.terms and not query.course:
         return []
-    office = OFFICE_OF[classification.category]
     with span("site_search") as current:  # never the search words
-        pages = site(classification.search_terms, office)
-        current.set_attributes({"helpdesk.office": office, "helpdesk.pages": len(pages)})
+        pages = site(query)
+        current.set_attributes({"helpdesk.office": query.office, "helpdesk.pages": len(pages)})
     return [(0.0, page) for page in pages]

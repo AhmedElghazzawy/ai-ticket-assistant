@@ -24,6 +24,19 @@ class Classification(BaseModel):
         "title of the official BŞEÜ web page about this problem, e.g. 'yatay geçiş' or 'katkı payı'; "
         "an empty list if the ticket names no topic.",
     )
+    # The site of this unit and the page of this course are read too (ADR 0034).
+    unit: str = Field(
+        default="",
+        description="The official Turkish name of the BŞEÜ department, faculty, school or unit whose "
+        "own page would answer the question, e.g. 'Bilgisayar Mühendisliği'; an empty string if the "
+        "ticket names none.",
+    )
+    course: str = Field(
+        default="",
+        description="Only if the ticket asks about one course (who teaches it, its content, credits "
+        "or semester): its Turkish name as in the curriculum, or its code, e.g. 'Veri Yapıları'; "
+        "otherwise an empty string.",
+    )
 
 
 class Answer(BaseModel):

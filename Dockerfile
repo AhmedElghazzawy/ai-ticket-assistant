@@ -35,6 +35,7 @@ RUN uv sync --locked --no-default-groups
 COPY docs/labels.md docs/labels.md
 COPY data/knowledge_base/ data/knowledge_base/
 COPY data/kb_index.json data/kb_index.json
+COPY data/university/ data/university/
 COPY data/demo_tickets.json data/demo_tickets.json
 COPY --from=web /web/dist frontend/dist
 COPY tools/add_staff.py tools/add_staff.py

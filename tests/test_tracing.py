@@ -13,8 +13,7 @@ from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanE
 
 from helpdesk.ai import gemini
 from helpdesk.core import tracing
-from helpdesk.domain.knowledge import Chunk
-from helpdesk.domain.offices import OfficeId
+from helpdesk.domain.knowledge import Chunk, SiteQuery
 from helpdesk.domain.outputs import Answer, Classification
 from helpdesk.services import pipeline
 
@@ -105,7 +104,7 @@ class TwoAnswers(FakeLLM):
         return result
 
 
-def page_site(terms: list[str], office: OfficeId) -> list[Chunk]:
+def page_site(query: SiteQuery) -> list[Chunk]:
     return [CHUNK.model_copy(update={"id": "web#1", "doc": "web"})]
 
 

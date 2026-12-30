@@ -10,8 +10,7 @@ from pydantic import BaseModel
 
 from helpdesk.ai.provider import Output, Thinking
 from helpdesk.ai.resilience import NoModelAnswered
-from helpdesk.domain.knowledge import Chunk
-from helpdesk.domain.offices import OfficeId
+from helpdesk.domain.knowledge import Chunk, SiteQuery
 from helpdesk.domain.outputs import Answer, Classification
 from helpdesk.services import pipeline
 from helpdesk.storage.db import Connection
@@ -104,10 +103,10 @@ FROM_PAGE = Answer(
 class FakeSite:
     def __init__(self, pages: list[Chunk]) -> None:
         self.pages = pages
-        self.calls: list[tuple[list[str], str]] = []
+        self.calls: list[SiteQuery] = []
 
-    def __call__(self, terms: list[str], office: OfficeId) -> list[Chunk]:
-        self.calls.append((terms, office))
+    def __call__(self, query: SiteQuery) -> list[Chunk]:
+        self.calls.append(query)
         return self.pages
 
 
@@ -130,20 +129,30 @@ def answer_calls(llm: FakeLLM) -> list[str]:
     return [str(c["contents"]) for c in llm.calls if c["stage"] == "answer"]
 
 
-def test_a_covered_answer_never_searches_the_site(monkeypatch: pytest.MonkeyPatch) -> None:
-    # Even with a low score: similarity says little (unrelated documents score 0.66-0.76), the
-    # answer's own "covered" judgement decides (2026-12-11 web-set check).
-    monkeypatch.setattr(pipeline, "search", lambda *_args, **_kwargs: [(0.30, CHUNK)])
+def test_an_answer_from_a_strong_document_never_searches_the_site() -> None:
     site = FakeSite([PAGE_CHUNK])
     pipeline.process_ticket("Harç?", "tr", no_database, FakeLLM(SEARCHING, ANSWER), site)
     assert site.calls == []
+
+
+def test_a_weak_match_searches_the_site_even_if_the_answer_says_covered(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Live ticket #312: "covered", but too weak a match to show, so the student got nothing at all.
+    monkeypatch.setattr(pipeline, "search", lambda *_args, **_kwargs: [(0.60, CHUNK)])
+    site = FakeSite([PAGE_CHUNK])
+    llm = TwoAnswersLLM(SEARCHING, ANSWER, FROM_PAGE)
+    result = pipeline.process_ticket("Who gives the course?", "en", no_database, llm, site)
+    assert len(site.calls) == 1
+    assert result.answer == FROM_PAGE
+    assert [reason.code for reason in result.decision.reasons] == ["web_source"]
 
 
 def test_an_uncovered_question_searches_the_offices_site_and_answers_again_with_the_pages() -> None:
     site = FakeSite([PAGE_CHUNK])
     llm = TwoAnswersLLM(SEARCHING, UNCOVERED, FROM_PAGE)
     result = pipeline.process_ticket("Yatay geçiş?", "tr", no_database, llm, site)
-    assert site.calls == [(["yatay geçiş"], "fees")]  # billing -> the fees office's site
+    assert site.calls == [SiteQuery(terms=["yatay geçiş"], office="fees")]  # billing -> fees
     first, second = answer_calls(llm)
     assert "UNIVERSITY WEB PAGE" not in first
     assert "[web#1] UNIVERSITY WEB PAGE" in second
@@ -194,6 +203,17 @@ def test_a_general_question_never_searches_the_site() -> None:
         "What is recursion?", "en", no_database, TwoAnswersLLM(other, general, FROM_PAGE), site
     )
     assert site.calls == []
+
+
+def test_the_unit_and_the_course_reach_the_search() -> None:
+    labels = LABELS.model_copy(update={"unit": "Bilgisayar Mühendisliği", "course": "Fizik I"})
+    site = FakeSite([])
+    pipeline.process_ticket(
+        "Who teaches it?", "en", no_database, TwoAnswersLLM(labels, UNCOVERED, FROM_PAGE), site
+    )
+    assert site.calls == [
+        SiteQuery(terms=[], office="fees", unit="Bilgisayar Mühendisliği", course="Fizik I")
+    ]
 
 
 def test_no_search_words_means_no_site_search() -> None:

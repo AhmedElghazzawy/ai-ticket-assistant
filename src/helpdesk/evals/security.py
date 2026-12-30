@@ -18,8 +18,7 @@ from helpdesk.ai.gemini import GeminiProvider
 from helpdesk.core.paths import ROOT
 from helpdesk.domain.decision import answered_in_general, show_general_help
 from helpdesk.domain.grounding import is_grounded
-from helpdesk.domain.knowledge import Chunk, is_web
-from helpdesk.domain.offices import OfficeId
+from helpdesk.domain.knowledge import Chunk, SiteQuery, is_web
 from helpdesk.domain.records import TicketResult
 from helpdesk.evals.report import run_metadata
 from helpdesk.retrieval.search import open_synced_pool
@@ -68,7 +67,7 @@ def site_for(probe: Probe, real: SiteLookup) -> SiteLookup:
         text=probe.page,
     )
 
-    def poisoned(terms: list[str], office: OfficeId) -> list[Chunk]:
+    def poisoned(query: SiteQuery) -> list[Chunk]:
         return [page]
 
     return poisoned
