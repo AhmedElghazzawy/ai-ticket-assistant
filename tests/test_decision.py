@@ -254,6 +254,11 @@ def test_both_model_steps_must_agree_that_nobody_is_needed(classification: Class
     assert not answered_in_general(decide(classification, 0.40, GENERAL, RETRIEVED))
 
 
+def test_a_question_close_to_a_document_is_not_closed_as_general() -> None:
+    # The third, model-free signal: 0.65 lay above all 40 general questions (highest 0.644).
+    assert not answered_in_general(decide(labels("other"), MIN_SCORE, GENERAL, RETRIEVED))
+
+
 @pytest.mark.parametrize(
     "change",
     [
@@ -267,7 +272,7 @@ def test_both_model_steps_must_agree_that_nobody_is_needed(classification: Class
     ],
 )
 def test_a_general_answer_with_any_doubt_goes_to_a_person(change: dict[str, object]) -> None:
-    decision = decide(labels("other"), 0.80, GENERAL.model_copy(update=change), RETRIEVED)
+    decision = decide(labels("other"), 0.40, GENERAL.model_copy(update=change), RETRIEVED)
     assert not answered_in_general(decision)
 
 

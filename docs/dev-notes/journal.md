@@ -2372,3 +2372,12 @@ Branch `feat/help-first`, ADR 0032 (proposal).
 - **Next:** `extra`, which no instruction was tuned on, with failed tries limited to 2 per call.
 - **A stopped run no longer loses its results** (test first): the pipeline eval saved its rows only at the end or when the quota ran out. It now saves after every ticket, in one step, so the same command continues it. Skill `run-evals`: two tries per call when Google is busy, lid open.
 - **Code review of the branch by GPT-6 Luna:** 5 findings, all fixed, tests first where code changed. (1) The new quote check also dropped apostrophes inside words, so 510 matched 5'10; they now stay. On 513 saved answers the same ones pass as before. (2) A ticket that failed was skipped and the eval still counted as complete; now the result stays partial and the same command asks only the missing tickets again. (3) A prompt example suggested that an e-mail proves a form was handed in on time; now it says to ask. (4) The new instructions had no test. (5) Both READMEs still said three chunks.
+
+### 2026-12-30: Any kind of question gets an answer
+Branch `feat/help-first`, ADR 0033 (proposal). I asked for an assistant with a real persona that answers every kind of question, also when the documents do not.
+- **Before:** in the 240 `extra` tickets 215 students already got some answer from the assistant; 25 got none, almost all of them serious cases. But a question outside the university got one polite sentence, and went to the duty staff.
+- **Now:** the answer step may call a message a general question and answer it fully. Code closes it only if the classifier, the search and the answer step all agree that no office is needed. The card says "General guidance", never "official", and keeps the button to a person. What the rules do not say about BŞEÜ is still never made up.
+- **New practice set:** 70 messages by GPT-6 Luna, 40 general and 30 that only look general (`data/tickets/general_questions.jsonl`), and `make eval SUITE=general`.
+- **First run:** stopped by its one-hour limit after 50 messages (Google was busy 34 times). Of 45 measured, 24 of 26 general questions were closed with an answer, 0 of 19 others were closed by mistake. The answers themselves were lost, because this new eval saved only at the end; it now saves after every question.
+- **Third signal added after it:** no close document (score under 0.65). The 40 general questions score 0.644 at most, 22 of the 30 others 0.65 or more.
+- **Security eval:** also reads the general help the student sees.

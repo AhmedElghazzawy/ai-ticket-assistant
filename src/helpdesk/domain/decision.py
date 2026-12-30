@@ -104,11 +104,12 @@ def decide(
 
 def _needs_no_office(result: Classification, answer: Answer, failed: set[str]) -> bool:
     """A question no office has to see ("what is recursion?"). A wrong yes would hide a student from
-    staff, so both model steps must agree (the classifier found no office's subject, the answer step
-    says it is general), no rule may play a part, and there must be a complete answer to read."""
+    staff, so three signals must agree: the classifier found no office's subject, the search found no
+    close document, the answer step says it is general. And there must be a complete answer to read."""
     return (
         answer.general_question
         and result.category == "other"
+        and "weak_match" in failed
         and not failed & {"escalation", "urgent", "ungrounded", "unverified_fact", "web_source"}
         and not (answer.covered or answer.sources or answer.evidence.strip())
         and bool(answer.general_help.strip())

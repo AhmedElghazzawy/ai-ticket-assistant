@@ -77,7 +77,9 @@ flowchart LR
    really in it, every link, e-mail address and phone number in the AI text is in the retrieved text,
    and no university web page was read. (When the documents miss, the office's own site is searched;
    an answer written with such a page is not sent automatically, [ADR 0024](docs/decisions/0024-live-search-of-the-university-site.md).)
-   Otherwise the ticket goes to the office's queue with the draft and the reasons.
+   Otherwise the ticket goes to the office's queue with the draft and the reasons. The exception is a
+   general question that needs no office ("what is recursion?"): it is answered with general knowledge,
+   labeled as such, and closed ([ADR 0033](docs/decisions/0033-general-questions-answered-without-staff.md)).
 
 Escalation covers safety threats, harassment or signs of crisis, possibly compromised accounts, rule
 exceptions, money or record errors, grade and exam disputes, legal threats and disciplinary cases.

@@ -36,5 +36,6 @@ Projedeki önemli seçimler, her biri kısa bir dosyada: bağlam, karar, sonuçl
 | [0030](0030-ask-a-briefly-busy-model-again.md) | Kısa süre meşgul olan modele aynı talepte yeniden sorulur (2 sn sonra, en fazla 3 deneme) | Kabul edildi |
 | [0031](0031-measured-model-first.md) | Canlı zincirde ölçülen model önce, sonra kendi kotası olan yedek; ADR 0021'in sırasını değiştirir | Kabul edildi |
 | [0032](0032-help-first-with-five-sections.md) | Önce yardım, sonra yönlendirme; cevap adımı beş bölüm okur | Öneri |
+| [0033](0033-general-questions-answered-without-staff.md) | Genel sorular genel bilgiyle cevaplanır ve kapanır; üç işaret anlaşmazsa personele gider | Öneri |
 
 Yeni bir önemli karar alındığında bir sonraki numarayla yeni dosya eklenir. Bir karar değişirse eski dosya silinmez: durumu "Yerini aldı: 00XX" olur.

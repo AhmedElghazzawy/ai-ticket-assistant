@@ -6,7 +6,7 @@ engineering journal ([dev-notes/journal.md](dev-notes/journal.md)); releases in
 
 ## Current status (2026-12-27)
 **v1.2.0 is released.** Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 616
-backend tests, 210 browser test runs (desktop and phone), 32 ADRs.
+backend tests, 210 browser test runs (desktop and phone), 33 ADRs.
 - **Rule from now on:** a change to the pipeline, prompts or documents is merged only if the development
   eval shows it is not worse. The locked sets are not run again for it (ADR 0003).
 - **AI team:** which agent did what, and how it was checked: [ai-team.md](dev-notes/ai-team.md).

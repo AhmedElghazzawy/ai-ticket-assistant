@@ -49,7 +49,7 @@ olmazsa ilk açılış yaklaşık 1 dakika sürer).
 - **Üretim alışkanlıkları:** katman kuralları bir testle zorunlu tutulan katmanlı kod, her talep
   değişikliğinin değiştirilemeyen geçmişi (audit trail), tipli ayarlar, mypy strict, gerçek Postgres
   üzerinde 616 test, tarayıcı testleri, CodeQL, Dependabot, Docker, öğrenci metni içermeyen
-  yapılandırılmış loglar, 32 karar kaydı (ADR).
+  yapılandırılmış loglar, 33 karar kaydı (ADR).
 
 ## Nasıl çalışır
 
@@ -78,7 +78,9 @@ flowchart LR
    her bağlantı, e-posta ve telefon bulunan metinde geçiyor ve hiçbir üniversite web sayfası
    okunmamış. (Belgeler yetmediğinde birimin kendi sitesi aranır; böyle bir sayfayla yazılan cevap otomatik
    gönderilmez, [ADR 0024](docs/decisions/0024-live-search-of-the-university-site.md).) Aksi hâlde talep,
-   taslak ve nedenlerle birlikte birimin kuyruğuna gider.
+   taslak ve nedenlerle birlikte birimin kuyruğuna gider. Üniversiteyle ilgisi olmayan genel bir soru
+   ("özyineleme nedir?") ise genel bilgiyle, öyle etiketlenerek cevaplanır ve personele gitmez
+   ([ADR 0033](docs/decisions/0033-general-questions-answered-without-staff.md)).
 
 Escalation şunları kapsar: güvenlik tehdidi, taciz veya kriz belirtisi, ele geçirilmiş olabilecek hesap,
 kural istisnası, para veya resmî kayıt hatası, not ve sınav itirazı, hukuki tehdit ve disiplin süreci.

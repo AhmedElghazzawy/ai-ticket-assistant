@@ -4,7 +4,7 @@ How the BŞEÜ helpdesk assistant is built and why. Written for engineers, revie
 The product overview is in [README.md](README.md) (Turkish: [README.tr.md](README.tr.md)); the
 reasons behind each major choice are in [docs/decisions/](docs/decisions/) (ADRs, in Turkish).
 
-Describes `main` as of 2026-12-28: database schema version 7, 32 ADRs.
+Describes `main` as of 2026-12-28: database schema version 7, 33 ADRs.
 
 **Contents:** 1 [Goals](#1-goals-and-constraints) · 2 [Context](#2-system-context) ·
 3 [Containers](#3-containers-and-deployment) · 4 [Layers](#4-code-layers) ·
@@ -151,7 +151,7 @@ sequenceDiagram
         P->>C: classify (ticket fenced as data)
     and on the request thread
         P->>S: embed + top 5 chunks (pgvector)
-        P->>W: grounded answer: evidence, covered, reply, sources, general_help, follow_up
+        P->>W: grounded answer: evidence, covered, general_question, reply, sources, general_help, follow_up
     end
     opt the documents do not cover the question
         P->>S: search the office's site, read up to 2 pages
@@ -240,6 +240,7 @@ What a forwarded ticket may still show the student:
 | **First help**: the draft, labelled as partial | not escalated-and-urgent; cited, grounded, contacts verified; strong match, or a cited web page | 0008, 0020, 0024 |
 | **General help**: labeled practical advice, asked to hold no BŞEÜ-specific facts | not escalated-and-urgent, no `ungrounded`, contacts verified | 0013, 0020 |
 | **Follow-up question** | vague and forwarded, not escalated-and-urgent, no `ungrounded`, contacts verified, not answered yet | 0023 |
+| **A general answer that closes the ticket** (`general_question`) | the classifier says `other`, not escalated, not urgent; no document scores ≥ 0.65; the answer step calls it general; nothing cited, contacts verified, no follow-up question | 0033 |
 | Nothing from the AI, a person answers | escalated and urgent (crisis, harassment, hacked account) | 0008, 0020 |
 
 The office's phone and e-mail shown on a ticket come from code (`domain/offices.py`, ADR 0022), not from
@@ -249,7 +250,7 @@ the model.
 
 ```mermaid
 stateDiagram-v2
-    [*] --> auto_sent: every check passed
+    [*] --> auto_sent: every check passed, or a general question answered (ADR 0033)
     [*] --> open: any check failed
     auto_sent --> open: student asks for a person (ADR 0016)
     open --> open: staff reassign to another office

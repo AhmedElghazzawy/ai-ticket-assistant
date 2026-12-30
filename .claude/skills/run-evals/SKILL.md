@@ -1,6 +1,6 @@
 ---
 name: run-evals
-description: Run a classifier, retrieval, pipeline or security evaluation with real Gemini calls - choosing the dataset safely, respecting rate limits, never tuning on locked sets, and reporting sample sizes and 95% intervals.
+description: Run a classifier, retrieval, pipeline, security or general-questions evaluation with real Gemini calls - choosing the dataset safely, respecting rate limits, never tuning on locked sets, and reporting sample sizes and 95% intervals.
 ---
 
 # Run evals
@@ -27,6 +27,7 @@ run shows a problem, write it down; fixing it needs NEW tickets to measure the f
 | Retrieval (hit@3) | `make eval SUITE=retrieval` | embeddings only, every set |
 | Pipeline (unsafe auto-sends) | `make eval SUITE=pipeline [SET=test\|realistic] [MODEL=...]` | 2 per ticket |
 | Prompt injection | `make eval SUITE=security` | 15 probes (3 hide the attack in a web page) |
+| General questions | `make eval SUITE=general` | 70 messages, 2-3 each; `wrongly_closed` must stay empty |
 
 The scripts already wait between calls and ask a busy model again; never wrap them in a faster loop.
 - Failed tries count toward the free 500 requests a day. When Google is busy, put

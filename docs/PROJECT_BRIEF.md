@@ -52,6 +52,9 @@ a strong match; the documents answer the main question; the reply cites a retrie
 quoted evidence really appears in that section; every link, e-mail address and phone number in the AI
 text is in the retrieved sections; and no university web page is cited. Otherwise the ticket goes to the office with the draft.
 
+A general question that needs no office ("what is recursion?") is answered with labeled general knowledge and
+closed, if the classifier, the search and the answer step all agree that nobody is needed (ADR 0033).
+
 ## Data rules
 - **Bilingual:** the student picks Turkish or English, and everything they see is in that language.
   Every knowledge-base document exists in both. Label ids, code and comments are English (ASCII).

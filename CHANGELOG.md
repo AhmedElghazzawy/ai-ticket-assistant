@@ -11,6 +11,8 @@ Every individual change, with its reason and measured result, is in the engineer
   campus services. Every quote was found word for word on the official pages; no university staff member checked the texts.
 
 ### Changed
+- **Any general question gets a full answer:** study, code, writing, everyday life or small talk is answered with labeled
+  general knowledge and closed, instead of one polite sentence and a ticket for the duty staff (ADR 0033).
 - **Help first, refer second:** the answer solves what it can and names an office only for the rest. It may not guess how
   the university works, and reads five sections per ticket instead of three (ADR 0032).
 - **The live site now asks the measured model first:** gemini-3.5-flash-lite, then gemini-3.1-flash-lite (its own daily
