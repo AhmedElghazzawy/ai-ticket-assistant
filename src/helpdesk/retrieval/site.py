@@ -51,6 +51,7 @@ CATALOGUE_URL = "https://ebs.bilecik.edu.tr"
 CATALOGUE_SOURCE = "ebs.bilecik.edu.tr (course catalogue, not checked by helpdesk staff)"
 # Its robots.txt (2026-12-30) asks every program for this pause: bots had overloaded the server.
 CATALOGUE_PAUSE = 10.0  # seconds
+UNREAD_COURSE_PAGE = "Dersi veren öğretim elemanı, kredisi ve içeriği bu sayfada yazar"
 CATALOGUE_MEMORY = 500  # course pages kept, so a popular course is read once
 
 TERM_CHARS = re.compile(r"[^\w\s-]")
@@ -296,8 +297,9 @@ class SiteSearch:
     def _course(self, course: Course) -> tuple[str, str, str, str]:
         numbers = f"BolumNo={course.programme_no}&DersNo={course.number}&Yil={course.year}"
         url = f"{CATALOGUE_URL}/Program/DersBilgileri?{numbers}"
-        text = f"Program: {course.programme} ({course.unit})\n{self.catalogue.text(url)}"
-        return CATALOGUE_SOURCE, url, course.name, text.strip()
+        details = self.catalogue.text(url) or f"{UNREAD_COURSE_PAGE}: {url}"
+        text = f"Program: {course.programme} ({course.unit})\n{details}"
+        return CATALOGUE_SOURCE, url, course.name, text
 
     def _unit_pages(self, terms: list[str], query: SiteQuery) -> list[tuple[str, str, str, str]]:
         """The top pages of the named unit's site, the office's and the main site, in this order."""

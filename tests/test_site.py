@@ -349,7 +349,8 @@ def test_the_catalogue_is_asked_at_most_once_in_ten_seconds() -> None:
     assert len([path for path in seen if path.startswith("ebs.")]) == 1
     # Without the page the student still gets the course and the address of its page.
     assert "BM303 Bilgisayar Mimarisi ve Organizasyonu" in chunks[0].text
-    assert "Ders Veren" not in chunks[0].text
+    assert "Dersi veren öğretim elemanı, kredisi ve içeriği bu sayfada yazar" in chunks[0].text
+    assert "Ada ÖRNEK" not in chunks[0].text
     now[0] += 1
     search(query)
     assert len([path for path in seen if path.startswith("ebs.")]) == 2
