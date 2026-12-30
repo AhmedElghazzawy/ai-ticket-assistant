@@ -2,7 +2,7 @@
 
 import pytest
 
-from helpdesk.retrieval.directory import Course, Directory
+from helpdesk.retrieval.directory import Course, Directory, load_directory
 
 SITES = {
     "muhendislik": "Mühendislik Fakültesi",
@@ -86,3 +86,10 @@ def test_a_programme_at_three_schools_gives_no_site_without_the_school() -> None
 )
 def test_a_course_is_found_in_its_programme(name: str, unit: str, expected: list[str]) -> None:
     assert [c.number for c in DIRECTORY.courses(name, unit)] == expected
+
+
+def test_the_real_lists_hold_the_course_of_ticket_312() -> None:
+    directory = load_directory()
+    assert directory.sites("Bilgisayar Mühendisliği") == ["bilgisayar"]
+    found = directory.courses("Bilgisayar Mimarisi", "Bilgisayar Mühendisliği")
+    assert "BM303 Bilgisayar Mimarisi ve Organizasyonu" in [c.name for c in found]
