@@ -210,7 +210,8 @@ def top_pages(
 
 def catalogue_text(html: str) -> str:
     """The course page's table as "label: value" lines: who teaches it, credits, aim, content."""
-    lines = []
+    term = re.search(r"\((20\d\d - 20\d\d / \d+\. Yarıyıl)\)", unescape(html))
+    lines = [f"Yıl ve yarıyıl: {term[1]}"] if term else []
     for label, value in re.findall(r"<td[^>]*>([^<]+)</td>\s*<td[^>]*>(.*?)</td>", html, re.DOTALL):
         name, text = _plain(label), _plain(value)
         if name in CATALOGUE_LABELS and text:

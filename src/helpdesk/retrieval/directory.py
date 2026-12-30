@@ -7,7 +7,7 @@ several units gives nothing: another school's timetable would be a wrong answer 
 import json
 import re
 import unicodedata
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from functools import lru_cache
 from pathlib import Path
 from typing import NamedTuple
@@ -48,7 +48,7 @@ def words(text: str) -> list[str]:
     return [w for w in COURSE_CODE.sub(r"\1\2", text).split() if w not in FILLER]
 
 
-def same_word(a: str, b: str) -> bool:
+def same_word(a: str, b: str, long_word: int = LONG_WORD, max_ending: int = MAX_ENDING) -> bool:
     if a == b:
         return True
     shared = 0
@@ -56,22 +56,48 @@ def same_word(a: str, b: str) -> bool:
         if x != y:
             break
         shared += 1
-    return shared >= LONG_WORD and max(len(a), len(b)) - shared <= MAX_ENDING
+    return shared >= long_word and max(len(a), len(b)) - shared <= max_ending
 
 
-def extra_words(asked: list[str], own: list[str], above: Sequence[str] = ()) -> int | None:
+def near_word(a: str, b: str) -> bool:
+    """Also "mimarlığı" for "mimarisi": the model translated an English course name."""
+    return same_word(a, b, long_word=5, max_ending=4)
+
+
+def extra_words(
+    asked: list[str],
+    own: list[str],
+    above: Sequence[str] = (),
+    same: Callable[[str, str], bool] = same_word,
+) -> int | None:
     """How many words of the `own` name were not asked for; None if an asked word is neither in it
     nor in the name of the faculty or school `above` it. Words above are never counted as extra: the
     same programme at three schools must stay equally close to a question that names no school."""
-    if not asked or not all(any(same_word(a, n) for n in [*own, *above]) for a in asked):
+    if not asked or not all(any(same(a, n) for n in [*own, *above]) for a in asked):
         return None
-    return sum(not any(same_word(a, n) for a in asked) for n in own)
+    return sum(not any(same(a, n) for a in asked) for n in own)
 
 
 class Programme(NamedTuple):
     own: list[str]  # the words of its name
     above: list[str]  # of its faculty or school
     courses: list[tuple[Course, list[str]]]
+
+
+def _matches(
+    asked: list[str], programmes: list[Programme], same: Callable[[str, str], bool]
+) -> list[list[tuple[int, Course]]]:
+    """For each programme that has any: its matching courses, each with its extra words."""
+    found = []
+    for programme in programmes:
+        match = [
+            (extra, course)
+            for course, title in programme.courses
+            if (extra := extra_words(asked, title, same=same)) is not None
+        ]
+        if match:
+            found.append(match)
+    return found
 
 
 class Directory:
@@ -100,15 +126,10 @@ class Directory:
 
     def courses(self, name: str, unit: str) -> list[Course]:
         """The courses with this name in ONE programme, the closest name first."""
-        asked, found = words(name), []
-        for programme in self._programmes_of(unit):
-            match = [
-                (extra, course)
-                for course, title in programme.courses
-                if (extra := extra_words(asked, title)) is not None
-            ]
-            if match:
-                found.append(match)
+        programmes = self._programmes_of(unit)
+        found = _matches(words(name), programmes, same_word)
+        if not found:
+            found = _matches(words(name), programmes, near_word)
         if len(found) != 1:
             return []
         return [c for _, c in sorted(found[0], key=lambda pair: pair[0])[:MAX_COURSES]]

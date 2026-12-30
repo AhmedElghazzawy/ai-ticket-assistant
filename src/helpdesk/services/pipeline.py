@@ -39,7 +39,8 @@ def process_ticket(
     """Run every step. The draft is always made: if a human takes over, they get it as a starting point.
     The answer does not need the labels, so the classifier runs at the same time as search + answer:
     the student waits for the slower of the two model calls, not for both. Only when the documents
-    do not cover the question, or match it too weakly to show the answer, are the university's sites
+    do not cover the question, match it too weakly to show the answer, or only say where the asked
+    fact is published, are the university's sites
     searched and the answer written again with their pages (docs/decisions/0024, 0034): one more
     model call, for those tickets only.
     One trace per ticket (docs/decisions/0026): labels, timings and counts, never the text."""
@@ -56,7 +57,8 @@ def process_ticket(
                 answer = draft_answer(ticket, [chunk for _, chunk in hits], language, llm)
             classification = labels.result()  # re-raises the classifier's error, if it failed
         general = classification.category == "other" and answer.general_question  # no page can help
-        missed = not answer.covered or top_score(hits) < MIN_SCORE
+        answered = answer.covered and top_score(hits) >= MIN_SCORE
+        missed = not answered or answer.look_up
         search_site = site is not None and missed and not general
         if site is not None and search_site and (pages := site_pages(classification, site)):
             answer, hits = answer_with_pages(ticket, language, llm, answer, hits, pages)
@@ -92,15 +94,21 @@ def answer_with_pages(
     except NoModelAnswered:
         logger.warning("answer_with_pages_failed")
         return first, hits
-    return without_unlabeled_page_text(first, second), hits + pages
+    answer = without_unlabeled_page_text(first, second)
+    if answer is first and first.covered:  # written before any page was read: it stays what it was
+        return first, hits
+    return answer, hits + pages
 
 
 def without_unlabeled_page_text(first: Answer, second: Answer) -> Answer:
     """Nobody checked the pages, and the student sees that warning only on a reply that cites one. So
-    the second answer counts only if it cites a page, and the general advice and the question, which
-    carry no such label, stay those written before any page was read (docs/decisions/0024)."""
+    the second answer counts only if it cites a page. The general advice and the question carry no such
+    label: they stay those written before any page was read (docs/decisions/0024), or go if the page
+    answers everything, because they were written for a question without an answer."""
     if not any(is_web(source) for source in second.sources):
         return first
+    if second.covered:
+        return second.model_copy(update={"general_help": "", "follow_up": ""})
     return second.model_copy(
         update={"general_help": first.general_help, "follow_up": first.follow_up}
     )

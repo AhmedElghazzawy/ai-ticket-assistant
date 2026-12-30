@@ -148,6 +148,27 @@ def test_a_weak_match_searches_the_site_even_if_the_answer_says_covered(
     assert [reason.code for reason in result.decision.reasons] == ["web_source"]
 
 
+def test_a_fact_the_documents_only_point_to_is_looked_up() -> None:
+    # "When do the finals start?": the documents say where dates are published, not the date.
+    pointer = ANSWER.model_copy(update={"look_up": True})
+    site = FakeSite([PAGE_CHUNK])
+    llm = TwoAnswersLLM(SEARCHING, pointer, FROM_PAGE)
+    result = pipeline.process_ticket("When do finals start?", "en", no_database, llm, site)
+    assert len(site.calls) == 1
+    assert result.answer == FROM_PAGE
+
+
+def test_a_good_answer_stays_automatic_when_the_pages_add_nothing() -> None:
+    # The first answer was written before any page was read, so no page can have shaped it.
+    pointer = ANSWER.model_copy(update={"look_up": True})
+    llm = TwoAnswersLLM(SEARCHING, pointer, ANSWER)
+    site = FakeSite([PAGE_CHUNK])
+    result = pipeline.process_ticket("When do finals start?", "en", no_database, llm, site)
+    assert result.answer == pointer
+    assert "web_source" not in [reason.code for reason in result.decision.reasons]
+    assert [chunk.id for _, chunk in result.hits] == [CHUNK.id]
+
+
 def test_an_uncovered_question_searches_the_offices_site_and_answers_again_with_the_pages() -> None:
     site = FakeSite([PAGE_CHUNK])
     llm = TwoAnswersLLM(SEARCHING, UNCOVERED, FROM_PAGE)
@@ -256,9 +277,17 @@ def test_beside_an_answer_from_a_page_the_advice_is_from_before_the_page() -> No
     # Only the cited reply is labeled as unchecked; the advice and the question are not.
     first = UNCOVERED.model_copy(update={"general_help": "Ask the office.", "follow_up": "Which?"})
     second = FROM_PAGE.model_copy(
-        update={"general_help": "from the page", "follow_up": "from the page?"}
+        update={"covered": False, "general_help": "from the page", "follow_up": "from the page?"}
     )
     llm = TwoAnswersLLM(SEARCHING, first, second)
     result = pipeline.process_ticket("Yatay geçiş?", "tr", no_database, llm, FakeSite([PAGE_CHUNK]))
     assert result.answer.reply == FROM_PAGE.reply
     assert (result.answer.general_help, result.answer.follow_up) == ("Ask the office.", "Which?")
+
+
+def test_a_full_answer_from_a_page_drops_the_advice_for_the_unanswered_question() -> None:
+    # Real run, 2026-12-30: "the programme is published", and below it "if it is not published yet".
+    first = UNCOVERED.model_copy(update={"general_help": "Ask the office.", "follow_up": "Which?"})
+    llm = TwoAnswersLLM(SEARCHING, first, FROM_PAGE)
+    result = pipeline.process_ticket("Yatay geçiş?", "tr", no_database, llm, FakeSite([PAGE_CHUNK]))
+    assert (result.answer.general_help, result.answer.follow_up) == ("", "")

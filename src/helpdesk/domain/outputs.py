@@ -57,6 +57,14 @@ class Answer(BaseModel):
         "career, everyday or small-talk question. False if a university rule, record, person, place, "
         "date, fee or system plays any part, if somebody may be at risk, or if you are not sure.",
     )
+    # The university's sites are searched for it, also when `covered` is true (ADR 0034).
+    look_up: bool = Field(
+        default=False,
+        description="True if the student asks for a fact the rules do not give but a BŞEÜ web page may: "
+        "a date, a timetable, an exam programme, an announcement, who teaches a course or works "
+        "somewhere, what a course contains. Also true if the rules only say where it is published. "
+        "False if the rules give the fact itself.",
+    )
     reply: str = Field(
         description="The answer explained in plain words, with numbered steps when the student must "
         "act, using only facts from the rules."

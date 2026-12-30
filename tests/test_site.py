@@ -283,7 +283,7 @@ COURSE = Course(
     name="BM303 Bilgisayar Mimarisi ve Organizasyonu",
     year="2026",
 )
-CATALOGUE_PAGE = """<nav><table><tr><td>Menü</td><td>Program</td></tr></table></nav>
+CATALOGUE_PAGE = """<h3>BM303</h3><small>(2026 - 2027 / 5. Yar&#305;y&#305;l)</small><nav><table><tr><td>Menü</td><td>Program</td></tr></table></nav>
 <table><tr><td>Derece Seviye</td><td>Lisans - Zorunlu - Türkçe</td></tr>
 <tr><td class="">Ders Veren</td><td><span class="p-3">Dr. &#214;ğr. &#220;yesi Ada ÖRNEK </span></td></tr>
 <tr><td>Ama&#231;</td><td><p>Bilgisayarın yapısını anlatmak.</p></td></tr></table>"""
@@ -329,6 +329,7 @@ def test_a_question_about_a_course_reads_its_catalogue_page() -> None:
     chunks = search(ask([], "student_affairs", "Bilgisayar Mühendisliği", "Bilgisayar Mimarisi"))
     assert [c.id for c in chunks] == ["web#1"]
     assert "Ders Veren: Dr. Öğr. Üyesi Ada ÖRNEK" in chunks[0].text
+    assert "Yıl ve yarıyıl: 2026 - 2027 / 5. Yarıyıl" in chunks[0].text  # else the model guesses it
     assert "Program: Bilgisayar Mühendisliği (Mühendislik Fakültesi)" in chunks[0].text
     assert chunks[0].url == (
         "https://ebs.bilecik.edu.tr/Program/DersBilgileri?BolumNo=188&DersNo=5174&Yil=2026"

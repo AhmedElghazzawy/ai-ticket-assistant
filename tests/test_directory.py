@@ -38,6 +38,12 @@ COURSES = [
 DIRECTORY = Directory(SITES, COURSES)
 
 
+def test_the_exact_name_wins_over_a_near_one() -> None:
+    circuits = [course("1", "EE101 Elektrik Devreleri"), course("2", "EE201 Elektronik Devreleri")]
+    found = Directory({}, circuits).courses("Elektrik Devreleri", "")
+    assert [c.number for c in found] == ["1"]
+
+
 @pytest.mark.parametrize(
     ("unit", "expected"),
     [
@@ -66,6 +72,7 @@ def test_a_programme_at_three_schools_gives_no_site_without_the_school() -> None
     ("name", "unit", "expected"),
     [
         ("Bilgisayar Mimarisi", "Bilgisayar Mühendisliği", ["3", "4"]),  # the closer name first
+        ("Bilgisayar Mimarlığı", "Bilgisayar Mühendisliği", ["3", "4"]),  # a near translation
         ("BM303", "", ["3"]),
         ("bm 303", "", ["3"]),
         ("Fizik I", "Bilgisayar Mühendisliği", ["1"]),
