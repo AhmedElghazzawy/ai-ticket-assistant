@@ -222,12 +222,21 @@ def catalogue_text(html: str) -> str:
     lines = [f"Yıl ve yarıyıl: {term[1]}"] if term else []
     for label, value in re.findall(r"<td[^>]*>([^<]+)</td>\s*<td[^>]*>(.*?)</td>", html, re.DOTALL):
         name, text = _plain(label), _plain(value)
+        if name == "Ders Veren" and not text:  # else the model could take the coordinator for it
+            text = "bu sayfada henüz yazmıyor"
         if name in CATALOGUE_LABELS and text:
             lines.append(f"{name}: {text}")
     return "\n".join(lines)
 
 
-CATALOGUE_LABELS = {"Derece Seviye", "Dersin Verilişi", "Ders Veren", "Amaç", "Ders İçeriği"}
+CATALOGUE_LABELS = {
+    "Derece Seviye",
+    "Dersin Verilişi",
+    "EBS Koordinatörü",
+    "Ders Veren",
+    "Amaç",
+    "Ders İçeriği",
+}
 
 
 def _plain(html: str) -> str:

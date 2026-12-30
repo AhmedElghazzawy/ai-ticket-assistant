@@ -14,6 +14,7 @@ from helpdesk.retrieval.directory import Course, Directory
 from helpdesk.retrieval.site import (
     SiteSearch,
     best_first,
+    catalogue_text,
     is_past,
     page_text,
     result_links,
@@ -442,3 +443,13 @@ def test_the_whole_site_step_has_a_worst_case() -> None:
     # One slow search, one more started just before the limit, then the pages: the student waits.
     slowest = site.SECOND_TERM_BEFORE + 2 * site.BODY_SECONDS
     assert slowest <= 10
+
+
+def test_a_course_without_a_lecturer_yet_says_so_and_names_the_coordinator() -> None:
+    # The real page of a spring course in December: the lecturer's field is empty.
+    html = """<tr><td>EBS Koordinatörü</td><td><span>Ada ÖRNEK (Yıl: 2025 - 2026) </span></td></tr>
+    <tr><td class="">Ders Veren</td><td> </td></tr>"""
+    assert catalogue_text(html).splitlines() == [
+        "EBS Koordinatörü: Ada ÖRNEK (Yıl: 2025 - 2026)",
+        "Ders Veren: bu sayfada henüz yazmıyor",
+    ]
