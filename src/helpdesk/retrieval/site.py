@@ -15,7 +15,7 @@ from datetime import date
 from html import unescape
 from html.parser import HTMLParser
 from threading import Lock
-from urllib.parse import quote, urljoin, urlsplit
+from urllib.parse import quote, unquote, urljoin, urlsplit
 
 import httpx
 
@@ -41,10 +41,11 @@ MAX_PAGES = 3  # pages read: enough for one answer, few requests to a site that 
 FIRST_SITE_PAGES = 2  # of them from the closest site; one from each other site
 MAX_PAGE_CHARS = 3000  # a page's text in the prompt; long pages are mostly lists and menus
 MAX_BYTES = 2_000_000  # a bigger response is not a normal page: skipped
-# The whole site step must fit inside the answer's time budget (ADR 0018): about 2 x 4 s at most.
+# The whole site step must fit inside the answer's time budget (ADR 0018): at most about 10 s: 2 s, then a
+# second search and the pages with 4 s each.
 TIMEOUT = httpx.Timeout(4.0)
 BODY_SECONDS = 4.0  # TIMEOUT is per wait; a page that arrives byte by byte would never reach it
-SECOND_TERM_BEFORE = 4.0  # seconds: after a slower first search, the second word is not tried
+SECOND_TERM_BEFORE = 2.0  # seconds: after a slower first search, the second word is not tried
 SOURCE = "bilecik.edu.tr (web page, not checked by helpdesk staff)"
 
 CATALOGUE_URL = "https://ebs.bilecik.edu.tr"
@@ -84,6 +85,11 @@ class _Links(HTMLParser):
             self._href = None
 
 
+def climbs(href: str) -> bool:
+    """The address has a ".." step, plain or encoded (also twice): it could leave the unit's pages."""
+    return ".." in re.split(r"[/\\]", unquote(unquote(href)))
+
+
 def result_links(html: str, subsite: str) -> list[tuple[str, str]]:
     """(address, title) of each result page on this office's site, once each, in the site's order.
     Only relative links on this site: never another host, never another office's pages."""
@@ -91,7 +97,8 @@ def result_links(html: str, subsite: str) -> list[tuple[str, str]]:
     parser.feed(html)
     found: dict[str, str] = {}
     for href, title in parser.links:
-        if href.startswith(f"/{subsite}/Icerik/") and href not in found:
+        inside = href.startswith(f"/{subsite}/Icerik/") and not climbs(href)
+        if inside and href not in found:
             found[href] = title
     return [(BASE_URL + href, title) for href, title in found.items()]
 
@@ -228,8 +235,8 @@ def _plain(html: str) -> str:
 
 
 class Catalogue:
-    """Course pages, asked for at most once in CATALOGUE_PAUSE seconds by the whole server. A
-    student never waits for the pause: without the page they still get its address."""
+    """Course pages, asked for at most once in CATALOGUE_PAUSE seconds by one process (the live
+    app is one process with one SiteSearch; a second one would need a shared limit). A student never waits for the pause: without the page they still get its address."""
 
     def __init__(self, read: Callable[[str], str | None], clock: Callable[[], float]) -> None:
         self.read, self.clock = read, clock
@@ -346,7 +353,10 @@ class SiteSearch:
             if self.clock() - start > BODY_SECONDS:
                 logger.warning("site_page_too_slow", size=len(content))
                 return None
-        return content.decode(response.encoding or "utf-8", errors="replace")
+        try:
+            return content.decode(response.encoding or "utf-8", errors="replace")
+        except LookupError:  # a character set that is not for text
+            return content.decode("utf-8", errors="replace")
 
     def _first_results(self, subsite: str, terms: list[str]) -> list[tuple[str, str]]:
         start = self.clock()

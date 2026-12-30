@@ -23,8 +23,8 @@ sunucuyu yormuş). `rehber` ve `ogrenci` siteleri otomatik okumayı tümüyle ya
    yok). Kod adı iki listede arar (`data/university/`, `tools/build_university_index.py` ile yılda bir
    kurulur). Ad bilinmiyorsa veya birden çok birime uyuyorsa **hiçbiri** seçilmez: başka bir okulun
    programı, doğru görünen yanlış bir cevap olurdu.
-5. **Katalogda bekleme süresine uyulur:** bütün sunucu 10 saniyede en çok bir istek atar, okunan sayfa
-   bellekte kalır. Öğrenci beklemez; sayfa o an okunamıyorsa dersin adını ve sayfanın adresini alır.
+5. **Katalogda bekleme süresine uyulur:** uygulama 10 saniyede en çok bir istek atar, okunan sayfa
+   bellekte kalır. Sınır süreç başınadır; canlı uygulama tek süreçtir, ikincisi eklenirse ortak sınır gerekir. Öğrenci beklemez; sayfa o an okunamıyorsa dersin adını ve sayfanın adresini alır.
    Otomatik okumayı yasaklayan siteler hiç kullanılmaz.
 6. **Dosya bağlantıları:** sayfadaki dosyaların (ders programı PDF'i) adresi metinde kalır.
 7. **Güvenlik kuralları aynı (0024):** sayfa güvenilmez veridir, çitlenir, alıntı birebir aranır, sayfadan

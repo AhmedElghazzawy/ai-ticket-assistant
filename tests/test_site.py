@@ -408,3 +408,37 @@ def test_a_current_page_of_another_site_beats_an_old_one_of_the_closest() -> Non
     new = [("n1", "Akademik Takvim"), ("n2", "Akademik Takvim Duyurusu")]
     chosen = top_pages(["ogrenciisleri", "main"], [old, new], today)
     assert [url for _, url, _ in chosen] == ["n1", "n2", "o1"]
+
+
+@pytest.mark.parametrize(
+    "href",
+    [
+        "/bilgisayar/Icerik/../../admin",
+        "/bilgisayar/Icerik/%2e%2e/%2E%2E/admin",
+        "/bilgisayar/Icerik/..%2f..%2fadmin",
+        "/bilgisayar/Icerik/..%5c..%5cadmin",
+        "/bilgisayar/Icerik/%252e%252e/admin",
+    ],
+)
+def test_a_result_link_cannot_climb_out_of_the_units_pages(href: str) -> None:
+    good = '<a href="/bilgisayar/Icerik/Ders_Programı_7dbd1">Ders Programı</a>'
+    found = result_links(f'<a href="{href}">Ders Programı</a>{good}', "bilgisayar")
+    assert found == [
+        ("https://bilecik.edu.tr/bilgisayar/Icerik/Ders_Programı_7dbd1", "Ders Programı")
+    ]
+
+
+def test_a_page_in_an_impossible_character_set_never_fails_the_ticket() -> None:
+    def handle(request: httpx.Request) -> httpx.Response:
+        html = RESULTS if "icerikara" in request.url.path else PAGE
+        headers = {"Content-Type": "text/html; charset=hex"}  # known to Python, but not for text
+        return httpx.Response(200, content=html.encode(), headers=headers)
+
+    chunks = fake_site(httpx.MockTransport(handle))(ask(["yatay"], "student_affairs"))
+    assert "Kayıt silme işlemleriniz başlatılacaktır." in chunks[0].text
+
+
+def test_the_whole_site_step_has_a_worst_case() -> None:
+    # One slow search, one more started just before the limit, then the pages: the student waits.
+    slowest = site.SECOND_TERM_BEFORE + 2 * site.BODY_SECONDS
+    assert slowest <= 10
