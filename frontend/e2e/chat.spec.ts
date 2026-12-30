@@ -60,6 +60,27 @@ test("an auto-sent answer shows the reply and its source", async ({ page }) => {
   await expect(page.getByText("Resmî olmayan kaynak: örnek rehber")).toBeVisible();
 });
 
+test("a general question gets a whole answer, not called official and not forwarded", async ({
+  page,
+}) => {
+  await askWithAnswer(page, {
+    category: "other",
+    office: "duty",
+    general_help: "Özyineleme, kendini çağıran bir fonksiyondur.",
+    reasons: [
+      { code: "category_other" },
+      { code: "not_covered" },
+      { code: "no_citation" },
+      { code: "general_question" },
+    ],
+  });
+  await expect(page.getByText("Özyineleme, kendini çağıran bir fonksiyondur.")).toBeVisible();
+  await expect(page.getByText("BŞEÜ'nün resmî belgelerine dayanmaz")).toBeVisible();
+  await expect(page.getByText("Talebiniz ayrıca ilgili birime iletildi")).toBeHidden();
+  await expect(page.getByText("Resmî belgelere dayanarak yanıtlandı")).toBeHidden();
+  await expect(page.getByRole("button", { name: "Bir uzmana gönder" })).toBeVisible();
+});
+
 test("a forwarded ticket with first help shows the cited part first", async ({ page }) => {
   await askWithAnswer(page, {
     first_help: true,

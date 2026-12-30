@@ -185,6 +185,17 @@ def test_an_urgent_escalation_never_searches_the_site() -> None:
     assert site.calls == []
 
 
+def test_a_general_question_never_searches_the_site() -> None:
+    # "What is recursion?": no office's page can help, and the second model call would be wasted.
+    other = SEARCHING.model_copy(update={"category": "other"})
+    general = UNCOVERED.model_copy(update={"general_question": True})
+    site = FakeSite([PAGE_CHUNK])
+    pipeline.process_ticket(
+        "What is recursion?", "en", no_database, TwoAnswersLLM(other, general, FROM_PAGE), site
+    )
+    assert site.calls == []
+
+
 def test_no_search_words_means_no_site_search() -> None:
     site = FakeSite([PAGE_CHUNK])
     pipeline.process_ticket(

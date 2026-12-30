@@ -77,7 +77,7 @@ LEVEL ?=
 MODEL ?=
 RUNS ?=
 PROVIDER ?=
-eval: ## One eval, versioned in eval/: make eval SUITE=classifier|pipeline|retrieval|security [SET=..] [LEVEL=..] [MODEL=..] [RUNS=..] [PROVIDER=gemini|ollama]
+eval: ## One eval, versioned in eval/: make eval SUITE=classifier|pipeline|retrieval|security|general [SET=..] [LEVEL=..] [MODEL=..] [RUNS=..] [PROVIDER=gemini|ollama]
 	uv run python -m helpdesk.evals $(SUITE) $(if $(SET),--set $(SET)) $(if $(LEVEL),--level $(LEVEL)) $(if $(MODEL),--model $(MODEL)) $(if $(RUNS),--runs $(RUNS)) $(if $(PROVIDER),--provider $(PROVIDER))
 
 compare-models: ## Write docs/model-comparison.md from the saved dev results in eval/ (no model calls)

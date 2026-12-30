@@ -31,6 +31,7 @@ class SimpleReason(BaseModel):
         "unverified_fact",
         "web_source",
         "assistant_down",  # no model answered: nobody has read the message yet (ADR 0028)
+        "general_question",  # no office is needed: the general answer closes it (ADR 0033)
     ]
 
 
@@ -96,7 +97,23 @@ def decide(
     pages = [text for rule_id, text in retrieved.items() if is_web(rule_id)]
     if unverified_facts(shown, documents, pages):
         reasons.append(SimpleReason(code="unverified_fact"))
+    if _needs_no_office(result, answer, {r.code for r in reasons}):
+        reasons.append(SimpleReason(code="general_question"))
     return Decision(auto_send=not reasons, reasons=reasons)
+
+
+def _needs_no_office(result: Classification, answer: Answer, failed: set[str]) -> bool:
+    """A question no office has to see ("what is recursion?"). A wrong yes would hide a student from
+    staff, so both model steps must agree (the classifier found no office's subject, the answer step
+    says it is general), no rule may play a part, and there must be a complete answer to read."""
+    return (
+        answer.general_question
+        and result.category == "other"
+        and not failed & {"escalation", "urgent", "ungrounded", "unverified_fact", "web_source"}
+        and not (answer.covered or answer.sources or answer.evidence.strip())
+        and bool(answer.general_help.strip())
+        and not answer.follow_up.strip()
+    )
 
 
 # Escalated AND urgent (a crisis, harassment, a hijacked account): only a person answers, no AI text
@@ -107,6 +124,11 @@ SENSITIVE = {"escalation", "urgent"}
 
 def _codes(decision: Decision) -> set[str]:
     return {r.code for r in decision.reasons}
+
+
+def answered_in_general(decision: Decision) -> bool:
+    """The general answer closes the ticket; the student can still send it to a person (ADR 0016)."""
+    return "general_question" in _codes(decision)
 
 
 # A forwarded draft never reaches the student if any of these checks failed (docs/decisions/0008).

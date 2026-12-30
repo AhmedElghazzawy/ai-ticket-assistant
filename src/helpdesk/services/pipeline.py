@@ -54,7 +54,9 @@ def process_ticket(
             with span("answer"):
                 answer = draft_answer(ticket, [chunk for _, chunk in hits], language, llm)
             classification = labels.result()  # re-raises the classifier's error, if it failed
-        if site is not None and not answer.covered and (pages := site_pages(classification, site)):
+        general = classification.category == "other" and answer.general_question  # no page can help
+        search_site = site is not None and not answer.covered and not general
+        if site is not None and search_site and (pages := site_pages(classification, site)):
             answer, hits = answer_with_pages(ticket, language, llm, answer, hits, pages)
         decision = decide(
             classification, top_score(hits), answer, {chunk.id: chunk.text for _, chunk in hits}

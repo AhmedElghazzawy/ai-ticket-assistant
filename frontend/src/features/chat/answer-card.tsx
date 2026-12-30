@@ -176,6 +176,33 @@ export function GeneralHelp({ text, main = false }: { text: string; main?: boole
   );
 }
 
+/** A general question (ADR 0033): the AI's own knowledge closes it. Never the "official" green. */
+function GeneralCard({ result }: { result: TicketOut }) {
+  const { t } = usePreferences();
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="flex items-center gap-1.5 text-sm font-semibold">
+          <Lightbulb className="size-4 text-primary" /> {t.generalAnswer}
+        </h3>
+        <span className="rounded-full border px-2 py-0.5 text-xs text-muted-foreground">
+          {t.generalHelp}
+        </span>
+      </div>
+      <p className="text-[0.95rem] leading-relaxed whitespace-pre-wrap">
+        <LinkedText text={result.general_help ?? ""} />
+      </p>
+      <p className="text-xs text-muted-foreground">{t.generalAnswerNote}</p>
+      <AskSpecialist ticketId={result.ticket_id} code={result.access_code} office={result.office} />
+      <DecisionTrace result={result} />
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-3">
+        <TicketMeta result={result} />
+        <FeedbackButtons result={result} />
+      </div>
+    </div>
+  );
+}
+
 function AnsweredCard({ result }: { result: TicketOut }) {
   const { t } = usePreferences();
   return (
@@ -305,12 +332,15 @@ type AnswerCardProps = {
 };
 
 export function AnswerCard({ result, onAnswered }: AnswerCardProps) {
+  const general = result.reasons.some((reason) => reason.code === "general_question");
   return (
     <div className="space-y-3">
       {result.emergency && <EmergencyBanner />}
       <div className="rounded-2xl border bg-card p-4 shadow-sm sm:p-5">
         {result.auto_send ? (
           <AnsweredCard result={result} />
+        ) : general ? (
+          <GeneralCard result={result} />
         ) : (
           <ForwardedCard result={result} onAnswered={onAnswered} />
         )}

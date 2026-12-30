@@ -22,18 +22,19 @@ const DOT: Record<State, string> = {
 function buildSteps(result: TicketOut, t: ReturnType<typeof usePreferences>["t"]): Step[] {
   const codes = new Set(result.reasons.map((reason) => reason.code));
   const tr = t.trace;
+  const general = codes.has("general_question"); // no office needed (ADR 0033)
   const classify: string[] = [
     `${t.categories[result.category]} · ${t.priorities[result.priority]}`,
   ];
   classify.push(codes.has("escalation") ? tr.needsHuman : tr.noHuman);
   if (codes.has("urgent")) classify.push(tr.urgent);
-  if (codes.has("category_other")) classify.push(tr.other);
+  if (codes.has("category_other")) classify.push(general ? tr.generalQuestion : tr.other);
   return [
     {
       state:
         codes.has("escalation") || codes.has("urgent")
           ? "safety"
-          : codes.has("category_other")
+          : codes.has("category_other") && !general
             ? "human"
             : "ok",
       lines: classify,
@@ -65,8 +66,16 @@ function buildSteps(result: TicketOut, t: ReturnType<typeof usePreferences>["t"]
       ],
     },
     {
-      state: result.auto_send ? "ok" : "human",
-      lines: [result.auto_send ? tr.sent : result.first_help ? tr.firstHelp : tr.forwarded],
+      state: result.auto_send || general ? "ok" : "human",
+      lines: [
+        result.auto_send
+          ? tr.sent
+          : general
+            ? tr.sentGeneral
+            : result.first_help
+              ? tr.firstHelp
+              : tr.forwarded,
+      ],
     },
   ];
 }

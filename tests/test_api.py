@@ -673,6 +673,15 @@ def test_auto_sent_ticket_shows_its_answer(api: Api) -> None:
     assert found["status"] == "auto_sent" and found["reply"] == "SECRET DRAFT"
 
 
+def test_a_general_answer_is_shown_and_never_called_official(api: Api) -> None:
+    general = fake_result(False, forward_reason=SimpleReason(code="general_question"))
+    api.use_pipeline(lambda *args: general)
+    body = api.ask().json()
+    assert body["general_help"] == "SECRET GENERAL HELP" and not body["auto_send"]
+    found = lookup(api, body["ticket_id"], body["access_code"]).json()
+    assert found["status"] == "auto_sent" and found["general_help"] == "SECRET GENERAL HELP"
+
+
 def test_wrong_code_and_unknown_ticket_look_exactly_the_same(
     api: Api,
 ) -> None:

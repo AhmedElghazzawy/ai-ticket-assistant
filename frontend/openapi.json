@@ -329,7 +329,8 @@
               "ungrounded",
               "unverified_fact",
               "web_source",
-              "assistant_down"
+              "assistant_down",
+              "general_question"
             ],
             "title": "Code",
             "type": "string"
@@ -590,6 +591,7 @@
                   "assistant_down": "#/components/schemas/SimpleReason",
                   "category_other": "#/components/schemas/SimpleReason",
                   "escalation": "#/components/schemas/SimpleReason",
+                  "general_question": "#/components/schemas/SimpleReason",
                   "no_citation": "#/components/schemas/SimpleReason",
                   "not_covered": "#/components/schemas/SimpleReason",
                   "ungrounded": "#/components/schemas/SimpleReason",
@@ -853,6 +855,7 @@
                   "assistant_down": "#/components/schemas/SimpleReason",
                   "category_other": "#/components/schemas/SimpleReason",
                   "escalation": "#/components/schemas/SimpleReason",
+                  "general_question": "#/components/schemas/SimpleReason",
                   "no_citation": "#/components/schemas/SimpleReason",
                   "not_covered": "#/components/schemas/SimpleReason",
                   "ungrounded": "#/components/schemas/SimpleReason",

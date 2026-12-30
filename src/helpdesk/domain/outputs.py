@@ -38,6 +38,12 @@ class Answer(BaseModel):
         description="True if the rules answer every separate problem in the ticket; a missing side "
         "detail of the same question does not count as a separate problem."
     )
+    general_question: bool = Field(
+        default=False,
+        description="True only if the message needs no university office at all: a study, computer, "
+        "career, everyday or small-talk question. False if a university rule, record, person, place, "
+        "date, fee or system plays any part, if somebody may be at risk, or if you are not sure.",
+    )
     reply: str = Field(
         description="The answer explained in plain words, with numbered steps when the student must "
         "act, using only facts from the rules."
