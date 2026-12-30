@@ -49,7 +49,7 @@ olmazsa ilk açılış yaklaşık 1 dakika sürer).
 - **Üretim alışkanlıkları:** katman kuralları bir testle zorunlu tutulan katmanlı kod, her talep
   değişikliğinin değiştirilemeyen geçmişi (audit trail), tipli ayarlar, mypy strict, gerçek Postgres
   üzerinde 616 test, tarayıcı testleri, CodeQL, Dependabot, Docker, öğrenci metni içermeyen
-  yapılandırılmış loglar, 33 karar kaydı (ADR).
+  yapılandırılmış loglar, 34 karar kaydı (ADR).
 
 ## Nasıl çalışır
 
@@ -76,8 +76,8 @@ flowchart LR
    escalation yok, öncelik `urgent` değil, en iyi eşleşme ≥ 0,65, belgeler soruyu cevaplıyor ve cevap
    gerçekten bulunan bir belgeyi kaynak gösteriyor, alıntı o belgede gerçekten var, yapay zekâ metnindeki
    her bağlantı, e-posta ve telefon bulunan metinde geçiyor ve hiçbir üniversite web sayfası
-   okunmamış. (Belgeler yetmediğinde birimin kendi sitesi aranır; böyle bir sayfayla yazılan cevap otomatik
-   gönderilmez, [ADR 0024](docs/decisions/0024-live-search-of-the-university-site.md).) Aksi hâlde talep,
+   okunmamış. (Belgeler yetmediğinde bölümün, birimin ve üniversitenin sitesi ile ders kataloğu aranır; böyle bir sayfayla yazılan cevap otomatik
+   gönderilmez, ADR [0024](docs/decisions/0024-live-search-of-the-university-site.md), [0034](docs/decisions/0034-search-the-whole-university.md).) Aksi hâlde talep,
    taslak ve nedenlerle birlikte birimin kuyruğuna gider. Üniversiteyle ilgisi olmayan genel bir soru
    ("özyineleme nedir?") ise genel bilgiyle, öyle etiketlenerek cevaplanır ve personele gitmez
    ([ADR 0033](docs/decisions/0033-general-questions-answered-without-staff.md)).
@@ -98,7 +98,7 @@ Her birinin bir karar kaydı var: [`docs/decisions/`](docs/decisions/).
 | **LangChain veya LangGraph yok** | Sistemin bir modelden tek ihtiyacı belirli bir şemada JSON. Tek metotluk bir `LLMProvider` protokolü ve sade bir pipeline fonksiyonu bunu karşılar; bir framework büyük bir bağımlılık ekler ve prompt'ları gizler. Akışta gerçek döngüler olursa yeniden değerlendirilir. | [0012](docs/decisions/0012-package-factory-llm-provider.md) |
 | **Son kararı model vermez** | Göndermek ya da yönlendirmek sade kodda dokuz açık kontroldür, her biri test edilir; model yalnızca etiketleri ve taslağı verir. | [0002](docs/decisions/0002-decision-is-plain-code.md) |
 | **Kaynaklar kodla kontrol edilir** | Alıntı, getirilen bölümde kelimesi kelimesine geçmelidir; kaynak kartları doğrulanmış parça kimliklerinden oluşturulur. Bu, talebin içine yerleştirilen sahte kuralları da etkisiz kılar. | [0010](docs/decisions/0010-prompt-injection-defence.md) |
-| **Postgres + pgvector, ayrı vektör veritabanı yok** | Talepler, geçmiş ve vektörler tek veritabanında, transaction'larla; 292 parça için ayrı bir depo gerekmez. | [0004](docs/decisions/0004-postgres-pgvector.md) |
+| **Postgres + pgvector, ayrı vektör veritabanı yok** | Talepler, geçmiş ve vektörler tek veritabanında, transaction'larla; 302 parça için ayrı bir depo gerekmez. | [0004](docs/decisions/0004-postgres-pgvector.md) |
 | **İki kilitli test seti** | Prompt'lar yalnızca dev setinde geliştirilir; kilitli setler son skorlar içindir (istisnalar [Sınırlar](#sınırlar) bölümünde) ve bir hook onlarda her değişikliği engeller. | [0003](docs/decisions/0003-locked-test-set.md) |
 | **Ücretsiz modellerden hedge'li bir zincir** | Ücretsiz katmandaki modeller sık sık meşgul: meşgul model işi hemen devreder, yavaş olanla 9 sn sonra yarışılır, hiçbir model adımı 25 sn'den fazla beklemez. | [0018](docs/decisions/0018-live-model-chain.md) |
 | **Resmî bilgi ve genel bilgi ayrı** | Resmî cevap ve etiketli genel tavsiye ayrı alanlardır; "resmî değildir" etiketini model değil sayfa koyar. | [0013](docs/decisions/0013-direct-answer-and-general-help.md) |
@@ -249,7 +249,7 @@ escalation taleplerinde de gösterilebilir).
 
 ## Bilgi tabanı
 
-25 konu × 2 dil = 50 belge ve 292 parça, yalnızca resmî BŞEÜ kaynaklarından: Ön Lisans ve Lisans
+26 konu × 2 dil = 52 belge ve 302 parça, yalnızca resmî BŞEÜ kaynaklarından: Ön Lisans ve Lisans
 Eğitim-Öğretim Yönetmeliği, Muafiyet ve İntibak, Yaz Okulu, Staj, Öğrenci Kulüpleri ve Engelli
 Öğrenciler yönergeleri, Öğrenci İşleri SSS, SKS sayfaları, Kütüphane sayfaları, Bilgi İşlem e-posta
 sayfası, 2026-2027 katkı payı tabloları, Tahsilat Rehberi, UZEM SSS, 2025-2026 oryantasyon

@@ -6,7 +6,7 @@ engineering journal ([dev-notes/journal.md](dev-notes/journal.md)); releases in
 
 ## Current status (2026-12-27)
 **v1.2.0 is released.** Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 616
-backend tests, 210 browser test runs (desktop and phone), 33 ADRs.
+backend tests, 210 browser test runs (desktop and phone), 34 ADRs.
 - **Rule from now on:** a change to the pipeline, prompts or documents is merged only if the development
   eval shows it is not worse. The locked sets are not run again for it (ADR 0003).
 - **AI team:** which agent did what, and how it was checked: [ai-team.md](dev-notes/ai-team.md).
@@ -74,7 +74,7 @@ backend tests, 210 browser test runs (desktop and phone), 33 ADRs.
 | Milestone | Status | What it delivered |
 |---|---|---|
 | Ticket classifier | Done | 7 categories, 4 priorities, escalation rules ([labels.md](labels.md)); structured output; dev set and a locked test set (ADR 0003); Wilson 95% intervals |
-| Grounded answers | Done | 50 official documents (292 chunks, TR + EN); pgvector search; replies that cite their sections; evidence checked word for word in code; auto-send decided in plain code (ADR 0002, 0010, 0013) |
+| Grounded answers | Done | 52 official documents (302 chunks, TR + EN); pgvector search; replies that cite their sections; evidence checked word for word in code; auto-send decided in plain code (ADR 0002, 0010, 0013) |
 | Platform | Done | FastAPI app factory, typed settings, structured logs without student text, Docker, CI (lint, types, tests, frontend, build), CodeQL, Dependabot; layered package with an enforced import rule (ADR 0012) |
 | Staff console | Done | Login, per-office queue, edit and send, reassign, demo mode (ADR 0006), first help on forwarded tickets (ADR 0008), Insights page, append-only ticket history (ADR 0017) |
 | Student follow-up | Done | "Taleplerim" with a secret code (ADR 0009), feedback, the decision trace, "Send to a specialist" (ADR 0016) |

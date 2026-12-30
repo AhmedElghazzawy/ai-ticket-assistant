@@ -75,8 +75,8 @@ flowchart LR
    `other`, no escalation, the priority is not `urgent`, the best match scores ≥ 0.65, the documents
    cover the question, the reply cites a document that was really retrieved, the quoted evidence is
    really in it, every link, e-mail address and phone number in the AI text is in the retrieved text,
-   and no university web page was read. (When the documents miss, the office's own site is searched;
-   an answer written with such a page is not sent automatically, [ADR 0024](docs/decisions/0024-live-search-of-the-university-site.md).)
+   and no university web page was read. (When the documents miss, the department's, the office's and the main site and the course catalogue are searched;
+   an answer written with such a page is not sent automatically, ADR [0024](docs/decisions/0024-live-search-of-the-university-site.md), [0034](docs/decisions/0034-search-the-whole-university.md).)
    Otherwise the ticket goes to the office's queue with the draft and the reasons. The exception is a
    general question that needs no office ("what is recursion?"): it is answered with general knowledge,
    labeled as such, and closed ([ADR 0033](docs/decisions/0033-general-questions-answered-without-staff.md)).
@@ -97,7 +97,7 @@ Each one has a decision record (Turkish) in [`docs/decisions/`](docs/decisions/)
 | **No LangChain or LangGraph** | The system needs one thing from a model: JSON in a given schema. A one-method `LLMProvider` protocol and a plain pipeline function cover that; a framework would add a large dependency and hide the prompts. A framework is reconsidered only if the flow gains real loops. | [0012](docs/decisions/0012-package-factory-llm-provider.md) |
 | **The model never makes the final call** | Sending or forwarding is nine explicit checks in plain code, each unit-tested; the model only supplies labels and a draft. | [0002](docs/decisions/0002-decision-is-plain-code.md) |
 | **Citations are checked by code** | A cited quote must appear word for word in the retrieved section, and source cards are built from verified chunk ids; this also defeats rules planted in a ticket. | [0010](docs/decisions/0010-prompt-injection-defence.md) |
-| **Postgres + pgvector, no separate vector DB** | Tickets, history and vectors in one database with transactions; 292 chunks do not need a dedicated store. | [0004](docs/decisions/0004-postgres-pgvector.md) |
+| **Postgres + pgvector, no separate vector DB** | Tickets, history and vectors in one database with transactions; 302 chunks do not need a dedicated store. | [0004](docs/decisions/0004-postgres-pgvector.md) |
 | **Two locked test sets** | Prompts are developed on the dev set only; the locked sets are for final scores (exceptions under [Limitations](#limitations)), and a hook blocks any edit to them. | [0003](docs/decisions/0003-locked-test-set.md) |
 | **A hedged chain of free models** | Free-tier models are often busy: a busy model hands over at once, a slow one is raced after 9 s, and no model step waits more than 25 s. | [0018](docs/decisions/0018-live-model-chain.md) |
 | **Official and general help kept apart** | The official answer and labeled general advice are separate fields; the page, not the model, adds the "not official" label. | [0013](docs/decisions/0013-direct-answer-and-general-help.md) |
@@ -244,10 +244,10 @@ non-urgent escalated ticket can get it too).
 
 ## Knowledge base
 
-25 topics × 2 languages = 50 documents and 292 chunks, written only from official BŞEÜ sources: the
+26 topics × 2 languages = 52 documents and 302 chunks, written only from official BŞEÜ sources: the
 undergraduate education regulation, exemption, summer school, internship, student club and disabled
 students directives, the student affairs FAQ, the culture and sports (SKS) pages, the library pages, the IT
-department's e-mail page, the 2026-2027 fee tables, the payment guide, the distance-learning (UZEM)
+department's e-mail page, the 2026-2027 fee tables and academic calendar, the payment guide, the distance-learning (UZEM)
 FAQ, the 2025-2026 orientation slides and, since 2026-12-28, the transfer, exchange, international student,
 military service, scholarship, eduroam and campus support pages. Every quoted sentence was checked word for word against the
 official text (119 at first; the grades document's 11 quotes were added and checked on 2026-11-05, and 90 quotes in 48 new sections on 2026-12-28; those sections were

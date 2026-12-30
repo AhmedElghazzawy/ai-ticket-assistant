@@ -7,7 +7,10 @@ Every individual change, with its reason and measured result, is in the engineer
 ## [Unreleased]
 
 ### Added
-- **11 new official topics and 3 new sections** (25 topics, 50 documents, TR and EN), such as Wi-Fi, e-mail, library and
+- **The whole university is searched when the documents miss:** the department's own site, the main site and the course
+  catalogue, for questions such as who teaches a course or where a timetable is (ADR 0034).
+- **The 2026-2027 academic calendar** as a checked document: exam, registration, add/drop and holiday dates.
+- **11 new official topics and 3 new sections** (TR and EN), such as Wi-Fi, e-mail, library and
   campus services. Every quote was found word for word on the official pages; no university staff member checked the texts.
 
 ### Changed
