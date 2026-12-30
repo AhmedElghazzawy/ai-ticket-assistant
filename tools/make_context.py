@@ -17,6 +17,7 @@ RECENT = 3  # line-by-line changes only for the last commits; older ones as one-
 SUMMARY_ONLY = (
     "eval/*.json",
     "data/kb_index.json",
+    "data/university/*.json",
     "uv.lock",
     "frontend/package-lock.json",
     "frontend/openapi.json",
