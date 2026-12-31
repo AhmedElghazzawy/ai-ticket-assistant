@@ -45,6 +45,10 @@ prompts and documents stay frozen until the v1.0 scores are done.
 | 16-20 | Five ticket writers | 2 × Claude Sonnet 5.6, 2 × Claude Opus 5.6, GPT-6 Luna | Different models write differently; Opus for hard and sensitive cases | Done |
 | 21-23 | Three second labellers | 2 × GPT-6 Luna, Claude Opus 5.6 | Never the model that wrote the ticket | Done |
 | 24, 25 | Two judges of disputes | Claude Opus 5.6, Claude Sonnet 5.6 | Neither wrote nor labelled the ticket they decide | Done |
+| 26, 27 | Two document writers | Claude Sonnet 5.6, Gemini Neon | Careful writing from saved official pages | Done (PR #69, draft) |
+| 28, 29 | Two annotators of the expected document | GPT-6 Luna, Claude Sonnet 5.6 | Two companies, so shared habits show less | Done |
+| 30 | Reviewer and question writer for the new version | GPT-6 Luna | Did not write the code it reviews | Done |
+| 31, 32 | Two blind judges | GPT-6 Luna, Claude Sonnet 5.6 | Compare old and new answers without knowing which is which | Done |
 
 Agents 9 and 10 came back on 2026-12-27 for the answers to the new tickets.
 
@@ -291,6 +295,27 @@ The model choices rest on published benchmarks, mostly second-hand. They are a g
 - **Fewer wrong answers:** wrote the "last check" in the answer prompt, tested it, and kept it by a rule fixed
   before the run (journal, 2026-12-26).
 - **Demo video:** recorded on the live site with a script; both live answers were compared with the documents.
+
+### 26 to 32. A more helpful version (2026-12-28 to 31, branch `feat/help-first`, PR #69, not released)
+- **26 and 27, documents:** 11 new topics and 3 new sections in both languages. Sonnet wrote IT, library and campus, Neon the academic
+  part. A script found all 90 quotes word for word on the saved official pages. Luna checked the sentences around them: 5
+  corrections, one serious (master's and doctoral students do not get a military postponement automatically).
+- **28 and 29, labels for the search test:** both labelled all 610 tickets again without seeing the old label. The rule for a change was fixed
+  before: both name the same document, and a new section is involved. For the locked tickets the lead saw only counts.
+- **30, review and test questions:** three reviews of the branch: the new instructions with the quote check, the general answers, and the
+  wider search. No way around the safety checks was found; the faults it did find were fixed, tests first. It also wrote the 82
+  messages of the `general` practice set.
+- **31 and 32, blind comparisons:** two rounds on the development tickets (2026-12-28 and 29) and two on `extra` (2026-12-31, a fresh judge
+  for each part). In every round the lead kept the key and counted with a script.
+- **Result:** more helpful, but with more wrong claims, so by a rule set before the last result it is not live (journal, 2026-12-31).
+
+### Lead, 2026-12-28 to 31
+- **Live site:** found that 4 of 5 test questions got no answer from the busy models, and fixed it (PR #67, #68; ADR 0030, 0031).
+- **v1.2.1 (PR #70):** the quote check hid correct answers of the second live model. Found while measuring, taken out of the draft branch
+  and released on its own.
+- **Mistakes:** the first instruction for the new version asked for "usually" and "most often", so guesses read like facts; the blind judges
+  showed it. The first three test requests to the course catalogue were sent before reading its rule of 10 seconds between
+  requests. Two waiting scripts blocked each other for 12 minutes.
 
 ## Before the team
 Until 2026-12-23 one assistant at a time worked with the maintainer, mostly Claude Code with Claude

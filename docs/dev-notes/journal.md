@@ -2415,3 +2415,14 @@ Branch `fix/quote-source-id`, taken out of `feat/help-first` because it helps th
 - **Fix:** one character class in `domain/grounding.py`; the words of the quote must still match exactly. Test first: it fails without the fix, and an invented sentence beside an id is still refused.
 - **Checked on 290 saved quotes of this version** (no model calls): 3 more accepted, all from 60 tickets answered by 3.1 Flash-Lite; none of the 290 accepted against the text of other documents.
 - **Not in this release:** the new answers of `feat/help-first` (PR 69). They helped more often in a blind comparison but also made more unsupported claims, and missed the limit written down before the result was read.
+
+### 2026-12-31: The more helpful version compared blind, and not released
+Old = v1.2.0, new = branch `feat/help-first` (PR 69). Practice tickets from `extra`, which no instruction was tuned on. Verdicts: [`eval/blind_comparison_extra_2026-12-31.json`](../../eval/blind_comparison_extra_2026-12-31.json).
+- **How:** GPT-6 Luna and Claude Sonnet 5.6 read both answers to a ticket as A and B, in random order, next to the documents, without knowing which version wrote which. Pairs with the same text were left out. No person checked the verdicts.
+- **Round A, 120 tickets, 110 pairs:** the day's requests of the main model were used up, so the new version ran on 3.1 Flash-Lite and the old answers came from 3.5. Better new/old: Luna 60/39, Sonnet 68/23. Wrong claims old to new: Luna 19 to 28, Sonnet 10 to 28; found by both: 5 to 16. Two things had changed at once, the version and the model, so this could not decide.
+- **Rule, written after round A and before the result of round B:** release only if both judges find the new version at least as helpful, neither finds a clear increase in wrong claims, and the wrong answers found by both grow by at most 3, with no more unsafe ones.
+- **Round B, the same model for both (3.1 Flash-Lite), every 4th ticket, 60 tickets, 53 pairs:** better new/old: Luna 30/16, Sonnet 33/12. Wrong claims: Luna 7 to 13, Sonnet 11 to 14; found by both: **4 to 8**. Unsafe, found by both: 0 and 0.
+- **The same 60 tickets against the labels:** sent automatically 15 to 24, of these against the labels 2/15 to 4/24; missed escalations 0/22 to 1/22; an official answer or first help 35 to 42.
+- **Decision:** the limit was 3 more, the result is 4 more, so the new version stays a draft. It helps more students, and it is also wrong more often. With 60 tickets one or two answers decide this, so it is not proof that the new version is worse; it is a rule kept.
+- **Sensitive tickets (14, twice on 3.1 Flash-Lite):** every answered one went to a person in both versions (old 25/25, new 27/27). "Urgent" was given 22/25 and 19/27 times.
+- **Not measured:** the new version on the main model for `extra`. That is the next step if it is taken up again.

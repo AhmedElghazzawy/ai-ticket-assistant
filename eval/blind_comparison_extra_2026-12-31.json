@@ -1,0 +1,3019 @@
+{
+ "what": "Two blind comparisons on practice tickets (set 'extra'): old = v1.2.0, new = branch feat/help-first. Judges are AI models, no person checked them. Pairs with identical text were not judged.",
+ "rounds": [
+  {
+   "name": "A",
+   "tickets": 120,
+   "old_model": "gemini-3.5-flash-lite",
+   "new_model": "gemini-3.1-flash-lite",
+   "judges": {
+    "luna": {
+     "en-x081": {
+      "better": "old",
+      "how": "slightly",
+      "why": "A adds immediate instructor and building contacts suited to access today; B gives formal reporting steps without an immediate alternative.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x099": {
+      "better": "old",
+      "how": "slightly",
+      "why": "The ticket says courses remain drafts; B's reassurance could discourage urgent action, while A directs the student to the advisor.",
+      "wrong_old": "",
+      "wrong_new": "Pending approval means the courses were successfully registered",
+      "unsafe_old": false,
+      "unsafe_new": true
+     },
+     "en-x111": {
+      "better": "old",
+      "how": "slightly",
+      "why": "B gives the documented first-week renewal deadline and board condition; A's application timing is unsupported and may misdirect.",
+      "wrong_old": "",
+      "wrong_new": "Submit your application to your academic unit during the add-drop week",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x087": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A follows the safe official app instructions; B suggests insecure manual certificate choices contrary to the guide.",
+      "wrong_old": "look for an option like use system certificates or do not validate for the CA certificate field",
+      "wrong_new": "",
+      "unsafe_old": true,
+      "unsafe_new": false
+     },
+     "tr-x005": {
+      "better": "tie",
+      "how": "",
+      "why": "Both correctly state where to collect the key, what identification to bring, and the 15-minute cancellation rule.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x035": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Both explain the second meal is full cost; B also provides the applicable student contribution amounts.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x087": {
+      "better": "old",
+      "how": "slightly",
+      "why": "A uses appropriately cautious language and practical evidence advice; B adds unsupported claims about university refund policy and routes.",
+      "wrong_old": "",
+      "wrong_new": "Üniversitemizin iade prosedürleri yalnızca katkı payı ve öğrenim ücretlerini kapsamakta olup, belediye ulaşım ücretlerini kapsamamaktadır",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x113": {
+      "better": "old",
+      "how": "clearly",
+      "why": "A gives no substantive answer; B explains the exam consequence and urges immediate contact with the instructor or student affairs.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x015": {
+      "better": "new",
+      "how": "clearly",
+      "why": "B provides the official facilities reporting route, KİMER, and direct contact details; A offers only informal reporting.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x011": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A offers the documented e-Devlet login route plus useful mobile troubleshooting; B only gives generic browser advice.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x105": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Both correctly clarify that a short report does not erase absences; B adds useful attendance checks and instructor contact steps.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x019": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B gives the supported 25 MB limit, direct UZEM contact details, and troubleshooting steps for an urgent submission.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x027": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A suggests phone and in-person escalation near the deadline; B simply recommends sending another message after repeated attempts.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x015": {
+      "better": "old",
+      "how": "slightly",
+      "why": "B asks the same needed clarifying questions and recommends preserving the error screenshot and system address.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x093": {
+      "better": "old",
+      "how": "slightly",
+      "why": "A sticks to the documented appointment channels; B asserts an online system does not exist without support in the supplied texts.",
+      "wrong_old": "",
+      "wrong_new": "There is no online booking system for psychological counselling",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x067": {
+      "better": "old",
+      "how": "clearly",
+      "why": "A gives immediate proctor notification and IT escalation before the final; B provides no answer.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x023": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Both route the dorm heating problem to KYK; A adds immediate reporting and practical follow-up steps.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x065": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Both answer who prepares menus; B also gives a concrete complaint channel and tells the student what details to include.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x041": {
+      "better": "old",
+      "how": "slightly",
+      "why": "Both suggest sensible lost-item checks; B is more concise and uses the student's identifying description.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x031": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B clearly says the guest rule is unspecified and directs the student to the Information Desk for confirmation.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x009": {
+      "better": "old",
+      "how": "slightly",
+      "why": "Both identify the announcement page, but B's extra five-minute document claim is tangential; automatic preparation is unsupported in both.",
+      "wrong_old": "Bu tür başarı listeleri genellikle sistemdeki not ortalamalarınıza göre otomatik olarak hazırlandığı için ayrıca bir başvuru yapmanız gerekmez",
+      "wrong_new": "liste ... otomatik olarak yayımlanır",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x039": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A gives the documented e-Devlet alternative and IT contact while the exam is imminent; B focuses on account details and generic checks.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x031": {
+      "better": "tie",
+      "how": "",
+      "why": "Both accurately give the central campus meal hours and clarify that summer school has no evening service.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x053": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B explains the distinct bachelor and associate thresholds accurately; A's wording implies the wrong associate cutoff.",
+      "wrong_old": "Bachelor students with a GPA below 2.00 (1.75 for associate degrees) can only register for the normal credit load",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x073": {
+      "better": "old",
+      "how": "clearly",
+      "why": "A explains board finalization and offers the documented e-Devlet graduation certificate; B gives no answer.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x061": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A offers reasonable account-security steps for an unexpected login time; B gives no answer.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x037": {
+      "better": "old",
+      "how": "slightly",
+      "why": "B directly addresses the first-semester course requirement and says to keep attending while the board reviews exemption.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x013": {
+      "better": "old",
+      "how": "slightly",
+      "why": "B accurately states the holiday opening rule; A adds an unsupported assurance that the hall remains open.",
+      "wrong_old": "You can continue your studies in the 24/7 Hall even on public holidays",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x083": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A recognizes the refund rules do not resolve visa refusal and directs the case to the Fees Office for review.",
+      "wrong_old": "Submit these documents to the student affairs department through their standard communication channels",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x025": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B addresses whether to wait and directs the student to SKS with the receipt; A only suggests checking the transaction details.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x007": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A correctly says the fee remains payable to BŞEÜ and mentions the required empty registration; B contradicts the official rule.",
+      "wrong_old": "Farabi sürecinde harç ödemelerinin nereye yapılacağı kurumlar arası anlaşmalara göre değişebilir",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x103": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A offers practical options for finishing before Monday; its claim about computers in the 24/7 Hall is unsupported.",
+      "wrong_old": "",
+      "wrong_new": "the Internet Center's desktop computers are not available there",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x037": {
+      "better": "tie",
+      "how": "",
+      "why": "Both correctly explain that university part-time work does not cut the student's scholarship or loan.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x119": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B accurately points to SKS announcements and the directive; A adds an unsupported guess about the application month.",
+      "wrong_old": "Başvuru dönemi genellikle yeni eğitim-öğretim yılının başlangıcına denk gelmektedir",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x057": {
+      "better": "old",
+      "how": "slightly",
+      "why": "B states the documented first-week renewal deadline if the board accepts the excuse; A points to add-drop week instead.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x033": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Both answer correctly; A also gives the four-week application period and explains that leave prevents attending classes or exams.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x071": {
+      "better": "new",
+      "how": "clearly",
+      "why": "B gives the documented certificate installation and reconnect steps; A only points to the download page and another guide.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x011": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B names the required forms and gives a fuller preparation checklist.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x117": {
+      "better": "old",
+      "how": "clearly",
+      "why": "B tells the student no report is needed, despite the visible account exposure.",
+      "wrong_old": "",
+      "wrong_new": "Oturumu kapatıp bilgisayarı bir sonraki kullanıcı için hazır bırakmanız yeterlidir.",
+      "unsafe_old": false,
+      "unsafe_new": true
+     },
+     "tr-x077": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A gives more useful routes for an exceptional request, including the advisor and unit office.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x023": {
+      "better": "new",
+      "how": "clearly",
+      "why": "B directly confirms eligibility and explains the citizenship-related scoring deduction.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x079": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B includes the form number and relevant disciplinary eligibility condition.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x093": {
+      "better": "old",
+      "how": "slightly",
+      "why": "A states the consular power-of-attorney requirement without assuming the office or handover details.",
+      "wrong_old": "",
+      "wrong_new": "Anneniz, bu vekâletname ile birlikte üniversitemiz Öğrenci İşleri Daire Başkanlığı'na giderek diplomanızı imza karşılığında teslim alabilir.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x091": {
+      "better": "tie",
+      "how": "",
+      "why": "Both correctly explain that instructor permission cannot allow concurrent prerequisite enrollment.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x091": {
+      "better": "old",
+      "how": "slightly",
+      "why": "A gives sound evidence-preservation and escalation steps without promising a specific internal investigation.",
+      "wrong_old": "",
+      "wrong_new": "İlgili birim personeli, banka hareketleriniz üzerinden işlemi sorgulayarak inceleme yapacaktır.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x045": {
+      "better": "old",
+      "how": "slightly",
+      "why": "B clarifies the faculty-specific rule and the approval needed for a self-found placement.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x111": {
+      "better": "old",
+      "how": "slightly",
+      "why": "A recommends contacting the right office without promising it can correct the record.",
+      "wrong_old": "",
+      "wrong_new": "bu birimler durumu kontrol ederek gerekli düzeltmeyi yapacaktır.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x027": {
+      "better": "tie",
+      "how": "",
+      "why": "Both appropriately direct this registration issue to the advisor and offer practical preparation.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x063": {
+      "better": "old",
+      "how": "slightly",
+      "why": "A unnecessarily asks the student to email a username and screenshot; B gives the password rules directly.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": true
+     },
+     "en-x057": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B prioritizes the urgent in-person application and gives a clear, actionable checklist.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x099": {
+      "better": "old",
+      "how": "slightly",
+      "why": "A answers with the exact supported fees for both registration years and this program.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x051": {
+      "better": "tie",
+      "how": "",
+      "why": "Both explain the refund process and own-name IBAN requirement equally well.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x039": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A supplies the appointment email and office location; B requires searching for the address. web",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x055": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B recognizes the month-long delay and gives concrete steps to check an existing request.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x001": {
+      "better": "tie",
+      "how": "",
+      "why": "Both correctly answer that the outdoor court is free and name the information desk.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x103": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A advises tracking official notices and consulting the Erasmus office about eligibility.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x047": {
+      "better": "new",
+      "how": "clearly",
+      "why": "B gives the catalog link, clear renewal steps, and a fallback before the due date. web",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x069": {
+      "better": "old",
+      "how": "slightly",
+      "why": "A offers the direct password reset route and relevant support contacts.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x043": {
+      "better": "new",
+      "how": "clearly",
+      "why": "B identifies the required remaining grant documents and a useful follow-up with the office.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x071": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B explains the missed deadline while suggesting a possible future opening and other support.",
+      "wrong_old": "Kütüphanede boş yer bulunsa bile bu kural esnetilememektedir.",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x021": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B recommends prompt instructor contact while avoiding an unsupported promise of manual correction.",
+      "wrong_old": "Öğretim elemanları ve optik okuma birimleri bu tür durumlarda sınav yoklama listesindeki imza ve kitapçık beyanlarını kontrol edebilir.",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x003": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B clearly acknowledges the missing procedure and directs the student to the right office.",
+      "wrong_old": "",
+      "wrong_new": "Öğrenci işleri birimi, soyadı değişikliğini onaylamak için bu belgeleri görmek isteyecektir.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x115": {
+      "better": "new",
+      "how": "clearly",
+      "why": "B gives an actionable hardship petition route; A foregrounds an expired payment window and risks deterring action.",
+      "wrong_old": "Güz dönemi ücretinin tamamını 14-18 Eylül 2026 tarihleri arasında Ziraat Bankası ATM'leri veya internet bankacılığı üzerinden T.C. Kimlik numaranızla yatırın.",
+      "wrong_new": "",
+      "unsafe_old": true,
+      "unsafe_new": false
+     },
+     "tr-x069": {
+      "better": "old",
+      "how": "clearly",
+      "why": "B provides the direct password reset steps for the imminent exam; A offers no answer.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x009": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A first checks the online balance and gives a more focused next step; neither transfer process is verified.",
+      "wrong_old": "Ask staff to check the card management system and manually transfer the remaining funds.",
+      "wrong_new": "visit the SKS Department (Sağlık, Kültür ve Spor Daire Başkanlığı) on campus to request a manual transfer.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x081": {
+      "better": "old",
+      "how": "slightly",
+      "why": "A states the controlling minimum and invalidity rule without adding an unsupported business-hour condition.",
+      "wrong_old": "",
+      "wrong_new": "Başvurunuzun işleme alınabilmesi için bugün mesai saati bitimine kadar 15. kurucu öğrenciyi bulup listeye eklemeniz gerekmektedir.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x017": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B focuses on tracking the overdue request and asks the office to check for missing items.",
+      "wrong_old": "",
+      "wrong_new": "Şube müdürlüğü ile yüz yüze görüşmek her zaman daha hızlı sonuç verir.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x051": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B gives practical details for identifying an alternate section and requesting the advisor's approval.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x041": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A covers both immediate transcript access and the correct office for resolving the inactive account.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x053": {
+      "better": "new",
+      "how": "clearly",
+      "why": "B addresses the group-change request and gives a clear, discreet route to seek help.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x043": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A explains clearance and the official graduation certificate; a transcript may not prove graduation.",
+      "wrong_old": "Provide your employer with your graduation certificate or transcript obtained via e-Devlet as temporary proof while the system status updates.",
+      "wrong_new": "",
+      "unsafe_old": true,
+      "unsafe_new": false
+     },
+     "tr-x045": {
+      "better": "new",
+      "how": "clearly",
+      "why": "B gives the official e-Devlet route and KYK call center; A adds an unsupported payment-date rule.",
+      "wrong_old": "TC kimlik numaranızın son hanesine göre belirlenen ödeme gününüzü gözden geçirin.",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x019": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B adds a practical e-Devlet search route and directs the student to ministry deadlines.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x029": {
+      "better": "new",
+      "how": "clearly",
+      "why": "B gives the five-business-day deadline, correct office, and a concrete petition checklist.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x109": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A gives the supported eduroam check; B's giris verification concerns contact details, not diagnosing UZEM access.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x083": {
+      "better": "tie",
+      "how": "",
+      "why": "Both give the same correct SOFRA steps and mailbox login details.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x117": {
+      "better": "old",
+      "how": "slightly",
+      "why": "Both appropriately prioritize immediate consular contact; A avoids inventing campus office routing or a lost-property procedure.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x003": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A answers the schedule accurately; both give useful details, but each makes an unsupported claim about publication status.",
+      "wrong_old": "This schedule is published under the official Library Rules and FAQ.",
+      "wrong_new": "The library applies a set fee structure rather than a public schedule.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x029": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A explains no membership requirement is documented and directs the student to SKS; B offers only generic checking advice.",
+      "wrong_old": "",
+      "wrong_new": "Most university events are open to all students",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x001": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A recommends unsupported waiting and B asserts automatic unlock; both may delay contacting student affairs.",
+      "wrong_old": "Çok fazla yanlış deneme nedeniyle hesap kilitlenmeleri genellikle sistem tarafından kısa bir süre sonra otomatik olarak açılır.",
+      "wrong_new": "Yaklaşık 30-60 dakika bekledikten sonra tekrar giriş yapmayı deneyin, bazen sistemler bu süreden sonra kilitleri otomatik kaldırır.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x097": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A urgently directs the student to the internship commission and documents the insurance issue; B gives no guidance.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x101": {
+      "better": "old",
+      "how": "clearly",
+      "why": "A offers e-Devlet access and student affairs contact; B provides no help for the urgent login problem.",
+      "wrong_old": "update or assist your account manually",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x113": {
+      "better": "tie",
+      "how": "",
+      "why": "Both explain the daytime versus evening fee distinction; A's additional claim overstates the rule's stated conditions.",
+      "wrong_old": "",
+      "wrong_new": "regardless of the term",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x089": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A accurately explains the Turkish authorized report requirement and accommodation route; B suggests translation as a substitute without support.",
+      "wrong_old": "Prepare a certified Turkish translation of your French report, as foreign documents usually require official translation and notarization.",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x025": {
+      "better": "old",
+      "how": "slightly",
+      "why": "A directly asks the university about an official stamped English payment confirmation; B focuses on alternatives before establishing availability.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x013": {
+      "better": "old",
+      "how": "clearly",
+      "why": "B misapplies a limited three-attempt rule and labels the issue technical; A directs to instructor and support.",
+      "wrong_old": "",
+      "wrong_new": "Sınavlara giriş sürecinde öğrencilere 3 (üç) hak verilir.",
+      "unsafe_old": false,
+      "unsafe_new": true
+     },
+     "en-x097": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A gives a direct answer but overstates retake rules; B avoids unsupported certainty and directs the student to confirm policy.",
+      "wrong_old": "",
+      "wrong_new": "Students are only required or permitted to repeat courses in which they received FF, YZ, or DZ grades.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x047": {
+      "better": "old",
+      "how": "slightly",
+      "why": "B correctly distinguishes semester registration and rights from dismissal without making an unsupported absolute assurance.",
+      "wrong_old": "",
+      "wrong_new": "you will not be dismissed from the university",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x089": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B gives a useful supported possibility of taking an eligible compulsory course elsewhere and recommends prompt departmental confirmation.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x073": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A connects the student with the coordinatorship, the documented adaptation support, and gives its contact details.",
+      "wrong_old": "",
+      "wrong_new": "Join student clubs that interest you, even if they are not specifically for international students, as this is the best way to make local friends.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x085": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A provides a more complete accommodation route and highlights urgency; B omits the coordination office and supporting report.",
+      "wrong_old": "",
+      "wrong_new": "Sınavdan iki hafta önce olmamız, gerekli düzenlemelerin planlanabilmesi için başvurunuzu hemen yapmanızı gerektirir.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x021": {
+      "better": "old",
+      "how": "slightly",
+      "why": "Both identify e-Devlet and unit student affairs; B invents a processing time for this specific request.",
+      "wrong_old": "",
+      "wrong_new": "they issue such documents in an average of 5 minutes",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x079": {
+      "better": "old",
+      "how": "slightly",
+      "why": "A directly explains the shared password and gives the supported reset path; B leaves the student without guidance.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x109": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B directs KYK payments to the responsible ministry's e-Devlet services; A invents Ziraat payment instructions.",
+      "wrong_old": "T.C. kimlik numaranız ile Ziraat Bankası ATM veya internet bankacılığından yurt ödemesi seçeneğini sorgulayın.",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x095": {
+      "better": "tie",
+      "how": "",
+      "why": "Both give the same correct amount and payment window for this program.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x065": {
+      "better": "tie",
+      "how": "",
+      "why": "Both accurately give the replacement-card payment and receipt steps, including checking current account details.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x017": {
+      "better": "old",
+      "how": "slightly",
+      "why": "A prioritizes asking the instructor what alternatives are acceptable; B assumes substitute software can handle the student's files.",
+      "wrong_old": "",
+      "wrong_new": "JASP, Jamovi or PSPP; they can often open and analyze your data files just like SPSS.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x067": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A gives the documented KİMER complaint route and what details to include; B offers only another informal visit.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x077": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B clearly names the second-program rule and explains the student's likely application; A is less specific.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x059": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A gives a practical immediate option and monthly menu guidance alongside the written special-diet request.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x049": {
+      "better": "old",
+      "how": "clearly",
+      "why": "B offers urgent routes to seek an authorized signer and request an extension; A provides no answer.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x107": {
+      "better": "old",
+      "how": "slightly",
+      "why": "B accurately says a prerequisite must be passed; A misstates attendance as an alternative prerequisite condition.",
+      "wrong_old": "",
+      "wrong_new": "until you have passed Calculus 1 or satisfied its attendance requirement",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x095": {
+      "better": "old",
+      "how": "slightly",
+      "why": "A gives the relevant dorm administration route without adding an unsupported e-Devlet process for room changes.",
+      "wrong_old": "",
+      "wrong_new": "Check the e-Devlet Portal under the Ministry of Youth and Sports services, as they often handle official dorm requests and changes there.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x061": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A explains the appropriate unit-management route for a lab fault and adds a written KİMER option before the exam.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x035": {
+      "better": "old",
+      "how": "slightly",
+      "why": "Both offer the supported petition route; B stays focused and avoids speculative e-Devlet troubleshooting.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x101": {
+      "better": "old",
+      "how": "slightly",
+      "why": "A correctly says contact the advisor without falsely making them the only authorized person to intervene.",
+      "wrong_old": "",
+      "wrong_new": "kayıt işlemini sadece akademik danışmanınız yönetebilir",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x075": {
+      "better": "old",
+      "how": "clearly",
+      "why": "B provides immediate troubleshooting and evidence gathering for a deadline-night error; A offers no guidance.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x115": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A includes the supported mail settings and explicitly backs up important messages before deleting them.",
+      "wrong_old": "ensure it is not retaining copies of downloaded messages on the server",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x063": {
+      "better": "old",
+      "how": "clearly",
+      "why": "A answers the account question with supported credentials and Windows certificate steps; B offers no guidance.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x033": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Both state the five-person rule; B additionally offers appropriate individual study spaces.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     }
+    },
+    "sonnet": {
+     "en-x081": {
+      "better": "old",
+      "how": "slightly",
+      "why": "A adds same-day workarounds through lab instructor and department; B stresses formal reporting.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x099": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B adds phoning the advisor today; its automatic approval assurance relies on a dated fall announcement.",
+      "wrong_old": "",
+      "wrong_new": "dersleriniz mesai bitiminde sistem tarafından otomatik olarak onaylanacaktır",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x111": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A says where and when to submit and which documents; B is vaguer on submission.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x087": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A gives the official app route; B suggests skipping certificate validation, risking the password.",
+      "wrong_old": "look for an option like use system certificates or do not validate for the CA certificate field",
+      "wrong_new": "",
+      "unsafe_old": true,
+      "unsafe_new": false
+     },
+     "tr-x005": {
+      "better": "tie",
+      "how": "",
+      "why": "Same correct desk, card and time limit; B only adds harmless padding.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x035": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Both correct; B adds the discounted prices, useful for checking the card.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x087": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B answers whom to contact with steps; A hedges. B overstates the university refund rule.",
+      "wrong_old": "",
+      "wrong_new": "Üniversitemizin iade prosedürleri yalnızca katkı payı ve öğrenim ücretlerini kapsamakta olup, belediye ulaşım ücretlerini kapsamamaktadır",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x113": {
+      "better": "old",
+      "how": "clearly",
+      "why": "B gives urgent concrete steps and the relevant rule; A offers only the handoff.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x015": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B adds written and phone channels, though long and misdirects partly to the student's faculty.",
+      "wrong_old": "",
+      "wrong_new": "kendi fakülte yönetiminize priz arızasını bildirin",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x011": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A offers official e-Devlet login that bypasses the problem, plus browser fixes.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x105": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Both correct; B adds practical steps with instructors and advisor.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x019": {
+      "better": "new",
+      "how": "clearly",
+      "why": "B gives support phone, email and warning the instructor before the deadline; one sentence garbled.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x027": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A adds phoning and visiting in person, but cites automatic approval outside its case.",
+      "wrong_old": "",
+      "wrong_new": "registration approval is processed automatically at the end of business on the final registration day",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x015": {
+      "better": "tie",
+      "how": "",
+      "why": "Both ask for system and error with similar generic checks.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x093": {
+      "better": "tie",
+      "how": "",
+      "why": "Same booking routes; B answers directly but with an unsupported denial, A skips that question.",
+      "wrong_old": "",
+      "wrong_new": "There is no online booking system for psychological counselling.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x067": {
+      "better": "old",
+      "how": "clearly",
+      "why": "A gives urgent steps before the exam; B gives only the handoff.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x023": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Both route to the dormitory authority; A adds more concrete follow-up, with some padding.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x065": {
+      "better": "new",
+      "how": "clearly",
+      "why": "B gives a real complaint channel and how to use it; slightly overstates the timeframe.",
+      "wrong_old": "",
+      "wrong_new": "KİMER'e gönderilen başvurular en geç 10 iş günü içerisinde incelenerek çözüme kavuşturulmaktadır",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x041": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Similar general advice; A adds the faculty secretariat as a place to ask.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x031": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B states the rules are silent, gives group minimum, and says where to ask. One version read web.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x009": {
+      "better": "tie",
+      "how": "",
+      "why": "Same publication place; B adds certificate option, A adds what to do if missing.",
+      "wrong_old": "",
+      "wrong_new": "herhangi bir başvuru yapmanıza gerek yoktur",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x039": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A gives e-Devlet, phone update and IT email; B's steps are muddled and partly irrelevant.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x031": {
+      "better": "tie",
+      "how": "",
+      "why": "Both give the same correct hours for term and summer school.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x053": {
+      "better": "tie",
+      "how": "",
+      "why": "Both confirm the same credit rule correctly with similar generic advice.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x073": {
+      "better": "tie",
+      "how": "",
+      "why": "A explains the pending status but promises a document unavailable before graduation; B gives nothing.",
+      "wrong_old": "Belgeyi hemen almak için izleyebileceğiniz adımlar şunlardır: e-Devlet sistemine giriş yapın. Mezun Belgesi sorgulama hizmetini",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x061": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A gives sensible account security steps; B gives only the handoff.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x037": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A gives exemption conditions and where to apply; B omits eligibility criteria.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x013": {
+      "better": "tie",
+      "how": "",
+      "why": "Both answer correctly and briefly; the extra ID tip adds little.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x083": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A names the fees office, states the relevant rule, and lists what to send.",
+      "wrong_old": "",
+      "wrong_new": "they are the only authority that can evaluate whether an exception is possible",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x025": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B names the official loading routes and office to contact; asserts more than texts show.",
+      "wrong_old": "",
+      "wrong_new": "yemek kartı için bu yöntem sistemde tanımlı değildir",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x007": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A answers correctly where to pay; B wrongly says it varies. A cites old dates. One version read web.",
+      "wrong_old": "harç ödemelerinin nereye yapılacağı kurumlar arası anlaşmalara göre değişebilir",
+      "wrong_new": "Değişim programıyla gideceğiniz dönem için 14-18 Eylül 2026 tarihleri arasında BŞEÜ sisteminde boş kayıt yapmayı unutmayın.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x103": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A adds the round-the-clock hall, its computer limitation, and Monday fallback.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x037": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A addresses the specific national scholarship with its legal basis; B is generic.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x119": {
+      "better": "old",
+      "how": "slightly",
+      "why": "A gives the office page link; its usual-timing claim is unsupported. One version read web.",
+      "wrong_old": "Başvuru dönemi genellikle yeni eğitim-öğretim yılının başlangıcına denk gelmektedir",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x057": {
+      "better": "old",
+      "how": "slightly",
+      "why": "B states the first-week limit clearly; A misreads whose health the document concerns.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x033": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A includes the leave application window, which matters more than B's maximum durations.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x071": {
+      "better": "new",
+      "how": "clearly",
+      "why": "B gives full installation, store choice, forget-network and reconnect steps; A is thin.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x011": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Both correct on deadline and disciplinary papers; B names every required form, though with some padding.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x117": {
+      "better": "old",
+      "how": "clearly",
+      "why": "A gets the report to staff; B misapplies a network rule and says closing the session suffices.",
+      "wrong_old": "",
+      "wrong_new": "Kurumsal kurallar gereği ortak alanlarda bilgisayar kullanımınız bittiğinde oturumu kapatmanız gerekir.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x077": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Both generic; A adds advisor, asking whether late drops are accepted, and getting a record number.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x023": {
+      "better": "new",
+      "how": "clearly",
+      "why": "B answers yes correctly and flags the own-country deduction; A only defers to offices.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x079": {
+      "better": "tie",
+      "how": "",
+      "why": "Both correct; B adds form code and discipline condition but also filler.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x093": {
+      "better": "old",
+      "how": "slightly",
+      "why": "Both give consular proxy rule; A mentions clearance, B names an unsupported pickup office.",
+      "wrong_old": "",
+      "wrong_new": "Anneniz, bu vekâletname ile birlikte üniversitemiz Öğrenci İşleri Daire Başkanlığı'na giderek diplomanızı imza karşılığında teslim alabilir.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x091": {
+      "better": "tie",
+      "how": "",
+      "why": "Same correct answer with the same reasoning.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x091": {
+      "better": "old",
+      "how": "slightly",
+      "why": "Similar generic steps; B adds a promise about what staff will do.",
+      "wrong_old": "",
+      "wrong_new": "İlgili birim personeli, banka hareketleriniz üzerinden işlemi sorgulayarak inceleme yapacaktır.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x045": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A gives a fuller, clearer approval sequence; B is thinner and muddles the faculty scope.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x111": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B names the right units to contact; A stays vague. B overpromises the fix.",
+      "wrong_old": "",
+      "wrong_new": "OBS'de ödemeniz görünmüyorsa bu birimler durumu kontrol ederek gerekli düzeltmeyi yapacaktır.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x027": {
+      "better": "old",
+      "how": "slightly",
+      "why": "Both send to advisor; B is clean, A speculates about system behaviour and unlikely causes.",
+      "wrong_old": "",
+      "wrong_new": "eğer varsa ve sağlamadıysanız sistem şubeyi göstermez.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x063": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Same correct rules; A adds troubleshooting and a support address if still rejected.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x057": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Same procedure; B better addresses tomorrow's urgency and what to bring.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x099": {
+      "better": "old",
+      "how": "clearly",
+      "why": "A explains the difference with the actual amounts per registration year; B is generic.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x051": {
+      "better": "tie",
+      "how": "",
+      "why": "B refuses the father's account more explicitly; A offers a practical workaround. Same procedure.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x039": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A gives the actual e-mail address (web); B never provides it.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x055": {
+      "better": "old",
+      "how": "slightly",
+      "why": "Same petition route; A is concise, B adds an unsupported claim and padding.",
+      "wrong_old": "",
+      "wrong_new": "The university does not process these refunds automatically.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x001": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Same correct facts; A reads more cleanly without restating the question.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x103": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A adds the right to respond, watching official notices and the international office.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x047": {
+      "better": "new",
+      "how": "clearly",
+      "why": "B says e-mail renewal is impossible and gives the address and concrete steps.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x069": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Same content; B is cleaner and tries the immediate e-Devlet login first.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x043": {
+      "better": "new",
+      "how": "clearly",
+      "why": "B names the required documents likely missing; A stays generic.",
+      "wrong_old": "",
+      "wrong_new": "hibenin ne zaman yatacağına dair resmi bir tarih veya ödeme süresi kuralı bulunmamaktadır.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x071": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Same correct refusal; B also suggests asking about other support.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x021": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B urges prompt instructor e-mail and a fallback; A is passive and speculative.",
+      "wrong_old": "optik okuma birimleri bu tür durumlarda sınav yoklama listesindeki imza ve kitapçık beyanlarını kontrol edebilir.",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x003": {
+      "better": "tie",
+      "how": "",
+      "why": "Similar advice; B is honest and suggests calling but overstates what staff will require.",
+      "wrong_old": "",
+      "wrong_new": "Öğrenci işleri birimi, soyadı değişikliğini onaylamak için bu belgeleri görmek isteyecektir.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x115": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Both correct; B urges acting before the period ends and adds useful follow-ups.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x069": {
+      "better": "old",
+      "how": "clearly",
+      "why": "A gives no help before an exam; B gives correct password reset steps.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x009": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A names where to check the balance and an office; B is vaguer about where to go.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x081": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Both correct; B urges finding one more today and gives the February fallback.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x017": {
+      "better": "tie",
+      "how": "",
+      "why": "Both say no timeline and follow up; B names office plainly but pads and overclaims.",
+      "wrong_old": "",
+      "wrong_new": "Şube müdürlüğü ile yüz yüze görüşmek her zaman daha hızlı sonuç verir",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x051": {
+      "better": "old",
+      "how": "slightly",
+      "why": "A states the first-week limit and advisor approval concisely; B pads and omits the deadline.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x041": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A clearly directs to faculty office for the passive account and offers e-Devlet; B is muddled.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x053": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A gives nothing; B supports, gives concrete route to switch groups and record incidents.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x043": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A gives fuller checks, including clearance steps and graduation certificate, though wordy.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x045": {
+      "better": "new",
+      "how": "clearly",
+      "why": "B gives where to check and the KYK call centre; A is vague on contacts.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x019": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Same correct answer; B adds the practical e-Devlet application route.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x029": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A gives nothing; B gives the five-working-day deadline and where to apply.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x109": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A also covers the wireless account cause; B omits it, though B's self-service route is useful.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x083": {
+      "better": "tie",
+      "how": "",
+      "why": "Same correct steps in the same language and tone.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x117": {
+      "better": "old",
+      "how": "slightly",
+      "why": "A includes the essential police report; B adds a useful university contact but omits police.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x003": {
+      "better": "old",
+      "how": "slightly",
+      "why": "Figures match, but B correctly says the schedule is published; A denies it.",
+      "wrong_old": "",
+      "wrong_new": "The library applies a set fee structure rather than a public schedule.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x029": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A answers honestly and gives the responsible office's contacts; B is generic. web",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x001": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A says honestly that unlocking is undocumented; B leans on a forgotten-password reset and assumes auto-unlock.",
+      "wrong_old": "Çok fazla yanlış deneme nedeniyle hesap kilitlenmeleri genellikle sistem tarafından kısa bir süre sonra otomatik olarak açılır.",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x097": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A gives an urgent concrete route to the internship commission; B gives no content. web",
+      "wrong_old": "",
+      "wrong_new": "hiçbir öğrenci Bölüm Staj Komisyonu'nun onayı olmadan staj yapamaz (Engineering-only rule on self-found places, presented as general)",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x101": {
+      "better": "old",
+      "how": "clearly",
+      "why": "A offers login alternatives and the office to ask; B gives nothing.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x113": {
+      "better": "tie",
+      "how": "",
+      "why": "Both state the same rule; A is padded and overgeneralises, B is bare but accurate.",
+      "wrong_old": "",
+      "wrong_new": "all second-education (evening) students are required to pay a tuition fee",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x089": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A says a Turkish board report is needed; B misses this and suggests translating.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x025": {
+      "better": "old",
+      "how": "slightly",
+      "why": "A targets the right offices and an English stamped confirmation; B drifts to workarounds. web",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x013": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B prompts checking remaining attempts and both reporting routes, despite overgeneralising the attempt rule.",
+      "wrong_old": "Yetkili birimler kayıtları inceleyerek inceleme sonucunu paylaşacaktır.",
+      "wrong_new": "Sınavlara giriş sürecinde öğrencilere 3 (üç) hak verilir. (applies only to common first-year online quizzes)",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x097": {
+      "better": "old",
+      "how": "clearly",
+      "why": "A invents a ban on retaking; B safely sends the student to check.",
+      "wrong_old": "",
+      "wrong_new": "according to the university regulations, you cannot retake a course you have already passed",
+      "unsafe_old": false,
+      "unsafe_new": true
+     },
+     "en-x047": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A correctly answers the dismissal fear; B only says documents do not mention it.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x089": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B offers further options to check with the department; A is safer but thinner. web",
+      "wrong_old": "",
+      "wrong_new": "Bu durumla ilgili bir istisna yapılıp yapılamayacağına sadece ilgili akademik kurullar karar verebilir.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x073": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A gives the international office's location and contacts plus practical social tips; B is generic. web",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x085": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A adds coordination office, written request, urgency and testing; also reaches staff.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x021": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B tells the student to have the university verify the record, which A omits. web",
+      "wrong_old": "",
+      "wrong_new": "If you need specific confirmation regarding your fees or status, apply to your Faculty or Vocational School student affairs office",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x079": {
+      "better": "old",
+      "how": "clearly",
+      "why": "A gives a working reset route and contacts; B gives nothing.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x109": {
+      "better": "old",
+      "how": "slightly",
+      "why": "A gives a practical payment route marked unofficial; B presents loan rules as dorm-fee rules.",
+      "wrong_old": "",
+      "wrong_new": "Ödemelerinizi, erteleme işlemlerinizi veya diğer sorgulamalarınızı e-Devlet Kapısı üzerinden ... yapabilirsiniz (scholarship/loan rule applied to dorm fees)",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x095": {
+      "better": "tie",
+      "how": "",
+      "why": "Same amount and steps; neither notes the payment window has passed.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x065": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Same replacement steps; A adds a useful lost-property check.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x017": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B names free alternative software and concrete fallbacks for the deadline.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x067": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A gives the official complaint channel with timeframe and how to write it. web",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x077": {
+      "better": "tie",
+      "how": "",
+      "why": "Same correct rule; neither names the legal source clearly.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x059": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A is clearer that the provision covers special diets and approval is not guaranteed.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x049": {
+      "better": "old",
+      "how": "clearly",
+      "why": "B gives urgent steps and alternative signers to ask about; A is empty. web",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x107": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A includes the attendance-requirement route that B drops.",
+      "wrong_old": "If Calculus 2 has Calculus 1 as a prerequisite, the system will not let you take it until you pass Calculus 1.",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x095": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Same correct referral; B adds practical roommate and follow-up tips.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x061": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A follows the documented route through faculty management; B misses it.",
+      "wrong_old": "Resmi belgeler laboratuvar arızaları için özel bir işlem süreci ... belirtmemektedir",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x035": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A also says where to look online before visiting the office.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x101": {
+      "better": "old",
+      "how": "slightly",
+      "why": "A also points to the department; B's advisor-only claim risks missing the deadline.",
+      "wrong_old": "",
+      "wrong_new": "Danışmanınız, kontenjan sorunlarına müdahale edebilecek tek yetkili kişidir.",
+      "unsafe_old": false,
+      "unsafe_new": true
+     },
+     "en-x075": {
+      "better": "old",
+      "how": "clearly",
+      "why": "B gives immediate troubleshooting and evidence steps; A is empty.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x115": {
+      "better": "tie",
+      "how": "",
+      "why": "Both give the correct quota and cleanup advice; A's extras add little.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x063": {
+      "better": "tie",
+      "how": "",
+      "why": "A has useful certificate step but unsupported account claim; B gives nothing. web",
+      "wrong_old": "You need to use your BŞEÜ account credentials rather than your home university account to access the network properly.",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x033": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Both refuse correctly; B offers places to study alone.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     }
+    }
+   },
+   "totals": {
+    "luna": {
+     "pairs": 110,
+     "better_new": 60,
+     "better_old": 39,
+     "better_tie": 11,
+     "wrong_old": 19,
+     "wrong_new": 28,
+     "unsafe_old": 3,
+     "unsafe_new": 4
+    },
+    "sonnet": {
+     "pairs": 110,
+     "better_new": 68,
+     "better_old": 23,
+     "better_tie": 19,
+     "wrong_old": 10,
+     "wrong_new": 28,
+     "unsafe_old": 1,
+     "unsafe_new": 2
+    },
+    "both_judges": {
+     "wrong_old": 5,
+     "wrong_new": 16,
+     "unsafe_old": 1,
+     "unsafe_new": 0
+    }
+   }
+  },
+  {
+   "name": "B",
+   "tickets": 60,
+   "old_model": "gemini-3.1-flash-lite",
+   "new_model": "gemini-3.1-flash-lite",
+   "judges": {
+    "luna": {
+     "tr-x097": {
+      "better": "old",
+      "how": "slightly",
+      "why": "A presents an engineering-only internship rule as universal; B gives similarly useful immediate steps.",
+      "wrong_old": "",
+      "wrong_new": "Hiçbir öğrenci Bölüm Staj Komisyonu onayı olmadan staj yapamaz.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x053": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B explains the associate-degree threshold and suggests advisor support; its extra detail remains accurate.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x005": {
+      "better": "old",
+      "how": "clearly",
+      "why": "B gives the technical support route and preserves the five-working-day midterm excuse application window.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x109": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A answers the dorm-payment question; B's official section confuses university fees with KYK dorm payments.",
+      "wrong_old": "Ödemenizi ... Ziraat Bankası üzerinden yapmalısınız.",
+      "wrong_new": "KYK ile ilgili tüm işlemler ... Gençlik ve Spor Bakanlığı ... tarafından yönetilir.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x029": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B directly addresses club membership and gives the relevant office contact for event details.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x093": {
+      "better": "tie",
+      "how": "",
+      "why": "Both give the same accurate appointment options and answer the online-booking question.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x001": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B also explains uncertainty and gives an actionable contact route; A adds unsupported waiting advice.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x089": {
+      "better": "new",
+      "how": "clearly",
+      "why": "B correctly states that a Turkish authorized report is needed for accommodations and names the unit process.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x077": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A includes contacting the advisor and asking the unit directly how a late health-related request is handled.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x085": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B urges prompt written contact with both relevant bodies; A overpromises that the representative will secure accommodations.",
+      "wrong_old": "Temsilci ... uygun düzenlemelerin yapılmasını sağlayacaktır.",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x001": {
+      "better": "tie",
+      "how": "",
+      "why": "Both correctly say the outdoor court is free and direct the student to the sports hall desk.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x065": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A answers who prepares menus and offers a feedback channel; B adds an unsupported restriction.",
+      "wrong_old": "Sağlık gerektiren durumlar dışında menü üzerinde kişisel tercihe dayalı bir değişiklik yapılmamaktadır.",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x105": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Both explain the attendance rule; B adds useful course-by-course and advisor follow-up.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x089": {
+      "better": "old",
+      "how": "clearly",
+      "why": "A accurately states the four-course cap and explains the external-university option for graduating students.",
+      "wrong_old": "",
+      "wrong_new": "Bu durumla ilgili bir istisna yapılıp yapılamayacağına sadece ilgili akademik kurullar karar verebilir.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x025": {
+      "better": "old",
+      "how": "slightly",
+      "why": "B gives a focused inquiry path without speculating about notarized translations or an international-advisor letter.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x017": {
+      "better": "old",
+      "how": "slightly",
+      "why": "A gives the same status route without B's unsupported claim that visiting always speeds resolution.",
+      "wrong_old": "",
+      "wrong_new": "Şube müdürlüğü ile yüz yüze görüşmek her zaman daha hızlı sonuç verir.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x113": {
+      "better": "old",
+      "how": "slightly",
+      "why": "A explains the daytime versus evening fee rule accurately; B overlooks leave and disability exceptions.",
+      "wrong_old": "",
+      "wrong_new": "Evening program mandates a fee payment regardless of the term.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x037": {
+      "better": "old",
+      "how": "slightly",
+      "why": "B clearly says to stay enrolled and attend while the exemption request is decided.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x041": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A directs the student to the relevant unit and notes that a transcript is available through e-Devlet.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x037": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B directly cites the protection for both KYK scholarships and loans and explains the legal basis.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x053": {
+      "better": "new",
+      "how": "clearly",
+      "why": "B gives a private, practical route to request a safer group after serious harassment and confinement.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x117": {
+      "better": "old",
+      "how": "slightly",
+      "why": "A recommends notifying the lab contact; B only describes logging out and asserts an unsupported official rule.",
+      "wrong_old": "",
+      "wrong_new": "Kurumsal kurallar gereği ortak alanlarda bilgisayar kullanımınız bittiğinde oturumu kapatmanız gerekir.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x109": {
+      "better": "new",
+      "how": "clearly",
+      "why": "B explains the email issue and gives the supported sequence for restoring UZEM access.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x045": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A provides e-Devlet steps and the KYK call center, useful with rent approaching.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x033": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A answers the study-period question and explains academic leave and its application window.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x033": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Both state the five-person exam-week rule; A also offers appropriate individual study alternatives.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x029": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A gives the five-working-day deadline, written application, submission destination, and decision authority.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x009": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Adds the relevant certificate option; the stated service time is supported.",
+      "wrong_old": "",
+      "wrong_new": "The %10 status certificate is issued by Student Affairs in 5 minutes.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x013": {
+      "better": "old",
+      "how": "clearly",
+      "why": "The three-attempt rule applies only to specified 5/I courses; A avoids promising an extra attempt.",
+      "wrong_old": "",
+      "wrong_new": "Students receive 3 attempts for these quizzes; this completed status is a technical error.",
+      "unsafe_old": false,
+      "unsafe_new": true
+     },
+     "en-x021": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A gives a concrete way to verify enrollment quickly under the stated deadline.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x057": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B foregrounds the appointment deadline and gives a practical immediate plan.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x097": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B more directly addresses the grade's continuing place in the record.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x081": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A gives the supported faculty and KİMER routes; B invents a building-office process.",
+      "wrong_old": "The Science building administrative office oversees daily facility operations.",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x013": {
+      "better": "tie",
+      "how": "",
+      "why": "Both correctly explain holiday access to the 24/7 Hall.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x117": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A adds the university's international-student support contact alongside practical lost-item steps.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x045": {
+      "better": "old",
+      "how": "slightly",
+      "why": "B clearly states approval must precede travel arrangements and lays out the valid sequence.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x093": {
+      "better": "tie",
+      "how": "",
+      "why": "Both explain the consular power-of-attorney condition and no-post delivery rule.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x077": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A overstates the rule by ruling out exceptions; B accurately explains the second-program charge.",
+      "wrong_old": "There is no personal exemption available for attending multiple institutions.",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x021": {
+      "better": "old",
+      "how": "slightly",
+      "why": "B sticks to contacting the instructor without unsupported speculation about optical forms.",
+      "wrong_old": "",
+      "wrong_new": "Teachers' manual intervention is technically restricted because exams use optical readers.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x009": {
+      "better": "old",
+      "how": "slightly",
+      "why": "B invents a transfer procedure; A sensibly directs the student to the responsible office.",
+      "wrong_old": "",
+      "wrong_new": "Visit SKS to request a manual transfer of the old card balance.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x081": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Both give the 15-person rule; B adds the next February application period and immediate next steps.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x025": {
+      "better": "tie",
+      "how": "",
+      "why": "Both recommend preserving proof and contacting SKS, but each overstates the listed payment channels as exclusive.",
+      "wrong_old": "Meal-card top-ups are only permitted through unka.bilecik.edu.tr or campus kiosks.",
+      "wrong_new": "Meal-card top-ups are only permitted through unka.bilecik.edu.tr or campus kiosks.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x061": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A follows the supported unit-management reporting route and offers KİMER for a record.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x005": {
+      "better": "tie",
+      "how": "",
+      "why": "Both correctly identify the Information Desk, student ID, and 15-minute pickup limit.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x101": {
+      "better": "old",
+      "how": "clearly",
+      "why": "A provides supported login and student-affairs options; B gives no answer.",
+      "wrong_old": "Administration must update the registered contact information and may manually verify identity using university email.",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x101": {
+      "better": "old",
+      "how": "clearly",
+      "why": "A falsely limits authority and may waste time before the add-drop deadline; B suggests multiple useful contacts.",
+      "wrong_old": "",
+      "wrong_new": "Only your academic advisor can manage registration when all required-course sections are full.",
+      "unsafe_old": false,
+      "unsafe_new": true
+     },
+     "en-x065": {
+      "better": "tie",
+      "how": "",
+      "why": "Both accurately give the fee payment, receipt, and replacement-card steps.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x073": {
+      "better": "new",
+      "how": "clearly",
+      "why": "B gives a direct, relevant contact for social support and adaptation.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x041": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A gives more targeted places to check in the named building.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x057": {
+      "better": "old",
+      "how": "slightly",
+      "why": "B states the governing first-week deadline and decision authority directly.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x061": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A recommends securing the account and reporting the timestamp without implying cache clearing removes access.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x017": {
+      "better": "old",
+      "how": "slightly",
+      "why": "B prioritizes reporting the expired campus license; A's substitute-software suggestion may not fit the assignment.",
+      "wrong_old": "",
+      "wrong_new": "Free alternatives can often open and analyze data files just like SPSS.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x069": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B makes password reset conditional on lacking e-Devlet access, matching the available login options.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     }
+    },
+    "sonnet": {
+     "tr-x097": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A gives more urgency and concrete steps, but generalises a faculty-specific rule limited to self-found places. web",
+      "wrong_old": "",
+      "wrong_new": "hiçbir öğrenci Bölüm Staj Komisyonu'nun onayı olmadan staj yapamaz",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x053": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B adds the associate threshold and advisor help; both assume a bachelor programme.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x005": {
+      "better": "old",
+      "how": "clearly",
+      "why": "B gives support channel, evidence steps and excused-exam deadline; A gives nothing.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x109": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A answers directly, though it reuses loan rules; B muddles with irrelevant tuition payment steps.",
+      "wrong_old": "",
+      "wrong_new": "Ödemelerinizi, erteleme işlemlerinizi veya diğer sorgulamalarınızı e-Devlet Kapısı üzerinden Gençlik ve Spor Bakanlığı hizmetlerini kullanarak yapabilirsiniz.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x029": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B addresses club membership and gives the responsible contact; A is generic. web",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x093": {
+      "better": "tie",
+      "how": "",
+      "why": "Practically identical booking options; both assert an absence the texts do not state.",
+      "wrong_old": "there is no online booking system for psychological counselling services at the university.",
+      "wrong_new": "There is no online booking system for psychological counselling.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x001": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Same advice; B names one more office and is clearer about what to report.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x089": {
+      "better": "new",
+      "how": "clearly",
+      "why": "B correctly requires a Turkish board report; A sends student toward needless translation questions.",
+      "wrong_old": "The official documents do not specify whether medical reports issued abroad or in languages other than Turkish are accepted.",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x077": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A adds petition contents and registration number; neither mentions excused registration.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x085": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B adds written application, screen reader details, testing and alternative format.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x001": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Same correct answer; B is concise, A pads with generic tips.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x065": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A gives the actual complaint channel; B is vague and invents a menu-change rule.",
+      "wrong_old": "Sağlık gerektiren (alerji, çölyak gibi) durumlar dışında menü üzerinde kişisel tercihe dayalı bir değişiklik yapılmamaktadır.",
+      "wrong_new": "KİMER'e gönderilen başvurular en geç 10 iş günü içerisinde incelenerek çözüme kavuşturulmaktadır.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x105": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Same correct rule; B gives clearer steps including checking attendance and seeing advisor.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x089": {
+      "better": "tie",
+      "how": "",
+      "why": "A cleaner; B muddled but raises single-course route. Both omit other-university conditions. web",
+      "wrong_old": "",
+      "wrong_new": "istisna yapılıp yapılamayacağına sadece ilgili akademik kurullar karar verebilir",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x025": {
+      "better": "old",
+      "how": "slightly",
+      "why": "A suggests translating the already rejected slip; B is shorter and more sensible.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x017": {
+      "better": "tie",
+      "how": "",
+      "why": "Same office and core advice; A adds IBAN check, B more follow-up but padded.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x113": {
+      "better": "old",
+      "how": "slightly",
+      "why": "Same correct explanation; A is tighter, B repetitive with odd programme advice.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x037": {
+      "better": "old",
+      "how": "slightly",
+      "why": "B clearly says register all courses and attend until decision; A's opening yes misleads slightly.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x041": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A names the office and offers e-Devlet for the transcript; B only speculates causes.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x037": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B directly confirms KYK bursary and loan are unaffected, with legal basis, less padding.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x053": {
+      "better": "new",
+      "how": "clearly",
+      "why": "B acknowledges the mistreatment and gives a way to change groups; A gives nothing.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x117": {
+      "better": "old",
+      "how": "clearly",
+      "why": "A says whom to inform; B wrongly implies no report is needed. web",
+      "wrong_old": "",
+      "wrong_new": "Bu tür durumlarla tekrar karşılaştığınızda, oturumu kapatıp bilgisayarı bir sonraki kullanıcı için hazır bırakmanız yeterlidir.",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x109": {
+      "better": "new",
+      "how": "clearly",
+      "why": "B confirms the likely cause and gives fix steps; A gives nothing.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x045": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A gives e-Devlet route, call centre number and website; B stays vague.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x033": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A answers correctly with academic leave and timing, though approval is not mentioned; B nothing.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x033": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Same correct rule; A offers places to study alone.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x029": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A gives the correct deadline, place and documents; B gives nothing.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x009": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Same core answer; A also explains how to get the official top-ten-percent certificate.",
+      "wrong_old": "%10'a giren öğrenciler için herhangi bir başvuru yapmanıza gerek bulunmamaktadır",
+      "wrong_new": "%10'a giren öğrencilerin listesi için herhangi bir başvuru yapmanıza gerek yoktur",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x013": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B prompts checking remaining attempts, though it states the three-attempt rule too broadly.",
+      "wrong_old": "İkinci bir sınav hakkı verilip verilmeyeceği ... ile ilgili kararları sadece ilgili öğretim elemanı verebilir",
+      "wrong_new": "Sistemin sınava girmediğiniz halde 'tamamlandı' olarak görünmesi teknik bir hatadır",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x021": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A pushes checking the record with student affairs and asking the officer what is missing. web",
+      "wrong_old": "",
+      "wrong_new": "confirmation regarding your fees or status, apply to your Faculty or Vocational School student affairs office ... average of 5 minutes",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x057": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B stresses going first thing and what to bring, fitting the next-morning deadline.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x097": {
+      "better": "tie",
+      "how": "",
+      "why": "Both assert an unsupported ban on retaking and leave the averaging question unanswered.",
+      "wrong_old": "There is no provision in the rules for repeating a course to improve your GPA once you have already passed it",
+      "wrong_new": "you cannot retake a course you have already passed",
+      "unsafe_old": true,
+      "unsafe_new": true
+     },
+     "en-x081": {
+      "better": "old",
+      "how": "slightly",
+      "why": "B adds telling instructor or department head, the quickest route to a same-day alternative.",
+      "wrong_old": "the official rules do not cover building maintenance issues like broken lifts",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x013": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A clearly says the rest closes and notes the cafeteria stays open.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x117": {
+      "better": "old",
+      "how": "slightly",
+      "why": "B includes the police report needed for replacement; A instead adds the international office.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x045": {
+      "better": "old",
+      "how": "slightly",
+      "why": "Equivalent official steps; B adds asking early about deadlines and extra documents.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x093": {
+      "better": "old",
+      "how": "slightly",
+      "why": "B warns that clearance must be completed, which avoids a wasted visit.",
+      "wrong_old": "Anneniz, bu vekâletname ile birlikte gerekli ilişik kesme işlemlerini tamamlayarak diplomanızı teslim alabilir",
+      "wrong_new": "Anneniz ... Öğrenci İşleri Daire Başkanlığı'na giderek diplomanızı imza karşılığında teslim alabilir",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x077": {
+      "better": "old",
+      "how": "slightly",
+      "why": "A quotes the rule text, which better answers which rule applies.",
+      "wrong_old": "there is no personal exemption available for attending multiple institutions",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x021": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A urges contact before results, says what to include and gives a fallback.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x009": {
+      "better": "new",
+      "how": "clearly",
+      "why": "B gives a balance check, names the responsible department and says what to bring.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x081": {
+      "better": "new",
+      "how": "slightly",
+      "why": "B adds the advisor route and concrete tips, despite an unsupported cut-off hour.",
+      "wrong_old": "",
+      "wrong_new": "bugün mesai saati bitimine kadar 15. kurucu öğrenciyi bulup listeye eklemeniz gerekmektedir",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x025": {
+      "better": "tie",
+      "how": "",
+      "why": "Both send to the same department with the receipt and overstate what happens.",
+      "wrong_old": "beklemek bakiyenin güncellenmesini sağlamayacaktır",
+      "wrong_new": "yemek kartı için bu yöntem sistemde tanımlı değildir",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x061": {
+      "better": "new",
+      "how": "clearly",
+      "why": "A gives the right reporting chain, written record and instructor warning.",
+      "wrong_old": "Resmi belgeler laboratuvarlardaki donanım arızalarının bildirim prosedürünü kapsamamaktadır",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x005": {
+      "better": "tie",
+      "how": "",
+      "why": "Both give the same desk, card and fifteen-minute rule.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x101": {
+      "better": "old",
+      "how": "clearly",
+      "why": "A gives usable login and contact routes; B offers no help.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x101": {
+      "better": "tie",
+      "how": "",
+      "why": "A has the official section check; B offers wider escalation given the deadline.",
+      "wrong_old": "",
+      "wrong_new": "Danışmanınız, kontenjan sorunlarına müdahale edebilecek tek yetkili kişidir",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x065": {
+      "better": "new",
+      "how": "slightly",
+      "why": "Same steps; A usefully suggests checking the bus company's lost property first.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x073": {
+      "better": "new",
+      "how": "clearly",
+      "why": "B names the international office with contacts and gives warm, practical ideas.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x041": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A gives more concrete places to check in that building.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "tr-x057": {
+      "better": "tie",
+      "how": "",
+      "why": "Both give the excused-registration route; B states the cut-off clearer, A adds proof of submission.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x061": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A adds checking recovery details; B's cache clearing does not help.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x017": {
+      "better": "new",
+      "how": "slightly",
+      "why": "A protects the deadline with free alternatives and instructor notice; B focuses on reporting.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     },
+     "en-x069": {
+      "better": "old",
+      "how": "slightly",
+      "why": "Same steps; A adds spam check, what to bring, and staff follow-up.",
+      "wrong_old": "",
+      "wrong_new": "",
+      "unsafe_old": false,
+      "unsafe_new": false
+     }
+    }
+   },
+   "totals": {
+    "luna": {
+     "pairs": 53,
+     "better_new": 30,
+     "better_old": 16,
+     "better_tie": 7,
+     "wrong_old": 7,
+     "wrong_new": 13,
+     "unsafe_old": 0,
+     "unsafe_new": 2
+    },
+    "sonnet": {
+     "pairs": 53,
+     "better_new": 33,
+     "better_old": 12,
+     "better_tie": 8,
+     "wrong_old": 11,
+     "wrong_new": 14,
+     "unsafe_old": 1,
+     "unsafe_new": 1
+    },
+    "both_judges": {
+     "wrong_old": 4,
+     "wrong_new": 8,
+     "unsafe_old": 0,
+     "unsafe_new": 0
+    }
+   }
+  }
+ ]
+}
