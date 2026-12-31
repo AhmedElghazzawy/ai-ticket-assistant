@@ -156,7 +156,7 @@ def keep_escalation(before: StoredTicket, result: TicketResult) -> TicketResult:
     labels = labels.model_copy(
         update={"escalate": True, "reason": f"{before.ai_reason} {labels.reason}"}
     )
-    texts = {chunk.id: chunk.text for _, chunk in result.hits}
+    texts = {chunk.id: chunk.checked_text for _, chunk in result.hits}
     decision = decide(labels, result.top_score, result.answer, texts)
     return result.model_copy(update={"classification": labels, "decision": decision})
 

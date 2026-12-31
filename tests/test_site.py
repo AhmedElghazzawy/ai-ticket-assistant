@@ -7,6 +7,7 @@ import httpx
 import pytest
 from structlog.testing import capture_logs
 
+from helpdesk.domain.grounding import is_grounded
 from helpdesk.domain.knowledge import SiteQuery
 from helpdesk.domain.offices import OfficeId
 from helpdesk.retrieval import site
@@ -329,9 +330,11 @@ def test_a_question_about_a_course_reads_its_catalogue_page() -> None:
     search, _ = wide_site()
     chunks = search(ask([], "student_affairs", "Bilgisayar Mühendisliği", "Bilgisayar Mimarisi"))
     assert [c.id for c in chunks] == ["web#1"]
-    assert "Ders Veren: Dr. Öğr. Üyesi Ada ÖRNEK" in chunks[0].text
-    assert "Yıl ve yarıyıl: 2026 - 2027 / 5. Yarıyıl" in chunks[0].text  # else the model guesses it
-    assert "Program: Bilgisayar Mühendisliği (Mühendislik Fakültesi)" in chunks[0].text
+    assert "Dersi veren öğretim elemanı: Dr. Öğr. Üyesi Ada ÖRNEK." in chunks[0].text
+    assert (
+        "Yıl ve yarıyıl: 2026 - 2027 / 5. Yarıyıl." in chunks[0].text
+    )  # else the model guesses it
+    assert "Bu dersin programı: Bilgisayar Mühendisliği (Mühendislik Fakültesi)." in chunks[0].text
     assert chunks[0].url == (
         "https://ebs.bilecik.edu.tr/Program/DersBilgileri?BolumNo=188&DersNo=5174&Yil=2026"
     )
@@ -374,7 +377,16 @@ def test_a_page_keeps_the_addresses_of_its_files() -> None:
     assert "evil.example.com" not in text and "(https://bilecik.edu.tr/main)" not in text
 
 
-def test_the_closest_title_comes_first_and_past_years_last() -> None:
+def test_a_long_title_that_is_the_question_keeps_the_sites_place() -> None:
+    # Web set, 2026-12-31: the fewest extra words put "Diploma Eki" before the page that answers.
+    found = [
+        ("lost", "Diplomamı kaybettim/diplomam çalındı ne yapmam gerekir?"),
+        ("x", "Diploma Eki"),
+    ]
+    assert best_first(found, "diploma", date(2026, 12, 31)) == found
+
+
+def test_the_exact_title_comes_first_and_past_years_last() -> None:
     # 2026-12-30, the real site: a 2024-2025 calendar and holiday hours came before the valid ones.
     found = [
         ("a", "Kurban Bayramı Çalışma Saatleri"),
@@ -450,6 +462,31 @@ def test_a_course_without_a_lecturer_yet_says_so_and_names_the_coordinator() -> 
     html = """<tr><td>EBS Koordinatörü</td><td><span>Ada ÖRNEK (Yıl: 2025 - 2026) </span></td></tr>
     <tr><td class="">Ders Veren</td><td> </td></tr>"""
     assert catalogue_text(html).splitlines() == [
-        "EBS Koordinatörü: Ada ÖRNEK (Yıl: 2025 - 2026)",
-        "Ders Veren: bu sayfada henüz yazmıyor",
+        "EBS ders koordinatörü: Ada ÖRNEK (Yıl: 2025 - 2026).",
+        "Dersi veren öğretim elemanı: bu sayfada henüz yazmıyor.",
     ]
+
+
+def test_the_weekly_hours_and_credits_of_a_course_are_read() -> None:
+    html = """<table><thead><tr><td>Ders Adı</td><td>Kodu</td><td>Yarıyıl</td><td>T+U Saat</td>
+    <td>AKTS</td></tr></thead><tr><td class="c">Bilgisayar Mimarisi</td><td>BM303</td><td>5</td>
+    <td class="c">3 + 1</td>
+
+    <td class="c">4,0</td></tr></table>"""
+    assert catalogue_text(html).splitlines() == [
+        "Haftalık ders saati (teori + uygulama): 3 + 1.",
+        "Dersin AKTS kredisi: 4,0.",
+    ]
+
+
+def test_a_course_page_quoted_without_its_line_breaks_is_still_a_quote() -> None:
+    # Web set, 2026-12-31: the right lecturer was withheld, because the model left out a line and
+    # joined the others with spaces. As sentences, every line is checked on its own.
+    text = catalogue_text(
+        "<td>Dersin Verilişi</td><td>Yüz yüze</td><td>EBS Koordinatörü</td><td>Prof. Dr. Can UZ</td>"
+        "<td>Ders Veren</td><td>Prof. Dr. Ada ÖRNEK</td>"
+    )
+    first, _, last = text.splitlines()
+    assert is_grounded(f"{first} {last}", [text])
+    assert is_grounded(last, [text])  # two-word names alone are too short to prove anything
+    assert not is_grounded("Dersi veren öğretim elemanı: Dr. Öğr. Üyesi Başka Bir KİŞİ.", [text])

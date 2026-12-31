@@ -192,13 +192,14 @@ def is_past(title: str, today: date) -> bool:
 
 
 def best_first(found: list[tuple[str, str]], term: str, today: date) -> list[tuple[str, str]]:
-    """The site gives its newest page first. Better: past years last, then the closest title, so
-    "Çalışma Saatleri" comes before the hours of one holiday; else the site's order."""
+    """Past years last; the title that is exactly the searched words first ("Çalışma Saatleri"
+    before the hours of one holiday); else the site's own order. Not the shortest title: many pages
+    are questions, and "Diplomamı kaybettim, ne yapmam gerekir?" answers better than "Diploma Eki"."""
     asked = words(term)
 
-    def key(page: tuple[str, str]) -> tuple[bool, int]:
+    def key(page: tuple[str, str]) -> tuple[bool, bool]:
         title = re.sub(r"\b20\d\d\b", " ", page[1])
-        return is_past(page[1], today), sum(w not in asked for w in words(title))
+        return is_past(page[1], today), words(title) != asked
 
     return sorted(found, key=key)
 
@@ -216,27 +217,35 @@ def top_pages(
     return top[:MAX_PAGES]
 
 
+# The page's labels -> what the answer reads. At least three words each: a shorter quote proves
+# nothing (domain/grounding.py), and "Prof. Dr. Ada Örnek" alone would be too short.
+CATALOGUE_LABELS = {
+    "Derece Seviye": "Dersin derecesi ve türü",
+    "Dersin Verilişi": "Dersin veriliş biçimi",
+    "EBS Koordinatörü": "EBS ders koordinatörü",
+    "Ders Veren": "Dersi veren öğretim elemanı",
+    "Amaç": "Bu dersin amacı",
+    "Ders İçeriği": "Bu dersin içeriği",
+}
+HOURS_AND_CREDITS = re.compile(r"<td[^>]*>\s*(\d+ \+ \d+)\s*</td>\s*<td[^>]*>\s*([\d,.]+)\s*</td>")
+
+
 def catalogue_text(html: str) -> str:
-    """The course page's table as "label: value" lines: who teaches it, credits, aim, content."""
+    """The course page's tables, one sentence per line: who teaches it, hours, credits, content.
+    Sentences, because a model may quote some lines without their breaks, and the quote check
+    compares sentence by sentence."""
     term = re.search(r"\((20\d\d - 20\d\d / \d+\. Yarıyıl)\)", unescape(html))
     lines = [f"Yıl ve yarıyıl: {term[1]}"] if term else []
+    if hours := HOURS_AND_CREDITS.search(html):
+        lines.append(f"Haftalık ders saati (teori + uygulama): {hours[1]}")
+        lines.append(f"Dersin AKTS kredisi: {hours[2]}")
     for label, value in re.findall(r"<td[^>]*>([^<]+)</td>\s*<td[^>]*>(.*?)</td>", html, re.DOTALL):
         name, text = _plain(label), _plain(value)
         if name == "Ders Veren" and not text:  # else the model could take the coordinator for it
             text = "bu sayfada henüz yazmıyor"
         if name in CATALOGUE_LABELS and text:
-            lines.append(f"{name}: {text}")
-    return "\n".join(lines)
-
-
-CATALOGUE_LABELS = {
-    "Derece Seviye",
-    "Dersin Verilişi",
-    "EBS Koordinatörü",
-    "Ders Veren",
-    "Amaç",
-    "Ders İçeriği",
-}
+            lines.append(f"{CATALOGUE_LABELS[name]}: {text}")
+    return "\n".join(line.rstrip(". ") + "." for line in lines)
 
 
 def _plain(html: str) -> str:
@@ -314,7 +323,7 @@ class SiteSearch:
         numbers = f"BolumNo={course.programme_no}&DersNo={course.number}&Yil={course.year}"
         url = f"{CATALOGUE_URL}/Program/DersBilgileri?{numbers}"
         details = self.catalogue.text(url) or f"{UNREAD_COURSE_PAGE}: {url}"
-        text = f"Program: {course.programme} ({course.unit})\n{details}"
+        text = f"Bu dersin programı: {course.programme} ({course.unit}).\n{details}"
         return CATALOGUE_SOURCE, url, course.name, text
 
     def _unit_pages(self, terms: list[str], query: SiteQuery) -> list[tuple[str, str, str, str]]:

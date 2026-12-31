@@ -63,7 +63,10 @@ def process_ticket(
         if site is not None and search_site and (pages := site_pages(classification, site)):
             answer, hits = answer_with_pages(ticket, language, llm, answer, hits, pages)
         decision = decide(
-            classification, top_score(hits), answer, {chunk.id: chunk.text for _, chunk in hits}
+            classification,
+            top_score(hits),
+            answer,
+            {chunk.id: chunk.checked_text for _, chunk in hits},
         )
         result = TicketResult(
             classification=classification, hits=hits, answer=answer, decision=decision

@@ -30,6 +30,12 @@ class Chunk(BaseModel):
         """The section heading, e.g. "Bütünleme sınavı (Madde 19)"."""
         return self.text.splitlines()[0].strip()
 
+    @property
+    def checked_text(self) -> str:
+        """What the answer may quote and link to: for a web page also its own address, which our code
+        built and the model was shown (a document's address is on its source card instead)."""
+        return f"{self.text}\n{self.url}" if is_web(self.id) else self.text
+
 
 class SiteQuery(BaseModel):
     """What to look for on the university's sites (docs/decisions/0024, 0034): words the classifier

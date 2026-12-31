@@ -291,3 +291,11 @@ def test_a_full_answer_from_a_page_drops_the_advice_for_the_unanswered_question(
     llm = TwoAnswersLLM(SEARCHING, first, FROM_PAGE)
     result = pipeline.process_ticket("Yatay geçiş?", "tr", no_database, llm, FakeSite([PAGE_CHUNK]))
     assert (result.answer.general_help, result.answer.follow_up) == ("", "")
+
+
+def test_the_address_of_a_read_page_may_stand_in_the_reply() -> None:
+    # Web set, 2026-12-31: "look at <the page we read>" was withheld as an unknown link.
+    linked = FROM_PAGE.model_copy(update={"reply": f"Bakınız: {PAGE_CHUNK.url}"})
+    llm = TwoAnswersLLM(SEARCHING, UNCOVERED, linked)
+    result = pipeline.process_ticket("Yatay geçiş?", "tr", no_database, llm, FakeSite([PAGE_CHUNK]))
+    assert [reason.code for reason in result.decision.reasons] == ["web_source"]
