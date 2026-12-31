@@ -18,13 +18,22 @@ Every individual change, with its reason and measured result, is in the engineer
   general knowledge and closed, instead of one polite sentence and a ticket for the duty staff (ADR 0033).
 - **Help first, refer second:** the answer solves what it can and names an office only for the rest. It may not guess how
   the university works, and reads five sections per ticket instead of three (ADR 0032).
+
+### Fixed
+- **Correct answers were withheld over quote marks:** the check of quoted rules now ignores quotation marks; every word and
+  every apostrophe inside a word or number (5'ten) must still match.
+
+## [1.2.1] - 2026-12-31
+Fewer students without an answer when the models are busy. Prompts, documents and label rules are the same as in v1.2.0.
+
+### Changed
 - **The live site now asks the measured model first:** gemini-3.5-flash-lite, then gemini-3.1-flash-lite (its own daily
   quota; labels measured on 120 tickets), then gemini-helium (ADR 0031). The stronger models that came first allow only 20
   free requests a day, so most students waited for them for nothing.
 
 ### Fixed
-- **Correct answers were withheld over quote marks:** the check of quoted rules now ignores quotation marks; every word and
-  every apostrophe inside a word or number (5'ten) must still match.
+- **Correct answers of the second live model were hidden:** it writes the source id in round brackets beside the quote, and
+  the quote check read the id as part of it. Every quoted word must still match (3 of 60 practice tickets).
 - **Fewer unanswered questions when the models are busy:** a briefly busy model is asked again after 2 s, and a model
   that hangs is put last at once (ADR 0030). On 2026-12-28 the live site left 4 of 5 test questions to the duty staff.
 - **Documents said Render waits for CI on `main`.** It does not yet; what holds is that a pull request is merged only
@@ -216,7 +225,8 @@ retrieval over official BŞEÜ documents with pgvector, a cited draft reply, and
 to auto-send or route to the office. Student chat and staff console, demo mode, CI, Docker.
 Locked test set (n=40): all three labels right 72.5% [57-84%] and 75.0% [60-86%] in two runs, 0 of 14 escalations missed.
 
-[Unreleased]: https://github.com/AhmedElghazzawy/ai-ticket-assistant/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/AhmedElghazzawy/ai-ticket-assistant/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/AhmedElghazzawy/ai-ticket-assistant/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/AhmedElghazzawy/ai-ticket-assistant/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/AhmedElghazzawy/ai-ticket-assistant/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/AhmedElghazzawy/ai-ticket-assistant/compare/v0.9...v1.0.0

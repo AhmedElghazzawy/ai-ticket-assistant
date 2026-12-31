@@ -4,9 +4,10 @@ What is built, what is next, and the known gaps. Every change and its measured r
 engineering journal ([dev-notes/journal.md](dev-notes/journal.md)); releases in
 [CHANGELOG.md](../CHANGELOG.md).
 
-## Current status (2026-12-27)
-**v1.2.0 is released.** Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 616
-backend tests, 210 browser test runs (desktop and phone), 34 ADRs.
+## Current status (2026-12-31)
+**v1.2.1 is released.** Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 614
+backend tests, 208 browser test runs (desktop and phone), 31 ADRs. This branch, `feat/help-first` (not released): 707
+backend tests, 214 browser test runs, 34 ADRs.
 - **Rule from now on:** a change to the pipeline, prompts or documents is merged only if the development
   eval shows it is not worse. The locked sets are not run again for it (ADR 0003).
 - **AI team:** which agent did what, and how it was checked: [ai-team.md](dev-notes/ai-team.md).
