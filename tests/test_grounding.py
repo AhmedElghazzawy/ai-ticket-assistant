@@ -98,3 +98,21 @@ def test_an_invented_quote_joined_by_and_is_still_caught() -> None:
         'iade edilir."'
     )
     assert not is_grounded(evidence, RULES)
+
+
+def test_a_source_id_in_round_brackets_is_not_part_of_the_quote() -> None:
+    # gemini-3.1-flash-lite, the second live model, writes ids this way: correct answers were hidden.
+    evidence = (
+        "Bütünleme sınavına girmek için ayrıca başvuru gerekmez. (sinavlar.tr#4) Kayıt yaptırıp kendi "
+        "isteğiyle kaydını sildiren öğrencilerin katkı payı ve öğrenim ücretleri geri ödenmemektedir. "
+        "(harc_ucretler.tr#5)"
+    )
+    assert is_grounded(evidence, RULES)
+
+
+def test_a_source_id_does_not_let_an_invented_rule_through() -> None:
+    evidence = (
+        "Bütünleme sınavına girmek için ayrıca başvuru gerekmez. (sinavlar.tr#4) "
+        "Bütünleme ücreti her öğrenciye iade edilir. (sinavlar.tr#4)"
+    )
+    assert not is_grounded(evidence, RULES)

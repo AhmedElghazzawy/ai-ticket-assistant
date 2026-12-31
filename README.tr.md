@@ -48,7 +48,7 @@ olmazsa ilk açılış yaklaşık 1 dakika sürer).
   bölümünde); ölçütler örnek sayısı ve %95 Wilson güven aralığıyla.
 - **Üretim alışkanlıkları:** katman kuralları bir testle zorunlu tutulan katmanlı kod, her talep
   değişikliğinin değiştirilemeyen geçmişi (audit trail), tipli ayarlar, mypy strict, gerçek Postgres
-  üzerinde 612 test, tarayıcı testleri, CodeQL, Dependabot, Docker, öğrenci metni içermeyen
+  üzerinde 614 test, tarayıcı testleri, CodeQL, Dependabot, Docker, öğrenci metni içermeyen
   yapılandırılmış loglar, 31 karar kaydı (ADR).
 
 ## Nasıl çalışır
@@ -340,7 +340,7 @@ data/knowledge_base/ Resmî kaynaklı 28 belge (TR + EN)
 data/tickets/        Etiketli talepler: geliştirme (120 + 240), kilitli (40 + 40 + 160), web (10)
 eval/                Kayıtlı değerlendirme sonuçları
 docs/                Dizin, etiket kural kitabı, karar kayıtları, yol haritası, sorun kataloğu, günlük
-tests/               Gerçek Postgres üzerinde 612 pytest testi; her AI çağrısı taklit edilir
+tests/               Gerçek Postgres üzerinde 614 pytest testi; her AI çağrısı taklit edilir
 tools/               Personel hesapları, demo verisi, OpenAPI dışa aktarma, veri seti denetimi
 ```
 

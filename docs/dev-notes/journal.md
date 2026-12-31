@@ -2348,3 +2348,10 @@ Branch `feat/live-model-order`, ADR 0031. My decision after the fix above.
 - **The backup measured before it went live** (`make eval SUITE=classifier MODEL=gemini-3.1-flash-lite`, dev, n=120, two rounds, the same prompt as 3.5's last run): category 97.5% [93–99%] and 94.2% [88–97%], priority 83.3% [76–89%] and 78.3% [70–85%], escalation 90.0% [83–94%] and 91.7% [85–95%]. No escalation missed when it answered; 1 of 35 in each round got no answer (504 after 60 s), where the live chain asks the next model. It escalates 10 and 7 of 85 tickets without need (3.5: 3 of 85): more work for staff, not less safety.
 - **Not measured:** Helium's labels (20 requests a day). It answers only when both others fail.
 - **The earlier file of 3.1 Flash-Lite** (2026-11-05, an older ticket set) is replaced by this run.
+
+### 2026-12-31: v1.2.1, a quote check that hid correct answers
+Branch `fix/quote-source-id`, taken out of `feat/help-first` because it helps the live site now.
+- **Found** while the new version was measured on 3.1 Flash-Lite, the second live model: it writes "quote. (sinavlar.tr#4) quote." The check removed ids only in square brackets, so the id counted as invented words and the whole answer was withheld.
+- **Fix:** one character class in `domain/grounding.py`; the words of the quote must still match exactly. Test first: it fails without the fix, and an invented sentence beside an id is still refused.
+- **Checked on 290 saved quotes of this version** (no model calls): 3 more accepted, all from 60 tickets answered by 3.1 Flash-Lite; none of the 290 accepted against the text of other documents.
+- **Not in this release:** the new answers of `feat/help-first` (PR 69). They helped more often in a blind comparison but also made more unsupported claims, and missed the limit written down before the result was read.
