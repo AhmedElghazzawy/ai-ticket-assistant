@@ -373,7 +373,7 @@ def test_a_page_keeps_the_addresses_of_its_files() -> None:
     <a href="https://www.bilecik.edu.tr/dosya/1_BM 2026.pdf">tıklayınız</a>, <a href="/main">ana sayfa</a>,
     <a href="https://evil.example.com/dosya/x.pdf">dosya</a></p></div>"""
     text = page_text(html)
-    assert "tıklayınız (https://www.bilecik.edu.tr/dosya/1_BM%202026.pdf)" in text
+    assert "tıklayınız (https://bilecik.edu.tr/dosya/1_BM%202026.pdf)" in text  # without "www."
     assert "evil.example.com" not in text and "(https://bilecik.edu.tr/main)" not in text
 
 

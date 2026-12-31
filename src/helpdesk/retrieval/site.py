@@ -131,7 +131,8 @@ def file_address(href: str) -> str:
     official = parts.hostname in ("bilecik.edu.tr", "www.bilecik.edu.tr")
     if not official or not parts.path.startswith("/dosya/"):
         return ""
-    return f"https://{parts.hostname}{quote(parts.path, safe='/%')}"
+    # The site answers with and without "www."; one form, as in our page addresses, is copied right.
+    return BASE_URL + quote(parts.path, safe="/%")
 
 
 class _Content(HTMLParser):
