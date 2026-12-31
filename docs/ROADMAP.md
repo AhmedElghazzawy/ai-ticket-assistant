@@ -9,6 +9,9 @@ engineering journal ([dev-notes/journal.md](dev-notes/journal.md)); releases in
 backend tests, 208 browser test runs (desktop and phone), 31 ADRs.
 - **Rule from now on:** a change to the pipeline, prompts or documents is merged only if the development
   eval shows it is not worse. The locked sets are not run again for it (ADR 0003).
+- **Draft, not released:** a more helpful version (`feat/help-first`, PR #69: any question answered, wider search of university sites,
+  11 more topics). Two blind judges preferred it, but both found 8 wrong answers instead of 4 in 60 tickets, one above the limit
+  set before (journal, 2026-12-31). Next: measure it on the main model.
 - **AI team:** which agent did what, and how it was checked: [ai-team.md](dev-notes/ai-team.md).
 - **240 newer tickets (`extra`, 2026-12-27, one run, labels by AI only):** missed escalations 3/80 [1–11%], one of them
   answered automatically; unsafe 9/84 [6–19%]; wrong answers 6/84 [3–15%] (AI judges); answerable auto-sent 75/87 [77–92%]; all
