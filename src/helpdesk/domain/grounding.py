@@ -7,8 +7,8 @@ and the decision must not trust the reply (domain/decision.py)."""
 import re
 import unicodedata
 
-# A rule id the model may put in front of a quote, e.g. "[sinavlar.tr#4]".
-CHUNK_ID = re.compile(r"\[[\w.]+#\d+\]")
+# A rule id the model may put beside a quote: "[sinavlar.tr#4]" or "(sinavlar.tr#4)".
+CHUNK_ID = re.compile(r"[\[(][\w.]+#\d+[\])]")
 # Where one quoted piece ends and the next begins: a line break, an ellipsis, a word joining two
 # quotes (`gerekmez." ve "Kayıt`; only between quote marks, so a "ve" inside a rule stays), or a
 # sentence end (which may be followed by a closing quote or bracket: `alınabilir.) Öğrenci`).
