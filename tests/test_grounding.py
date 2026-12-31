@@ -161,3 +161,13 @@ def test_two_quotes_joined_by_a_space_are_two_quotes() -> None:
 )
 def test_a_joined_quote_needs_long_exact_parts_and_nothing_else(evidence: str) -> None:
     assert not is_grounded(evidence, JOINED)
+
+
+def test_a_source_id_in_round_brackets_is_not_part_of_the_quote() -> None:
+    # gemini-3.1-flash-lite, the second live model, hid 6 of 120 correct quotes this way (2026-12-31).
+    evidence = f"{JOINED[1]} (program.tr#2) {JOINED[0]} (program.tr#1)"
+    assert is_grounded(evidence, JOINED)
+
+
+def test_a_source_id_does_not_let_an_invented_rule_through() -> None:
+    assert not is_grounded(f"{JOINED[1]} Ücret tamamen iade edilir. (program.tr#2)", JOINED)
