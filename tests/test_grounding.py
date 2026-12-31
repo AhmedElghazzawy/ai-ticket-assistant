@@ -136,3 +136,28 @@ def test_an_apostrophe_inside_a_word_or_number_is_part_of_it(changed: str) -> No
 
 def test_the_kind_of_apostrophe_inside_a_word_does_not_matter() -> None:
     assert is_grounded("Notu 5’ten fazla olanlar.", ["Notu 5'ten fazla olanlar."])
+
+
+JOINED = [
+    "Güz Dönemi Ders Programı için tıklayınız (https://x)",
+    "Canlı ders programları OBS'de görülür.",
+]
+
+
+def test_two_quotes_joined_by_a_space_are_two_quotes() -> None:
+    # Web set, 2026-12-31: with a line break between them the same two quotes always passed.
+    evidence = "Güz Dönemi Ders Programı için tıklayınız Canlı ders programları OBS'de görülür."
+    assert is_grounded(evidence, JOINED)
+
+
+@pytest.mark.parametrize(
+    "evidence",
+    [
+        "Güz Dönemi Ders Programı için tıklayınız ve ücret tamamen iade edilir.",  # an invented end
+        "Ücret iade edilir Canlı ders programları OBS'de görülür.",  # an invented start
+        "Güz Dönemi Ders Programı için para iadesi Canlı ders programları OBS'de görülür.",
+        "Ders Programı için OBS'de görülür Güz Dönemi ders programları.",  # true words, short parts
+    ],
+)
+def test_a_joined_quote_needs_long_exact_parts_and_nothing_else(evidence: str) -> None:
+    assert not is_grounded(evidence, JOINED)

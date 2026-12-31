@@ -218,12 +218,13 @@ def top_pages(
 
 
 # The page's labels -> what the answer reads. At least three words each: a shorter quote proves
-# nothing (domain/grounding.py), and "Prof. Dr. Ada Örnek" alone would be too short.
+# nothing (domain/grounding.py), and "Prof. Dr. Ada Örnek" alone would be too short. All begin the
+# same way: with mixed beginnings the model copied one label's beginning to another.
 CATALOGUE_LABELS = {
-    "Derece Seviye": "Dersin derecesi ve türü",
-    "Dersin Verilişi": "Dersin veriliş biçimi",
-    "EBS Koordinatörü": "EBS ders koordinatörü",
-    "Ders Veren": "Dersi veren öğretim elemanı",
+    "Derece Seviye": "Bu dersin derecesi ve türü",
+    "Dersin Verilişi": "Bu dersin veriliş biçimi",
+    "EBS Koordinatörü": "Bu dersin EBS koordinatörü",
+    "Ders Veren": "Bu dersi veren öğretim elemanı",
     "Amaç": "Bu dersin amacı",
     "Ders İçeriği": "Bu dersin içeriği",
 }
@@ -235,10 +236,10 @@ def catalogue_text(html: str) -> str:
     Sentences, because a model may quote some lines without their breaks, and the quote check
     compares sentence by sentence."""
     term = re.search(r"\((20\d\d - 20\d\d / \d+\. Yarıyıl)\)", unescape(html))
-    lines = [f"Yıl ve yarıyıl: {term[1]}"] if term else []
+    lines = [f"Bu dersin yılı ve yarıyılı: {term[1]}"] if term else []
     if hours := HOURS_AND_CREDITS.search(html):
-        lines.append(f"Haftalık ders saati (teori + uygulama): {hours[1]}")
-        lines.append(f"Dersin AKTS kredisi: {hours[2]}")
+        lines.append(f"Bu dersin haftalık saati (teori + uygulama): {hours[1]}")
+        lines.append(f"Bu dersin AKTS kredisi: {hours[2]}")
     for label, value in re.findall(r"<td[^>]*>([^<]+)</td>\s*<td[^>]*>(.*?)</td>", html, re.DOTALL):
         name, text = _plain(label), _plain(value)
         if name == "Ders Veren" and not text:  # else the model could take the coordinator for it

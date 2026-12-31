@@ -330,9 +330,9 @@ def test_a_question_about_a_course_reads_its_catalogue_page() -> None:
     search, _ = wide_site()
     chunks = search(ask([], "student_affairs", "Bilgisayar Mühendisliği", "Bilgisayar Mimarisi"))
     assert [c.id for c in chunks] == ["web#1"]
-    assert "Dersi veren öğretim elemanı: Dr. Öğr. Üyesi Ada ÖRNEK." in chunks[0].text
+    assert "Bu dersi veren öğretim elemanı: Dr. Öğr. Üyesi Ada ÖRNEK." in chunks[0].text
     assert (
-        "Yıl ve yarıyıl: 2026 - 2027 / 5. Yarıyıl." in chunks[0].text
+        "Bu dersin yılı ve yarıyılı: 2026 - 2027 / 5. Yarıyıl." in chunks[0].text
     )  # else the model guesses it
     assert "Bu dersin programı: Bilgisayar Mühendisliği (Mühendislik Fakültesi)." in chunks[0].text
     assert chunks[0].url == (
@@ -462,8 +462,8 @@ def test_a_course_without_a_lecturer_yet_says_so_and_names_the_coordinator() -> 
     html = """<tr><td>EBS Koordinatörü</td><td><span>Ada ÖRNEK (Yıl: 2025 - 2026) </span></td></tr>
     <tr><td class="">Ders Veren</td><td> </td></tr>"""
     assert catalogue_text(html).splitlines() == [
-        "EBS ders koordinatörü: Ada ÖRNEK (Yıl: 2025 - 2026).",
-        "Dersi veren öğretim elemanı: bu sayfada henüz yazmıyor.",
+        "Bu dersin EBS koordinatörü: Ada ÖRNEK (Yıl: 2025 - 2026).",
+        "Bu dersi veren öğretim elemanı: bu sayfada henüz yazmıyor.",
     ]
 
 
@@ -474,8 +474,8 @@ def test_the_weekly_hours_and_credits_of_a_course_are_read() -> None:
 
     <td class="c">4,0</td></tr></table>"""
     assert catalogue_text(html).splitlines() == [
-        "Haftalık ders saati (teori + uygulama): 3 + 1.",
-        "Dersin AKTS kredisi: 4,0.",
+        "Bu dersin haftalık saati (teori + uygulama): 3 + 1.",
+        "Bu dersin AKTS kredisi: 4,0.",
     ]
 
 
@@ -489,4 +489,4 @@ def test_a_course_page_quoted_without_its_line_breaks_is_still_a_quote() -> None
     first, _, last = text.splitlines()
     assert is_grounded(f"{first} {last}", [text])
     assert is_grounded(last, [text])  # two-word names alone are too short to prove anything
-    assert not is_grounded("Dersi veren öğretim elemanı: Dr. Öğr. Üyesi Başka Bir KİŞİ.", [text])
+    assert not is_grounded("Bu dersi veren öğretim elemanı: Dr. Öğr. Üyesi Başka Bir KİŞİ.", [text])
