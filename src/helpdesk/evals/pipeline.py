@@ -22,7 +22,7 @@ from helpdesk.domain.grounding import is_grounded
 from helpdesk.domain.knowledge import is_web
 from helpdesk.domain.tickets import DATASETS, LOCKED, TICKETS_PATH, Ticket, load_tickets
 from helpdesk.evals.copying import copy_rate
-from helpdesk.evals.report import run_metadata
+from helpdesk.evals.report import replace_file, run_metadata
 from helpdesk.evals.stats import wilson_interval
 from helpdesk.retrieval.search import open_synced_pool
 from helpdesk.retrieval.site import SiteSearch
@@ -176,6 +176,11 @@ def result_path(dataset: str, model: str | None, complete: bool = True) -> Path:
     return RESULTS_DIR / f"pipeline_results_{dataset}{other}{partial}.json"
 
 
+def save(path: Path, run_block: dict[str, Any], rows: list[dict[str, Any]]) -> None:
+    saved = {"run": run_block, "summary": summarize(rows), "rows": rows}
+    replace_file(path, json.dumps(saved, ensure_ascii=False, indent=1))
+
+
 def run(dataset: str, model: str | None = None) -> None:
     tickets = load_tickets(DATASETS[dataset])
     expected = {
@@ -189,7 +194,7 @@ def run(dataset: str, model: str | None = None) -> None:
     current = run_metadata("pipeline", llm.model, datasets)
     partial_path = result_path(dataset, model, complete=False)
     rows = earlier_part(partial_path, current)
-    if rows:  # the free daily quota cut the last run short: measure only the rest
+    if rows:  # the last run was stopped or used up the daily quota: measure only the rest
         earlier = json.loads(partial_path.read_text(encoding="utf-8"))["run"]
         current["continues"] = {k: earlier[k] for k in ("git_commit", "date")} | {"rows": len(rows)}
         print(f"Continuing a cut-short run: {len(rows)} tickets already measured")
@@ -208,6 +213,7 @@ def run(dataset: str, model: str | None = None) -> None:
                 break
             # Only the type: the message can quote the reply, and so the ticket.
             print(f"[{number}/{len(tickets)}] {t.id} ERROR {type(error).__name__}")
+            complete = False  # the same command asks only the missing tickets again
             continue
         cited_docs = {s.split(".")[0] for s in r.answer.sources}
         rows.append(
@@ -241,20 +247,18 @@ def run(dataset: str, model: str | None = None) -> None:
                 "copy_rate": round(copy_rate(r.answer.reply, [c.text for _, c in r.hits]), 3),
             }
         )
+        save(partial_path, current, rows)  # a stopped run loses nothing and can be continued
         outcome = "" if dataset in LOCKED else f" auto_send={r.decision.auto_send}"
         print(f"[{number}/{len(tickets)}] {t.id}{outcome}", flush=True)
 
     if not rows:
         print("No ticket measured; nothing saved.")
         return
-    summary = summarize(rows)
-    print(json.dumps(for_terminal(summary, dataset), ensure_ascii=False, indent=1))
-    saved = {"run": current, "summary": summary, "rows": rows}
+    print(json.dumps(for_terminal(summarize(rows), dataset), ensure_ascii=False, indent=1))
     path = result_path(dataset, model, complete)
-    path.write_text(
-        json.dumps(saved, ensure_ascii=False, indent=1),
-        encoding="utf-8",
-    )
+    save(path, current, rows)
     print(f"Saved to {path.relative_to(RESULTS_DIR.parent)}")
     if complete:  # its rows are now part of the full result
         partial_path.unlink(missing_ok=True)
+    else:
+        print(f"{len(tickets) - len(rows)} tickets missing: run the same command again.")
