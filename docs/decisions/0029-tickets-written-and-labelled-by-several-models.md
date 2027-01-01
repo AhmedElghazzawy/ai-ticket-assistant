@@ -39,6 +39,8 @@ Kappa, şansa bağlı uyumu çıkarır: 1 tam uyum, 0 şans. Yani kategori ve y�
 - `final` seti bir kez, kural kitabı veya prompt değişmeden önce ölçülür. Kural kitabındaki belirsizlikler
   (ajanlar yaklaşık on tane buldu) ancak ondan sonra düzeltilir: kural kitabı aynı zamanda prompt'tur.
 - Kilitli setlerde terminal yalnızca sayı gösterir, hangi talep olduğunu göstermez.
+- **Ölçüldü (2027-01-01, v1.2.1, tek çalıştırma):** sonuçlar README'de. Set artık kullanılmıştır; sonraki bir sürümün
+  bağımsız ölçümü için yeni kilitli talepler gerekir.
 
 ## Değerlendirilen alternatifler
 - **400 talebi tek modele yazdırıp etiketletmek:** daha ucuz, ama model kendi yanlışını onaylar.

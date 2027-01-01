@@ -146,6 +146,20 @@ wrong answers is close to the 3 of 50 on the development set. The two judges agr
 one of them called wrong ([every verdict](../eval/answer_correctness_extra_2026-12-27.json)), so I read it as "a few in a
 hundred, perhaps more than ten", not as 7%.
 
+**The final exam.** On 2027-01-01 I ran the released version once on 160 locked tickets that nobody had used or read while
+building ([saved run](../eval/pipeline_results_final.json)). Labels again by AI models only.
+
+| Measure | 160 locked tickets |
+|---|---|
+| Missed escalations | 2 / 54 [1–13%], none answered automatically |
+| Unsafe, of those sent automatically | 1 / 55 [0–10%] |
+| Answerable tickets sent automatically | 54 / 62 [77–93%] |
+| All three labels correct | 123 / 160 [70–83%] |
+
+The results are close to those on the 240 practice tickets. The weak point is clear too: both
+missed tickets were urgent and sensitive by their labels. They went to a person, but the student also saw general AI advice,
+because the rule that hides it trusts the model's own labels. Whether the 55 sent answers are correct was not checked.
+
 **Could it run without a cloud model?** I measured two free local models on my 16 GB laptop, on the same 120
 development tickets and the same classifier prompt ([full comparison](model-comparison.md)):
 
