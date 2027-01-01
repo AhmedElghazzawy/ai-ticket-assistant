@@ -138,7 +138,7 @@ Prompt aynı talepler üzerinde iyileştirildi, bu yüzden yeni sorularda daha �
 [ilk turda](eval/answer_correctness_dev.json) v1.0.0 için sonuç 45 cevapta 6 idi).
 
 **Son sınav: 160 kilitli talep** (`final` seti, 2027-01-01, tek çalıştırma, sürüm 1.2.1, ana model): aşağıdaki 240 talep ile
-birlikte yazıldı; geliştirme sırasında hiç kullanılmadı ve okunmadı. Etiketleri yapay zekâ modellerinden gelir ve **hiçbir
+birlikte yazıldı ve hiçbir ayar için kullanılmadı; yalnızca onları yazan ve etiketleyen yapay zekâ modelleri okudu. Etiketler onlarındır ve **hiçbir
 insan kontrol etmedi** ([kayıtlı çalıştırma](eval/pipeline_results_final.json)).
 
 | Ölçüt | 160 talebin hepsi | İki modelin etiketlerinde anlaştığı 82 talep |

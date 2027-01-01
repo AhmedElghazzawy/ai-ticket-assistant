@@ -146,8 +146,8 @@ wrong answers is close to the 3 of 50 on the development set. The two judges agr
 one of them called wrong ([every verdict](../eval/answer_correctness_extra_2026-12-27.json)), so I read it as "a few in a
 hundred, perhaps more than ten", not as 7%.
 
-**The final exam.** On 2027-01-01 I ran the released version once on 160 locked tickets that nobody had used or read while
-building ([saved run](../eval/pipeline_results_final.json)). Labels again by AI models only.
+**The final exam.** On 2027-01-01 I ran the released version once on 160 locked tickets that were never used for
+tuning; only the AI models that wrote and labelled them had read them ([saved run](../eval/pipeline_results_final.json)). Labels again by AI models only.
 
 | Measure | 160 locked tickets |
 |---|---|

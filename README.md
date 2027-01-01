@@ -136,7 +136,7 @@ The prompt was improved on these same tickets, so expect more mistakes on new qu
 [first round](eval/answer_correctness_dev.json) gave 6 of 45 for v1.0.0).
 
 **Final exam: 160 locked tickets** (set `final`, 2027-01-01, one run, version 1.2.1, main model): written together with the
-240 tickets below and never used or read while building. Their labels come from AI models, and **no person has checked
+240 tickets below and never used for tuning; only the AI models that wrote and labelled them have read them. The labels are theirs, and **no person has checked
 them** ([saved run](eval/pipeline_results_final.json)).
 
 | Metric | All 160 | The 82 tickets on whose labels two models agreed |
