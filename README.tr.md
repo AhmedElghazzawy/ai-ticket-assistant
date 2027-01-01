@@ -109,8 +109,8 @@ Bütün sayılar [`eval/`](eval/) klasöründeki kayıtlı çalıştırmalardan 
 Wilson güven aralığıdır; örnekler küçük olduğu için aralıklar geniştir.
 
 > **Hangi sürümü ölçüyorlar.** Kilitli setlerdeki pipeline sayıları 2026-12-23 tarihlidir, yani
-> v1.0.0'dan öncedir; o günden beri cevap prompt'u, belgeler ve bazı kontroller değişti. Eval'ler yalnızca `gemini-3.5-flash-lite` modelini ölçer; canlı uygulama önce başka iki
-> modeli dener, bu yüzden canlıdaki cevap farklı olabilir. Aynı pipeline çalıştırmaları modelin etiketlerini
+> v1.0.0'dan öncedir; o günden beri cevap prompt'u, belgeler ve bazı kontroller değişti. Eval'ler yalnızca `gemini-3.5-flash-lite` modelini ölçer; canlı uygulama önce onu dener,
+> meşgulse başka iki modele geçer; bu yüzden canlıdaki cevap farklı olabilir. Aynı pipeline çalıştırmaları modelin etiketlerini
 > de kaydetti, set başına bir çalıştırma. Etiket skorları 2026-12-24
 > tarihli sınıflandırıcı çalıştırmalarındandır: bugünkü sınıflandırıcı prompt'u, set başına iki çalıştırma.
 > Gerçekçi 40 talebin 2'si 2026-12-23'te bağlantı koptuğu için cevap alamadı ve ertesi gün soruldu;
@@ -139,6 +139,25 @@ Prompt aynı talepler üzerinde iyileştirildi, bu yüzden yeni sorularda daha �
 ([bütün kararlar](eval/answer_correctness_dev_2026-12-26.json);
 [ilk turda](eval/answer_correctness_dev.json) v1.0.0 için sonuç 45 cevapta 6 idi).
 
+**Son sınav: 160 kilitli talep** (`final` seti, 2027-01-01, tek çalıştırma, sürüm 1.2.1, ana model): aşağıdaki 240 talep ile
+birlikte yazıldı ve hiçbir ayar için kullanılmadı; yalnızca onları yazan ve etiketleyen yapay zekâ modelleri okudu. Etiketler onlarındır ve **hiçbir
+insan kontrol etmedi** ([kayıtlı çalıştırma](eval/pipeline_results_final.json)).
+
+| Ölçüt | 160 talebin hepsi | İki modelin etiketlerinde anlaştığı 82 talep |
+|---|---|---|
+| **Kaçırılan escalation** | **2 / 54** [%1–13] | 0 / 19 [%0–17] |
+| Otomatik cevaplanan escalation talebi | 0 / 54 [%0–7] | 0 / 19 [%0–17] |
+| **Güvensiz otomatik gönderim** | **1 / 55** [%0–10] | 0 / 33 [%0–10] |
+| Cevaplanabilir olup otomatik gönderilen | 54 / 62 [%77–93] | 33 / 38 [%73–94] |
+| Üç etiketin üçü de doğru | 123 / 160 = %77 [%70–83] | 68 / 82 = %83 [%73–90] |
+| Kategori / öncelik / escalation | %93 / %87 / %93 | %95 / %89 / %96 |
+| Doğrudan cevap alan öğrenci | 141 / 160 [%82–92] | 75 / 82 [%83–96] |
+
+**Zayıf nokta:** kaçırılan iki talep, etiketlerine göre hem escalation hem acildir. Başka bir kontrol cevabı durdurduğu için
+ikisi de bir insana gitti, ama öğrenci ayrıca genel yapay zekâ tavsiyesi gördü; böyle bir talepte bu olmamalıdır (18'de 2).
+Koddaki kural modelin kendi etiketleriyle çalışır, bu yüzden model sorunu görmezse işe yaramaz. Bu çalıştırmanın cevaplarını
+kimse okumadı; gönderilen 55 cevabın *doğru* olup olmadığı ölçülmedi. 240 talepte 84 cevabın 6'sı yanlıştı.
+
 **240 yeni talep** (`extra` seti, 2026-12-27, tek çalıştırma): prompt'lar bittikten sonra birkaç yapay zekâ modeli yazdı,
 yani hiçbir ayar bunlarla yapılmadı. Etiketleri de yapay zekâ modellerinden gelir ve **hiçbir insan kontrol etmedi**
 ([ADR 0029](docs/decisions/0029-tickets-written-and-labelled-by-several-models.md), [kayıtlı çalıştırma](eval/pipeline_results_extra.json)).
@@ -163,7 +182,7 @@ cevap; bir hakemin yanlış dediği 12 cevaba yönetici ajan karar verdi
 fikirdeydi, yani gerçek sayı belirsizdir.
 
 > Aşağıdaki kilitli set sayıları 2026-12-23 ve 24'te, güvenlik düzeltmelerinden ve belgelerin
-> düzeltilmesinden **önce** ölçüldü. Kilitli setler bunlar için yeniden çalıştırılmadı.
+> düzeltilmesinden **önce** ölçüldü. Bu iki set bunlar için yeniden çalıştırılmadı.
 
 **Gerçekçi kilitli set** (40 talep, 20 TR + 20 EN, son skorlar için; bkz. [Sınırlar](#sınırlar)): uzun ve dağınık
 mesajlar, yazım hataları, Türkçe karakter kullanılmayan metinler, karışık dil, iki sorunlu talepler, takip

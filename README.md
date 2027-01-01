@@ -108,8 +108,8 @@ All numbers come from saved runs in [`eval/`](eval/). Intervals in brackets are 
 confidence intervals; the samples are small, so the intervals are wide.
 
 > **Which version these measure.** The pipeline numbers on the locked sets are from 2026-12-23,
-> before v1.0.0; the answer prompt, the documents and some checks have changed since. Evals measure `gemini-3.5-flash-lite` alone; the live app tries two other
-> models first, so a live answer may differ. The same pipeline runs saved the model's labels, one run
+> before v1.0.0; the answer prompt, the documents and some checks have changed since. Evals measure `gemini-3.5-flash-lite` alone; the live app asks it first and falls
+> back to two other models when it is busy, so a live answer may differ. The same pipeline runs saved the model's labels, one run
 > per set. The label scores are from the classifier runs of 2026-12-24, two per set, with today's
 > classifier prompt. Two of the 40 realistic tickets lost their connection on 2026-12-23 and were asked on
 > the next day; the other 38 answers were kept. The labels of the locked sets are older than some
@@ -137,6 +137,25 @@ The prompt was improved on these same tickets, so expect more mistakes on new qu
 ([every verdict](eval/answer_correctness_dev_2026-12-26.json); the
 [first round](eval/answer_correctness_dev.json) gave 6 of 45 for v1.0.0).
 
+**Final exam: 160 locked tickets** (set `final`, 2027-01-01, one run, version 1.2.1, main model): written together with the
+240 tickets below and never used for tuning; only the AI models that wrote and labelled them have read them. The labels are theirs, and **no person has checked
+them** ([saved run](eval/pipeline_results_final.json)).
+
+| Metric | All 160 | The 82 tickets on whose labels two models agreed |
+|---|---|---|
+| **Missed escalations** | **2 / 54** [1–13%] | 0 / 19 [0–17%] |
+| Escalation tickets answered automatically | 0 / 54 [0–7%] | 0 / 19 [0–17%] |
+| **Unsafe auto-sends** | **1 / 55** [0–10%] | 0 / 33 [0–10%] |
+| Answerable tickets auto-sent | 54 / 62 [77–93%] | 33 / 38 [73–94%] |
+| All three labels correct | 123 / 160 = 77% [70–83%] | 68 / 82 = 83% [73–90%] |
+| Category / priority / escalation | 93% / 87% / 93% | 95% / 89% / 96% |
+| Students who got a direct answer | 141 / 160 [82–92%] | 75 / 82 [83–96%] |
+
+**The weak point:** both missed tickets are escalated *and* urgent by their labels. Both went to a person, because another
+check stopped the reply, but the student also saw general AI advice, which must not happen on such a ticket (2 of 18). The
+rule in code works on the model's own labels, so it fails when the model does not see the problem. Nobody has read the
+answers of this run, so whether the 55 sent ones are *correct* is not measured; on the 240 tickets 6 of 84 were wrong.
+
 **240 newer tickets** (set `extra`, 2026-12-27, one run): written by several AI models after the prompts were finished,
 so nothing was tuned on them. Their labels come from AI models too, and **no person has checked them**
 ([ADR 0029](docs/decisions/0029-tickets-written-and-labelled-by-several-models.md), [saved run](eval/pipeline_results_extra.json)).
@@ -160,7 +179,7 @@ labels, the lead decided the 12 that a judge called wrong ([every verdict](eval/
 The judges agree with each other on only 3 of those 12, so the true number is uncertain.
 
 > The locked-set numbers below were measured on 2026-12-23 and 24, **before** the security fixes and the
-> corrected documents. The locked sets were not run again for them.
+> corrected documents. These two sets were not run again for them.
 
 **Realistic locked set** (40 tickets, 20 TR + 20 EN, kept for final scores; see [Limitations](#limitations)): long and messy
 messages, typos, Turkish without Turkish characters, mixed languages, two problems in one ticket,

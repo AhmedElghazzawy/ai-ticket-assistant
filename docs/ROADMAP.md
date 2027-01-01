@@ -4,8 +4,8 @@ What is built, what is next, and the known gaps. Every change and its measured r
 engineering journal ([dev-notes/journal.md](dev-notes/journal.md)); releases in
 [CHANGELOG.md](../CHANGELOG.md).
 
-## Current status (2026-12-31)
-**v1.2.1 is released.** Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 614
+## Current status (2027-01-01)
+**v1.2.1 is released.** Live at https://bseu-helpdesk.onrender.com (Render free + Neon, Frankfurt). 616
 backend tests, 208 browser test runs (desktop and phone), 31 ADRs. This branch, `feat/help-first` (not released): 707
 backend tests, 214 browser test runs, 34 ADRs.
 - **Rule from now on:** a change to the pipeline, prompts or documents is merged only if the development
@@ -17,7 +17,10 @@ backend tests, 214 browser test runs, 34 ADRs.
 - **240 newer tickets (`extra`, 2026-12-27, one run, labels by AI only):** missed escalations 3/80 [1–11%], one of them
   answered automatically; unsafe 9/84 [6–19%]; wrong answers 6/84 [3–15%] (AI judges); answerable auto-sent 75/87 [77–92%]; all
   three labels 185/240 [71–82%], 99/116 [78–91%] where two labellers agreed. The prompts are unchanged since v1.1.0.
-- **Not run yet:** the 160 locked `final` tickets. One run, before any change to a prompt or to `labels.md`.
+- **Final exam (160 locked `final` tickets, 2027-01-01, one run, v1.2.1, labels by AI only):** missed escalations 2/54 [1–13%],
+  none answered automatically; unsafe 1/55 [0–10%]; answerable auto-sent 54/62 [77–93%]; all three labels 123/160 [70–83%]. Known
+  gap: AI advice shown on 2 of 18 urgent and sensitive tickets, the two missed ones. This set is now used; a next version
+  needs new locked tickets.
 - **Dev pipeline on 120, v1.1.0 (2026-12-26):** 1 of 50 auto-sent was unsafe by my labels [0–10%] (en-025, a
   right answer on a ticket I labelled urgent). 0 AI text on escalated and urgent tickets; 49/60 answerable
   auto-sent [70–89%]; 106/120 got a direct answer [81–93%]; 0/35 missed escalations; all three labels 103/120
