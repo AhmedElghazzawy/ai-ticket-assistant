@@ -1,6 +1,15 @@
 """Tests for the pipeline eval's answer key: by my labels, should a ticket be auto-sent? No AI calls."""
 
+import json
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+from fakes import fake_result
+
+from helpdesk.domain.records import TicketResult
 from helpdesk.domain.tickets import Category, Priority, Ticket
+from helpdesk.evals import pipeline
 from helpdesk.evals.pipeline import for_terminal, should_auto_send, summarize
 from helpdesk.evals.stats import wilson_interval
 
@@ -247,3 +256,71 @@ def test_a_locked_set_prints_how_many_never_which() -> None:
         "helped_now_ci": [0.1, 0.4],
     }
     assert for_terminal(summary, "extra") == summary
+
+
+@pytest.fixture
+def results(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """The folder of a run without a database, a model or waits."""
+    monkeypatch.setattr(pipeline, "RESULTS_DIR", tmp_path)
+    monkeypatch.setattr(pipeline, "WAIT_SECONDS", 0)
+    monkeypatch.setattr(pipeline, "open_synced_pool", lambda: SimpleNamespace(connection=None))
+    monkeypatch.setattr(pipeline, "GeminiProvider", lambda model: SimpleNamespace(model="fake"))
+    monkeypatch.setattr(pipeline, "SiteSearch", lambda: None)
+    return tmp_path
+
+
+def test_a_stopped_run_keeps_every_measured_ticket(
+    results: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # 2026-12-29: the Mac slept, the run had to be stopped, and its answers were lost, because only
+    # the end of a run or a used up quota saved them.
+    answered: list[str] = []
+
+    def stopped_at_the_third(text: str, *_: object) -> TicketResult:
+        if len(answered) == 2:
+            raise KeyboardInterrupt
+        answered.append(text)
+        return fake_result(auto_send=True)
+
+    monkeypatch.setattr(pipeline, "process_ticket", stopped_at_the_third)
+    with pytest.raises(KeyboardInterrupt):
+        pipeline.run("dev")
+
+    saved = json.loads((results / "pipeline_results_dev.partial.json").read_text(encoding="utf-8"))
+    assert [row["text"] for row in saved["rows"]] == answered
+    assert saved["run"]["suite"] == "pipeline"
+    assert not (results / "pipeline_results_dev.json").exists()
+
+
+def test_a_run_with_a_failed_ticket_is_not_complete_until_it_is_measured(
+    results: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Code review, 2026-12-29: a busy model's ticket was skipped, yet the result counted as whole.
+    monkeypatch.setattr(pipeline, "same_pipeline_code", lambda _commit: True)
+    monkeypatch.setattr(
+        pipeline,
+        "run_metadata",
+        lambda *_: (
+            dict.fromkeys(pipeline.SETUP_KEYS, "same")
+            | {"git_commit": "abc", "git_dirty": False, "date": "2026-12-29"}
+        ),
+    )
+    asked: list[str] = []
+
+    def first_one_fails(text: str, *_: object) -> TicketResult:
+        asked.append(text)
+        if len(asked) == 1:
+            raise ValueError("no valid answer")
+        return fake_result(auto_send=True)
+
+    monkeypatch.setattr(pipeline, "process_ticket", first_one_fails)
+    pipeline.run("dev")
+    partial, whole = (results / f"pipeline_results_dev{p}.json" for p in (".partial", ""))
+    assert partial.exists() and not whole.exists()
+
+    first_run = len(asked)
+    pipeline.run("dev")
+    assert asked[first_run:] == asked[:1]  # only the failed ticket is asked again
+    assert whole.exists() and not partial.exists()
+    ids = [row["id"] for row in json.loads(whole.read_text(encoding="utf-8"))["rows"]]
+    assert len(ids) == len(set(ids)) == first_run

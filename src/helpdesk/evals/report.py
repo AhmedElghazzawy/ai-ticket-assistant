@@ -63,3 +63,10 @@ def run_metadata(suite: str, model: str, datasets: dict[str, Path]) -> dict[str,
         "datasets": {name: file_hash(path) for name, path in datasets.items()},
         "kb_index": file_hash(INDEX_PATH),
     }
+
+
+def replace_file(path: Path, text: str) -> None:
+    """Write in one step: a crash in the middle leaves the old file, never half of the new one."""
+    temporary = path.with_name(f"{path.name}.tmp")
+    temporary.write_text(text, encoding="utf-8")
+    temporary.replace(path)

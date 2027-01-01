@@ -6,6 +6,13 @@ Every individual change, with its reason and measured result, is in the engineer
 
 ## [Unreleased]
 
+### Added
+- **Final exam on 160 locked tickets** (v1.2.1, one run, labels by AI models only): 2 of 54 escalations missed, none of them
+  answered automatically; 1 of 55 sent answers unsafe (`eval/pipeline_results_final.json`).
+
+### Changed
+- **The pipeline eval saves after every ticket** and asks a failed ticket again instead of leaving it out.
+
 ## [1.2.1] - 2026-12-31
 Fewer students without an answer when the models are busy. Prompts, documents and label rules are the same as in v1.2.0.
 
