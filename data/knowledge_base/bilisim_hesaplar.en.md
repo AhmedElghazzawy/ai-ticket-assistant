@@ -49,3 +49,10 @@ To connect to the eduroam network, devices with the Windows operating system mus
 - Source: BŞEÜ IT Department, Contact (İletişim)
 - Link: https://bilecik.edu.tr/bilgiislem/Icerik/İletişim_997cf
 Contact details given on the IT Department's page: Phone (call centre): 0228 214 10 41. E-mail: bilgiislem@bilecik.edu.tr. Fax: 0228 214 10 42. Address: Bilecik Şeyh Edebali University Rectorate, IT Department, Pelitözü Mah. Fatih Sultan Mehmet Bulvarı No:27 11100 Merkez/BİLECİK. The page does not give a separate fault-report form or office hours for students.
+
+## Can I keep using my e-mail account after I graduate or leave the university?
+- Source: BŞEÜ Directive on the Use of IT Resources (Senate decision 549/4), Article 5(18)
+- Link: https://kms.kaysis.gov.tr/Home/Goster/212695
+The directive says that users who leave the university accept that their rights to use all IT resources will be ended. It allows one exception: if they give a written statement with their reasons, they may keep using their e-mail account for 3 more months after leaving. The extension is therefore not automatic; you need a written request that explains why. Ask the IT Department where to hand it in (0228 214 10 41, bilgiislem@bilecik.edu.tr).
+
+Note: the student e-mail settings page says that the e-mail service ends automatically when student rights end, and it does not mention this 3-month exception. The Turkish text is binding.

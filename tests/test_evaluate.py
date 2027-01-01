@@ -10,7 +10,7 @@ from google.genai import errors
 from helpdesk.ai.provider import Output, Thinking
 from helpdesk.domain.outputs import Classification
 from helpdesk.domain.tickets import Ticket
-from helpdesk.evals import classifier, compare
+from helpdesk.evals import classifier, compare, report
 from helpdesk.evals.classifier import predict_all, score
 from helpdesk.evals.ollama import NoValidAnswer, OllamaUnusable
 from helpdesk.evals.stats import wilson_interval
@@ -291,7 +291,7 @@ def test_the_progress_is_replaced_in_one_step(
 
     monkeypatch.setattr(Path, "replace", crash)
     with pytest.raises(OSError, match="disk full"):
-        classifier.replace_file(path, "new")
+        report.replace_file(path, "new")
     assert path.read_text(encoding="utf-8") == "old"
 
 

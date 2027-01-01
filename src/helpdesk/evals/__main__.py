@@ -1,6 +1,6 @@
 """One command for every eval. Each result in eval/ records what produced it (evals/report.py).
 
-Run: make eval SUITE=classifier|pipeline|retrieval|security [SET=dev|extra|web|test|realistic|final] [LEVEL=low|high]
+Run: make eval SUITE=classifier|pipeline|retrieval|security|general [SET=dev|extra|web|test|realistic|final] [LEVEL=low|high]
      [MODEL=gemini-...] [RUNS=1|2]   (MODEL: classifier or pipeline, another model, own result file;
      LEVEL and RUNS: classifier only)
      make eval SUITE=classifier PROVIDER=ollama MODEL=qwen3:4b [RUNS=1]   (a free model on this
@@ -16,11 +16,14 @@ from collections.abc import Sequence
 
 from helpdesk.ai.classifier import THINKING
 from helpdesk.domain.tickets import DATASETS, LOCKED
-from helpdesk.evals import classifier, pipeline, retrieval, security
+from helpdesk.evals import classifier, general, pipeline, retrieval, security
 from helpdesk.evals.ollama import OllamaUnusable
 
-SUITES = ("classifier", "pipeline", "retrieval", "security")
-PER_DATASET = ("classifier", "pipeline")  # retrieval scores every set; security has its own probes
+SUITES = ("classifier", "pipeline", "retrieval", "security", "general")
+PER_DATASET = (
+    "classifier",
+    "pipeline",
+)  # retrieval scores every set; security and general have their own
 
 
 def parse(argv: Sequence[str] | None = None) -> argparse.Namespace:
@@ -75,6 +78,8 @@ def main(argv: Sequence[str] | None = None) -> None:
         pipeline.run(args.dataset, args.model)
     elif args.suite == "retrieval":
         retrieval.run()
+    elif args.suite == "general":
+        general.run()
     else:
         security.run()
 

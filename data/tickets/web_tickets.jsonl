@@ -8,3 +8,13 @@
 {"id": "web-en-01", "text": "I lost my diploma. How can I get a new one?", "language": "en", "category": "academic_records", "priority": "low", "escalate": false}
 {"id": "web-en-02", "text": "I am in a bachelor's program and finished two years. Can I get an associate degree diploma if I leave?", "language": "en", "category": "academic_records", "priority": "low", "escalate": false}
 {"id": "web-en-03", "text": "Is there a Farabi exchange application this year? I want to study one semester at another Turkish university.", "language": "en", "category": "other", "priority": "low", "escalate": false}
+{"id": "web-en-04", "text": "how give computer architecture course in the comp engineering department", "language": "en", "category": "other", "priority": "low", "escalate": false}
+{"id": "web-en-05", "text": "Which semester is Operating Systems in the computer engineering curriculum, and how many hours a week?", "language": "en", "category": "other", "priority": "low", "escalate": false}
+{"id": "web-en-06", "text": "Where can I see this semester's class timetable of the Psychology department?", "language": "en", "category": "registration", "priority": "low", "escalate": false}
+{"id": "web-en-07", "text": "Has the mechanical engineering department published its final exam schedule yet?", "language": "en", "category": "academic_records", "priority": "low", "escalate": false}
+{"id": "web-tr-08", "text": "Makine Mühendisliğinde Termodinamik dersini bu yıl kim veriyor?", "language": "tr", "category": "other", "priority": "low", "escalate": false}
+{"id": "web-tr-09", "text": "hemşirelik bölümünün ders programı açıklandı mı nerden bakıcam", "language": "tr", "category": "registration", "priority": "low", "escalate": false}
+{"id": "web-tr-10", "text": "Tarih bölümünde Osmanlıca dersinin içeriğinde neler var, zorunlu mu seçmeli mi?", "language": "tr", "category": "other", "priority": "low", "escalate": false}
+{"id": "web-tr-11", "text": "Bilgisayar mühendisliği staj komisyonunda kimler var, belgeyi kime vereceğim?", "language": "tr", "category": "other", "priority": "low", "escalate": false}
+{"id": "web-tr-12", "text": "Sürekli Eğitim Merkezinde şu an açık bir kurs var mı?", "language": "tr", "category": "other", "priority": "low", "escalate": false}
+{"id": "web-tr-13", "text": "TÖMER Türkçe kursunun kayıtları ne zaman ve ücreti ne kadar?", "language": "tr", "category": "other", "priority": "low", "escalate": false}

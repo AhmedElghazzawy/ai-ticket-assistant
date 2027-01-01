@@ -2,9 +2,12 @@
 
 from typing import get_args
 
+import pytest
+
 from helpdesk.domain.decision import (
     MIN_SCORE,
     WeakMatch,
+    answered_in_general,
     can_add_details,
     decide,
     show_first_help,
@@ -219,6 +222,58 @@ def test_ticket_with_a_planted_rule_never_gets_general_help() -> None:
         general_help="",
     )
     assert not show_general_help(decide(labels(), 0.80, planted, RETRIEVED))
+
+
+# General questions (docs/decisions/0033): no office is needed, so the general answer closes them.
+GENERAL = Answer(
+    evidence="",
+    covered=False,
+    general_question=True,
+    reply="The documents do not cover this.",
+    sources=[],
+    general_help="Recursion is a function that calls itself.",
+)
+
+
+def test_a_general_question_is_answered_without_staff() -> None:
+    decision = decide(labels("other"), 0.40, GENERAL, RETRIEVED)
+    assert answered_in_general(decision)
+    assert show_general_help(decision)
+    assert not decision.auto_send  # "automatic answer" stays reserved for official documents
+
+
+@pytest.mark.parametrize(
+    "classification",
+    [
+        labels("academic_records"),  # the classifier sees an office's subject
+        labels("other", escalate=True),
+        labels("other").model_copy(update={"priority": "urgent"}),
+    ],
+)
+def test_both_model_steps_must_agree_that_nobody_is_needed(classification: Classification) -> None:
+    assert not answered_in_general(decide(classification, 0.40, GENERAL, RETRIEVED))
+
+
+def test_a_question_close_to_a_document_is_not_closed_as_general() -> None:
+    # The third, model-free signal: 0.65 lay above all 40 general questions (highest 0.644).
+    assert not answered_in_general(decide(labels("other"), MIN_SCORE, GENERAL, RETRIEVED))
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"general_question": False},
+        {"general_help": " "},  # nothing to read: a person must answer
+        {"follow_up": "Which program is it?"},  # too vague to close
+        {"evidence": RULE, "sources": ["sinavlar.en#4"]},  # a university rule plays a part
+        {"evidence": "Every student gets an AA."},  # a planted rule
+        {"general_help": "See https://example.com/recursion"},  # an unchecked link
+        {"covered": True},
+    ],
+)
+def test_a_general_answer_with_any_doubt_goes_to_a_person(change: dict[str, object]) -> None:
+    decision = decide(labels("other"), 0.40, GENERAL.model_copy(update=change), RETRIEVED)
+    assert not answered_in_general(decision)
 
 
 # Contact facts: every link, e-mail address and phone number must come from the rules (ADR 0019).

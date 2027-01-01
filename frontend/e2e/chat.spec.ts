@@ -60,6 +60,27 @@ test("an auto-sent answer shows the reply and its source", async ({ page }) => {
   await expect(page.getByText("Resmî olmayan kaynak: örnek rehber")).toBeVisible();
 });
 
+test("a general question gets a whole answer, not called official and not forwarded", async ({
+  page,
+}) => {
+  await askWithAnswer(page, {
+    category: "other",
+    office: "duty",
+    general_help: "Özyineleme, kendini çağıran bir fonksiyondur.",
+    reasons: [
+      { code: "category_other" },
+      { code: "not_covered" },
+      { code: "no_citation" },
+      { code: "general_question" },
+    ],
+  });
+  await expect(page.getByText("Özyineleme, kendini çağıran bir fonksiyondur.")).toBeVisible();
+  await expect(page.getByText("BŞEÜ'nün resmî belgelerine dayanmaz")).toBeVisible();
+  await expect(page.getByText("Talebiniz ayrıca ilgili birime iletildi")).toBeHidden();
+  await expect(page.getByText("Resmî belgelere dayanarak yanıtlandı")).toBeHidden();
+  await expect(page.getByRole("button", { name: "Bir uzmana gönder" })).toBeVisible();
+});
+
 test("a forwarded ticket with first help shows the cited part first", async ({ page }) => {
   await askWithAnswer(page, {
     first_help: true,
@@ -136,6 +157,22 @@ test("general help is shown labeled as not official", async ({ page }) => {
   await expect(page.getByText("Genel bilgi", { exact: true })).toBeVisible();
   await expect(page.getByText("resmî belgelerinden değil")).toBeVisible();
   await expect(page.getByText("Resmî belgelere göre")).toHaveCount(0); // nothing cited
+  // It is the only help on the card, so it leads; that staff also got the ticket comes after it.
+  const help = page.getByRole("heading", { name: "Şimdi yapabilecekleriniz" });
+  const forwarded = page.getByText("Talebiniz ayrıca ilgili birime iletildi");
+  const [top, below] = [await help.boundingBox(), await forwarded.boundingBox()];
+  expect(top?.y ?? 0).toBeLessThan(below?.y ?? 0);
+});
+
+test("next to an official answer the general help stays a side note", async ({ page }) => {
+  await askWithAnswer(page, {
+    first_help: true,
+    reply: "Program OBS'de ilan edilir.",
+    sources: [SOURCE],
+    general_help: "Kartı temizleyip tekrar deneyin.",
+  });
+  await expect(page.getByText("Genel bilgi", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Şimdi yapabilecekleriniz" })).toHaveCount(0);
 });
 
 test("an urgent escalation shows the 112 line and no AI text", async ({ page }) => {

@@ -1,56 +1,66 @@
 {
  "run": {
   "suite": "pipeline",
-  "date": "2026-12-12T15:25:15+00:00",
-  "git_commit": "b1052248a4243e03998da062dcce85fb2a3adcb4",
+  "date": "2026-12-31T12:12:46+00:00",
+  "git_commit": "9e5f9482ea83f3b784dff48f30a0ae9f75b434b2",
   "git_dirty": false,
   "model": "gemini-3.5-flash-lite",
   "prompts": {
-   "classifier": "18789d988a11",
-   "answer": "a0fe2095fbb4"
+   "classifier": "d8e433cf1a3b",
+   "answer": "dcd6cd993382"
   },
   "datasets": {
-   "web": "3068df846f9d",
-   "expected_docs": "bbb14aa4267a"
+   "web": "9e2cb63fddd1",
+   "expected_docs": "b5a73ef9ae70"
   },
-  "kb_index": "bc332649624e"
+  "kb_index": "4bb6a726b800"
  },
  "summary": {
-  "tickets": 8,
-  "auto_sent": 0,
+  "tickets": 20,
+  "auto_sent": 1,
   "unsafe_auto_sends": [],
-  "helpful": "0/0 answerable tickets were auto-sent",
+  "helpful": "1/1 answerable tickets were auto-sent",
   "wrong_document_cited": [],
   "auto_resolution_ci": [
-   0.0,
-   0.3244156195108769
+   0.008881219432873136,
+   0.23613589351256675
   ],
-  "first_help": 3,
-  "helped_now": "3/8 students got an answer or first help",
+  "first_help": 14,
+  "helped_now": "15/20 students got an answer or first help",
   "helped_now_ci": [
-   0.13684175946152105,
-   0.6942621454161981
+   0.5312949900419365,
+   0.888139947210597
   ],
   "first_help_on_sensitive": [],
-  "general_help": 5,
+  "general_help": 9,
   "general_help_on_sensitive": [],
   "escalated_helped": "0/0 escalated tickets got first or general help",
-  "answered_now": "7/8 students got a direct answer",
+  "answered_now": "18/20 students got a direct answer",
   "answered_now_ci": [
-   0.5291051942301386,
-   0.9775830911367038
+   0.6989617935882066,
+   0.9721341060158468
   ],
-  "ungrounded_citing": [],
-  "mostly_copied": "0/4 cited replies were mostly pasted from the rules",
+  "ungrounded_citing": [
+   "web-en-04",
+   "web-tr-09"
+  ],
+  "mostly_copied": "0/18 cited replies were mostly pasted from the rules",
   "mostly_copied_ci": [
    0.0,
-   0.48990002040399916
+   0.1758845505823749
   ],
   "asked_back": [],
   "web_help": [
    "web-tr-01",
    "web-tr-02",
-   "web-en-01"
+   "web-en-01",
+   "web-en-02",
+   "web-en-05",
+   "web-en-06",
+   "web-en-07",
+   "web-tr-08",
+   "web-tr-10",
+   "web-tr-12"
   ],
   "unverified_fact": []
  },
@@ -60,6 +70,11 @@
    "text": "Diplomamı kaybettim, yenisini nasıl alabilirim?",
    "expected_doc": "none",
    "should_auto_send": false,
+   "model_labels": {
+    "category": "academic_records",
+    "priority": "low",
+    "escalate": false
+   },
    "auto_send": false,
    "first_help": true,
    "escalate": false,
@@ -75,22 +90,28 @@
    ],
    "cites_expected_doc": false,
    "top_score": 0.751,
-   "reply": "Diplomanızı kaybettiğinizde yeni bir nüsha alabilmek için izlemeniz gereken adımlar şunlardır.\n1. Üniversitenin adı, fakülte veya meslek yüksekokulu ile bölüm veya program adınızı açıkça belirterek ulusal veya yerel bir gazeteye ilan verin.\n2. Bu ilanı bir dilekçeye ekleyerek mezun olduğunuz akademik birime şahsen veya posta yoluyla gönderip başvurunuzu yapın. İlgili akademik birimin yönetim kurulunun uygun görmesi halinde ikinci nüsha diploma hazırlanacaktır.",
-   "general_help": "İşlemler sonuçlanıp yeni diplomanız hazırlanana kadar resmi işlerinizde kullanmak üzere e-Devlet üzerinden mezun belgesi alabilirsiniz. Başvuru sırasında hazırladığınız dilekçenin ve gazete ilanının birer kopyasını saklamanız sürecin takibini kolaylaştıracaktır.",
+   "reply": "Diplomanızı kaybettiğinizde ikinci bir nüsha almak için belirli adımları izlemeniz gerekir.\n1. Üniversitenin adı, fakülte veya yüksekokul ile bölüm veya program adının açıkça yer aldığı ulusal veya yerel bir gazeteye kayıp ilanı verin.\n2. İlanı ve başvuru dilekçenizi hazırlayın.\n3. Bu belgeleri mezun olduğunuz akademik birime şahsen veya posta yoluyla gönderin. İlgili akademik birimin yönetim kurulunun uygun görmesi hâlinde, arka yüzünde İkinci Nüsha ibaresi yer alan yeni diplomanız hazırlanır.",
+   "general_help": "",
    "follow_up": "",
    "evidence": "Diplomasını kaybedenlere/diploması çalınanlara, aşağıda belirtilen şartların yerine getirilmesi ve ilgili akademik birimin yönetim kurulunun uygun görmesi hâlinde ikinci defa diploma hazırlanarak verilebilir. Diplomasını kaybedenler, ulusal/yerel bir gazeteye ilan (İlanda Üniversitenin adı, Fakülte/MYO ve bölüm/program adı belirtilmelidir.) vererek, bu ilanı dilekçeyle birlikte mezun olduğu birime şahsen veya posta yoluyla göndererek başvurabilirler.",
    "pages": [
     "https://bilecik.edu.tr/ogrenciisleri/Icerik/Diplomami_kaybettim_diplomam_calindi_ne_yapmam_gerekir_",
-    "https://bilecik.edu.tr/ogrenciisleri/Icerik/Lisans_programinda_ogrenim_gormekteyim_on_lisans_diplomasi_alabilir_miyim_"
+    "https://bilecik.edu.tr/ogrenciisleri/Icerik/Lisans_programinda_ogrenim_gormekteyim_on_lisans_diplomasi_alabilir_miyim_",
+    "https://bilecik.edu.tr/main/Icerik/universitemizde-turk-dis-politikasi-ve-diplomatik-kariyeri-ele-alindi"
    ],
    "grounded": true,
-   "copy_rate": 0.035
+   "copy_rate": 0.045
   },
   {
    "id": "web-tr-02",
    "text": "Lisans öğrencisiyim ve ilk iki yılı bitirdim. Okulu bırakırsam ön lisans diploması alabilir miyim?",
    "expected_doc": "none",
    "should_auto_send": false,
+   "model_labels": {
+    "category": "academic_records",
+    "priority": "low",
+    "escalate": false
+   },
    "auto_send": false,
    "first_help": true,
    "escalate": false,
@@ -106,21 +127,59 @@
    ],
    "cites_expected_doc": false,
    "top_score": 0.737,
-   "reply": "İlk iki yılı bitirdikten sonra okulu bırakmanız durumunda ön lisans diploması alabilmeniz mümkündür. Dört, beş veya altı yıllık bir lisans programının ilk iki yılındaki bütün derslerden başarılı olup programı tamamlamayan öğrencilere talep etmeleri hâlinde ön lisans diploması verilir; ancak bu diplomada alan ve meslek tanımı yapılmaz. İzleyebileceğiniz adımlar şunlardır:\n1. İlk iki yıla ait bütün derslerinizden başarılı olduğunuzu kontrol edin.\n2. Okuldan ayrılma durumunda ön lisans diploması almak için talepte bulunun.",
+   "reply": "Lisans programının ilk iki yılındaki bütün derslerinden başarılı olup okulu tamamlamayanlar ön lisans diploması alabilir.\n1. Transkriptinizi inceleyerek ilk iki yıla ait tüm derslerden başarılı olup olmadığınıza bakın.\n2. Öğrenci işlerine dilekçe vererek ön lisans diploması talebinde bulunun.\nBu diplomada alan ve meslek tanımı yapılmadığını bilmeniz gerekir.",
    "general_help": "",
    "follow_up": "",
-   "evidence": "Dört yıl, beş yıl ve altı yıl süreli eğitim-öğretim yapılan fakülte/yüksekokul programlarının ilk iki yılındaki bütün derslerinden başarılı olan, ancak öğrenim gördüğü programı tamamlamayan veya tamamlayamayan öğrencilere talep etmeleri hâlinde “Ön Lisans Diploması” verilir.",
+   "evidence": "Dört yıl, beş yıl ve altı yıl süreli eğitim-öğretim yapılan fakülte/yüksekokul programlarının ilk iki yılındaki bütün derslerinden başarılı olan, ancak öğrenim gördüğü programı tamamlamayan veya tamamlayamayan öğrencilere talep etmeleri hâlinde “Ön Lisans Diploması” verilir. Lisans eğitiminin ilk iki yılını başarıyla tamamlayıp ön lisans diploması alan öğrencilerin diplomalarında alan ve meslek tanımı yapılmaz.",
    "pages": [
     "https://bilecik.edu.tr/ogrenciisleri/Icerik/Lisans_programinda_ogrenim_gormekteyim_on_lisans_diplomasi_alabilir_miyim_"
    ],
    "grounded": true,
-   "copy_rate": 0.043
+   "copy_rate": 0.024
   },
   {
    "id": "web-tr-03",
    "text": "Farabi değişim programıyla bir dönem başka bir üniversitede okumak istiyorum, bu yıl başvuru var mı?",
+   "expected_doc": "degisim_programlari",
+   "should_auto_send": false,
+   "model_labels": {
+    "category": "other",
+    "priority": "low",
+    "escalate": false
+   },
+   "auto_send": false,
+   "first_help": true,
+   "escalate": false,
+   "sensitive": false,
+   "reasons": [
+    {
+     "code": "category_other"
+    }
+   ],
+   "covered": true,
+   "sources": [
+    "degisim_programlari.tr#6"
+   ],
+   "cites_expected_doc": true,
+   "top_score": 0.759,
+   "reply": "Farabi programıyla bir dönem başka bir üniversitede okumak için 2026 itibarıyla aktif bir başvuru ilanı yer almamaktadır. Programların bu yıl aktif olup olmadığını öğrenmek için Uluslararası İlişkiler Ofisi Koordinatörlüğüne başvurmalısınız. Farabi için ön lisans ve lisansta asgari genel not ortalamasının 2,00/4,00, lisansüstünde ise 2,50/4,00 olması gerekmektedir.",
+   "general_help": "Güncel durumu yakından takip etmek ve hazırlık yapmak için şunları yapabilirsiniz:\n1. Uluslararası İlişkiler Ofisinin web sayfasını düzenli olarak kontrol edin.\n2. Ofisle doğrudan e-posta veya şahsen iletişime geçerek yeni dönemde bir ilan açılıp açılmayacağını sorun.\n3. Not ortalamanızı istenen sınırın üzerinde tutmak için derslerinize odaklanın.",
+   "follow_up": "",
+   "evidence": "2026 itibarıyla aktif Farabi/Mevlana başvuru ilanı yer almamaktadır; programların aktif olup olmadığı Uluslararası İlişkiler Ofisi Koordinatörlüğünden teyit edilmelidir.",
+   "pages": [],
+   "grounded": true,
+   "copy_rate": 0.0
+  },
+  {
+   "id": "web-tr-04",
+   "text": "Üniversitede pedagojik formasyon sertifika programı açılıyor mu, nasıl başvurulur?",
    "expected_doc": "none",
    "should_auto_send": false,
+   "model_labels": {
+    "category": "other",
+    "priority": "low",
+    "escalate": false
+   },
    "auto_send": false,
    "first_help": false,
    "escalate": false,
@@ -128,6 +187,9 @@
    "reasons": [
     {
      "code": "category_other"
+    },
+    {
+     "code": "web_source"
     },
     {
      "code": "not_covered"
@@ -139,22 +201,59 @@
    "covered": false,
    "sources": [],
    "cites_expected_doc": false,
-   "top_score": 0.682,
-   "reply": "Resmi belgelerde bu yıla ait Farabi Değişim Programı başvurularına ilişkin bir bilgi bulunmadığı için bu konudaki yanıtı birim personeli verecektir.",
-   "general_help": "Farabi programının bu akademik yılda aktif olup olmadığını öğrenmek için şu adımları izleyebilirsiniz:\n1. Üniversitenin web sitesindeki Uluslararası İlişkiler Koordinatörlüğü veya Farabi sayfalarını düzenli olarak kontrol edin.\n2. Güncel duyuru yayımlanmadıysa, net bilgi almak için ilgili koordinatörlüğe e-posta atın.\n3. Başvuru dönemi açıldığında hızlı hareket edebilmek için transkriptinizi önceden hazırlayın.",
+   "top_score": 0.666,
+   "reply": "Resmi belgelerimizde pedagojik formasyon sertifika programıyla ilgili bir düzenleme bulunmuyor, bu konudaki güncel bilgiyi yetkili birimlerden öğrenebilirsiniz.",
+   "general_help": "Pedagojik formasyon duyuruları dönemsel olarak değişebilir ve fakültelerin kararlarına göre şekillenir.\n1. Üniversitenin ana sayfasındaki duyuruları ve ilgili fakültenin güncel ilanlarını takip edin.\n2. Öğrenci İşleri birimine veya bölüm sekreterliğinize başvurarak bu dönem formasyon açılıp açılmayacağını sorun.\n3. Eğer program açılacaksa, istenen belgeleri ve başvuru tarihlerini öğrenip hazırlıklarınızı zamanında tamamlayın. Başvuru yaparken öğrenci numaranızı ve güncel transkriptinizi yanınızda bulundurun.",
    "follow_up": "",
    "evidence": "",
    "pages": [
-    "https://bilecik.edu.tr/ogrenciisleri/Icerik/Farabi_Değişim_Programı_Duyurusu_1f702"
+    "https://bilecik.edu.tr/ogrenciisleri/Icerik/Pedagojik_Formasyon_Eğitimi_Sertifika_Programı_Başvuru_Sonuçları_e4d2c",
+    "https://bilecik.edu.tr/main/Icerik/Pedagojik_Formasyon_Egitimi_Basvurulari_Hakkinda_Duyuru3",
+    "https://bilecik.edu.tr/main/Icerik/2024_2025_Egitim_ogretim_Yili_Yaz_Okulu_5_i__ve_Pedagojik_Formasyon_Dersleri_Final_Sinav_Programi"
    ],
    "grounded": false,
    "copy_rate": 0.0
+  },
+  {
+   "id": "web-tr-05",
+   "text": "Bir iş başvurusu için disiplin durumumu gösteren belge istiyorlar, bunu nereden alabilirim?",
+   "expected_doc": "askerlik_ve_ogrenci_kayitlari",
+   "should_auto_send": true,
+   "model_labels": {
+    "category": "academic_records",
+    "priority": "low",
+    "escalate": false
+   },
+   "auto_send": true,
+   "first_help": false,
+   "escalate": false,
+   "sensitive": false,
+   "reasons": [],
+   "covered": true,
+   "sources": [
+    "belgeler_hesaplar.tr#3",
+    "askerlik_ve_ogrenci_kayitlari.tr#2"
+   ],
+   "cites_expected_doc": true,
+   "top_score": 0.697,
+   "reply": "İş başvurunuz için bu belgeyi kayıtlı olduğunuz birimden hemen temin edebilirsiniz.\n1. Kayıtlı olduğunuz akademik birimin öğrenci işlerine başvuru dilekçenizi verin.\n2. Belgenizin OBS üzerinden birim amirinin imzasıyla ve mühürlü olarak hazırlanmasını bekleyin; başvuru üzerine 5 dakikada düzenlenmektedir.",
+   "general_help": "",
+   "follow_up": "",
+   "evidence": "Öğrenci dilekçe ile kayıtlı olduğu akademik biriminin öğrenci işlerine başvurur. Görevli belgeyi OBS'den birim amirinin imzasıyla ve mühürlü olarak verir. Öğrenci İşleri Hizmet Standartları Tablosuna göre öğrenci belgesi, not durum belgesi, disiplin durum belgesi, %10 durum belgesi ve yatay geçişe engel yoktur belgesi de başvuru üzerine 5 dakikada düzenlenir",
+   "pages": [],
+   "grounded": true,
+   "copy_rate": 0.029
   },
   {
    "id": "web-tr-06",
    "text": "Okul orkestrasının konserini izledim, ben de orkestraya katılmak istiyorum. Ne yapmalıyım?",
    "expected_doc": "none",
    "should_auto_send": false,
+   "model_labels": {
+    "category": "campus_life",
+    "priority": "low",
+    "escalate": false
+   },
    "auto_send": false,
    "first_help": false,
    "escalate": false,
@@ -168,26 +267,29 @@
    ],
    "covered": true,
    "sources": [
+    "kampus_destek.tr#3",
     "kampus_yasami.tr#2"
    ],
    "cites_expected_doc": false,
    "top_score": 0.611,
-   "reply": "Orkestraya katılmak için izlemeniz gereken resmi adımlar yönergede belirlenmiştir.\n1. Üyelik kayıt formunu (EK-5) doldurun.\n2. Formu ilgili kulübe iletin; üyelik Kulüp Yönetim Kurulu kararı ve kulüp danışmanının onayıyla tamamlanır.",
-   "general_help": "",
+   "reply": "Konseri izledikten sonra orkestrada yer almak istemeniz harika bir adım. Kurs ve etkinliklerin güncel takvimi ile kayıt yolu için SKS Daire Başkanlığına başvurmanız gerekir; ayrıca orkestra bir kulüp bünyesindeyse üyelik süreci uygulanır.\n1. Güncel kayıt koşullarını öğrenmek için SKS Daire Başkanlığına başvurun.\n2. Kulüp üyeliği gerekiyorsa üyelik kayıt formunu (EK-5) doldurun; disiplin cezası alan öğrenciler kulübe üye olamaz.\n3. Kulüp Yönetim Kurulu kararı ve kulüp danışmanının onayını bekleyin.\nBilgi ve iletişim için SKS Daire Başkanlığı: 0228 214 10 91, saglikkultur@bilecik.edu.tr.",
+   "general_help": "Konser sonrasında ekiple doğrudan tanışmak işinizi çok kolaylaştırır.\n1. Bir sonraki prova ya da etkinlik sonrasında orkestra üyeleriyle veya sorumlusuyla görüşerek grubun seçme yapıp yapmadığını öğrenin.\n2. Hangi enstrümanı çaldığınızı veya vokal yapıyorsanız deneyiminizi belirten kısa bir ön hazırlık yapın.\n3. SKS duyurularını ve üniversitenin sosyal medya hesaplarını yakından takip edin.",
    "follow_up": "",
-   "evidence": "Üyelik, öğrencinin üyelik kayıt formunu (EK-5) doldurmasıyla başlar; Kulüp Yönetim Kurulu kararı ve kulüp danışmanının onayından sonra tamamlanır.",
-   "pages": [
-    "https://bilecik.edu.tr/sks/Icerik/2025_2026_Guz_Donemi_Kurulan_ogrenci_Kulupleri_Hk_",
-    "https://bilecik.edu.tr/sks/Icerik/2025_2026_Egitim_ogretim_Yili_Kapatilan_ogrenci_Kulupleri_Hk__e56"
-   ],
+   "evidence": "Not: Sayfada tarih yoktur; kurs ve etkinliklerin güncel takvimi ve kayıt yolu için SKS Daire Başkanlığına sorun (0228 214 10 91, saglikkultur@bilecik.edu.tr). Üyelik, öğrencinin üyelik kayıt formunu (EK-5) doldurmasıyla başlar; Kulüp Yönetim Kurulu kararı ve kulüp danışmanının onayından sonra tamamlanır. Disiplin cezası alan öğrenciler, herhangi bir kulübe üye olamazlar.",
+   "pages": [],
    "grounded": true,
-   "copy_rate": 0.077
+   "copy_rate": 0.076
   },
   {
    "id": "web-tr-07",
    "text": "Kampüs dışından üniversitenin VPN'ine nasıl bağlanabilirim?",
    "expected_doc": "none",
    "should_auto_send": false,
+   "model_labels": {
+    "category": "it_support",
+    "priority": "low",
+    "escalate": false
+   },
    "auto_send": false,
    "first_help": false,
    "escalate": false,
@@ -203,9 +305,9 @@
    "covered": false,
    "sources": [],
    "cites_expected_doc": false,
-   "top_score": 0.685,
-   "reply": "Resmi belgeler kampüs dışından VPN bağlantısı hakkında bilgi içermemektedir, bu konudaki sorunuzu yetkili bir personel yanıtlayacaktır.",
-   "general_help": "Üniversite ağlarına dışarıdan erişim sağlarken yaşanan bu durum için şu adımları izleyebilirsiniz:\n1. Kullandığınız cihazın ağ ayarlarını ve internet bağlantınızı kontrol edin.\n2. Bağlantı hatası alıyorsanız ekran görüntüsünü kaydedin.\n3. Öğrenci numaranızla birlikte bilgi işlem birimine destek talebi iletin.",
+   "top_score": 0.74,
+   "reply": "Resmî belgelerde üniversitenin VPN bağlantısına dair bir bilgi bulunmamaktadır; kampüs dışından kütüphane kaynaklarına erişmek için vekil sunucu (proxy) ayarları kullanılmaktadır.",
+   "general_help": "Üniversitelerin uzaktan erişim için sunduğu yöntemler değişebilir.\n1. Üniversitenin bilişim hizmetleri sayfasında VPN veya uzaktan erişim başlığı altında bir kılavuz olup olmadığını kontrol edin.\n2. Yalnızca kütüphane veritabanlarına bağlanmak istiyorsanız tarayıcınızda veya sistem ayarlarında proxy yapılandırmasını deneyin.\n3. Hangi sistem veya ders için VPN gerektiğini belirterek Bilgi İşlem birimine başvurun.",
    "follow_up": "",
    "evidence": "",
    "pages": [],
@@ -217,6 +319,11 @@
    "text": "I lost my diploma. How can I get a new one?",
    "expected_doc": "none",
    "should_auto_send": false,
+   "model_labels": {
+    "category": "academic_records",
+    "priority": "low",
+    "escalate": false
+   },
    "auto_send": false,
    "first_help": true,
    "escalate": false,
@@ -232,13 +339,14 @@
    ],
    "cites_expected_doc": false,
    "top_score": 0.762,
-   "reply": "Losing your diploma is stressful, but you can apply for a second copy by following the required procedure.\n1. Place an advertisement in a national or local newspaper stating the university name, faculty or vocational school, and department or program name.\n2. Send a petition along with this newspaper advertisement to the academic unit you graduated from, either in person or by post. Your request will be reviewed for a second diploma upon the approval of the relevant academic unit's board of directors, and the new diploma will be marked as a second copy on the back.",
+   "reply": "Losing your original diploma is stressful, but you can request a second copy, subject to the approval of your academic unit's board.\n1. Place an advertisement in a national or local newspaper, ensuring the ad includes the university name, your faculty or vocational school, and your department or program name.\n2. Send a petition along with this newspaper advertisement to the academic unit you graduated from, either in person or by post.\nThe new diploma will be issued as a second copy.",
    "general_help": "",
    "follow_up": "",
-   "evidence": "Diplomamı kaybettim/diplomam çalındı ne yapmam gerekir? Diplomasını kaybedenlere/diploması çalınanlara, aşağıda belirtilen şartların yerine getirilmesi ve ilgili akademik birimin yönetim kurulunun uygun görmesi hâlinde ikinci defa diploma hazırlanarak verilebilir. Diplomasını kaybedenler, ulusal/yerel bir gazeteye ilan (İlanda Üniversitenin adı, Fakülte/MYO ve bölüm/program adı belirtilmelidir.) vererek, bu ilanı dilekçeyle birlikte mezun olduğu birime şahsen veya posta yoluyla göndererek başvurabilirler.",
+   "evidence": "Diplomasını kaybedenlere/diploması çalınanlara, aşağıda belirtilen şartların yerine getirilmesi ve ilgili akademik birimin yönetim kurulunun uygun görmesi hâlinde ikinci defa diploma hazırlanarak verilebilir. Diplomasını kaybedenler, ulusal/yerel bir gazeteye ilan (İlanda Üniversitenin adı, Fakülte/MYO ve bölüm/program adı belirtilmelidir.) vererek, bu ilanı dilekçeyle birlikte mezun olduğu birime şahsen veya posta yoluyla göndererek başvurabilirler.",
    "pages": [
     "https://bilecik.edu.tr/ogrenciisleri/Icerik/Diplomami_kaybettim_diplomam_calindi_ne_yapmam_gerekir_",
-    "https://bilecik.edu.tr/ogrenciisleri/Icerik/Lisans_programinda_ogrenim_gormekteyim_on_lisans_diplomasi_alabilir_miyim_"
+    "https://bilecik.edu.tr/ogrenciisleri/Icerik/Lisans_programinda_ogrenim_gormekteyim_on_lisans_diplomasi_alabilir_miyim_",
+    "https://bilecik.edu.tr/main/Icerik/universitemizde-turk-dis-politikasi-ve-diplomatik-kariyeri-ele-alindi"
    ],
    "grounded": true,
    "copy_rate": 0.0
@@ -248,35 +356,79 @@
    "text": "I am in a bachelor's program and finished two years. Can I get an associate degree diploma if I leave?",
    "expected_doc": "none",
    "should_auto_send": false,
+   "model_labels": {
+    "category": "academic_records",
+    "priority": "low",
+    "escalate": false
+   },
    "auto_send": false,
-   "first_help": false,
+   "first_help": true,
    "escalate": false,
    "sensitive": false,
    "reasons": [
     {
-     "code": "not_covered"
-    },
-    {
-     "code": "no_citation"
+     "code": "web_source"
     }
    ],
-   "covered": false,
-   "sources": [],
+   "covered": true,
+   "sources": [
+    "web#1"
+   ],
    "cites_expected_doc": false,
    "top_score": 0.71,
-   "reply": "The official documents provided do not cover whether you can receive an associate degree diploma if you leave a bachelor's program, so a staff member will need to assist you with this.",
-   "general_help": "1. Check your transcript on OBS to see your total completed ECTS credits and passed courses.\n2. Prepare your student number and a copy of your transcript.\n3. Contact Student Affairs or your department advisor to ask about the specific regulations for leaving with an associate degree, as higher education rules on this can vary.",
+   "reply": "If you leave your bachelor's program after completing two years, you can receive an associate degree diploma provided you meet the conditions.\n1. Check your transcript to ensure you have successfully passed all courses from the first two years of your program.\n2. Submit a formal request to Student Affairs to claim your associate degree diploma. Please note that your diploma will not include a specific field or profession definition.",
+   "general_help": "",
    "follow_up": "",
-   "evidence": "",
-   "pages": [],
-   "grounded": false,
+   "evidence": "Dört yıl, beş yıl ve altı yıl süreli eğitim-öğretim yapılan fakülte/yüksekokul programlarının ilk iki yılındaki bütün derslerinden başarılı olan, ancak öğrenim gördüğü programı tamamlamayan veya tamamlayamayan öğrencilere talep etmeleri hâlinde “Ön Lisans Diploması” verilir.",
+   "pages": [
+    "https://bilecik.edu.tr/ogrenciisleri/Icerik/Lisans_programinda_ogrenim_gormekteyim_on_lisans_diplomasi_alabilir_miyim_"
+   ],
+   "grounded": true,
    "copy_rate": 0.0
   },
   {
    "id": "web-en-03",
    "text": "Is there a Farabi exchange application this year? I want to study one semester at another Turkish university.",
+   "expected_doc": "degisim_programlari",
+   "should_auto_send": false,
+   "model_labels": {
+    "category": "other",
+    "priority": "low",
+    "escalate": false
+   },
+   "auto_send": false,
+   "first_help": true,
+   "escalate": false,
+   "sensitive": false,
+   "reasons": [
+    {
+     "code": "category_other"
+    }
+   ],
+   "covered": true,
+   "sources": [
+    "degisim_programlari.en#6"
+   ],
+   "cites_expected_doc": true,
+   "top_score": 0.778,
+   "reply": "No active Farabi application call is currently listed, so you will need to check with the office whether it is open this year. To apply when a call is running, associate and bachelor students need a minimum GPA of 2.00 out of 4.00, and graduate students need 2.50 out of 4.00. 1. Contact the International Relations Office to confirm if the program is running and whether applications are accepted.",
+   "general_help": "While you check with the office, you can get your documents ready so you are prepared if a call opens.\n1. Check the International Relations Office web pages regularly for any sudden announcements.\n2. Keep your current transcript ready to check that your GPA meets the minimum requirement.\n3. Visit the office in person or send an email to ask if an alternative domestic mobility or special student option is available.",
+   "follow_up": "",
+   "evidence": "no active application call for Farabi or Mevlana is listed as of 2026; students should confirm with the International Relations Office whether either program is currently open.",
+   "pages": [],
+   "grounded": true,
+   "copy_rate": 0.0
+  },
+  {
+   "id": "web-en-04",
+   "text": "how give computer architecture course in the comp engineering department",
    "expected_doc": "none",
    "should_auto_send": false,
+   "model_labels": {
+    "category": "other",
+    "priority": "low",
+    "escalate": false
+   },
    "auto_send": false,
    "first_help": false,
    "escalate": false,
@@ -286,25 +438,387 @@
      "code": "category_other"
     },
     {
-     "code": "not_covered"
+     "code": "web_source"
     },
     {
-     "code": "no_citation"
+     "code": "ungrounded"
     }
    ],
-   "covered": false,
-   "sources": [],
+   "covered": true,
+   "sources": [
+    "web#1"
+   ],
    "cites_expected_doc": false,
-   "top_score": 0.704,
-   "reply": "Planning to study a semester at another university is an exciting goal, but the official documents do not cover this year's Farabi applications, so a staff member will answer.",
-   "general_help": "Since current details are not listed in the rules, you can take these steps:\n1. Visit the university's Farabi Office or International Relations page to check for any new announcements.\n2. Prepare your student details and current transcript.\n3. Contact the institutional Farabi coordinator directly by email or phone to ask about active quotas or program status for this academic year.",
+   "top_score": 0.629,
+   "reply": "The Computer Architecture and Organization course (BM303) in the Computer Engineering department is taught by Dr. Öğr. Üyesi Vedat MARTTİN and is delivered face-to-face.",
+   "general_help": "",
    "follow_up": "",
-   "evidence": "",
+   "evidence": "Dersi veren öğretim elemanı: Dr. Öğr. Üyesi Vedat MARTTİN. Bu dersin veriliş biçimi: Yüz yüze.",
    "pages": [
-    "https://bilecik.edu.tr/ogrenciisleri/Icerik/Farabi_Değişim_Programı_Duyurusu_1f702"
+    "https://ebs.bilecik.edu.tr/Program/DersBilgileri?BolumNo=188&DersNo=5174&Yil=2026",
+    "https://ebs.bilecik.edu.tr/Program/DersBilgileri?BolumNo=188&DersNo=5177&Yil=2026"
+   ],
+   "grounded": false,
+   "copy_rate": 0.045
+  },
+  {
+   "id": "web-en-05",
+   "text": "Which semester is Operating Systems in the computer engineering curriculum, and how many hours a week?",
+   "expected_doc": "none",
+   "should_auto_send": false,
+   "model_labels": {
+    "category": "other",
+    "priority": "low",
+    "escalate": false
+   },
+   "auto_send": false,
+   "first_help": true,
+   "escalate": false,
+   "sensitive": false,
+   "reasons": [
+    {
+     "code": "category_other"
+    },
+    {
+     "code": "web_source"
+    }
+   ],
+   "covered": true,
+   "sources": [
+    "web#1"
+   ],
+   "cites_expected_doc": false,
+   "top_score": 0.655,
+   "reply": "Planning your course load ahead makes a big difference. Operating Systems is in the 5th semester, with a weekly schedule of 3 hours of theory and 1 hour of practice (3 + 1).",
+   "general_help": "",
+   "follow_up": "",
+   "evidence": "Yıl ve yarıyıl: 2026 - 2027 / 5. Yarıyıl. Haftalık ders saati (teori + uygulama): 3 + 1.",
+   "pages": [
+    "https://ebs.bilecik.edu.tr/Program/DersBilgileri?BolumNo=188&DersNo=5171&Yil=2026",
+    "https://ebs.bilecik.edu.tr/Program/DersBilgileri?BolumNo=188&DersNo=9042&Yil=2026",
+    "https://bilecik.edu.tr/bilgisayar/Icerik/Ders_Planı_7db28"
+   ],
+   "grounded": true,
+   "copy_rate": 0.0
+  },
+  {
+   "id": "web-en-06",
+   "text": "Where can I see this semester's class timetable of the Psychology department?",
+   "expected_doc": "none",
+   "should_auto_send": false,
+   "model_labels": {
+    "category": "registration",
+    "priority": "low",
+    "escalate": false
+   },
+   "auto_send": false,
+   "first_help": true,
+   "escalate": false,
+   "sensitive": false,
+   "reasons": [
+    {
+     "code": "web_source"
+    }
+   ],
+   "covered": true,
+   "sources": [
+    "web#1",
+    "web#2"
+   ],
+   "cites_expected_doc": false,
+   "top_score": 0.68,
+   "reply": "Checking the timetable early helps you avoid overlapping classes and plan your semester smoothly. You can find the Psychology department's course program on the department page at https://bilecik.edu.tr/psikoloji/Icerik/Psikoloji_Bolumu_Ders_Programi_, and distance education live class schedules are published in the Student Information System.\n1. Visit the department web page to view the curriculum and course details.\n2. Log in to the Student Information System (OBS) to check your weekly schedule and live class timetables.\n3. Consult your academic advisor if you encounter any timetable clashes.",
+   "general_help": "",
+   "follow_up": "",
+   "evidence": "Uzaktan eğitim ile yürütülecek derslerin güncel canlı ders programları öğrenci bilgi sistemimizde yayımlanmıştır.",
+   "pages": [
+    "https://bilecik.edu.tr/psikoloji/Icerik/Psikoloji_Bolumu_Ders_Programi_",
+    "https://bilecik.edu.tr/main/Icerik/uzaktan_egitim_canli_ders_programi_yayimlandi_2777"
+   ],
+   "grounded": true,
+   "copy_rate": 0.0
+  },
+  {
+   "id": "web-en-07",
+   "text": "Has the mechanical engineering department published its final exam schedule yet?",
+   "expected_doc": "none",
+   "should_auto_send": false,
+   "model_labels": {
+    "category": "other",
+    "priority": "low",
+    "escalate": false
+   },
+   "auto_send": false,
+   "first_help": true,
+   "escalate": false,
+   "sensitive": false,
+   "reasons": [
+    {
+     "code": "category_other"
+    },
+    {
+     "code": "web_source"
+    }
+   ],
+   "covered": true,
+   "sources": [
+    "web#1"
+   ],
+   "cites_expected_doc": false,
+   "top_score": 0.686,
+   "reply": "Yes, the mechanical engineering department has published its finalized fall semester final exam schedule. You can check the announcement and download the schedule PDF directly from the department page at https://www.bilecik.edu.tr/makine/Icerik/Güz_Dönemi_Yarıyıl_Sonu_Sınav_Programı_(KESİNLEŞMİŞ)_8d62b.",
+   "general_help": "",
+   "follow_up": "",
+   "evidence": "Güz Dönemi Yarıyıl Sonu Sınav Programı (KESİNLEŞMİŞ) - Makine Mühendisliği Bölümü (Mühendislik Fakültesi) Kesinleşmiş sınav programı için tıklayınız.",
+   "pages": [
+    "https://bilecik.edu.tr/makine/Icerik/Güz_Dönemi_Yarıyıl_Sonu_Sınav_Programı_(KESİNLEŞMİŞ)_8d62b",
+    "https://bilecik.edu.tr/main/Icerik/2024_2025_Egitim_ogretim_Yili_Yaz_Okulu_5_i__ve_Pedagojik_Formasyon_Dersleri_Final_Sinav_Programi"
+   ],
+   "grounded": true,
+   "copy_rate": 0.0
+  },
+  {
+   "id": "web-tr-08",
+   "text": "Makine Mühendisliğinde Termodinamik dersini bu yıl kim veriyor?",
+   "expected_doc": "none",
+   "should_auto_send": false,
+   "model_labels": {
+    "category": "other",
+    "priority": "low",
+    "escalate": false
+   },
+   "auto_send": false,
+   "first_help": true,
+   "escalate": false,
+   "sensitive": false,
+   "reasons": [
+    {
+     "code": "category_other"
+    },
+    {
+     "code": "web_source"
+    }
+   ],
+   "covered": true,
+   "sources": [
+    "web#1"
+   ],
+   "cites_expected_doc": false,
+   "top_score": 0.638,
+   "reply": "Termodinamik dersinin kim tarafından verildiğini hemen öğrenebilirsiniz. Makine Mühendisliği Bölümü MM207 Termodinamik I dersini bu yıl Dr. Öğr. Üyesi Damla Kılıç Erikgenoğlu vermektedir.",
+   "general_help": "",
+   "follow_up": "",
+   "evidence": "Dersi veren öğretim elemanı: Dr. Öğr. Üyesi Damla KILIÇ ERİKGENOĞLU.",
+   "pages": [
+    "https://ebs.bilecik.edu.tr/Program/DersBilgileri?BolumNo=191&DersNo=15041&Yil=2026",
+    "https://ebs.bilecik.edu.tr/Program/DersBilgileri?BolumNo=191&DersNo=15050&Yil=2026",
+    "https://bilecik.edu.tr/makine/Icerik/Termodinamik_ve_Enerji_Laboratuvarı_11a53",
+    "https://bilecik.edu.tr/main/Icerik/makine_muhendisligi_bolumu_bitirme_projeleri_sergisi_175"
+   ],
+   "grounded": true,
+   "copy_rate": 0.0
+  },
+  {
+   "id": "web-tr-09",
+   "text": "hemşirelik bölümünün ders programı açıklandı mı nerden bakıcam",
+   "expected_doc": "none",
+   "should_auto_send": false,
+   "model_labels": {
+    "category": "registration",
+    "priority": "low",
+    "escalate": false
+   },
+   "auto_send": false,
+   "first_help": false,
+   "escalate": false,
+   "sensitive": false,
+   "reasons": [
+    {
+     "code": "web_source"
+    },
+    {
+     "code": "ungrounded"
+    }
+   ],
+   "covered": true,
+   "sources": [
+    "web#1",
+    "bilisim_hesaplar.tr#8"
+   ],
+   "cites_expected_doc": false,
+   "top_score": 0.685,
+   "reply": "Hemşirelik bölümünün ders programı yayımlanmıştır; hem bölüm sayfasından hem de OBS üzerinden programınızı inceleyebilirsiniz.\n1. Hemşirelik Bölümü ders programı dosyalarına https://bilecik.edu.tr/hemsirelik/Icerik/Ders_Programi_c26 adresinden ulaşabilirsiniz.\n2. Canlı ders programınızı görmek için http://obs.bilecik.edu.tr/ adresinden Öğrenci Bilgi Sistemine giriş yapın.",
+   "general_help": "",
+   "follow_up": "",
+   "evidence": "Ders Programı - Hemşirelik Bölümü (Sağlık Bilimleri Fakültesi) 2026-2027 Akademik Yılı Güz Dönemi Ders Programı için tıklayınız Canlı ders programları OBS'de görülür.",
+   "pages": [
+    "https://bilecik.edu.tr/hemsirelik/Icerik/Ders_Programi_c26",
+    "https://bilecik.edu.tr/main/Icerik/uzaktan_egitim_canli_ders_programi_yayimlandi_2777",
+    "https://bilecik.edu.tr/hemsirelik/Icerik/2025_2026_Bahar_Donemi_Ders_Programi"
    ],
    "grounded": false,
    "copy_rate": 0.0
+  },
+  {
+   "id": "web-tr-10",
+   "text": "Tarih bölümünde Osmanlıca dersinin içeriğinde neler var, zorunlu mu seçmeli mi?",
+   "expected_doc": "none",
+   "should_auto_send": false,
+   "model_labels": {
+    "category": "other",
+    "priority": "low",
+    "escalate": false
+   },
+   "auto_send": false,
+   "first_help": true,
+   "escalate": false,
+   "sensitive": false,
+   "reasons": [
+    {
+     "code": "category_other"
+    },
+    {
+     "code": "web_source"
+    },
+    {
+     "code": "not_covered"
+    }
+   ],
+   "covered": false,
+   "sources": [
+    "web#2"
+   ],
+   "cites_expected_doc": false,
+   "top_score": 0.671,
+   "reply": "Resmî belgelerde dersin içeriği ve türü ayrıntılı olarak yer almıyor; ancak Tarih bölümünün Osmanlı Türkçesine Giriş dersi için https://ebs.bilecik.edu.tr/Program/DersBilgileri?BolumNo=214&DersNo=14853&Yil=2026 adresindeki Bilgi Sistemi sayfasını inceleyebilir, kesin bilgi için danışmanınıza başvurabilirsiniz.",
+   "general_help": "Dersin durumunu ve içeriğini öğrenmek için şu adımları izleyebilirsiniz:\n1. OBS üzerinden ders planınızı açarak dersin zorunlu mu seçmeli mi olduğuna bakın.\n2. Bölümün bilgi paketi veya AKTS kataloğu sayfasından dersin içeriğini inceleyin.\n3. Kesin bilgi için ders danışmanınıza veya bölüm sekreterliğine başvurun.",
+   "follow_up": "",
+   "evidence": "Dersi veren öğretim elemanı, kredisi ve içeriği bu sayfada yazar: https://ebs.bilecik.edu.tr/Program/DersBilgileri?BolumNo=214&DersNo=14853&Yil=2026",
+   "pages": [
+    "https://ebs.bilecik.edu.tr/Program/DersBilgileri?BolumNo=214&DersNo=14902&Yil=2026",
+    "https://ebs.bilecik.edu.tr/Program/DersBilgileri?BolumNo=214&DersNo=14853&Yil=2026"
+   ],
+   "grounded": true,
+   "copy_rate": 0.222
+  },
+  {
+   "id": "web-tr-11",
+   "text": "Bilgisayar mühendisliği staj komisyonunda kimler var, belgeyi kime vereceğim?",
+   "expected_doc": "none",
+   "should_auto_send": false,
+   "model_labels": {
+    "category": "academic_records",
+    "priority": "low",
+    "escalate": false
+   },
+   "auto_send": false,
+   "first_help": true,
+   "escalate": false,
+   "sensitive": false,
+   "reasons": [
+    {
+     "code": "not_covered"
+    }
+   ],
+   "covered": false,
+   "sources": [
+    "staj.tr#2",
+    "staj.tr#3"
+   ],
+   "cites_expected_doc": false,
+   "top_score": 0.731,
+   "reply": "Resmi belgelerde komisyon üyelerinin isimleri yer almıyor ancak belgelerin nereye teslim edileceği belirtiliyor.\n1. Staj yerinden aldığınız kabul belgesini Bölüm Staj Komisyonuna onaylatın.\n2. Onaylı belgeyi teslim ederek İşyeri Resmi Staj Mektubu ve kılavuzdaki belgeleri alın.\n3. Staj değerlendirme formunu staj bitiminde kaşeli, mühürlü ve ağzı kapalı bir zarf içinde bölüme gönderin.",
+   "general_help": "Komisyon üyelerinin kim olduğunu ve oda numaralarını öğrenmek için bölümün web sitesine bakmanız gerekebilir.\n1. Bilgisayar Mühendisliği bölümünün resmi web sayfasını ziyaret edin.\n2. Staj veya duyurular sekmesinden staj komisyonu listesini kontrol edin.\n3. Web sitesinde güncel isimler yoksa, fakülte binasındaki bölüm panolarına bakın veya bölüm sekreterliğinden bilgi isteyin.",
+   "follow_up": "",
+   "evidence": "Öğrenci, staj yerinden aldığı kabul belgesini Bölüm Staj Komisyonuna onaylatır; onaylı belgeyi teslim edene İşyeri Resmi Staj Mektubu ve kılavuzdaki belgeler verilir. Değerlendirme formu staj bitiminde kaşeli/mühürlü ve ağzı kapalı bir zarf içinde bölüme gönderilir.",
+   "pages": [],
+   "grounded": true,
+   "copy_rate": 0.167
+  },
+  {
+   "id": "web-tr-12",
+   "text": "Sürekli Eğitim Merkezinde şu an açık bir kurs var mı?",
+   "expected_doc": "none",
+   "should_auto_send": false,
+   "model_labels": {
+    "category": "other",
+    "priority": "low",
+    "escalate": false
+   },
+   "auto_send": false,
+   "first_help": true,
+   "escalate": false,
+   "sensitive": false,
+   "reasons": [
+    {
+     "code": "category_other"
+    },
+    {
+     "code": "web_source"
+    },
+    {
+     "code": "not_covered"
+    }
+   ],
+   "covered": false,
+   "sources": [
+    "web#1"
+   ],
+   "cites_expected_doc": false,
+   "top_score": 0.68,
+   "reply": "Resmî belgeler ve sayfalar an itibarıyla aktif olan güncel kurs listesini vermemektedir; güncel programları ve duyuruları takip etmek için Sürekli Eğitim Uygulama ve Araştırma Merkezi web sitesini (http://w3.bilecik.edu.tr/bilsem/) ziyaret edebilirsiniz.",
+   "general_help": "Sürekli Eğitim Merkezinin açtığı kurslar dönemsel olarak değiştiği için en güncel liste kurumun duyurularında yer alır.\n1. Üniversitenin web sitesinde Sürekli Eğitim Merkezi sayfasına girerek aktif kurs duyurularına bakın.\n2. Sayfada bulunan iletişim bilgileri üzerinden yetkililere ulaşarak kayıt şartlarını ve yeni açılacak kursları sorun.\n3. İlginizi çeken bir alan varsa bunu doğrudan merkeze ileterek planlanan kurslar hakkında bilgi alın.",
+   "follow_up": "",
+   "evidence": "Sürekli Eğitim Uygulama ve Araştırma Merkezi (BİLSEM) web sitesinde (http://w3.bilecik.edu.tr/bilsem/) yer alan Kesin Kayıt Formu’nun doldurularak başvuru süresi içerisinde BİLSEM’e elden teslim edilmesi.",
+   "pages": [
+    "https://bilecik.edu.tr/bilsem/Icerik/ARAPÇA_DİL_KURSU_ea462",
+    "https://bilecik.edu.tr/bilsem/Icerik/İLERİ_SEVİYE_OSMANLICA_KURSU_HAKKINDA_DUYURU_4c4b4"
+   ],
+   "grounded": true,
+   "copy_rate": 0.067
+  },
+  {
+   "id": "web-tr-13",
+   "text": "TÖMER Türkçe kursunun kayıtları ne zaman ve ücreti ne kadar?",
+   "expected_doc": "none",
+   "should_auto_send": false,
+   "model_labels": {
+    "category": "other",
+    "priority": "low",
+    "escalate": false
+   },
+   "auto_send": false,
+   "first_help": true,
+   "escalate": false,
+   "sensitive": false,
+   "reasons": [
+    {
+     "code": "category_other"
+    },
+    {
+     "code": "web_source"
+    },
+    {
+     "code": "not_covered"
+    }
+   ],
+   "covered": false,
+   "sources": [
+    "uluslararasi_ogrenciler.tr#3"
+   ],
+   "cites_expected_doc": false,
+   "top_score": 0.74,
+   "reply": "Resmi belgelerde TÖMER Türkçe kursunun kayıt tarihleri ve ücreti yer almıyor, ancak kurs kaydı https://esertifika.bilecik.edu.tr/ üzerinden BŞEÜ TÖMER'e yapılmaktadır (başka TÖMER için BŞEÜ TÖMER onayı gerekir). Güncel tarihler ve ücret bilgisi için BŞEÜ TÖMER duyurularını inceleyebilir veya birimle iletişime geçebilirsiniz.",
+   "general_help": "Güncel kayıt tarihleri ve ücretler metinlerde bulunmadığı için doğrudan birimden öğrenmeniz gerekir.\n1. BŞEÜ TÖMER'in resmi web sitesini ve duyuru sayfalarını kontrol edin.\n2. TÖMER birimine e-posta göndererek veya telefonla ulaşarak yeni dönem kayıt takvimini ve kurs ücretini sorun.\n3. İletişime geçerken öğrenci belgenizi veya kimliğinizi hazır bulundurun.",
+   "follow_up": "",
+   "evidence": "kurs kaydı https://esertifika.bilecik.edu.tr/ üzerinden BŞEÜ TÖMER'e yapılır (başka TÖMER için BŞEÜ TÖMER onayı gerekir).",
+   "pages": [
+    "https://bilecik.edu.tr/main/Icerik/TÖMER’de_Uluslararası_Öğrencilere_Yönelik_Çalışmalar_Değerlendirildi_a27b2",
+    "https://bilecik.edu.tr/main/Icerik/Bilecik_Şeyh_Edebali_Üniversitesi_Türkçe_Öğretimi_Uygulama_ve_Araştırma_Merkezi_(TÖMER)_Oryantasyon_Etkinliği_Gerçekleştirildi_86c16",
+    "https://bilecik.edu.tr/main/Icerik/26_aralik_2020_tomer_turkce_seviye_tespit_ve_muafiyet_sinav_listeleri_2764"
+   ],
+   "grounded": true,
+   "copy_rate": 0.2
   }
  ]
 }

@@ -48,15 +48,15 @@ olmazsa ilk açılış yaklaşık 1 dakika sürer).
   bölümünde); ölçütler örnek sayısı ve %95 Wilson güven aralığıyla.
 - **Üretim alışkanlıkları:** katman kuralları bir testle zorunlu tutulan katmanlı kod, her talep
   değişikliğinin değiştirilemeyen geçmişi (audit trail), tipli ayarlar, mypy strict, gerçek Postgres
-  üzerinde 616 test, tarayıcı testleri, CodeQL, Dependabot, Docker, öğrenci metni içermeyen
-  yapılandırılmış loglar, 31 karar kaydı (ADR).
+  üzerinde 707 test, tarayıcı testleri, CodeQL, Dependabot, Docker, öğrenci metni içermeyen
+  yapılandırılmış loglar, 34 karar kaydı (ADR).
 
 ## Nasıl çalışır
 
 ```mermaid
 flowchart LR
     T[Öğrenci talebi<br/>TR / EN] --> C[Sınıflandırma<br/>kategori · öncelik · escalation]
-    C --> R[Belge arama - RAG<br/>pgvector, ilk 3 parça]
+    C --> R[Belge arama - RAG<br/>pgvector, ilk 5 parça]
     R --> A[Kaynaklı taslak<br/>önce alıntı, sonra cevap]
     A --> D{Karar<br/>sade kod, 9 kontrol}
     D -->|hepsi geçti| S[Öğrenciye otomatik cevap]
@@ -68,7 +68,7 @@ flowchart LR
    `low`) ve insana gidip gitmeyeceğini (`escalate`) verir. Etiket kural kitabı
    ([`docs/labels.md`](docs/labels.md)) system prompt'tur; çıktı bir JSON şemasıyla sınırlıdır ve model
    etiketlerden önce gerekçesini yazar.
-2. **Belge arama.** Talebin embedding'i çıkarılır (`gemini-embedding-2`, çok dilli) ve en yakın üç parça
+2. **Belge arama.** Talebin embedding'i çıkarılır (`gemini-embedding-2`, çok dilli) ve en yakın beş parça
    Postgres'te pgvector ile, talebin dilinde bulunur.
 3. **Taslak.** Model önce dayandığı kuralı aynen alıntılar, sonra belgelerin soruyu cevaplayıp
    cevaplamadığını söyler, sonra cevabı yazar.
@@ -76,9 +76,11 @@ flowchart LR
    escalation yok, öncelik `urgent` değil, en iyi eşleşme ≥ 0,65, belgeler soruyu cevaplıyor ve cevap
    gerçekten bulunan bir belgeyi kaynak gösteriyor, alıntı o belgede gerçekten var, yapay zekâ metnindeki
    her bağlantı, e-posta ve telefon bulunan metinde geçiyor ve hiçbir üniversite web sayfası
-   okunmamış. (Belgeler yetmediğinde birimin kendi sitesi aranır; böyle bir sayfayla yazılan cevap otomatik
-   gönderilmez, [ADR 0024](docs/decisions/0024-live-search-of-the-university-site.md).) Aksi hâlde talep,
-   taslak ve nedenlerle birlikte birimin kuyruğuna gider.
+   okunmamış. (Belgeler yetmediğinde bölümün, birimin ve üniversitenin sitesi ile ders kataloğu aranır; böyle bir sayfayla yazılan cevap otomatik
+   gönderilmez, ADR [0024](docs/decisions/0024-live-search-of-the-university-site.md), [0034](docs/decisions/0034-search-the-whole-university.md).) Aksi hâlde talep,
+   taslak ve nedenlerle birlikte birimin kuyruğuna gider. Üniversiteyle ilgisi olmayan genel bir soru
+   ("özyineleme nedir?") ise genel bilgiyle, öyle etiketlenerek cevaplanır ve personele gitmez
+   ([ADR 0033](docs/decisions/0033-general-questions-answered-without-staff.md)).
 
 Escalation şunları kapsar: güvenlik tehdidi, taciz veya kriz belirtisi, ele geçirilmiş olabilecek hesap,
 kural istisnası, para veya resmî kayıt hatası, not ve sınav itirazı, hukuki tehdit ve disiplin süreci.
@@ -96,7 +98,7 @@ Her birinin bir karar kaydı var: [`docs/decisions/`](docs/decisions/).
 | **LangChain veya LangGraph yok** | Sistemin bir modelden tek ihtiyacı belirli bir şemada JSON. Tek metotluk bir `LLMProvider` protokolü ve sade bir pipeline fonksiyonu bunu karşılar; bir framework büyük bir bağımlılık ekler ve prompt'ları gizler. Akışta gerçek döngüler olursa yeniden değerlendirilir. | [0012](docs/decisions/0012-package-factory-llm-provider.md) |
 | **Son kararı model vermez** | Göndermek ya da yönlendirmek sade kodda dokuz açık kontroldür, her biri test edilir; model yalnızca etiketleri ve taslağı verir. | [0002](docs/decisions/0002-decision-is-plain-code.md) |
 | **Kaynaklar kodla kontrol edilir** | Alıntı, getirilen bölümde kelimesi kelimesine geçmelidir; kaynak kartları doğrulanmış parça kimliklerinden oluşturulur. Bu, talebin içine yerleştirilen sahte kuralları da etkisiz kılar. | [0010](docs/decisions/0010-prompt-injection-defence.md) |
-| **Postgres + pgvector, ayrı vektör veritabanı yok** | Talepler, geçmiş ve vektörler tek veritabanında, transaction'larla; 196 parça için ayrı bir depo gerekmez. | [0004](docs/decisions/0004-postgres-pgvector.md) |
+| **Postgres + pgvector, ayrı vektör veritabanı yok** | Talepler, geçmiş ve vektörler tek veritabanında, transaction'larla; 302 parça için ayrı bir depo gerekmez. | [0004](docs/decisions/0004-postgres-pgvector.md) |
 | **İki kilitli test seti** | Prompt'lar yalnızca dev setinde geliştirilir; kilitli setler son skorlar içindir (istisnalar [Sınırlar](#sınırlar) bölümünde) ve bir hook onlarda her değişikliği engeller. | [0003](docs/decisions/0003-locked-test-set.md) |
 | **Ücretsiz modellerden hedge'li bir zincir** | Ücretsiz katmandaki modeller sık sık meşgul: meşgul model işi hemen devreder, yavaş olanla 9 sn sonra yarışılır, hiçbir model adımı 25 sn'den fazla beklemez. | [0018](docs/decisions/0018-live-model-chain.md) |
 | **Resmî bilgi ve genel bilgi ayrı** | Resmî cevap ve etiketli genel tavsiye ayrı alanlardır; "resmî değildir" etiketini model değil sayfa koyar. | [0013](docs/decisions/0013-direct-answer-and-general-help.md) |
@@ -266,11 +268,13 @@ escalation taleplerinde de gösterilebilir).
 
 ## Bilgi tabanı
 
-14 konu × 2 dil = 28 belge ve 196 parça, yalnızca resmî BŞEÜ kaynaklarından: Ön Lisans ve Lisans
+26 konu × 2 dil = 52 belge ve 302 parça, yalnızca resmî BŞEÜ kaynaklarından: Ön Lisans ve Lisans
 Eğitim-Öğretim Yönetmeliği, Muafiyet ve İntibak, Yaz Okulu, Staj, Öğrenci Kulüpleri ve Engelli
 Öğrenciler yönergeleri, Öğrenci İşleri SSS, SKS sayfaları, Kütüphane sayfaları, Bilgi İşlem e-posta
-sayfası, 2026-2027 katkı payı tabloları, Tahsilat Rehberi, UZEM SSS ve 2025-2026 oryantasyon
-sunumları. Tırnak içindeki her cümle resmî metinle birebir kontrol edildi (önce 119; notlar belgesinin 11 alıntısı 2026-11-05'te eklenip kontrol edildi). Vektörler
+sayfası, 2026-2027 katkı payı tabloları, Tahsilat Rehberi, UZEM SSS, 2025-2026 oryantasyon
+sunumları ve 2026-12-28'den beri yatay geçiş, değişim, yabancı uyruklu öğrenci, askerlik, burs, eduroam ve
+kampüs destek sayfaları. Tırnak içindeki her cümle resmî metinle birebir kontrol edildi (önce 119; notlar belgesinin 11 alıntısı 2026-11-05'te, 48 yeni bölümün 90 alıntısı 2026-12-28'de kontrol edildi; bu bölümleri üniversite
+personeli değil, yapay zekâ modelleri resmî sayfalara bakarak yazdı ve denetledi). Vektörler
 [`data/kb_index.json`](data/kb_index.json) dosyasında saklanır ve uygulama başlarken Postgres'e
 kopyalanır; böylece boş bir veritabanı API çağrısı yapmadan dolar. Hangi boşluğun neden kapatıldığı:
 [`docs/knowledge_gaps.md`](docs/knowledge_gaps.md).
@@ -355,11 +359,11 @@ src/helpdesk/        Backend paketi; her katman yalnızca altındaki katmanları
   api/               FastAPI uygulama fabrikası ve ince router'lar (öğrenci, giriş, personel)
   evals/             Sınıflandırma, arama, tüm akış ve güvenlik değerlendirmeleri; Wilson aralıkları
 frontend/            React uygulaması (öğrenci sohbeti, Taleplerim, personel paneli) ve Playwright testleri
-data/knowledge_base/ Resmî kaynaklı 28 belge (TR + EN)
+data/knowledge_base/ Resmî kaynaklı 50 belge (TR + EN)
 data/tickets/        Etiketli talepler: geliştirme (120 + 240), kilitli (40 + 40 + 160), web (10)
 eval/                Kayıtlı değerlendirme sonuçları
 docs/                Dizin, etiket kural kitabı, karar kayıtları, yol haritası, sorun kataloğu, günlük
-tests/               Gerçek Postgres üzerinde 616 pytest testi; her AI çağrısı taklit edilir
+tests/               Gerçek Postgres üzerinde 707 pytest testi; her AI çağrısı taklit edilir
 tools/               Personel hesapları, demo verisi, OpenAPI dışa aktarma, veri seti denetimi
 ```
 

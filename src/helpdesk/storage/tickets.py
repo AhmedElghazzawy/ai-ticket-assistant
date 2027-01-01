@@ -7,6 +7,7 @@ from typing import Any
 from psycopg.types.json import Jsonb
 
 from helpdesk.core.paths import DATA_DIR
+from helpdesk.domain.decision import answered_in_general
 from helpdesk.domain.knowledge import is_web
 from helpdesk.domain.offices import OFFICE_OF, OfficeId
 from helpdesk.domain.records import (
@@ -54,7 +55,7 @@ def _result_columns(result: TicketResult) -> dict[str, Any]:
         "sources": Jsonb([source.model_dump() for source in sources]),
         "general_help": answer.general_help,
         "follow_up": answer.follow_up,
-        "status": "auto_sent" if decision.auto_send else "open",
+        "status": "auto_sent" if decision.auto_send or answered_in_general(decision) else "open",
     }
 
 

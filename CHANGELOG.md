@@ -9,9 +9,22 @@ Every individual change, with its reason and measured result, is in the engineer
 ### Added
 - **Final exam on 160 locked tickets** (v1.2.1, one run, labels by AI models only): 2 of 54 escalations missed, none of them
   answered automatically; 1 of 55 sent answers unsafe (`eval/pipeline_results_final.json`).
+- **The whole university is searched when the documents miss:** the department's own site, the main site and the course
+  catalogue, for questions such as who teaches a course or where a timetable is (ADR 0034).
+- **The 2026-2027 academic calendar** as a checked document: exam, registration, add/drop and holiday dates.
+- **11 new official topics and 3 new sections** (TR and EN), such as Wi-Fi, e-mail, library and
+  campus services. Every quote was found word for word on the official pages; no university staff member checked the texts.
 
 ### Changed
 - **The pipeline eval saves after every ticket** and asks a failed ticket again instead of leaving it out.
+- **Any general question gets a full answer:** study, code, writing, everyday life or small talk is answered with labeled
+  general knowledge and closed, instead of one polite sentence and a ticket for the duty staff (ADR 0033).
+- **Help first, refer second:** the answer solves what it can and names an office only for the rest. It may not guess how
+  the university works, and reads five sections per ticket instead of three (ADR 0032).
+
+### Fixed
+- **Correct answers were withheld over quote marks:** the check of quoted rules now ignores quotation marks; every word and
+  every apostrophe inside a word or number (5'ten) must still match.
 
 ## [1.2.1] - 2026-12-31
 Fewer students without an answer when the models are busy. Prompts, documents and label rules are the same as in v1.2.0.

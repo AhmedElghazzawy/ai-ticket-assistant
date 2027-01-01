@@ -4,7 +4,7 @@ How the BŞEÜ helpdesk assistant is built and why. Written for engineers, revie
 The product overview is in [README.md](README.md) (Turkish: [README.tr.md](README.tr.md)); the
 reasons behind each major choice are in [docs/decisions/](docs/decisions/) (ADRs, in Turkish).
 
-Describes `main` as of 2026-12-28: database schema version 7, 31 ADRs.
+Describes `main` as of 2026-12-30: database schema version 7, 34 ADRs.
 
 **Contents:** 1 [Goals](#1-goals-and-constraints) · 2 [Context](#2-system-context) ·
 3 [Containers](#3-containers-and-deployment) · 4 [Layers](#4-code-layers) ·
@@ -96,7 +96,7 @@ flowchart BT
 | `domain` | `decision.py` (auto-send rules), `grounding.py` (quote check), `facts.py` (contact check), `offices.py` (routing, official contacts), `tickets.py` (labels, datasets), `outputs.py` (LLM output schemas), `records.py` (saved ticket, history event), `knowledge.py` (`Chunk`), `staff.py` | rules and data: no model, no network, no database; only `tickets.py` reads files (the datasets) |
 | `ai` | `provider.py` (`LLMProvider` protocol), `gemini.py`, `resilience.py` (live model chain), `classifier.py`, `answer.py`, `fence.py` | the two model steps use only `LLMProvider` |
 | `storage` | `db.py` (pool, append-only migrations), `tickets.py`, `staff.py` | SQL for tickets, staff and the schema |
-| `retrieval` | `knowledge_base.py`, `embeddings.py`, `search.py` (holds the `kb_chunks` SQL), `site.py` (university site search) | index sync, nearest-neighbour search, page reading |
+| `retrieval` | `knowledge_base.py`, `embeddings.py`, `search.py` (holds the `kb_chunks` SQL), `site.py` (university site search), `directory.py` (unit sites and courses by name) | index sync, nearest-neighbour search, page reading |
 | `services` | `pipeline.py`, `student_tickets.py`, `staff_desk.py`, `auth.py`, `insights.py`, `errors.py` | the use cases; raise `NotFound` / `Conflict` / `AssistantUnavailable`, never HTTP errors |
 | `api` | `app.py` (factory, maps service errors to 404/409/503), `deps.py`, `security.py`, `routers/` | input shapes, rate limits, one call into a use case |
 | `evals` | `classifier.py`, `retrieval.py`, `pipeline.py`, `security.py`, `copying.py`, `stats.py`, `report.py` | real model calls, versioned results in `eval/` |
@@ -150,8 +150,8 @@ sequenceDiagram
     par in a worker thread
         P->>C: classify (ticket fenced as data)
     and on the request thread
-        P->>S: embed + top 3 chunks (pgvector)
-        P->>W: grounded answer: evidence, covered, reply, sources, general_help, follow_up
+        P->>S: embed + top 5 chunks (pgvector)
+        P->>W: grounded answer: evidence, covered, general_question, reply, sources, general_help, follow_up
     end
     opt the documents do not cover the question
         P->>S: search the office's site, read up to 2 pages
@@ -172,16 +172,20 @@ If none answers, the ticket is still saved and goes to the duty staff with the r
 (ADR 0028); the log names each failed try (model, error type and code, never the text). The question's embedding
 has its own limits (8 s per try, 3 tries). Evals ask one model, never the chain.
 
-When the answer says the documents do not cover the question (`covered` false), the
-classifier's `search_terms` search the office's own pages on bilecik.edu.tr (ADR 0024,
-`retrieval/site.py`, the site's title search, at most 2 pages, 4 s per request), and the pages join the retrieved rules as
-`web#1`, `web#2`, fenced in `<page>` tags, and the answer is written once more with them (one extra
-model call, for those tickets only). Not the retrieval score: unrelated documents still score 0.66-0.76,
-so a low score almost never happens. Never for an escalated and urgent ticket; a failing site only
+The university's sites are searched (ADR 0024, 0034, `retrieval/site.py`) when the documents do not cover
+the question (`covered` false), match it below `MIN_SCORE`, or only say where the asked fact is published
+(`look_up`). The classifier names the search words, the unit and the course; `retrieval/directory.py` looks
+the names up in `data/university/` (181 unit sites, the courses of 190 programmes) and picks nothing when a
+name fits several. The named unit's site, the responsible office's and the main site are searched at the
+same time by page title: at most 3 pages, current years first, 4 s per request. For a course its page in
+the catalogue (ebs.bilecik.edu.tr) is read, at most once in 10 s as its robots.txt asks. The pages join the
+retrieved rules as `web#1`, `web#2`, fenced in `<page>` tags, and the answer is written once more with them
+(one extra model call, for those tickets only). Never for an escalated and urgent ticket; a failing site only
 means no pages. Once a page was read, nothing is auto-sent (`web_source`). The second answer counts only
-if it cites a page; it is then shown, if its quotes pass, under the heading "from a page of the
+if it cites a page; if not, the first one stands, and a complete one may still be auto-sent, because it was
+written before any page was read. An answer from a page is shown, if its quotes pass, under the heading "from a page of the
 university site (not checked by staff)". General help and the follow-up question carry no such heading,
-so they always stay those written before any page was read.
+so they stay those written before any page was read, or go if the page answers everything.
 
 Each ticket is one OpenTelemetry trace (ADR 0026, `core/tracing.py`): `ticket` → `classify`, `search`,
 `answer`, `site_search`, `answer_with_pages`, and a `gemini_call` per model try (model, stage, tokens).
@@ -240,6 +244,7 @@ What a forwarded ticket may still show the student:
 | **First help**: the draft, labelled as partial | not escalated-and-urgent; cited, grounded, contacts verified; strong match, or a cited web page | 0008, 0020, 0024 |
 | **General help**: labeled practical advice, asked to hold no BŞEÜ-specific facts | not escalated-and-urgent, no `ungrounded`, contacts verified | 0013, 0020 |
 | **Follow-up question** | vague and forwarded, not escalated-and-urgent, no `ungrounded`, contacts verified, not answered yet | 0023 |
+| **A general answer that closes the ticket** (`general_question`) | the classifier says `other`, not escalated, not urgent; no document scores ≥ 0.65; the answer step calls it general; nothing cited, contacts verified, no follow-up question | 0033 |
 | Nothing from the AI, a person answers | escalated and urgent (crisis, harassment, hacked account) | 0008, 0020 |
 
 The office's phone and e-mail shown on a ticket come from code (`domain/offices.py`, ADR 0022), not from
@@ -249,7 +254,7 @@ the model.
 
 ```mermaid
 stateDiagram-v2
-    [*] --> auto_sent: every check passed
+    [*] --> auto_sent: every check passed, or a general question answered (ADR 0033)
     [*] --> open: any check failed
     auto_sent --> open: student asks for a person (ADR 0016)
     open --> open: staff reassign to another office
@@ -344,7 +349,7 @@ erDiagram
 - **History** (`ticket_events`) is append-only: a trigger refuses every UPDATE, and the code deletes rows
   only together with their ticket (the demo reset).
 - **Search index:** `make index` embeds the documents into `data/kb_index.json`; the app copies that file
-  into `kb_chunks` when the pool opens. Exact scan, no ANN index (196 rows: fast and never misses).
+  into `kb_chunks` when the pool opens. Exact scan, no ANN index (302 rows: fast and never misses).
   Hybrid full-text + vector search was measured and rejected (ADR 0025).
 
 ## 10. Security and privacy
@@ -352,7 +357,7 @@ erDiagram
 | Threat | Defence | Where |
 |---|---|---|
 | Prompt injection in the ticket | ticket fenced as data; evidence must appear in a cited rule | `ai/fence.py`, `domain/grounding.py`, ADR 0010 |
-| Prompt injection in a university web page | page text fenced in `<page>`, no auto-send once a page was read, quotes checked word for word, only `/<office>/Icerik/` links on bilecik.edu.tr, no redirects, size and time limits | `retrieval/site.py`, `ai/fence.py`, ADR 0024 |
+| Prompt injection in a university web page | page text fenced in `<page>`, no auto-send once a page was read, quotes checked word for word, only `/<unit>/Icerik/` links on bilecik.edu.tr and course pages on ebs.bilecik.edu.tr, no redirects, size and time limits | `retrieval/site.py`, `ai/fence.py`, ADR 0024 |
 | Wrong or planted link, e-mail or phone number | every one in the AI text must be in the retrieved text; from a web page only official ones count | `domain/facts.py`, ADR 0019, 0024 |
 | Abuse of the model quota | per-visitor limits (an IPv6 /64 counts as one visitor) and a daily cap that also counts runs in progress, checked before any model call | `api/security.py`, `routers/tickets.py::limited_run`, `student_tickets.daily_cap_reached` |
 | Huge request, or our page inside another site's frame | body limit of 100 KB; `frame-ancestors 'none'` and `nosniff` headers | `api/app.py` |

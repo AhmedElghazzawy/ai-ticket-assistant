@@ -49,7 +49,7 @@ Run from the repository root; `make help` lists them all.
 | Whole app | `make up`, then http://127.0.0.1:8000 |
 | API with reload | `make serve` (and `cd frontend && npm run dev`) |
 | After an API change | `make api-client` |
-| An eval | `make eval SUITE=classifier\|pipeline\|retrieval\|security [SET=...]` |
+| An eval | `make eval SUITE=classifier\|pipeline\|retrieval\|security\|general [SET=...]` |
 
 Use `make` or `uv run python -m helpdesk...`, never `python src/...` paths.
 

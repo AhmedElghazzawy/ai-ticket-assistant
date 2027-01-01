@@ -58,3 +58,10 @@ Students become library members with their BŞEÜ ID card and/or Turkish ID card
 - Source: BŞEÜ Library and Documentation Department, Group Study Room and Booking Rules
 - Link: https://bilecik.edu.tr/kutuphane/Icerik/Grup_Çalışma_Odası_Ve_Rezervasyon_Kuralları_ba93f
 Book at https://katalog.bilecik.edu.tr/ under My Account (Hesabım) > Study Space Booking (Çalışma Alanı Rezervasyon) with the "Rezervasyon Yap" button; collect the room key at the Information Desk (Danışma) with your student ID card. Group study rooms are for groups of at least 3 people (at least 5 during exam weeks). Bookings are made in 2-hour slots, and one user can book at most 2 hours a day. Rooms can be booked from 7 days before until 15 minutes before the start. If the key is not collected within 15 minutes of the start, the booking is cancelled; a user who books and does not come, or returns the key late, loses booking and borrowing rights for 7 days. Users are responsible for their own belongings; the library is not responsible for lost or stolen items.
+
+## Which minibuses go to campus from the city and the high-speed train station, and until when?
+- Source: BŞEÜ promotion site, "Transport"
+- Link: https://tanitim.bilecik.edu.tr/ulasim.html
+The campus is about 5-6 kilometres from the city centre. According to the page, minibus lines H1, H2, H3, H4 and H7 run from the morning until the evening, and the ride to campus takes about 10-15 minutes. From the high-speed train (YHT) station, minibus H1 leaves from the station exit and goes straight to campus without a change; the minibuses run at regular intervals. A taxi takes about 10 minutes from the city centre and about 15 from the station.
+
+Note: the page gives no exact first and last departure times and no weekend service. It is undated; the 2025-2026 orientation presentation of the Faculty of Health Sciences lists the lines as H1-H7 and H9 and says H6 does not reach the university. Ask the municipality or the driver for current lines and times. The Turkish text is binding.

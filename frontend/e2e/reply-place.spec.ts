@@ -41,6 +41,7 @@ const OPEN: TicketStatusOut = {
   first_help: false,
   sources: [],
   general_help: null,
+  general_answer: false,
   office_contact: {
     phone: "0228 214 10 71",
     email: "x@bilecik.edu.tr",

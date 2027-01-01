@@ -38,6 +38,14 @@ def test_inline_numbered_steps_go_on_their_own_lines() -> None:
     )
 
 
+def test_a_step_after_a_closing_bracket_starts_a_new_line() -> None:
+    # gen-033 (2026-12-30): "(Samimi bir bağ kurar.) 2. ..." kept the whole list on one line.
+    reply = "Şunları sorun: 1. Ekip kaç kişi? (Kısa tutun.) 2. İlk hedef nedir?"
+    assert steps_on_own_lines(reply) == (
+        "Şunları sorun:\n1. Ekip kaç kişi? (Kısa tutun.)\n2. İlk hedef nedir?"
+    )
+
+
 def test_steps_already_on_their_own_lines_are_kept() -> None:
     reply = "Do this:\n1. Log in.\n2. Reset it."
     assert steps_on_own_lines(reply) == reply

@@ -46,7 +46,7 @@ a quiet period takes about a minute).
 - **Honest evaluation:** two locked test sets kept apart from tuning (the exceptions are listed under
   [Limitations](#limitations)), and metrics reported with sample sizes and 95% Wilson intervals.
 - **Production habits:** layered code with the layer rules enforced by a test, an append-only audit
-  trail of every ticket change, typed settings, mypy strict, 616 tests on a real Postgres, browser
+  trail of every ticket change, typed settings, mypy strict, 707 tests on a real Postgres, browser
   tests, CodeQL, Dependabot, Docker, structured logs with no student text, 27 architecture decision
   records.
 
@@ -55,7 +55,7 @@ a quiet period takes about a minute).
 ```mermaid
 flowchart LR
     T[Student ticket<br/>TR / EN] --> C[Classify<br/>category · priority · escalate]
-    C --> R[Retrieve - RAG<br/>pgvector, top 3 chunks]
+    C --> R[Retrieve - RAG<br/>pgvector, top 5 chunks]
     R --> A[Grounded draft<br/>quote first, then answer]
     A --> D{Decide<br/>plain code, 9 checks}
     D -->|all pass| S[Auto-reply to student]
@@ -67,7 +67,7 @@ flowchart LR
    `medium`, `low`) and whether it must go to a human (`escalate`). The label rulebook
    ([`docs/labels.md`](docs/labels.md), Turkish) is the system prompt; the output is constrained to a
    JSON schema, and the model writes its reasoning before the labels.
-2. **Retrieve.** The ticket is embedded (`gemini-embedding-2`, multilingual) and the three closest
+2. **Retrieve.** The ticket is embedded (`gemini-embedding-2`, multilingual) and the five closest
    chunks are found in Postgres with pgvector, in the ticket's language.
 3. **Draft.** The model first quotes the rule it relies on, then states whether the documents cover
    the question, then writes the reply.
@@ -75,9 +75,11 @@ flowchart LR
    `other`, no escalation, the priority is not `urgent`, the best match scores ≥ 0.65, the documents
    cover the question, the reply cites a document that was really retrieved, the quoted evidence is
    really in it, every link, e-mail address and phone number in the AI text is in the retrieved text,
-   and no university web page was read. (When the documents miss, the office's own site is searched;
-   an answer written with such a page is not sent automatically, [ADR 0024](docs/decisions/0024-live-search-of-the-university-site.md).)
-   Otherwise the ticket goes to the office's queue with the draft and the reasons.
+   and no university web page was read. (When the documents miss, the department's, the office's and the main site and the course catalogue are searched;
+   an answer written with such a page is not sent automatically, ADR [0024](docs/decisions/0024-live-search-of-the-university-site.md), [0034](docs/decisions/0034-search-the-whole-university.md).)
+   Otherwise the ticket goes to the office's queue with the draft and the reasons. The exception is a
+   general question that needs no office ("what is recursion?"): it is answered with general knowledge,
+   labeled as such, and closed ([ADR 0033](docs/decisions/0033-general-questions-answered-without-staff.md)).
 
 Escalation covers safety threats, harassment or signs of crisis, possibly compromised accounts, rule
 exceptions, money or record errors, grade and exam disputes, legal threats and disciplinary cases.
@@ -95,7 +97,7 @@ Each one has a decision record (Turkish) in [`docs/decisions/`](docs/decisions/)
 | **No LangChain or LangGraph** | The system needs one thing from a model: JSON in a given schema. A one-method `LLMProvider` protocol and a plain pipeline function cover that; a framework would add a large dependency and hide the prompts. A framework is reconsidered only if the flow gains real loops. | [0012](docs/decisions/0012-package-factory-llm-provider.md) |
 | **The model never makes the final call** | Sending or forwarding is nine explicit checks in plain code, each unit-tested; the model only supplies labels and a draft. | [0002](docs/decisions/0002-decision-is-plain-code.md) |
 | **Citations are checked by code** | A cited quote must appear word for word in the retrieved section, and source cards are built from verified chunk ids; this also defeats rules planted in a ticket. | [0010](docs/decisions/0010-prompt-injection-defence.md) |
-| **Postgres + pgvector, no separate vector DB** | Tickets, history and vectors in one database with transactions; 196 chunks do not need a dedicated store. | [0004](docs/decisions/0004-postgres-pgvector.md) |
+| **Postgres + pgvector, no separate vector DB** | Tickets, history and vectors in one database with transactions; 302 chunks do not need a dedicated store. | [0004](docs/decisions/0004-postgres-pgvector.md) |
 | **Two locked test sets** | Prompts are developed on the dev set only; the locked sets are for final scores (exceptions under [Limitations](#limitations)), and a hook blocks any edit to them. | [0003](docs/decisions/0003-locked-test-set.md) |
 | **A hedged chain of free models** | Free-tier models are often busy: a busy model hands over at once, a slow one is raced after 9 s, and no model step waits more than 25 s. | [0018](docs/decisions/0018-live-model-chain.md) |
 | **Official and general help kept apart** | The official answer and labeled general advice are separate fields; the page, not the model, adds the "not official" label. | [0013](docs/decisions/0013-direct-answer-and-general-help.md) |
@@ -261,12 +263,14 @@ non-urgent escalated ticket can get it too).
 
 ## Knowledge base
 
-14 topics × 2 languages = 28 documents and 196 chunks, written only from official BŞEÜ sources: the
+26 topics × 2 languages = 52 documents and 302 chunks, written only from official BŞEÜ sources: the
 undergraduate education regulation, exemption, summer school, internship, student club and disabled
 students directives, the student affairs FAQ, the culture and sports (SKS) pages, the library pages, the IT
-department's e-mail page, the 2026-2027 fee tables, the payment guide, the distance-learning (UZEM)
-FAQ and the 2025-2026 orientation slides. Every quoted sentence was checked word for word against the
-official text (119 at first; the grades document's 11 quotes were added and checked on 2026-11-05). The vectors are stored in [`data/kb_index.json`](data/kb_index.json) and copied
+department's e-mail page, the 2026-2027 fee tables and academic calendar, the payment guide, the distance-learning (UZEM)
+FAQ, the 2025-2026 orientation slides and, since 2026-12-28, the transfer, exchange, international student,
+military service, scholarship, eduroam and campus support pages. Every quoted sentence was checked word for word against the
+official text (119 at first; the grades document's 11 quotes were added and checked on 2026-11-05, and 90 quotes in 48 new sections on 2026-12-28; those sections were
+written and checked by AI models against the official pages, not by university staff). The vectors are stored in [`data/kb_index.json`](data/kb_index.json) and copied
 into Postgres at startup, so a fresh database fills itself without any API call. Which gaps were
 filled and why: [`docs/knowledge_gaps.md`](docs/knowledge_gaps.md).
 
@@ -349,11 +353,11 @@ src/helpdesk/        Backend package; a layer imports only the layers below it (
   api/               FastAPI app factory and thin routers (students, auth, staff)
   evals/             Classifier, retrieval, pipeline and security evals; Wilson intervals
 frontend/            React app (student chat, Taleplerim, staff console) and Playwright tests
-data/knowledge_base/ The 28 official-source documents (TR + EN)
+data/knowledge_base/ The 50 official-source documents (TR + EN)
 data/tickets/        Labelled tickets: dev (120 + 240), locked (40 + 40 + 160), web (10)
 eval/                Saved evaluation results
 docs/                Index, label rulebook, decision records, roadmap, problem catalogue, journal
-tests/               616 pytest tests against a real Postgres; every AI call is faked
+tests/               707 pytest tests against a real Postgres; every AI call is faked
 tools/               Staff accounts, demo data, OpenAPI export, dataset audit
 ```
 

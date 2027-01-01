@@ -1,7 +1,9 @@
 """A piece of an official document, as the search finds it and the answer cites it. Plain data:
 the AI step, the search and the storage all use it, so it lives below all of them."""
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
+
+from helpdesk.domain.offices import OfficeId
 
 # Ids of pages read live from the university site start with this (docs/decisions/0024): "web#1".
 WEB_PREFIX = "web#"
@@ -27,3 +29,21 @@ class Chunk(BaseModel):
     def section(self) -> str:
         """The section heading, e.g. "Bütünleme sınavı (Madde 19)"."""
         return self.text.splitlines()[0].strip()
+
+    @property
+    def checked_text(self) -> str:
+        """What the answer may quote and link to: for a web page also its own address, which our code
+        built and the model was shown (a document's address is on its source card instead)."""
+        return f"{self.text}\n{self.url}" if is_web(self.id) else self.text
+
+
+class SiteQuery(BaseModel):
+    """What to look for on the university's sites (docs/decisions/0024, 0034): words the classifier
+    wrote, never the student's own text."""
+
+    model_config = ConfigDict(frozen=True)
+
+    terms: list[str]  # Turkish words for a page title
+    office: OfficeId
+    unit: str = ""  # the official name of the department, faculty or unit the question is about
+    course: str = ""  # the Turkish name or the code of the course it is about

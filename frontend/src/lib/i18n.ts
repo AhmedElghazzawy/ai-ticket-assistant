@@ -41,6 +41,10 @@ const tr = {
   firstHelp: "Resmî belgelere göre",
   firstHelpWeb: "Üniversite sitesindeki bir sayfaya göre (personel kontrol etmedi)",
   generalHelp: "Genel bilgi",
+  helpNow: "Şimdi yapabilecekleriniz",
+  generalAnswer: "Cevap",
+  generalAnswerNote:
+    "Bu cevap yapay zekânın genel bilgisidir, BŞEÜ'nün resmî belgelerine dayanmaz ve hatalı olabilir.",
   generalHelpNote:
     "Bu kısım BŞEÜ'nün resmî belgelerinden değil, genel bilgidir. Resmî bir konuda birime danışın.",
   alsoForwarded: "Talebiniz ayrıca ilgili birime iletildi",
@@ -74,6 +78,7 @@ const tr = {
     open: "Personel inceliyor",
     handled: "Personel yanıtladı",
   },
+  byAssistant: "yapay zekâ, genel bilgi",
   waiting: "Talebiniz ilgili birimde. Cevap verildiğinde burada görünecek.",
   ticketGone: "Bu talep artık görüntülenemiyor.",
   statusError: "Durum şu anda alınamadı. Talebiniz kayıtlı; biraz sonra tekrar deneyin.",
@@ -116,6 +121,8 @@ const tr = {
     webSearched: "Belgeler bu soruyu kapsamıyordu; üniversite sitesinde arandı.",
     webSource: "Üniversite sitesinde de arandı: böyle bir talep otomatik cevaplanmaz.",
     sent: "Tüm kontroller geçti: cevap otomatik gönderildi.",
+    generalQuestion: "Üniversiteyle ilgili olmayan genel bir soru.",
+    sentGeneral: "Bir birime gerek yok: genel bilgiyle cevaplandı.",
     firstHelp: "Kaynaklı kısım ön bilgi olarak gösterildi; talep birime iletildi.",
     forwarded: "Talep, cevaplaması için ilgili birime iletildi.",
   },
@@ -255,6 +262,7 @@ const tr = {
       ungrounded: "Taslaktaki alıntı, bulunan belgelerde birebir geçmiyor.",
       unverified_fact: "Taslaktaki bir bağlantı, e-posta veya telefon bulunan belgelerde geçmiyor.",
       web_source: "Üniversite sitesinde de arandı; oradaki sayfaları personel kontrol etmedi.",
+      general_question: "Genel bir soru: genel bilgiyle cevaplandı, bir birim gerekmedi.",
       assistant_down:
         "Yapay zekâ cevap veremedi: mesajı henüz kimse okumadı. Kategori ve öncelik geçicidir.",
     },
@@ -321,6 +329,10 @@ const en: Texts = {
   firstHelp: "From official documents",
   firstHelpWeb: "From a page of the university site (not checked by staff)",
   generalHelp: "General guidance",
+  helpNow: "What you can do now",
+  generalAnswer: "Answer",
+  generalAnswerNote:
+    "This is the AI's general knowledge, not from BŞEÜ's official documents, and it can be wrong.",
   generalHelpNote:
     "This is general guidance, not from BŞEÜ's official documents. Check with the office for anything official.",
   alsoForwarded: "Your request was also sent to the right office",
@@ -348,6 +360,7 @@ const en: Texts = {
   myTicketsTitle: "My tickets",
   myTicketsText: "Tickets sent from this browser. When staff answer, you will see the reply here.",
   myTicketsEmpty: "No tickets have been sent from this browser yet.",
+  byAssistant: "AI, general guidance",
   statusLabels: { auto_sent: "Answered", open: "Staff are reviewing it", handled: "Staff replied" },
   waiting: "Your ticket is with the office. The reply will appear here.",
   ticketGone: "This ticket can no longer be shown.",
@@ -392,6 +405,8 @@ const en: Texts = {
     webSource:
       "The university site was searched too: such a request is never answered automatically.",
     sent: "Every check passed: the answer was sent automatically.",
+    generalQuestion: "A general question, not about the university.",
+    sentGeneral: "No office is needed: answered with general knowledge.",
     firstHelp: "The cited part was shown as first help; the ticket went to the office.",
     forwarded: "The ticket was sent to the right office to answer.",
   },
@@ -532,6 +547,8 @@ const en: Texts = {
       unverified_fact:
         "A link, e-mail address or phone number in the draft is not in the retrieved documents.",
       web_source: "The university site was searched too; staff have not checked its pages.",
+      general_question:
+        "A general question: answered with general knowledge, no office was needed.",
       assistant_down:
         "The AI could not answer: nobody has read this message yet. Category and priority are placeholders.",
     },

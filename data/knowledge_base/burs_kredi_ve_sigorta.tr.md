@@ -1,0 +1,14 @@
+# KYK Burs/Kredi İletişim ve Kısmi Zamanlı Çalışmada Sigorta
+
+- Kaynak: e-Devlet Kapısı Gençlik ve Spor Bakanlığı Kurum Sayfası; 5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu (Madde 5); 2547 sayılı Yükseköğretim Kanunu (Madde 46); BŞEÜ SKS Daire Başkanlığı Kısmi Zamanlı Çalışma Duyurusu (01.12.2026) ve SSS (10.12.2025)
+- Bağlantı: https://www.turkiye.gov.tr/genclik-ve-spor-bakanligi
+- İlgili birim: KYK burs/kredi için Gençlik ve Spor Bakanlığı (Kredi ve Yurtlar Genel Müdürlüğü, 444 0 472); kısmi zamanlı çalışma için BŞEÜ Sağlık, Kültür ve Spor (SKS) Daire Başkanlığı
+- Not: Tırnak içindeki cümleler kanunlardan ve resmî sayfalardan aynen alınmıştır. Kısmi zamanlı çalışma saatleri, başvuru tarihleri ve saatlik ücret için 'Yemekhane, Spor Tesisleri, Psikolojik Danışmanlık, Konferans Salonları ve Burslar (SKS)' belgesine bakınız.
+
+## KYK burs ve öğrenim kredisi iletişim ve başvuru kanalları
+KYK burs ve öğrenim kredisi işlemleri BŞEÜ tarafından değil, Gençlik ve Spor Bakanlığı (Kredi ve Yurtlar Genel Müdürlüğü) tarafından yürütülür. Burs/kredi başvurusu, nakil, geri ödeme sorgulama, ödeme, erteleme ve iptal işlemleri e-Devlet Kapısı üzerinden Gençlik ve Spor Bakanlığı hizmetlerinden yapılır. Resmî kurumsal iletişim bilgileri: web sayfası https://www.gsb.gov.tr/, çağrı merkezi telefonu 444 0 472, adres Örnek Mahallesi Oruç Reis Caddesi No:13 Altındağ/Ankara. BŞEÜ'de kısmi zamanlı çalışmak KYK bursunu veya kredisini etkilemez; 2547 sayılı Kanun Madde 46'ya göre: "Kısmi zamanlı çalışma karşılığı ücret ödenmesi, Yüksek Öğrenim Kredi ve Yurtlar Kurumu tarafından verilmekte olan burs veya öğrenim kredisinin kesilmesi veya aynı Kuruma ait yurtlardan yararlanma hakkının kaldırılması sonucunu doğurmaz."
+
+## Kısmi zamanlı çalışmada SGK sigortası ve Yeşil Kart durumu
+- Kaynak: 5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu (Madde 5/b); 2547 sayılı Yükseköğretim Kanunu (Madde 46); BŞEÜ SKS Kısmi Zamanlı Çalışma Bursu Duyurusu (01.12.2026)
+- Bağlantı: https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5510.pdf
+2547 sayılı Kanun Madde 46 uyarınca kısmi zamanlı çalışan öğrenciler bu çalışmalarından dolayı işçi sayılmazlar. 5510 sayılı Kanun Madde 5/b uyarınca: "2547 sayılı Yükseköğretim Kanununun 46 ncı maddesine tabi olarak kısmi zamanlı çalıştırılan öğrencilerden aylık prime esas kazanç tutarı, 82 nci maddeye göre belirlenen günlük prime esas kazanç alt sınırının otuz katından fazla olmayanlar hakkında ise iş kazası ve meslek hastalığı sigortası uygulanır." Aynı bende göre bunlar 4/a kapsamında sigortalı sayılır ve bakmakla yükümlü olunan kişi durumunda olmayanlar hakkında ayrıca genel sağlık sigortası hükümleri uygulanır. BŞEÜ SKS'nin 01.12.2026 tarihli duyurusuna göre: "Yeşil Kart Sahibi Öğrenciler; Kısmi zamanlı olarak işe girişleri yapıldığı andan itibaren Yeşil Kart haklarından 30 iş günü dolana kadar faydalanamayacaklardır."

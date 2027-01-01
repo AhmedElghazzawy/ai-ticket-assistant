@@ -68,3 +68,20 @@ Kalan boşluklar birim sitelerinin kendi başlık aramasıyla yeniden denendi (m
 İşlem'de "office", "microsoft", "lisans", "matlab", "doğrulama", "oltalama" için 0 sonuç ("yazılım" yalnızca
 birim duyuruları); SKS'de "servis", "ulaşım", "kayıp", "burs ödeme" için 0 sonuç. Bu boşluklar için hâlâ
 resmî kaynak yok; talepler insana gitmeye devam eder.
+
+## Güncelleme (2026-12-28)
+Neden: 240 `extra` talebin 59'unda belgelerde cevap yoktu; 43'ünde öğrenci yalnızca genel tavsiye gördü.
+Kilitli setlerin metnine bakılmadı; konular `extra` ve dev setlerinden ve üniversitenin SSS sayfalarından seçildi.
+- **Yöntem:** iki ajan (Claude Sonnet 5.6: bilişim, kütüphane, kampüs; Gemini Neon: geçişler, değişim, yabancı
+  uyruklular, askerlik, burs) resmî sayfaları okuyup 48 bölüm yazdı. Bir betik tırnak içindeki 90 cümleyi
+  kaydedilen sayfalarla karşılaştırdı: hepsi birebir. Üçüncü bir model (GPT-6 Luna) tırnak dışındaki
+  cümleleri denetledi: 5 bölümde eksik veya fazla geniş koşul buldu (en önemlisi: yüksek lisans ve doktorada
+  askerlik ertelemesi kendiliğinden değildir), 5'i de resmî metne bakılarak düzeltildi. Hiçbir bölümü
+  üniversiteden bir kişi onaylamadı.
+- **Eklenen 11 konu (TR + EN):** `bilisim_destek`, `eduroam_baglanti`, `uzaktan_sinav_odev`, `kutuphane_erisim`,
+  `kampus_destek`, `gecis_cap_yandal_ozel_ogrenci`, `degisim_programlari`, `uluslararasi_ogrenciler`,
+  `ders_kaydi_sorunlari`, `askerlik_ve_ogrenci_kayitlari`, `burs_kredi_ve_sigorta`. Ayrıca `bilisim_hesaplar`
+  (mezuniyetten sonra e-posta), `kampus_yasami` (dolmuş hatları) ve `engelli_ogrenciler` (kabul edilen raporlar)
+  belgelerine birer bölüm.
+- **Bilerek dışarıda bırakıldı:** Bilgi İşlem'in Android için "sertifikayı doğrulama" ayarı. Parolanın sahte bir
+  ağa gitmesine yol açabilir; belge bunun yerine geteduroam uygulamasını önerir.

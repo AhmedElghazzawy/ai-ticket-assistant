@@ -9,6 +9,7 @@ from datetime import timedelta
 
 import psycopg
 import pytest
+from fakes import fake_result
 
 from helpdesk.domain.decision import Decision, SimpleReason, WeakMatch
 from helpdesk.domain.knowledge import Chunk
@@ -123,6 +124,15 @@ def test_forwarded_tickets_are_open_and_auto_sent_are_not(db: Connection) -> Non
     save_ticket(db, "answered", "tr", result(True))
     assert [t.text for t in list_tickets(db, "open")] == ["forwarded"]
     assert [t.text for t in list_tickets(db, "auto_sent")] == ["answered"]
+
+
+def test_a_general_answer_is_closed_until_the_student_asks_for_a_person(db: Connection) -> None:
+    # docs/decisions/0033: "what is recursion?" is no work for the staff queue.
+    general = fake_result(False, forward_reason=SimpleReason(code="general_question"))
+    number = save_ticket(db, "general", "tr", general, access_hash=store.token_hash(CODE))
+    assert list_tickets(db, "open") == []
+    assert request_human(db, number, CODE) == "open"
+    assert [t.id for t in list_tickets(db, "open")] == [number]
 
 
 def test_queue_shows_urgent_first(db: Connection) -> None:

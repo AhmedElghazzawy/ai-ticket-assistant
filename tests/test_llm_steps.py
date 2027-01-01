@@ -132,6 +132,25 @@ def test_the_answer_prompt_says_a_neighbouring_rule_does_not_cover_the_question(
     assert "similar but different situation" in SYSTEM_PROMPT
 
 
+def test_the_answer_prompt_helps_first_but_never_guesses_about_the_university() -> None:
+    # Blind comparison 1 (2026-12-28): guesses about offices and deadlines were written as facts.
+    from helpdesk.ai.answer import SYSTEM_PROMPT
+
+    prompt = " ".join(SYSTEM_PROMPT.split())
+    assert '"contact support" alone is not help' in prompt
+    assert "You do NOT know how BŞEÜ works beyond the rules" in prompt
+    assert "Never promise an outcome or a time nobody can know" in prompt
+
+
+def test_the_prompts_examples_follow_its_own_rules() -> None:
+    # Small models copy the examples more than the rules (2026-12-29: "usually" came back).
+    from helpdesk.ai.answer import SYSTEM_PROMPT
+
+    examples = SYSTEM_PROMPT.split("Three examples of the style:")[1].split("- Never state")[0]
+    for guess in ("usually", "often", "genellikle", "so you can show that you were on"):
+        assert guess not in examples
+
+
 def test_the_rulebook_says_escalating_does_not_raise_the_priority() -> None:
     # 2026-12-13 dev eval on 120: every mistake on the 40 new tickets included priority, and the
     # model raised priority to high whenever it escalated (an exception, a record fix, a lawyer).

@@ -226,7 +226,7 @@ export type SimpleReason = {
     /**
      * Code
      */
-    code: 'category_other' | 'escalation' | 'urgent' | 'not_covered' | 'no_citation' | 'ungrounded' | 'unverified_fact' | 'web_source' | 'assistant_down';
+    code: 'category_other' | 'escalation' | 'urgent' | 'not_covered' | 'no_citation' | 'ungrounded' | 'unverified_fact' | 'web_source' | 'assistant_down' | 'general_question';
 };
 
 /**
@@ -516,6 +516,10 @@ export type TicketStatusOut = {
      * First Help
      */
     first_help: boolean;
+    /**
+     * General Answer
+     */
+    general_answer: boolean;
     /**
      * General Help
      */

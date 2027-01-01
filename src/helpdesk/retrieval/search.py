@@ -16,6 +16,9 @@ from helpdesk.storage.db import Connection, Database, open_pool
 Index = list[tuple[Chunk, list[float]]]  # every chunk with its vector
 
 INDEX_PATH = DATA_DIR / "kb_index.json"
+# How many sections the answer step reads. With 50 documents the right section was in the top 3 for 93%
+# of the newer practice tickets and in the top 5 for 97% (docs/decisions/0032).
+RULES_PER_TICKET = 5
 
 
 def saved_vectors() -> dict[str, list[float]]:
@@ -102,7 +105,10 @@ def open_synced_pool() -> ConnectionPool[Connection]:
 
 
 def nearest(
-    connection: Connection, query: list[float], k: int = 3, language: str | None = None
+    connection: Connection,
+    query: list[float],
+    k: int = RULES_PER_TICKET,
+    language: str | None = None,
 ) -> list[tuple[float, Chunk]]:
     """The k chunks closest in meaning to the query vector, best first.
 
@@ -121,7 +127,7 @@ def nearest(
 
 
 def search(
-    ticket: str, database: Database, k: int = 3, language: str | None = None
+    ticket: str, database: Database, k: int = RULES_PER_TICKET, language: str | None = None
 ) -> list[tuple[float, Chunk]]:
     """The k chunks most similar to the ticket, best first. The AI call comes first, so a
     database connection is borrowed only for the quick SQL query."""

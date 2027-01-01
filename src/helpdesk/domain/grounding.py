@@ -19,14 +19,20 @@ PIECE_BREAK = re.compile(
 # order: `gerekmez'.` and `gerekmez.'` are the same quote.
 EDGE = " \"'-*•()"
 END = ".!?;:,"
-QUOTES = str.maketrans({"“": '"', "”": '"', "„": '"', "‘": "'", "’": "'", "«": '"', "»": '"'})
+# Every kind of quote mark is dropped on both sides: models copy a rule's words but change its inner
+# marks ("bseuca.crt" becomes 'bseuca.crt' or bseuca.crt). The words must still all be there.
+# Between two letters or digits a mark belongs to the word (5'ten, 5'10) and stays, in one form.
+QUOTE = "[\"'“”„‘’«»]"
+INNER_MARK = re.compile(rf"(?<=\w){QUOTE}(?=\w)")
+OUTER_MARK = re.compile(rf"(?<!\w){QUOTE}|{QUOTE}(?!\w)")
+JOINED_WORDS = 5  # each part of a piece that joins several quotes with only a space between them
 MIN_WORDS = 3  # shorter pieces ("Evet.", "Madde 19") prove nothing either way
 
 
 def normalize(text: str) -> str:
-    """Compare text, not formatting: same Unicode form, straight quotes, lower case, single spaces."""
-    text = unicodedata.normalize("NFKC", text).translate(QUOTES).casefold()
-    return " ".join(text.split())
+    """Compare text, not formatting: same Unicode form, no quotation marks, lower case, single spaces."""
+    text = OUTER_MARK.sub("", unicodedata.normalize("NFKC", text))
+    return " ".join(INNER_MARK.sub("'", text).casefold().split())
 
 
 def pieces(evidence: str) -> list[str]:
@@ -39,8 +45,23 @@ def pieces(evidence: str) -> list[str]:
     return found
 
 
+def is_joined_quote(piece: str, rules: str) -> bool:
+    """True if the whole piece is a row of exact quotes, each at least JOINED_WORDS long. Models join
+    two quotes with a space; with a line break between them they were always checked one by one."""
+    words = piece.split()
+    ends = {0}  # word positions that a row of exact quotes can reach
+    for start in range(len(words)):
+        if start not in ends:
+            continue
+        for end in range(start + JOINED_WORDS, len(words) + 1):
+            if " ".join(words[start:end]).rstrip(EDGE + END) not in rules:
+                break  # a longer part cannot be in the rules either
+            ends.add(end)
+    return len(words) in ends
+
+
 def is_grounded(evidence: str, rule_texts: list[str]) -> bool:
     """True if there is evidence and every piece of it appears word for word in the rules."""
     quoted = pieces(evidence)
     rules = normalize("\n".join(rule_texts))
-    return bool(quoted) and all(piece in rules for piece in quoted)
+    return bool(quoted) and all(p in rules or is_joined_quote(p, rules) for p in quoted)

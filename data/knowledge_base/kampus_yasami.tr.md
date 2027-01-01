@@ -58,3 +58,10 @@ Prof. Dr. Azmi Özcan Kütüphanesi salonlarının saatleri (akademik dönem / s
 - Kaynak: BŞEÜ Kütüphane ve Dokümantasyon Daire Başkanlığı, Grup Çalışma Odası ve Rezervasyon Kuralları
 - Bağlantı: https://bilecik.edu.tr/kutuphane/Icerik/Grup_Çalışma_Odası_Ve_Rezervasyon_Kuralları_ba93f
 Rezervasyon https://katalog.bilecik.edu.tr/ adresinde Hesabım > Çalışma Alanı Rezervasyon sekmesinden ‘Rezervasyon Yap’ düğmesiyle yapılır; oda anahtarı öğrenci kimlik kartıyla Danışma biriminden alınır. "Grup çalışma odaları en az 3 kişiden oluşan grupların kullanımı içindir, Sınav haftaları ise en az 5 kişidir" "Rezervasyonlar 2 saatlik dilimler halinde yapılır, bir kullanıcı günlük maksimum 2 saat rezervasyon yapabilir." "Odalar 7 gün öncesinden başlayarak rezerve saatine son 15 dakika kalana kadar rezervasyon yapılabilir." Anahtar başlangıç saatinden itibaren 15 dakika içinde alınmazsa rezervasyon düşer; rezervasyon yapıp gelmeyen veya iade saatini geçiren kullanıcının rezervasyon ve ödünç hakkı 7 gün askıya alınır. "Kullanıcılar kendi kişisel eşyalarından sorumludur. Kaybolan ya da çalınan eşyalardan Kütüphane ve Dokümantasyon Daire Başkanlığı kesinlikle sorumlu değildir."
+
+## Şehirden ve hızlı tren garından kampüse hangi dolmuşlar gider, kaça kadar çalışır?
+- Kaynak: BŞEÜ Tanıtım sitesi, "Ulaşım"
+- Bağlantı: https://tanitim.bilecik.edu.tr/ulasim.html
+Kampüs şehir merkezine yaklaşık 5-6 kilometredir. Sayfaya göre: "H1, H2, H3, H4 ve H7 kodlu dolmuş hatları sabah saatlerinden akşama kadar hizmet vermekte olup, bu araçlarla kampüse ulaşım ortalama 10-15 dakika sürmektedir." Hızlı tren garından: "YHT Garı çıkışından hareket eden H1 kodlu dolmuşla aktarma yapmadan doğrudan kampüse ulaşabilirsiniz. Dolmuşlar düzenli aralıklarla çalışmaktadır." Taksi şehir merkezinden yaklaşık 10, gardan yaklaşık 15 dakika sürer.
+
+Not: Kesin ilk ve son sefer saatleri ile hafta sonu seferleri bu sayfada yoktur. Sayfa tarihsizdir; Sağlık Bilimleri Fakültesinin 2025-2026 oryantasyon sunumu ise hatları H1-H7 ve H9 olarak verir ve H6'nın okula ulaşmadığını yazar. Güncel hat ve saat için belediyeye veya sürücüye sorun.
